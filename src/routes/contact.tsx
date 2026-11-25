@@ -88,7 +88,7 @@ function Contact() {
                 "@type": "ContactPoint",
                 "contactType": "regulatory consulting customer support",
                 "email": "contact@nkbregovanta.com",
-                "telephone": "+91-9513699000",
+                "telephone": "+91-9180351425",
                 "availableLanguage": ["English", "Hindi"]
               }
             }
@@ -210,8 +210,8 @@ function Contact() {
                     <div>
                       <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Phone</div>
                       <div className="mt-1 flex flex-col gap-1.5 font-semibold text-navy">
-                        <a href="tel:+919513699000" className="hover:text-accent transition-colors">+91 95136 99000</a>
                         <a href="tel:+919180351425" className="hover:text-accent transition-colors">+91 91803 51425</a>
+                        <a href="tel:+919513699000" className="hover:text-accent transition-colors">+91 95136 99000</a>
                         <a href="tel:+918400039062" className="hover:text-accent transition-colors">+91 84000 39062</a>
                       </div>
                     </div>

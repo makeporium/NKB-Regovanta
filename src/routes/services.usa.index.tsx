@@ -343,8 +343,8 @@ function USAMarket() {
                                 <div>
                                     <p className="text-white/60 mb-1">Phone:</p>
                                     <div className="flex flex-col gap-1 pl-2 text-white/80">
-                                        <a href="tel:+919513699000" className="hover:text-white transition-colors">+91 95136 99000</a>
                                         <a href="tel:+919180351425" className="hover:text-white transition-colors">+91 91803 51425</a>
+                                        <a href="tel:+919513699000" className="hover:text-white transition-colors">+91 95136 99000</a>
                                         <a href="tel:+918400039062" className="hover:text-white transition-colors">+91 84000 39062</a>
                                     </div>
                                 </div>

@@ -81,8 +81,16 @@ function ThankYouPage() {
           <div className="rounded-lg bg-slate-50 border border-slate-200/80 p-4 text-xs text-slate-600 mb-8 max-w-lg mx-auto">
             <span className="font-bold text-navy">Need urgent assistance? </span>
             Reach us immediately at{" "}
+            <a href="tel:+919180351425" className="font-semibold text-accent hover:underline">
+              +91 91803 51425
+            </a>
+            ,{" "}
             <a href="tel:+919513699000" className="font-semibold text-accent hover:underline">
               +91 95136 99000
+            </a>
+            , or{" "}
+            <a href="tel:+918400039062" className="font-semibold text-accent hover:underline">
+              +91 84000 39062
             </a>{" "}
             or email{" "}
             <a href="mailto:contact@nkbregovanta.com" className="font-semibold text-accent hover:underline">

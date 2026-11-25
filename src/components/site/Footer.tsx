@@ -20,7 +20,7 @@ export function Footer() {
             <a href="https://www.linkedin.com/company/nkb-regovanta-solutions-private-limited/" target="_blank" rel="noreferrer" aria-label="NKB Regovanta on LinkedIn" className="mt-6 flex h-9 w-9 items-center justify-center rounded-sm bg-navy-foreground/10 hover:bg-navy-foreground/20 transition-colors"><Linkedin className="h-4 w-4" /></a>
             <div className="mt-8 space-y-4 text-sm text-navy-foreground/70">
               <a href="mailto:contact@nkbregovanta.com" className="flex items-center gap-3 hover:text-navy-foreground transition-colors"><Mail className="h-4 w-4 shrink-0" /> contact@nkbregovanta.com</a>
-              <div className="flex items-start gap-3"><Phone className="h-4 w-4 shrink-0 mt-1" /><div className="flex flex-col gap-1.5"><a href="tel:+919513699000" className="hover:text-navy-foreground transition-colors">+91 95136 99000</a><a href="tel:+919180351425" className="hover:text-navy-foreground transition-colors">+91 91803 51425</a><a href="tel:+918400039062" className="hover:text-navy-foreground transition-colors">+91 84000 39062</a></div></div>
+              <div className="flex items-start gap-3"><Phone className="h-4 w-4 shrink-0 mt-1" /><div className="flex flex-col gap-1.5"><a href="tel:+919180351425" className="hover:text-navy-foreground transition-colors">+91 91803 51425</a><a href="tel:+919513699000" className="hover:text-navy-foreground transition-colors">+91 95136 99000</a><a href="tel:+918400039062" className="hover:text-navy-foreground transition-colors">+91 84000 39062</a></div></div>
               <div className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 shrink-0 mt-1" />
                 <div className="space-y-2">

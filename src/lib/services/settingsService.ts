@@ -37,7 +37,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   logo_url: "/favicon.png",
   default_share_image: "/og-image.png",
   org_legal_name: "NKB Regovanta Solutions Pvt. Ltd.",
-  org_phone: "+919513699000",
+  org_phone: "+919180351425",
   org_email: "contact@nkbregovanta.com",
   org_address_street: "Building No 20, Awadh Kunj, Faridi Nagar, CIMAP",
   org_address_city: "Lucknow",
