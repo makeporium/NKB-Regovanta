@@ -274,6 +274,7 @@ article li a:hover,
   word-wrap: break-word !important;
   word-break: break-word !important;
   white-space: normal !important;
+  text-align: left;
   max-width: 100% !important;
   min-width: 0 !important;
 }
@@ -458,6 +459,12 @@ article li a:hover,
   margin-bottom: 0.5rem !important;
   line-height: 1.7 !important;
   color: #334155 !important;
+}
+
+.dynamic-article-prose li > p,
+.rich-editor-content li > p {
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.25rem !important;
 }
 
 /* Hide scrollbar for Chrome, Safari, Opera, Edge and Firefox */

@@ -1496,10 +1496,10 @@ export function RichBlogEditor({ value, onChange, placeholder, articleMeta }: Ri
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
                   <div className="lg:col-span-8">
                     <div
-                      className="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-[#0a192f] prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-b prose-h2:border-slate-100 prose-h2:pb-2 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-slate-600 prose-p:leading-relaxed prose-li:text-slate-600 prose-a:text-[#0b3a96] prose-a:font-semibold hover:prose-a:underline prose-table:w-full prose-table:border prose-table:border-slate-200 prose-th:bg-slate-50 prose-th:p-3 prose-td:p-3 prose-td:border-t prose-td:border-slate-200"
+                      className="dynamic-article-prose prose prose-lg prose-navy max-w-none text-[#1f2937] leading-relaxed space-y-6 break-words [overflow-wrap:anywhere] prose-headings:font-bold prose-headings:text-[#0a192f] prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-t prose-h2:border-slate-100 prose-h2:pt-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-slate-600 prose-p:leading-relaxed prose-li:text-slate-600 prose-a:text-[#0b3a96] prose-a:font-semibold hover:prose-a:underline prose-table:w-full prose-table:border prose-table:border-slate-200"
                       dangerouslySetInnerHTML={{
                         __html:
-                          value ||
+                          autoFormatArticleHtml(value || "").cleaned ||
                           "<p class='text-slate-400 italic'>No content written yet. Switch to Visual Editor to begin drafting.</p>",
                       }}
                     />

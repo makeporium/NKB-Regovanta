@@ -1,19 +1,176 @@
 /**
  * NKB Regovanta - Article HTML Formatter & Sanitizer
- * 
- * Cleans messy content pasted from Google Docs, Microsoft Word, and foreign WYSIWYG editors.
+ *
+ * Cleans messy content pasted from Google Docs, Microsoft Word, Tailwind/web clipboards, and foreign WYSIWYG editors.
  * Enforces authentic NKB Regovanta typography and layout integrity:
- * 1. Strips harmful whitespace overrides (white-space: pre / pre-wrap / nowrap) that break grid layouts.
- * 2. Strips foreign font families, font sizes, line heights, text colors, margins, and padding.
- * 3. Converts body <h1> tags to <h2> to maintain strict single-H1 SEO hierarchy.
- * 4. Strips empty or redundant spans and empty paragraphs.
- * 5. Cleans and beautifies tables: removes hardcoded pixel widths, converts first row bold <td> to <thead><tr><th>.
- * 6. Wraps tables in responsive horizontal scroll containers so they never blow out grid columns.
+ * 1. Strips harmful whitespace, font, color, text-align, align="...", and Tailwind `--tw-*` CSS variable bloat.
+ * 2. Converts bold <span> elements to semantic <strong> and body <h1> tags to <h2> (single-H1 SEO hierarchy).
+ * 3. Unwraps empty spans, redundant Google Docs wrappers, and single <p> wrappers inside <li>.
+ * 4. Cleans and beautifies tables without corrupting surrounding <div> balance when Google Docs wraps tables in <div align="center">.
+ * 5. Repairs legacy orphan wrapper <div> tags left before `.table-wrapper` containers and guarantees balanced <div> nesting.
  */
 
 export interface AutoFormatResult {
   cleaned: string;
   changesCount: number;
+}
+
+const ALWAYS_STRIP_CSS_PROPS = new Set([
+  "white-space",
+  "font-family",
+  "font-size",
+  "font-variant",
+  "font-variant-ligatures",
+  "font-variant-caps",
+  "font-variant-numeric",
+  "font-variant-east-asian",
+  "font-variant-alternates",
+  "font-variant-position",
+  "font-variant-emoji",
+  "font-feature-settings",
+  "font-variation-settings",
+  "line-height",
+  "letter-spacing",
+  "text-align",
+  "text-indent",
+  "text-decoration",
+  "text-decoration-line",
+  "text-decoration-color",
+  "text-decoration-style",
+  "text-decoration-thickness",
+  "text-decoration-skip-ink",
+  "-webkit-text-decoration-skip",
+  "vertical-align",
+  "list-style",
+  "list-style-type",
+  "border-width",
+  "border-style",
+  "border-color",
+  "border-spacing",
+  "orphans",
+  "widows",
+]);
+
+const NON_CALLOUT_STRIP_CSS_PROPS = new Set([
+  "color",
+  "background",
+  "background-color",
+  "background-image",
+  "background-position",
+  "background-position-x",
+  "background-position-y",
+  "background-size",
+  "background-repeat",
+  "background-attachment",
+  "background-origin",
+  "background-clip",
+  "margin",
+  "margin-top",
+  "margin-bottom",
+  "margin-left",
+  "margin-right",
+  "margin-inline",
+  "margin-inline-start",
+  "margin-inline-end",
+  "margin-block",
+  "margin-block-start",
+  "margin-block-end",
+  "padding",
+  "padding-top",
+  "padding-bottom",
+  "padding-left",
+  "padding-right",
+  "padding-inline",
+  "padding-inline-start",
+  "padding-inline-end",
+  "padding-block",
+  "padding-block-start",
+  "padding-block-end",
+]);
+
+/**
+ * Splits a CSS inline style string on declaration semicolons without breaking
+ * inside HTML entities (e.g. `&quot;`), quoted strings, or `url(...)` values.
+ */
+function splitCssDeclarations(styleStr: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  let inSingle = false;
+  let inDouble = false;
+  let parenDepth = 0;
+
+  for (let i = 0; i < styleStr.length; i++) {
+    const ch = styleStr[i];
+    if (ch === "'" && !inDouble) {
+      inSingle = !inSingle;
+      current += ch;
+      continue;
+    }
+    if (ch === '"' && !inSingle) {
+      inDouble = !inDouble;
+      current += ch;
+      continue;
+    }
+    if (!inSingle && !inDouble) {
+      if (ch === "(") parenDepth++;
+      else if (ch === ")" && parenDepth > 0) parenDepth--;
+    }
+
+    if (ch === ";" && !inSingle && !inDouble && parenDepth === 0) {
+      // Do not split on HTML character entity semicolons like &quot; or &#39;
+      if (/&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]+)$/i.test(current)) {
+        current += ch;
+        continue;
+      }
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+      continue;
+    }
+
+    current += ch;
+  }
+
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+/**
+ * Ensures <div> / </div> nesting is strictly balanced so malformed article HTML
+ * never leaks out of `.dynamic-article-prose` into surrounding layout grids.
+ */
+function balanceDivTags(html: string): { html: string; edits: number } {
+  const tokenRegex = /<\/?div\b[^>]*>/gi;
+  let depth = 0;
+  let lastIdx = 0;
+  let out = "";
+  let edits = 0;
+  let m: RegExpExecArray | null;
+
+  while ((m = tokenRegex.exec(html)) !== null) {
+    out += html.slice(lastIdx, m.index);
+    const tag = m[0];
+    if (tag.startsWith("</")) {
+      if (depth > 0) {
+        depth--;
+        out += tag;
+      } else {
+        // Drop unmatched surplus </div>
+        edits++;
+      }
+    } else {
+      depth++;
+      out += tag;
+    }
+    lastIdx = tokenRegex.lastIndex;
+  }
+
+  out += html.slice(lastIdx);
+  if (depth > 0) {
+    out += "</div>".repeat(depth);
+    edits += depth;
+  }
+
+  return { html: out, edits };
 }
 
 export function autoFormatArticleHtml(rawHtml: string): AutoFormatResult {
@@ -31,8 +188,9 @@ export function autoFormatArticleHtml(rawHtml: string): AutoFormatResult {
     .replace(/<script[\s\S]*?<\/script>/gi, () => { changesCount++; return ""; })
     .replace(/<meta[^>]*>/gi, () => { changesCount++; return ""; })
     .replace(/<link[^>]*>/gi, () => { changesCount++; return ""; })
+    .replace(/<\/?center[^>]*>/gi, () => { changesCount++; return ""; })
     .replace(/<h[1-6][^>]*>\s*(?:undefined|&nbsp;|\s)*<\/h[1-6]>/gi, () => { changesCount++; return ""; })
-    .replace(/\s*dir=["'](?:ltr|rtl)["']/gi, () => { changesCount++; return ""; });
+    .replace(/\s+(?:dir|align|role|aria-level)=["'][^"']*["']/gi, () => { changesCount++; return ""; });
 
   // 2. Extract main/body if whole HTML document was pasted
   const mainMatch = cleaned.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
@@ -47,7 +205,10 @@ export function autoFormatArticleHtml(rawHtml: string): AutoFormatResult {
     }
   }
 
-  cleaned = cleaned.replace(/<\/?(?:html|body|main)[^>]*>/gi, "").trim();
+  cleaned = cleaned.replace(/<\/?(?:html|body|main)[^>]*>/gi, () => {
+    changesCount++;
+    return "";
+  }).trim();
 
   // 3. Convert body <h1> to <h2> to protect page-level canonical single-H1 hierarchy
   cleaned = cleaned.replace(/<h1([^>]*)>([\s\S]*?)<\/h1>/gi, (match, attrs, content) => {
@@ -55,68 +216,83 @@ export function autoFormatArticleHtml(rawHtml: string): AutoFormatResult {
     return `<h2${attrs}>${content}</h2>`;
   });
 
-  // 4. Strip harmful inline styles (Google Docs / Microsoft Word / rich text junk)
-  cleaned = cleaned.replace(/style=(["'])([\s\S]*?)\1/gi, (match, quote, styleStr) => {
-    // Preserve intentional Tailwind / custom component styles if class-based, but clean destructive inline CSS
-    let cleanStyles = styleStr
-      // CRITICAL: Strip ALL white-space overrides (pre, pre-wrap, nowrap, pre-line)
-      .replace(/white-space\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      // Strip font overrides
-      .replace(/font-family\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/font-size\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/font-weight\s*:\s*(?:400|normal|inherit|initial);?/gi, () => { changesCount++; return ""; })
-      .replace(/font-variant\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/line-height\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/letter-spacing\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      // Strip all text color and background overrides from Word / Docs
-      .replace(/color\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/background-color\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/background\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      // Strip margin & padding overrides (Docs puts padding-inline-start: 48px on lists)
-      .replace(/margin(?:-(?:top|bottom|left|right))?\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/padding(?:-(?:top|bottom|left|right|inline-start|inline-end))?\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      // Strip text-decoration overrides (Docs puts text-decoration: none, text-decoration-skip-ink: none)
-      .replace(/text-decoration(?:-skip-ink)?\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/-webkit-text-decoration-skip\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/vertical-align\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .replace(/list-style-type\s*:[^;]+;?/gi, () => { changesCount++; return ""; })
-      .trim();
+  // 4. Convert bold <span> tags to semantic <strong> bottom-up before style stripping
+  for (let i = 0; i < 6; i++) {
+    const prev = cleaned;
+    cleaned = cleaned.replace(
+      /<span\b([^>]*\bstyle=["'][^"']*font-weight\s*:\s*(?:600|700|800|900|bold)[^"']*["'][^>]*)>((?:(?!<\/?span\b)[\s\S])*?)<\/span>/gi,
+      (m, attrs, content) => {
+        changesCount++;
+        return `<strong>${content}</strong>`;
+      }
+    );
+    if (cleaned === prev) break;
+  }
 
-    cleanStyles = cleanStyles.replace(/^;+|;+$/g, "").trim();
-    if (!cleanStyles) {
-      changesCount++;
+  // 5. Strip harmful inline styles (Word, Google Docs, Tailwind CSS custom variable bloat, alignment)
+  cleaned = cleaned.replace(/\s*style=(["'])([\s\S]*?)\1/gi, (match, quote, styleStr) => {
+    const isCalloutBox = /\bborder-left\s*:/i.test(styleStr);
+    const declarations = splitCssDeclarations(styleStr);
+    const kept: string[] = [];
+
+    for (const decl of declarations) {
+      const colonIdx = decl.indexOf(":");
+      if (colonIdx <= 0) {
+        changesCount++;
+        continue;
+      }
+      const prop = decl.slice(0, colonIdx).trim().toLowerCase();
+      const val = decl.slice(colonIdx + 1).trim();
+
+      if (
+        !prop ||
+        prop.startsWith("--") ||
+        ALWAYS_STRIP_CSS_PROPS.has(prop) ||
+        (!isCalloutBox && NON_CALLOUT_STRIP_CSS_PROPS.has(prop)) ||
+        (prop === "font-weight" && /^(?:400|normal|inherit|initial)$/i.test(val))
+      ) {
+        changesCount++;
+        continue;
+      }
+
+      kept.push(`${prop}: ${val}`);
+    }
+
+    if (kept.length === 0) {
       return "";
     }
-    return `style=${quote}${cleanStyles}${quote}`;
+
+    const rebuilt = kept.join("; ");
+    if (rebuilt === styleStr.trim()) {
+      return match;
+    }
+    return ` style=${quote}${rebuilt}${quote}`;
   });
 
-  // 5. Clean table formatting: strip fixed colgroup pixel widths, legacy attributes, and inline styles
+  // 6. Clean table formatting: strip fixed colgroup pixel widths, legacy attributes, and inline styles
   cleaned = cleaned.replace(/<colgroup[\s\S]*?<\/colgroup>/gi, () => {
     changesCount++;
     return "";
   });
 
-  cleaned = cleaned.replace(/<(table|thead|tbody|tr|th|td)([^>]*)>/gi, (match, tag, attrs) => {
+  cleaned = cleaned.replace(/<(table|thead|tbody|tr|th|td)(\s[^>]*)?>/gi, (match, tag, attrs = "") => {
     const cleanedAttrs = attrs
-      .replace(/\s*style=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; })
-      .replace(/\s*width=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; })
-      .replace(/\s*height=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; })
-      .replace(/\s*bgcolor=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; })
-      .replace(/\s*color=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; })
-      .replace(/\s*cellspacing=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; })
-      .replace(/\s*cellpadding=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; })
-      .replace(/\s*border=(["'])[\s\S]*?\1/gi, () => { changesCount++; return ""; });
+      .replace(/\s*(?:style|width|height|bgcolor|color|cellspacing|cellpadding|border|valign)=(["'])[\s\S]*?\1/gi, () => {
+        changesCount++;
+        return "";
+      });
     return `<${tag}${cleanedAttrs}>`;
   });
 
-  // Convert first row <td> with bold headers into semantic <thead><tr><th>
+  // Convert first row <td> with bold headers into semantic <thead><tr><th> (if <thead> not already present)
   cleaned = cleaned.replace(
     /<table([^>]*)>\s*(?:<tbody>)?\s*<tr>((?:\s*<td>\s*(?:<p[^>]*>)?\s*<strong>[\s\S]*?<\/strong>\s*(?:<\/p[^>]*>)?\s*<\/td>\s*)+)<\/tr>/gi,
     (match, tableAttrs, rowContent) => {
+      if (/<thead\b/i.test(match)) return match;
       changesCount++;
       const thContent = rowContent.replace(
         /<td([^>]*)>\s*(?:<p[^>]*>)?\s*(?:<strong>)?([\s\S]*?)(?:<\/strong>)?\s*(?:<\/p[^>]*>)?\s*<\/td>/gi,
-        '<th$1>$2</th>'
+        "<th$1>$2</th>"
       );
       return `<table${tableAttrs}><thead><tr>${thContent}</tr></thead><tbody>`;
     }
@@ -132,41 +308,85 @@ export function autoFormatArticleHtml(rawHtml: string): AutoFormatResult {
     return `<th${attrs}>${content}</th>`;
   });
 
-  // Wrap tables in responsive horizontal scroll container if not already wrapped
-  cleaned = cleaned.replace(/(?:<div[^>]*class=["'][^"']*overflow-x-auto[^"']*["'][^>]*>\s*)?<table([^>]*)>([\s\S]*?)<\/table>(?:\s*<\/div>)?/gi, (match, tableAttrs, tableInner) => {
+  // 7. Unwrap Google Docs plain <div> wrappers directly enclosing a single <table> before wrapping
+  cleaned = cleaned.replace(/<div(?:\s+class=["']table-responsive[^"']*["'])?\s*>\s*(<table\b[\s\S]*?<\/table>)\s*<\/div>/gi, (match, tableHtml) => {
+    if (/<div\b/i.test(tableHtml)) return match;
     changesCount++;
-    return `<div class="table-wrapper my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs"><table${tableAttrs}>${tableInner}</table></div>`;
+    return tableHtml;
   });
 
-  // 6. Strip Google Docs wrappers & convert bold spans to semantic <strong>
+  // Wrap bare <table> elements without touching unrelated closing </div> tags
+  cleaned = cleaned.replace(
+    /(<div[^>]*class=["'][^"']*(?:table-wrapper|overflow-x-auto)[^"']*["'][^>]*>\s*<table\b[\s\S]*?<\/table>\s*<\/div>)|(<table\b([^>]*)>([\s\S]*?)<\/table>)/gi,
+    (match, alreadyWrapped, _bareTable, tableAttrs = "", tableInner = "") => {
+      if (alreadyWrapped) {
+        return alreadyWrapped;
+      }
+      changesCount++;
+      return `<div class="table-wrapper my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs"><table${tableAttrs}>${tableInner}</table></div>`;
+    }
+  );
+
+  // Clean up redundant or unclosed wrapper <div> / <div class="table-responsive..."> directly preceding <div class="table-wrapper|overflow-x-auto...">
+  cleaned = cleaned.replace(
+    /<div(?:\s+class=["']table-responsive[^"']*["'])?\s*>\s*(<div[^>]*class=["'][^"']*(?:table-wrapper|overflow-x-auto)[^"']*["'][^>]*>\s*<table\b[\s\S]*?<\/table>\s*<\/div>)\s*<\/div>/gi,
+    (match, innerWrapper) => {
+      changesCount++;
+      return innerWrapper;
+    }
+  );
+  cleaned = cleaned.replace(
+    /(?:<div(?:\s+class=["']table-responsive[^"']*["'])?\s*>\s*)(?=<div[^>]*class=["'][^"']*(?:table-wrapper|overflow-x-auto)[^"']*["'][^>]*>\s*<table\b)/gi,
+    () => {
+      changesCount++;
+      return "";
+    }
+  );
+
+  // 8. Strip Google Docs wrappers & empty spans bottom-up
   cleaned = cleaned.replace(/<span\s+id=["']docs-internal-guid-[^"']*["']>([\s\S]*?)<\/span>/gi, (m, c) => {
     changesCount++;
     return c;
   });
-  cleaned = cleaned.replace(/<span\s+style=["'][^"']*font-weight:\s*(?:700|bold)[^"']*["']>([\s\S]*?)<\/span>/gi, (m, c) => {
-    changesCount++;
-    return `<strong>${c}</strong>`;
-  });
 
-  // Strip empty/useless spans repeatedly (up to 5 passes for nested spans)
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     const prev = cleaned;
-    cleaned = cleaned.replace(/<span(?:\s+style=["']\s*["'])?\s*>([\s\S]*?)<\/span>/gi, (m, c) => {
+    cleaned = cleaned.replace(/<span(?:\s+style=["']\s*["'])?\s*>((?:(?!<\/?span\b)[\s\S])*?)<\/span>/gi, (m, c) => {
       changesCount++;
       return c;
     });
     if (cleaned === prev) break;
   }
 
-  // 7. Strip empty paragraphs and redundant breaks
-  cleaned = cleaned.replace(/<p[^>]*>\s*(?:&nbsp;|\s)*<\/p>/gi, () => {
+  // Unwrap single <p> wrapper generated by Google Docs inside <li>
+  cleaned = cleaned.replace(/<li([^>]*)>\s*<p[^>]*>((?:(?!<\/?p\b)[\s\S])*?)<\/p>\s*<\/li>/gi, (m, attrs, content) => {
     changesCount++;
-    return "";
+    return `<li${attrs}>${content}</li>`;
   });
+
+  // 9. Strip empty paragraphs, empty unstyled divs (multi-pass for nested empties), and redundant breaks
+  for (let i = 0; i < 4; i++) {
+    const prev = cleaned;
+    cleaned = cleaned.replace(/<p[^>]*>\s*(?:&nbsp;|\s)*<\/p>/gi, () => {
+      changesCount++;
+      return "";
+    });
+    cleaned = cleaned.replace(/<div>\s*(?:<br\s*\/?>|&nbsp;|\s)*<\/div>/gi, () => {
+      changesCount++;
+      return "";
+    });
+    if (cleaned === prev) break;
+  }
+
   cleaned = cleaned.replace(/(?:<br\s*\/?>\s*){3,}/gi, () => {
     changesCount++;
     return "<br><br>";
   });
+
+  // 10. Guarantee strictly balanced <div> / </div> tags
+  const balanced = balanceDivTags(cleaned);
+  cleaned = balanced.html;
+  changesCount += balanced.edits;
 
   return { cleaned: cleaned.trim(), changesCount };
 }

@@ -686,7 +686,7 @@ function DynamicInsightArticlePage() {
         )}
 
         {/* 2-Column Desktop & Laptop Grid (>= 1024px) with Dedicated Sticky Sidebar */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_340px] gap-8 lg:gap-10 xl:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_340px] gap-8 lg:gap-10 xl:gap-12">
           {/* Main Article Content Column - min-w-0 and break-words prevent grid overflow */}
           <div className="min-w-0 max-w-full">
             <div
