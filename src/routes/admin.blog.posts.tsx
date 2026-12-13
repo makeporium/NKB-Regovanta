@@ -59,7 +59,7 @@ function AllBlogPostsPage() {
     setLoading(true);
     const { data: postRows, error } = await supabase
       .from("blog_posts")
-      .select("id, title, slug, status, publish_date_ist, created_at, view_count, author_id, category_id, authors(name), blog_categories(name, slug)")
+      .select("id, title, slug, status, publish_date_ist, created_at, view_count, author_id, category_id, authors!author_id(name), blog_categories(name, slug)")
       .order("created_at", { ascending: false });
 
     const { data: catRows } = await supabase.from("blog_categories").select("id, name, slug");

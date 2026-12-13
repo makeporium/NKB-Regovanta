@@ -6,7 +6,8 @@ Run each file once in the Supabase dashboard > SQL Editor. They are all safe to 
 
 | # | File | When | What it does |
 |---|------|------|--------------|
-| 1 | `20261211_reviewer_fields.sql` | any time | Adds reviewer + review date columns to posts (for "Reviewed by ..." bylines). |
+| 0 | `20261213_HOTFIX_run_now_reviewer_fk.sql` | **NOW, first** | Fixes "Insight Not Found" on every article (removes the extra authors link added by #1). |
+| 1 | `20261211_reviewer_fields.sql` | already run | Adds reviewer + review date columns (corrected: no foreign key). |
 | 2 | `20261213_storage_and_images.sql` | any time | Creates the `blog-images` storage bucket so admin image uploads are files, not base64 text. |
 | 3 | `20261213_performance_indexes.sql` | any time | Small indexes for the Insights list and author pages. |
 | 4 | `20261211_slug_renames.sql` | **after the new site is deployed** | Moves admin SEO records (titles, meta, schema, page text) to the 24 renamed URLs. |

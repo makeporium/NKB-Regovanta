@@ -170,7 +170,7 @@ export const Route = createFileRoute("/insights/$slug")({
             publish_date_ist,
             updated_at,
             status,
-            authors (name, slug, credentials, photo_url, bio),
+            authors!author_id (name, slug, credentials, photo_url, bio),
             blog_categories (name, slug)
           `)
           .eq("slug", slug)
