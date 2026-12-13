@@ -10,11 +10,14 @@
     "legacyRoutes": []
   },
   {
-    "route": "/ai-news",
-    "canonical": "https://www.nkbregovanta.com/ai-news",
-    "legacyRoutes": [
-      "/ai_news"
-    ]
+    "route": "/accessibility",
+    "canonical": "https://www.nkbregovanta.com/accessibility",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/careers",
+    "canonical": "https://www.nkbregovanta.com/careers",
+    "legacyRoutes": []
   },
   {
     "route": "/case-studies",
@@ -69,24 +72,45 @@
     "legacyRoutes": []
   },
   {
+    "route": "/cookie-policy",
+    "canonical": "https://www.nkbregovanta.com/cookie-policy",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/disclaimer",
+    "canonical": "https://www.nkbregovanta.com/disclaimer",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/faq",
+    "canonical": "https://www.nkbregovanta.com/faq",
+    "legacyRoutes": []
+  },
+  {
     "route": "/industries",
     "canonical": "https://www.nkbregovanta.com/industries",
     "legacyRoutes": []
   },
   {
-    "route": "/industries/cosmetics",
-    "canonical": "https://www.nkbregovanta.com/industries/cosmetics",
-    "legacyRoutes": []
+    "route": "/industries/cosmetics-regulatory-compliance-support",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics-regulatory-compliance-support",
+    "legacyRoutes": [
+      "/industries/cosmetics"
+    ]
   },
   {
-    "route": "/industries/cosmetics/eu",
-    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/eu",
-    "legacyRoutes": []
+    "route": "/industries/cosmetics/eu-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/eu-cosmetics-regulatory-compliance",
+    "legacyRoutes": [
+      "/industries/cosmetics/eu"
+    ]
   },
   {
-    "route": "/industries/cosmetics/india",
-    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/india",
-    "legacyRoutes": []
+    "route": "/industries/cosmetics/india-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/india-cosmetics-regulatory-compliance",
+    "legacyRoutes": [
+      "/industries/cosmetics/india"
+    ]
   },
   {
     "route": "/industries/cosmetics/india/cosmetic-manufacturing-license-in-india",
@@ -103,39 +127,53 @@
     ]
   },
   {
-    "route": "/industries/cosmetics/uk",
-    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/uk",
-    "legacyRoutes": []
+    "route": "/industries/cosmetics/uk-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/uk-cosmetics-regulatory-compliance",
+    "legacyRoutes": [
+      "/industries/cosmetics/uk"
+    ]
   },
   {
-    "route": "/industries/cosmetics/usa",
-    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/usa",
-    "legacyRoutes": []
+    "route": "/industries/cosmetics/usa-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance",
+    "legacyRoutes": [
+      "/industries/cosmetics/usa"
+    ]
   },
   {
-    "route": "/industries/ivd",
-    "canonical": "https://www.nkbregovanta.com/industries/ivd",
-    "legacyRoutes": []
+    "route": "/industries/ivd-regulatory-market-access-support",
+    "canonical": "https://www.nkbregovanta.com/industries/ivd-regulatory-market-access-support",
+    "legacyRoutes": [
+      "/industries/ivd"
+    ]
   },
   {
-    "route": "/industries/ivd/eu",
-    "canonical": "https://www.nkbregovanta.com/industries/ivd/eu",
-    "legacyRoutes": []
+    "route": "/industries/ivd/eu-ivd-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/ivd/eu-ivd-regulatory-compliance",
+    "legacyRoutes": [
+      "/industries/ivd/eu"
+    ]
   },
   {
-    "route": "/industries/ivd/india",
-    "canonical": "https://www.nkbregovanta.com/industries/ivd/india",
-    "legacyRoutes": []
+    "route": "/industries/ivd/india-ivd-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/ivd/india-ivd-regulatory-compliance",
+    "legacyRoutes": [
+      "/industries/ivd/india"
+    ]
   },
   {
-    "route": "/industries/ivd/usa",
-    "canonical": "https://www.nkbregovanta.com/industries/ivd/usa",
-    "legacyRoutes": []
+    "route": "/industries/ivd/usa-ivd-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/ivd/usa-ivd-regulatory-compliance",
+    "legacyRoutes": [
+      "/industries/ivd/usa"
+    ]
   },
   {
-    "route": "/industries/medical-devices",
-    "canonical": "https://www.nkbregovanta.com/industries/medical-devices",
-    "legacyRoutes": []
+    "route": "/industries/medical-device-regulatory-quality-support",
+    "canonical": "https://www.nkbregovanta.com/industries/medical-device-regulatory-quality-support",
+    "legacyRoutes": [
+      "/industries/medical-devices"
+    ]
   },
   {
     "route": "/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india",
@@ -361,14 +399,21 @@
     "legacyRoutes": []
   },
   {
+    "route": "/privacy-policy",
+    "canonical": "https://www.nkbregovanta.com/privacy-policy",
+    "legacyRoutes": []
+  },
+  {
     "route": "/services",
     "canonical": "https://www.nkbregovanta.com/services",
     "legacyRoutes": []
   },
   {
-    "route": "/services/australia",
-    "canonical": "https://www.nkbregovanta.com/services/australia",
-    "legacyRoutes": []
+    "route": "/services/australia-tga-medical-device-registration-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/australia-tga-medical-device-registration-consulting",
+    "legacyRoutes": [
+      "/services/australia"
+    ]
   },
   {
     "route": "/services/australia/australia-importer-distributor-and-supply-chain-compliance",
@@ -469,9 +514,11 @@
     ]
   },
   {
-    "route": "/services/brazil",
-    "canonical": "https://www.nkbregovanta.com/services/brazil",
-    "legacyRoutes": []
+    "route": "/services/brazil-anvisa-medical-device-registration-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/brazil-anvisa-medical-device-registration-consulting",
+    "legacyRoutes": [
+      "/services/brazil"
+    ]
   },
   {
     "route": "/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022",
@@ -556,11 +603,6 @@
     "legacyRoutes": [
       "/services/brazil/brh"
     ]
-  },
-  {
-    "route": "/services/canada",
-    "canonical": "https://www.nkbregovanta.com/services/canada",
-    "legacyRoutes": []
   },
   {
     "route": "/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
@@ -654,6 +696,13 @@
     ]
   },
   {
+    "route": "/services/cdsco-medical-device-registration-india",
+    "canonical": "https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india",
+    "legacyRoutes": [
+      "/services/india"
+    ]
+  },
+  {
     "route": "/services/drug-device-combination-product-consulting",
     "canonical": "https://www.nkbregovanta.com/services/drug-device-combination-product-consulting",
     "legacyRoutes": [
@@ -668,9 +717,11 @@
     ]
   },
   {
-    "route": "/services/eu",
-    "canonical": "https://www.nkbregovanta.com/services/eu",
-    "legacyRoutes": []
+    "route": "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+    "canonical": "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+    "legacyRoutes": [
+      "/services/eu"
+    ]
   },
   {
     "route": "/services/eu/article-117",
@@ -691,6 +742,20 @@
     "route": "/services/eu/class-d-ivdr",
     "canonical": "https://www.nkbregovanta.com/services/eu/class-d-ivdr",
     "legacyRoutes": []
+  },
+  {
+    "route": "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/eu/eu-ivdr-2017-746-regulatory-consulting",
+    "legacyRoutes": [
+      "/services/eu/ivdr"
+    ]
+  },
+  {
+    "route": "/services/eu/eu-mdr-2017-745-regulatory-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/eu/eu-mdr-2017-745-regulatory-consulting",
+    "legacyRoutes": [
+      "/services/eu/mdr"
+    ]
   },
   {
     "route": "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance",
@@ -756,11 +821,6 @@
     ]
   },
   {
-    "route": "/services/eu/ivdr",
-    "canonical": "https://www.nkbregovanta.com/services/eu/ivdr",
-    "legacyRoutes": []
-  },
-  {
     "route": "/services/eu/ivdr-analytical-performance",
     "canonical": "https://www.nkbregovanta.com/services/eu/ivdr-analytical-performance",
     "legacyRoutes": []
@@ -783,11 +843,6 @@
   {
     "route": "/services/eu/ivdr-pmpf",
     "canonical": "https://www.nkbregovanta.com/services/eu/ivdr-pmpf",
-    "legacyRoutes": []
-  },
-  {
-    "route": "/services/eu/mdr",
-    "canonical": "https://www.nkbregovanta.com/services/eu/mdr",
     "legacyRoutes": []
   },
   {
@@ -827,16 +882,18 @@
     ]
   },
   {
+    "route": "/services/health-canada-medical-device-licensing-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/health-canada-medical-device-licensing-consulting",
+    "legacyRoutes": [
+      "/services/canada"
+    ]
+  },
+  {
     "route": "/services/iec-ad-code-registration-india",
     "canonical": "https://www.nkbregovanta.com/services/iec-ad-code-registration-india",
     "legacyRoutes": [
       "/services/iec-ad-code"
     ]
-  },
-  {
-    "route": "/services/india",
-    "canonical": "https://www.nkbregovanta.com/services/india",
-    "legacyRoutes": []
   },
   {
     "route": "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
@@ -979,9 +1036,11 @@
     ]
   },
   {
-    "route": "/services/mdsap",
-    "canonical": "https://www.nkbregovanta.com/services/mdsap",
-    "legacyRoutes": []
+    "route": "/services/mdsap-audit-readiness-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/mdsap-audit-readiness-consulting",
+    "legacyRoutes": [
+      "/services/mdsap"
+    ]
   },
   {
     "route": "/services/mdsap/audit-documentation",
@@ -1065,9 +1124,11 @@
     ]
   },
   {
-    "route": "/services/new-zealand",
-    "canonical": "https://www.nkbregovanta.com/services/new-zealand",
-    "legacyRoutes": []
+    "route": "/services/new-zealand-medsafe-medical-device-registration-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/new-zealand-medsafe-medical-device-registration-consulting",
+    "legacyRoutes": [
+      "/services/new-zealand"
+    ]
   },
   {
     "route": "/services/new-zealand/change-notification-and-lifecycle-support-new-zealand",
@@ -1112,6 +1173,13 @@
     ]
   },
   {
+    "route": "/services/new-zealand/new-zealand-sponsor-services-medsafe",
+    "canonical": "https://www.nkbregovanta.com/services/new-zealand/new-zealand-sponsor-services-medsafe",
+    "legacyRoutes": [
+      "/services/new-zealand/sponsor"
+    ]
+  },
+  {
     "route": "/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand",
     "canonical": "https://www.nkbregovanta.com/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand",
     "legacyRoutes": [
@@ -1136,11 +1204,6 @@
     "legacyRoutes": [
       "/services/new-zealand/software"
     ]
-  },
-  {
-    "route": "/services/new-zealand/sponsor",
-    "canonical": "https://www.nkbregovanta.com/services/new-zealand/sponsor",
-    "legacyRoutes": []
   },
   {
     "route": "/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand",
@@ -1169,9 +1232,11 @@
     ]
   },
   {
-    "route": "/services/saudi-arabia",
-    "canonical": "https://www.nkbregovanta.com/services/saudi-arabia",
-    "legacyRoutes": []
+    "route": "/services/saudi-arabia-sfda-medical-device-registration-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/saudi-arabia-sfda-medical-device-registration-consulting",
+    "legacyRoutes": [
+      "/services/saudi-arabia"
+    ]
   },
   {
     "route": "/services/saudi-arabia/authorized-representative",
@@ -1263,14 +1328,18 @@
     ]
   },
   {
-    "route": "/services/uae",
-    "canonical": "https://www.nkbregovanta.com/services/uae",
-    "legacyRoutes": []
+    "route": "/services/uae-mohap-medical-device-registration-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/uae-mohap-medical-device-registration-consulting",
+    "legacyRoutes": [
+      "/services/uae"
+    ]
   },
   {
-    "route": "/services/uk",
-    "canonical": "https://www.nkbregovanta.com/services/uk",
-    "legacyRoutes": []
+    "route": "/services/uk-mhra-medical-device-registration-ukca",
+    "canonical": "https://www.nkbregovanta.com/services/uk-mhra-medical-device-registration-ukca",
+    "legacyRoutes": [
+      "/services/uk"
+    ]
   },
   {
     "route": "/services/uk/ce-recognition-and-ukca-market-access-strategy",
@@ -1320,9 +1389,11 @@
     ]
   },
   {
-    "route": "/services/usa",
-    "canonical": "https://www.nkbregovanta.com/services/usa",
-    "legacyRoutes": []
+    "route": "/services/us-fda-medical-device-regulatory-consulting",
+    "canonical": "https://www.nkbregovanta.com/services/us-fda-medical-device-regulatory-consulting",
+    "legacyRoutes": [
+      "/services/usa"
+    ]
   },
   {
     "route": "/services/usa/fda-510k-premarket-notification-and-clearance-consulting",
@@ -1419,5 +1490,15 @@
     "legacyRoutes": [
       "/services/wpc-wireless-medical-devices"
     ]
+  },
+  {
+    "route": "/site-map",
+    "canonical": "https://www.nkbregovanta.com/site-map",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/terms",
+    "canonical": "https://www.nkbregovanta.com/terms",
+    "legacyRoutes": []
   }
 ]

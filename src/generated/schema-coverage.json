@@ -1,0 +1,1062 @@
+{
+  "/industries": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics-regulatory-compliance-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/eu-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/india-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/india/cosmetic-manufacturing-license-in-india": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/india/cosmetics-registration-for-importers-in-india": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/uk-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/usa-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/ivd-regulatory-market-access-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/ivd/eu-ivd-regulatory-compliance": {
+    "service": false,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/ivd/india-ivd-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/ivd/usa-ivd-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/medical-device-regulatory-quality-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  },
+  "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  },
+  "/services": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia-tga-medical-device-registration-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/australia-importer-distributor-and-supply-chain-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/australia-tga-samd-ai-and-cybersecurity-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/australian-labelling-ifu-and-ausudid-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/independent-tga-sponsor-representation": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-application-audit-defense-and-rfi-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-artg-inclusion-strategy-and-application-preparation": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-artg-variations-and-significant-change-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-australian-sponsor-services-and-governance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-clinical-evidence-and-benefit-risk-strategy": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-conformity-assessment-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-ivd-regulatory-strategy-and-artg-inclusion": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-manufacturer-evidence-and-conformity-assessment": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-medical-device-and-ivd-classification": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-post-market-surveillance-pms-plans": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-post-market-vigilance-mdir-and-recall-management": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-technical-documentation-and-essential-principles": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/australia/tga-testing-strategy-and-laboratory-coordination-australia": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil-anvisa-medical-device-registration-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-changes-variations-and-revalidacao-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-exigencia-and-inspection-response-strategy": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-ivd-registration-and-performance-evidence-rdc-830-2023": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-medical-device-and-ivd-classification-brazil": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-notificacao-pathway-brazil": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-portuguese-labeling-udi-and-siud-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-registro-pathway-brazil": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-samd-software-ai-and-cybersecurity-regulatory-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-technical-dossier-and-safety-performance-evidence": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-technovigilance-services-brazil": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-tecnovigilancia-and-post-market-surveillance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/anvisa-testing-strategy-and-laboratory-coordination": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/brazil/brazil-registration-holder-brh-and-anvisa-interface": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/canada-medical-device-supply-chain-and-importer-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-inspection-readiness-and-defense": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-ivd-registration-and-performance-strategy": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-labelling-and-bilingual-ifu-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-mdl-amendments-and-significant-changes": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-mdl-and-mdel-annual-renewals": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-medical-device-and-ivd-classification": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-medical-device-establishment-licence-mdel": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-medical-device-licence-mdl-application": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-post-market-surveillance-and-mpr": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-regulatory-liaison-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-samd-and-cybersecurity-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-technical-documentation-and-evidence-strategy": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/health-canada-testing-strategy-and-laboratory-coordination": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/cdsco-medical-device-registration-india": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/drug-device-combination-product-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/drug-licenses-importers-india-form-10-form-41": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  },
+  "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/article-117": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/ce-marking": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/ce-registration": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/eu/change-assessment": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/class-d-ivdr": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-ivdr-2017-746-regulatory-consulting": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-mdr-2017-745-regulatory-consulting": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-mdr-and-ivdr-qualification-and-classification": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-mdr-clinical-evaluation-and-cer-strategy": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-mdr-software-and-samd-regulatory-consulting": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-mdr-testing-strategy-and-laboratory-coordination": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-notified-body-technical-review-and-deficiency-response": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/eu-post-market-surveillance-pms-and-vigilance-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/eu/eudamed-udi-and-economic-operator-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/european-authorized-representative-ec-rep-ear-services": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/ivdr-analytical-performance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/ivdr-classification": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/ivdr-clinical-performance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/ivdr-performance-evaluation": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/ivdr-pmpf": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/mdr-ivdr-transition": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/notified-body": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/eu/technical-documentation": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/global-market-access-consulting-medical-devices": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/global-medical-device-ivd-regulatory-affairs-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/health-canada-medical-device-licensing-consulting": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/iec-ad-code-registration-india": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  },
+  "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/class-a-import-registration-as-per-gsr-777e": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/class-a-manufacturing-registration-gsr-777e": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/free-sale-certificate-fsc": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/in-vitro-diagnostic-regulatory-services": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  },
+  "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/market-standing-certificate-msc": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/md-42-medical-device-registration-certificate": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/medical-device-licensing-and-regulatory-approvals-in-india": {
+    "service": true,
+    "breadcrumb": true,
+    "form": true
+  },
+  "/services/india/neutral-code-certificate-special-code": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/non-conviction-certificate-ncc": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/patient-personal-use-device-import-forms-md-20-md-21": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/india/test-license-for-ivd-devices-forms-md-16-md-17": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/iso-13485-implementation-certification-consulting": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap-audit-readiness-consulting": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/audit-documentation": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/capa-remediation": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/complaint-vigilance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/design-controls": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/gap-assessment": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/jurisdiction-readiness": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/mock-audits": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/post-certification": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/process-readiness": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/production-supplier-validation": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/qms-alignment": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/mdsap/strategy-scope": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/medical-device-audit-compliance-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/medical-device-ivd-regulatory-due-diligence": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/medical-device-technical-documentation-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand-medsafe-medical-device-registration-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/change-notification-and-lifecycle-support-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/importer-distributor-and-supply-chain-compliance-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/ivd-regulatory-and-performance-evidence-support-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/medsafe-queries-safety-review-and-technical-response": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/new-zealand-sponsor-services-medsafe": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/qms-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/new-zealand/wand-notification": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/pc-pndt-registration-consultant-certificate-india": {
+    "service": true,
+    "breadcrumb": true,
+    "form": true
+  },
+  "/services/pharmaceutical-cleanroom-manufacturing-equipment": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia-sfda-medical-device-registration-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/authorized-representative": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/changes-renewal-and-lifecycle-support-sfda": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/ivd-registration-and-performance-evidence-sfda": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/mdma-application-and-technical-file-strategy": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/medical-device-establishment-licensing-and-local-supply-chain": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/samd-software-ai-and-cybersecurity-sfda": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/sfda-inspection-and-quality-system-readiness": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/sfda-queries-deficiency-response-and-technical-review-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/technical-documentation-and-essential-principles-sfda": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/saudi-arabia/testing-strategy-and-laboratory-coordination-sfda": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae-mohap-medical-device-registration-consulting": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/changes-variations-renewal-and-lifecycle-support-uae": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/ivd-registration-and-performance-evidence-uae": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/labeling-ifu-packaging-and-market-claim-compliance-uae": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/mohap-medical-device-registration-and-dossier-strategy": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/mohap-queries-deficiency-response-and-technical-review-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/qms-inspection": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/samd-software-ai-and-cybersecurity-uae-mohap": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/testing-strategy-and-laboratory-coordination-uae": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uae/uae-mohap-regulatory-strategy-and-product-classification": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uk-mhra-medical-device-registration-ukca": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/uk/ce-recognition-and-ukca-market-access-strategy": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/uk/mhra-dors-device-registration-system": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uk/mhra-liaison": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uk/mhra-registration": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/uk/qms-implementation-and-uk-mdr-alignment": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uk/uk-approved-body-and-conformity-assessment-readiness": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/uk/uk-mdr-technical-documentation-and-gap-assessment": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/uk/uk-regulatory-and-clinical-writing-services": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/uk/uk-responsible-person-ukrp-services": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  },
+  "/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/uk/ukca-labeling-and-artwork-compliance": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/us-fda-medical-device-regulatory-consulting": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-510k-premarket-notification-and-clearance-consulting": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-513g-requests-for-information": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/usa/fda-additional-information-and-deficiency-response": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-establishment-registration-and-device-listing": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-estar-dossier-preparation-and-submission": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-medical-device-classification-and-pathway-assessment": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-post-clearance-and-device-lifecycle-support": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-predicate-and-substantial-equivalence-strategy": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-q-submission-and-pre-submission-consulting": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-qmsr-and-inspection-preparation": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-rfd-and-pre-rfd-designations": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/usa/fda-udi-and-gudid-compliance-solutions": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/usa/global-market-access": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/us-agent-services-for-foreign-establishments": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  },
+  "/services/usa/us-fda-de-novo-classification-pathway": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/us-fda-premarket-approval-pma-support": {
+    "service": true,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/services/wpc-approval-wireless-medical-devices-india": {
+    "service": true,
+    "breadcrumb": false,
+    "form": true
+  }
+}

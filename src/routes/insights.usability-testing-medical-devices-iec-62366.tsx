@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/usability-testing-medical-devices-iec-62366.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/usability-testing-medical-device
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/usability-testing-medical-devices-iec-62366" }],
   }),
+  loader: () => fetchArticleOverride("usability-testing-medical-devices-iec-62366"),
   component: ArticlePage,
 });
 

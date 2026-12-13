@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { ArrowLeft, CheckCircle2, ShieldCheck, FileText, FileCheck, ClipboardList, Layers } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { DynamicOrStaticArticle } from "@/components/site/DynamicOrStaticArticle";
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/insights/medical-device-documentation-com
       { rel: "canonical", href: "https://www.nkbregovanta.com/insights/medical-device-documentation-compliance-to-evidence" },
     ],
   }),
+  loader: () => fetchArticleOverride("medical-device-documentation-compliance-to-evidence"),
   component: ArticlePage,
 });
 

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { FormConsent } from "@/components/site/FormConsent";
 import { useState } from "react";
 import { 
   Globe2, 
@@ -191,8 +192,8 @@ function IecAdCodePage() {
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
-                Import Export Code (IEC) &
-                <span className="block text-[#F5C754] mt-2">
+                Import Export Code (IEC) &{" "}
+<span className="block text-[#F5C754] mt-2">
                   AD Code Registration Services
                 </span>
               </h1>
@@ -346,6 +347,7 @@ function IecAdCodePage() {
                       </p>
                     )}
 
+                    <FormConsent id="privacy-consent-routes-services-iec-ad-code-registration" />
                     <button
                       type="submit"
                       disabled={status === "submitting"}

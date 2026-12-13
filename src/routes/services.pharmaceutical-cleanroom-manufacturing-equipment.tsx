@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   Layers,
 } from "lucide-react";
-import imgPharmaEquipment from "@/assets/mfg-pharma-equipment.jpg";
+import imgPharmaEquipment from "@/assets/mfg-pharma-equipment.optimized.webp";
 import imgCleanroomSolutions from "@/assets/mfg-cleanroom-solutions.jpg";
 
 // Dynamically load all product images (from root and subdirectories)

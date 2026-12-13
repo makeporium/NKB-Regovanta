@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FormConsent } from "@/components/site/FormConsent";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -126,7 +127,7 @@ function USAgentServicePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
-            to="/services/usa"
+            to="/services/us-fda-medical-device-regulatory-consulting"
             className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to US FDA Services
@@ -609,6 +610,7 @@ function USAgentServicePage() {
                   />
                 </div>
 
+                <FormConsent id="privacy-consent-routes-services-usa-us-agent-services-fo" />
                 <button
                   type="submit"
                   disabled={isSubmitting}

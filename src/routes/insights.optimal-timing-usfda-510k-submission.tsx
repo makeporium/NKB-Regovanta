@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/optimal-timing-usfda-510k-submission.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/optimal-timing-usfda-510k-submis
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/optimal-timing-usfda-510k-submission" }],
   }),
+  loader: () => fetchArticleOverride("optimal-timing-usfda-510k-submission"),
   component: ArticlePage,
 });
 

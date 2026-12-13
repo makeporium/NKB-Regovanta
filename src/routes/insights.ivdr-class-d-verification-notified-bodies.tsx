@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/ivdr-class-d-verification-notified-bodies.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/ivdr-class-d-verification-notifi
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/ivdr-class-d-verification-notified-bodies" }],
   }),
+  loader: () => fetchArticleOverride("ivdr-class-d-verification-notified-bodies"),
   component: ArticlePage,
 });
 

@@ -50,7 +50,7 @@ function InvestigationalDevicesPage() {
     <div className="bg-white">
             {/* HERO SECTION */}
       <h1 className="sr-only">
-              <span className="text-[#0b3a96]">Investigational</span> Devices in Govt. Hospitals <br/> (Forms MD-18, MD-19)
+              <span className="text-[#0b3a96]">Investigational</span> Devices in Govt. Hospitals{" "}<br/>(Forms MD-18, MD-19)
             </h1>
       <section className="bg-[#f7f9fc]">
         {/* Desktop: text overlaid on the artwork, sized in container units so it scales with it */}
@@ -58,7 +58,7 @@ function InvestigationalDevicesPage() {
           <img width={1942} height={745} src={heroImg} alt="Investigational Devices in Govt. Hospitals  (Forms MD-18, MD-19)" className="block w-full" />
 
           <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <Link to="/services/india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
+            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
               <ArrowLeft className="mr-[0.4cqw] h-[1cqw] w-[1cqw]" />
               Back to India CDSCO Services
             </Link>
@@ -106,7 +106,7 @@ function InvestigationalDevicesPage() {
 
         {/* Mobile: stacked */}
         <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
-          <Link to="/services/india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
+          <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to India CDSCO Services
           </Link>
@@ -128,7 +128,7 @@ function InvestigationalDevicesPage() {
             Consult Our CDSCO Experts
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <img width={1942} height={745} src={heroImg} alt="Investigational Devices in Govt. Hospitals  (Forms MD-18, MD-19)" className="mt-8 w-full" />
+          <img loading="lazy" decoding="async" width={1942} height={745} src={heroImg} alt="Investigational Devices in Govt. Hospitals  (Forms MD-18, MD-19)" className="mt-8 w-full" />
         </div>
       </section>
 
@@ -205,7 +205,7 @@ function InvestigationalDevicesPage() {
                 <p className="text-white/80 text-sm leading-relaxed mb-6 relative z-10 max-w-xl">
                   For manufacturers and CROs aiming to introduce innovative devices to the market, conducting full clinical investigations is often required. Forms MD-22 (Application) and MD-23 (Permission) strictly govern these studies. The application requires extensive data, including ethics committee approvals and pre-clinical test reports, all processed via the CDSCO SUGAM portal.
                 </p>
-                <Link to="/services/india" className="inline-flex items-center text-gold font-bold text-sm hover:text-white transition-colors relative z-10">
+                <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-gold font-bold text-sm hover:text-white transition-colors relative z-10">
                   Explore Clinical Investigation Support
                   <ArrowLeft className="ml-2 h-4 w-4 rotate-180" />
                 </Link>

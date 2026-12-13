@@ -60,16 +60,16 @@ const bullets = [
 ];
 
 const markets = [
-    { code: "in", name: "India", route: "/services/india" },
-    { code: "us", name: "USA", route: "/services/usa" },
-    { code: "eu", name: "EU", route: "/services/eu" },
-    { code: "gb", name: "UK", route: "/services/uk" },
-    { code: "ca", name: "Canada", route: "/services/canada" },
-    { code: "au", name: "Australia", route: "/services/australia" },
-    { code: "br", name: "Brazil", route: "/services/brazil" },
-    { code: "sa", name: "Saudi Arabia", route: "/services/saudi-arabia" },
-    { code: "ae", name: "UAE", route: "/services/uae" },
-    { code: "nz", name: "New Zealand", route: "/services/new-zealand" },
+    { code: "in", name: "India", route: "/services/cdsco-medical-device-registration-india" },
+    { code: "us", name: "USA", route: "/services/us-fda-medical-device-regulatory-consulting" },
+    { code: "eu", name: "EU", route: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+    { code: "gb", name: "UK", route: "/services/uk-mhra-medical-device-registration-ukca" },
+    { code: "ca", name: "Canada", route: "/services/health-canada-medical-device-licensing-consulting" },
+    { code: "au", name: "Australia", route: "/services/australia-tga-medical-device-registration-consulting" },
+    { code: "br", name: "Brazil", route: "/services/brazil-anvisa-medical-device-registration-consulting" },
+    { code: "sa", name: "Saudi Arabia", route: "/services/saudi-arabia-sfda-medical-device-registration-consulting" },
+    { code: "ae", name: "UAE", route: "/services/uae-mohap-medical-device-registration-consulting" },
+    { code: "nz", name: "New Zealand", route: "/services/new-zealand-medsafe-medical-device-registration-consulting" },
 ];
 
 function RegulatoryAffairs() {
@@ -118,9 +118,9 @@ function RegulatoryAffairs() {
                                 <div className="flex flex-wrap gap-3 lg:gap-5">
                                     {markets.map(m => (
                                         <Link key={m.name} to={m.route} className="flex flex-col items-center gap-2 transition-transform duration-300 hover:-translate-y-1.5 group">
-                                            <img
-                                                src={`https://flagcdn.com/w40/${m.code}.png`}
-                                                srcSet={`https://flagcdn.com/w80/${m.code}.png 2x`}
+                                            <img loading="lazy" decoding="async"
+                                                src={`/flags/w40/${m.code}.png`}
+                                                srcSet={`/flags/w80/${m.code}.png 2x`}
                                                 width="32"
                                                 alt={m.name}
                                                 className="rounded-[2px] shadow-sm border border-black/10 group-hover:shadow-md transition-shadow"

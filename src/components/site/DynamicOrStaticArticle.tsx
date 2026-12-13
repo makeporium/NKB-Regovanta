@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import { Link, useLoaderData } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { Eye, Clock, Calendar, ArrowLeft } from 'lucide-react';
@@ -23,54 +23,49 @@ interface DBContent {
 
 import { cleanArticleHtml } from '@/routes/insights.$slug';
 
-const dynamicArticleCache = new Map<string, { dbContent: DBContent | null; checked: boolean }>();
-
 export function DynamicOrStaticArticle({
   slug,
   defaultCategory = 'REGULATORY INSIGHT',
   defaultImage = '/assets/insights/digital_health_tablet.jpg',
   children,
 }: DynamicArticleProps) {
-  const cached = dynamicArticleCache.get(slug);
-  const [dbContent, setDbContent] = useState<DBContent | null>(cached ? cached.dbContent : null);
-  const [checked, setChecked] = useState(cached ? cached.checked : false);
+  // Server-loaded override (see fetchArticleOverride): the server HTML already has the final article.
+  const loaded = useLoaderData({
+    from: `/insights/${slug}` as never,
+    select: (d: unknown) => (d as { override?: DBContent | null } | undefined)?.override ?? null,
+  }) as DBContent | null;
+  const [dbContent, setDbContent] = useState<DBContent | null>(loaded);
+  const [checked, setChecked] = useState(true);
   const [isPreview, setIsPreview] = useState(false);
 
+  // Only draft previews need a browser-side fetch (drafts are never loaded on the server).
   useEffect(() => {
     const isDraftPreview =
-      typeof window !== 'undefined' &&
-      (new URLSearchParams(window.location.search).get('preview') === '1' ||
-        new URLSearchParams(window.location.search).get('preview') === 'true');
-
-    setIsPreview(isDraftPreview);
-
-    let query = supabase
+      new URLSearchParams(window.location.search).get('preview') === '1' ||
+      new URLSearchParams(window.location.search).get('preview') === 'true';
+    if (!isDraftPreview) return;
+    setIsPreview(true);
+    setChecked(false);
+    supabase
       .from('blog_posts')
       .select('title, content_html, excerpt, featured_image, featured_image_alt, updated_at, status, blog_categories(name)')
-      .eq('slug', slug);
-
-    if (!isDraftPreview) {
-      query = query.eq('status', 'published');
-    }
-
-    query.maybeSingle().then(({ data }) => {
-      let finalContent: DBContent | null = null;
-      if (data && data.content_html && data.content_html.trim().length > 50) {
-        finalContent = {
-          title: data.title,
-          content_html: data.content_html,
-          excerpt: data.excerpt,
-          featured_image: data.featured_image,
-          featured_image_alt: data.featured_image_alt,
-          updated_at: data.updated_at,
-          status: data.status,
-          category_name: (data as any).blog_categories?.name,
-        };
-        setDbContent(finalContent);
-      }
-      dynamicArticleCache.set(slug, { dbContent: finalContent, checked: true });
-      setChecked(true);
-    });
+      .eq('slug', slug)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data && data.content_html && data.content_html.trim().length > 50) {
+          setDbContent({
+            title: data.title,
+            content_html: data.content_html,
+            excerpt: data.excerpt,
+            featured_image: data.featured_image,
+            featured_image_alt: data.featured_image_alt,
+            updated_at: data.updated_at,
+            status: data.status,
+            category_name: (data as any).blog_categories?.name,
+          });
+        }
+        setChecked(true);
+      });
   }, [slug]);
 
   if (!checked) {

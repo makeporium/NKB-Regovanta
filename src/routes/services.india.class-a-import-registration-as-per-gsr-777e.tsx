@@ -50,7 +50,7 @@ function ClassAImportPage() {
     <div className="bg-white">
             {/* HERO SECTION */}
       <h1 className="sr-only">
-              <span className="text-[#0b3a96]">Class</span> A Import Registration <br/> as per GSR 777(E)
+              <span className="text-[#0b3a96]">Class</span> A Import Registration{" "}<br/>as per GSR 777(E)
             </h1>
       <section className="bg-[#f7f9fc]">
         {/* Desktop: text overlaid on the artwork, sized in container units so it scales with it */}
@@ -58,7 +58,7 @@ function ClassAImportPage() {
           <img width={1942} height={745} src={heroImg} alt="Class A Import Registration  as per GSR 777(E)" className="block w-full" />
 
           <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <Link to="/services/india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
+            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
               <ArrowLeft className="mr-[0.4cqw] h-[1cqw] w-[1cqw]" />
               Back to India CDSCO Services
             </Link>
@@ -106,7 +106,7 @@ function ClassAImportPage() {
 
         {/* Mobile: stacked */}
         <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
-          <Link to="/services/india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
+          <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to India CDSCO Services
           </Link>
@@ -128,7 +128,7 @@ function ClassAImportPage() {
             Consult Our CDSCO Experts
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <img width={1942} height={745} src={heroImg} alt="Class A Import Registration  as per GSR 777(E)" className="mt-8 w-full" />
+          <img loading="lazy" decoding="async" width={1942} height={745} src={heroImg} alt="Class A Import Registration  as per GSR 777(E)" className="mt-8 w-full" />
         </div>
       </section>
 

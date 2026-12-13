@@ -31,30 +31,30 @@ export const Route = createFileRoute("/markets/")({
 });
 
 const bullets = [
-    { label: "India (CDSCO)", to: "/services/india" },
-    { label: "United States (FDA)", to: "/services/usa" },
-    { label: "European Union (EU MDR/IVDR)", to: "/services/eu" },
-    { label: "United Kingdom (UKCA)", to: "/services/uk" },
-    { label: "Canada (Health Canada)", to: "/services/canada" },
-    { label: "Australia (TGA)", to: "/services/australia" },
-    { label: "Brazil (ANVISA)", to: "/services/brazil" },
-    { label: "Saudi Arabia (SFDA)", to: "/services/saudi-arabia" },
-    { label: "United Arab Emirates (MOHAP)", to: "/services/uae" },
-    { label: "New Zealand (Medsafe)", to: "/services/new-zealand" },
+    { label: "India (CDSCO)", to: "/services/cdsco-medical-device-registration-india" },
+    { label: "United States (FDA)", to: "/services/us-fda-medical-device-regulatory-consulting" },
+    { label: "European Union (EU MDR/IVDR)", to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+    { label: "United Kingdom (UKCA)", to: "/services/uk-mhra-medical-device-registration-ukca" },
+    { label: "Canada (Health Canada)", to: "/services/health-canada-medical-device-licensing-consulting" },
+    { label: "Australia (TGA)", to: "/services/australia-tga-medical-device-registration-consulting" },
+    { label: "Brazil (ANVISA)", to: "/services/brazil-anvisa-medical-device-registration-consulting" },
+    { label: "Saudi Arabia (SFDA)", to: "/services/saudi-arabia-sfda-medical-device-registration-consulting" },
+    { label: "United Arab Emirates (MOHAP)", to: "/services/uae-mohap-medical-device-registration-consulting" },
+    { label: "New Zealand (Medsafe)", to: "/services/new-zealand-medsafe-medical-device-registration-consulting" },
     { label: "Rest Of The World (ROW)", to: "/contact" },
 ];
 
 const flagMarkets = [
-    { code: "in", label: "CDSCO", sub: "INDIA", to: "/services/india" },
-    { code: "us", label: "FDA", sub: "USA", to: "/services/usa" },
-    { code: "eu", label: "EU MDR/IVDR", sub: "EUROPE", to: "/services/eu" },
-    { code: "gb", label: "UKCA", sub: "UK", to: "/services/uk" },
-    { code: "ca", label: "Health Canada", sub: "CANADA", to: "/services/canada" },
-    { code: "au", label: "TGA", sub: "AUSTRALIA", to: "/services/australia" },
-    { code: "br", label: "ANVISA", sub: "BRAZIL", to: "/services/brazil" },
-    { code: "sa", label: "SFDA", sub: "SAUDI ARABIA", to: "/services/saudi-arabia" },
-    { code: "ae", label: "MOHAP", sub: "UAE", to: "/services/uae" },
-    { code: "nz", label: "Medsafe", sub: "NEW ZEALAND", to: "/services/new-zealand" },
+    { code: "in", label: "CDSCO", sub: "INDIA", to: "/services/cdsco-medical-device-registration-india" },
+    { code: "us", label: "FDA", sub: "USA", to: "/services/us-fda-medical-device-regulatory-consulting" },
+    { code: "eu", label: "EU MDR/IVDR", sub: "EUROPE", to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+    { code: "gb", label: "UKCA", sub: "UK", to: "/services/uk-mhra-medical-device-registration-ukca" },
+    { code: "ca", label: "Health Canada", sub: "CANADA", to: "/services/health-canada-medical-device-licensing-consulting" },
+    { code: "au", label: "TGA", sub: "AUSTRALIA", to: "/services/australia-tga-medical-device-registration-consulting" },
+    { code: "br", label: "ANVISA", sub: "BRAZIL", to: "/services/brazil-anvisa-medical-device-registration-consulting" },
+    { code: "sa", label: "SFDA", sub: "SAUDI ARABIA", to: "/services/saudi-arabia-sfda-medical-device-registration-consulting" },
+    { code: "ae", label: "MOHAP", sub: "UAE", to: "/services/uae-mohap-medical-device-registration-consulting" },
+    { code: "nz", label: "Medsafe", sub: "NEW ZEALAND", to: "/services/new-zealand-medsafe-medical-device-registration-consulting" },
     { code: null, label: "AND MORE", sub: "15+ COUNTRIES", to: "/contact" },
 ];
 
@@ -113,9 +113,9 @@ function Markets() {
                         {flagMarkets.map((m) => (
                             <Link to={m.to} key={m.label} className="flex items-center gap-2 justify-start lg:justify-center py-2 px-2 hover:bg-slate-50 transition-colors group">
                                 {m.code ? (
-                                    <img
-                                        src={`https://flagcdn.com/w40/${m.code}.png`}
-                                        srcSet={`https://flagcdn.com/w80/${m.code}.png 2x`}
+                                    <img loading="lazy" decoding="async"
+                                        src={`/flags/w40/${m.code}.png`}
+                                        srcSet={`/flags/w80/${m.code}.png 2x`}
                                         width="28"
                                         alt={m.label}
                                         className="rounded-[2px] shadow-sm border border-black/10 shrink-0 group-hover:scale-110 transition-transform duration-300"

@@ -2,7 +2,7 @@
   "slug": "samd-classification-submission-usfda",
   "title": "FDA SaMD Planning: Assess the Software Function Before Selecting a Submission",
   "description": "Define medical software functions, assess FDA regulatory treatment, and connect classification and submission evidence to the intended use.",
-  "service": "/services/usa",
+  "service": "/services/us-fda-medical-device-regulatory-consulting",
   "intro": "Software can provide several functions within the same application, and those functions may not receive identical regulatory treatment. Before selecting a submission route, define what the software does, what information it uses, who relies on the output, and what medical decision it is intended to support. The label 'SaMD' is a starting description, not a pathway decision.",
   "sections": [
     {

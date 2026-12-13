@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/notified-body-expectations-eu-mdr-technical-documentation.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/notified-body-expectations-eu-md
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/notified-body-expectations-eu-mdr-technical-documentation" }],
   }),
+  loader: () => fetchArticleOverride("notified-body-expectations-eu-mdr-technical-documentation"),
   component: ArticlePage,
 });
 

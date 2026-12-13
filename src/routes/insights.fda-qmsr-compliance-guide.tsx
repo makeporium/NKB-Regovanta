@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/fda-qmsr-compliance-guide.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/fda-qmsr-compliance-guide")({
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/fda-qmsr-compliance-guide" }],
   }),
+  loader: () => fetchArticleOverride("fda-qmsr-compliance-guide"),
   component: ArticlePage,
 });
 

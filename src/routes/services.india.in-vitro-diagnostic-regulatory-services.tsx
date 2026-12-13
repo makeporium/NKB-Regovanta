@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FormConsent } from "@/components/site/FormConsent";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ShieldCheck,
@@ -1016,6 +1017,7 @@ function IVDRegulatoryServicesIndiaPage() {
                   />
                 </div>
 
+                <FormConsent id="privacy-consent-routes-services-india-in-vitro-diagnosti" />
                 <button
                   type="submit"
                   disabled={isSubmitting}

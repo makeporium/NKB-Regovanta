@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/qms-documentation-iso-13485-compliance.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/qms-documentation-iso-13485-comp
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/qms-documentation-iso-13485-compliance" }],
   }),
+  loader: () => fetchArticleOverride("qms-documentation-iso-13485-compliance"),
   component: ArticlePage,
 });
 

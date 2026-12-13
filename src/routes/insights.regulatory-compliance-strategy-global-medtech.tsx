@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/regulatory-compliance-strategy-global-medtech.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/regulatory-compliance-strategy-g
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/regulatory-compliance-strategy-global-medtech" }],
   }),
+  loader: () => fetchArticleOverride("regulatory-compliance-strategy-global-medtech"),
   component: ArticlePage,
 });
 

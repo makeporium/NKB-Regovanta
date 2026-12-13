@@ -87,7 +87,7 @@ function EStarPage() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
                 { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "USA FDA", item: "https://www.nkbregovanta.com/services/usa" },
+                { "@type": "ListItem", position: 3, name: "USA FDA", item: "https://www.nkbregovanta.com/services/us-fda-medical-device-regulatory-consulting" },
                 { "@type": "ListItem", position: 4, name: "eSTAR Dossier", item: "https://www.nkbregovanta.com/services/usa/fda-estar-dossier-preparation-and-submission" },
               ],
             },
@@ -103,13 +103,13 @@ function EStarPage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/usa" className="hover:text-navy transition-colors">USA FDA</Link>
+            <Link to="/services/us-fda-medical-device-regulatory-consulting" className="hover:text-navy transition-colors">USA FDA</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">eSTAR Dossier Preparation</span>
           </div>
 
           <Link
-            to="/services/usa"
+            to="/services/us-fda-medical-device-regulatory-consulting"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to US FDA Services

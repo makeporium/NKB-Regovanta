@@ -153,7 +153,7 @@ function CaseStudies() {
             {studies.map((s) => (
               <div key={s.id} className="bg-white rounded-xl shadow-sm border border-border/60 hover:shadow-lg transition-all duration-300 flex flex-col group overflow-hidden">
                 <Link to={s.route} className="block relative h-48 overflow-hidden">
-                  <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img loading="lazy" decoding="async" src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </Link>
                 <div className="p-6 sm:p-8 flex flex-col flex-1">
                   <div className="flex items-center gap-3 mb-4">

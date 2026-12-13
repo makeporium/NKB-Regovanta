@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FormConsent } from "@/components/site/FormConsent";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ShieldCheck,
@@ -130,7 +131,7 @@ function MedicalDevicesIndiaPage() {
               "@type": "BreadcrumbList",
               "itemListElement": [
                 { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", "position": 2, "name": "India CDSCO", "item": "https://www.nkbregovanta.com/services/india" },
+                { "@type": "ListItem", "position": 2, "name": "India CDSCO", "item": "https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india" },
                 { "@type": "ListItem", "position": 3, "name": "Medical Devices", "item": "https://www.nkbregovanta.com/services/india/medical-device-licensing-and-regulatory-approvals-in-india" }
               ]
             }
@@ -1434,6 +1435,7 @@ function MedicalDevicesIndiaPage() {
                       <p className="text-xs font-bold text-rose-600">{submitError}</p>
                     )}
 
+                    <FormConsent id="privacy-consent-routes-services-india-medical-device-lic" />
                     <button
                       type="submit"
                       disabled={isSubmitting}

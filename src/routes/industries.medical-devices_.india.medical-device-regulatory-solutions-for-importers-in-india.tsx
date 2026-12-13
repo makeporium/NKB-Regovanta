@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FormConsent } from "@/components/site/FormConsent";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -123,7 +124,7 @@ function MedicalDeviceForImporterPage() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs text-gray-500 font-semibold mb-8">
-          <Link to="/services/india" className="hover:text-[#0b3a96] transition-colors">India Services</Link>
+          <Link to="/services/cdsco-medical-device-registration-india" className="hover:text-[#0b3a96] transition-colors">India Services</Link>
           <ChevronRight className="h-3 w-3" />
           <Link to="/services/india/medical-device-licensing-and-regulatory-approvals-in-india" className="hover:text-[#0b3a96] transition-colors">Medical Devices</Link>
           <ChevronRight className="h-3 w-3" />
@@ -294,6 +295,7 @@ function MedicalDeviceForImporterPage() {
                     className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-xs focus:border-[#0b3a96] focus:outline-none"
                   />
                 </div>
+                <FormConsent id="privacy-consent-routes-industries-medical-devices-india-" />
                 <button
                   type="submit"
                   disabled={isSubmitting}

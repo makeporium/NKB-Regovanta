@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { ArrowLeft, CheckCircle2, ShieldAlert, Cpu, Layers } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { DynamicOrStaticArticle } from "@/components/site/DynamicOrStaticArticle";
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/insights/eu-ai-act-medical-devices")({
       { rel: "canonical", href: "https://www.nkbregovanta.com/insights/eu-ai-act-medical-devices" },
     ],
   }),
+  loader: () => fetchArticleOverride("eu-ai-act-medical-devices"),
   component: ArticlePage,
 });
 

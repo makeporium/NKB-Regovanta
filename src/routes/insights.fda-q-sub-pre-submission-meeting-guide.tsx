@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/fda-q-sub-pre-submission-meeting-guide.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/fda-q-sub-pre-submission-meeting
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/fda-q-sub-pre-submission-meeting-guide" }],
   }),
+  loader: () => fetchArticleOverride("fda-q-sub-pre-submission-meeting-guide"),
   component: ArticlePage,
 });
 

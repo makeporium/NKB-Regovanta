@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/remote-patient-monitoring-devices-regulatory-framework.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/remote-patient-monitoring-device
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/remote-patient-monitoring-devices-regulatory-framework" }],
   }),
+  loader: () => fetchArticleOverride("remote-patient-monitoring-devices-regulatory-framework"),
   component: ArticlePage,
 });
 

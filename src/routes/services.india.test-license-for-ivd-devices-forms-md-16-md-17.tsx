@@ -55,12 +55,12 @@ function IVDTestingPage() {
           <img width={1942} height={745} src={heroImg} alt="Test License for IVD Devices  (Forms MD-16, MD-17)" className="block w-full" />
 
           <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <Link to="/services/india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
+            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
               <ArrowLeft className="mr-[0.4cqw] h-[1cqw] w-[1cqw]" />
               Back to India CDSCO Services
             </Link>
             <h1 className="font-display text-[2.8cqw] font-bold leading-[1.2] text-[#0f2340]">
-              <span className="text-[#0b3a96]">Test</span> License for IVD Devices <br/> (Forms MD-16, MD-17)
+              <span className="text-[#0b3a96]">Test</span> License for IVD Devices{" "}<br/>(Forms MD-16, MD-17)
             </h1>
             <div className="mt-[1.8cqw] flex items-center gap-[0.4cqw]">
               <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#ff6b1a]" />
@@ -103,7 +103,7 @@ function IVDTestingPage() {
 
         {/* Mobile: stacked */}
         <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
-          <Link to="/services/india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
+          <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to India CDSCO Services
           </Link>
@@ -125,7 +125,7 @@ function IVDTestingPage() {
             Consult Our CDSCO Experts
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <img width={1942} height={745} src={heroImg} alt="Test License for IVD Devices  (Forms MD-16, MD-17)" className="mt-8 w-full" />
+          <img loading="lazy" decoding="async" width={1942} height={745} src={heroImg} alt="Test License for IVD Devices  (Forms MD-16, MD-17)" className="mt-8 w-full" />
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/gspr-compliance-eu-mdr-ivdr.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/gspr-compliance-eu-mdr-ivdr")({
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/gspr-compliance-eu-mdr-ivdr" }],
   }),
+  loader: () => fetchArticleOverride("gspr-compliance-eu-mdr-ivdr"),
   component: ArticlePage,
 });
 

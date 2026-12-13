@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import staticPages from "@/generated/sitemap-pages.json";
+import vercelConfig from "../../../vercel.json";
 
 const ORIGIN = "https://www.nkbregovanta.com";
 
@@ -21,6 +22,13 @@ function serverSupabase() {
     "sb_publishable__z_p_rRZhkKbuZ0O8tHRsg_ijkdLGoP";
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
+
+// Redirect sources from vercel.json: these URLs answer 301, so they must never be listed. (DEV-03)
+const VERCEL_REDIRECT_SOURCES = new Set<string>(
+  ((vercelConfig as { redirects?: { source: string }[] }).redirects || []).map((r) => r.source),
+);
+
+const isArticlePath = (path: string) => path.startsWith("/insights/");
 
 function escapeXml(value: string) {
   return value
@@ -62,6 +70,8 @@ export async function generateLivePagesSitemap() {
     (redirects || []).map((rule) => [rule.new_path, rule.old_path]),
   );
   const rows = (staticPages as StaticPage[]).flatMap((page) => {
+    // Articles are listed once, in the posts sitemap only.
+    if (isArticlePath(page.route) || VERCEL_REDIRECT_SOURCES.has(page.route)) return [];
     const legacySetting = page.legacyRoutes?.map((path) => settingsByPath.get(path)).find(Boolean);
     const setting =
       settingsByPath.get(page.route) ||
@@ -70,26 +80,57 @@ export async function generateLivePagesSitemap() {
     if (setting && (setting.status !== "published" || !setting.is_in_sitemap)) return [];
     return [{ loc: page.canonical, lastmod: dateOnly(setting?.updated_at) }];
   });
+  // Insight category pages (DEV-11) are generated routes, so they are listed here.
+  for (const slug of ["us-fda", "eu-mdr-ivdr", "cdsco-india", "ai-samd", "quality-audit"]) {
+    rows.push({ loc: `${ORIGIN}/insights/category/${slug}`, lastmod: undefined });
+  }
+  // Author profile pages (DEV-12) are database-driven, so they are added here rather than in the static manifest.
+  const { data: authors } = await supabase.from("authors").select("slug").eq("is_active", true);
+  for (const author of authors || []) {
+    if (author.slug) rows.push({ loc: `${ORIGIN}/authors/${author.slug}`, lastmod: undefined });
+  }
   return renderUrlSet(rows);
 }
 
 export async function generateLivePostsSitemap() {
   const supabase = serverSupabase();
-  const { data: posts, error } = await supabase
-    .from("blog_posts")
-    .select("slug, updated_at")
-    .or(
-      `status.eq.published,and(status.eq.scheduled,publish_date_ist.lte.${new Date().toISOString()})`,
-    )
-    .eq("is_in_sitemap", true)
-    .order("publish_date_ist", { ascending: false });
-  if (error) throw new Error(`Unable to load published sitemap posts: ${error.message}`);
-  return renderUrlSet(
-    (posts || []).map((post) => ({
-      loc: `${ORIGIN}/insights/${post.slug}`,
-      lastmod: dateOnly(post.updated_at),
-    })),
+  const [postsResult, redirectsResult, seoResult] = await Promise.all([
+    supabase
+      .from("blog_posts")
+      .select("slug, updated_at")
+      .or(
+        `status.eq.published,and(status.eq.scheduled,publish_date_ist.lte.${new Date().toISOString()})`,
+      )
+      .eq("is_in_sitemap", true)
+      .order("publish_date_ist", { ascending: false }),
+    supabase.from("redirects").select("old_path").eq("is_active", true),
+    supabase.from("seo_meta").select("target_url, robots_index").like("target_url", "/insights/%"),
+  ]);
+  if (postsResult.error)
+    throw new Error(`Unable to load published sitemap posts: ${postsResult.error.message}`);
+
+  const redirected = new Set<string>(VERCEL_REDIRECT_SOURCES);
+  for (const r of redirectsResult.data || []) redirected.add(r.old_path);
+  const noindexed = new Set<string>(
+    (seoResult.data || [])
+      .filter((row) => /noindex/i.test(row.robots_index || ""))
+      .map((row) => row.target_url),
   );
+
+  const rows = new Map<string, SitemapRow>();
+  // Database posts (lastmod = the post's real last-edited date).
+  for (const post of postsResult.data || []) {
+    const path = `/insights/${post.slug}`;
+    if (redirected.has(path) || noindexed.has(path)) continue;
+    rows.set(path, { loc: `${ORIGIN}${path}`, lastmod: dateOnly(post.updated_at) });
+  }
+  // Older articles that exist as code routes (no database row): listed once here, not in the pages sitemap.
+  for (const page of staticPages as StaticPage[]) {
+    if (!isArticlePath(page.route) || rows.has(page.route)) continue;
+    if (redirected.has(page.route) || noindexed.has(page.route)) continue;
+    rows.set(page.route, { loc: page.canonical });
+  }
+  return renderUrlSet([...rows.values()].sort((a, b) => a.loc.localeCompare(b.loc)));
 }
 
 export function generateSitemapIndex() {

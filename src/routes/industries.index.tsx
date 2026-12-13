@@ -62,13 +62,13 @@ const industries = [
         title: "Medical Devices",
         description: "Regulatory strategy, technical documentation, quality systems and market access for a broad range of medical device technologies.",
         img: imgMedical,
-        route: "/industries/medical-devices",
+        route: "/industries/medical-device-regulatory-quality-support",
     },
     {
         title: "In Vitro Diagnostic Devices",
         description: "IVD-focused regulatory pathways, technical documentation, quality-system and market-entry support.",
         img: imgIVD,
-        route: "/industries/ivd",
+        route: "/industries/ivd-regulatory-market-access-support",
     },
     {
         title: "Pharmaceutical & Drug Regulatory Services",
@@ -80,7 +80,7 @@ const industries = [
         title: "Cosmetics",
         description: "Compliance, product documentation, market-entry and regulatory support for cosmetic products across selected markets.",
         img: imgCosmetics,
-        route: "/industries/cosmetics",
+        route: "/industries/cosmetics-regulatory-compliance-support",
     },
 ];
 

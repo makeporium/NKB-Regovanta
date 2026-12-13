@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/effective-capa-system-medical-devices.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/effective-capa-system-medical-de
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/effective-capa-system-medical-devices" }],
   }),
+  loader: () => fetchArticleOverride("effective-capa-system-medical-devices"),
   component: ArticlePage,
 });
 

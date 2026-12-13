@@ -536,7 +536,7 @@ function KeywordsManagerPage() {
                   required
                   value={formTargetUrl}
                   onChange={(e) => setFormTargetUrl(e.target.value)}
-                  placeholder="/services/india"
+                  placeholder="/services/cdsco-medical-device-registration-india"
                   className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#0b3a96] focus:outline-none font-mono"
                 />
               </div>
@@ -600,7 +600,7 @@ function KeywordsManagerPage() {
               rows={6}
               value={csvContent}
               onChange={(e) => handleCsvTextChange(e.target.value)}
-              placeholder={`keyword,type,target_url,status,notes\nMedical device regulatory consultant in India,Primary,/services/india,Active,Main service page`}
+              placeholder={`keyword,type,target_url,status,notes\nMedical device regulatory consultant in India,Primary,/services/cdsco-medical-device-registration-india,Active,Main service page`}
               className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs text-slate-800 focus:border-[#0b3a96] focus:outline-none"
             />
 

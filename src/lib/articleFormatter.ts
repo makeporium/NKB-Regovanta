@@ -173,6 +173,46 @@ function balanceDivTags(html: string): { html: string; edits: number } {
   return { html: out, edits };
 }
 
+/**
+ * DEV-07: real H2/H3 headings.
+ * Section titles are often pasted as a bold-only paragraph (<p><strong>Title</strong></p>). Promote those to
+ * headings, and repair the hierarchy when a post uses <h3> with no <h2>. Tables and lists are left untouched.
+ */
+function promoteSectionHeadings(html: string): { html: string; edits: number } {
+  let edits = 0;
+  const masked: string[] = [];
+  const MASK = "@@MASK";
+  let work = html.replace(/<(table|ul|ol|blockquote)\b[\s\S]*?<\/\1>/gi, (block) => {
+    masked.push(block);
+    return `${MASK}${masked.length - 1}@@`;
+  });
+
+  const boldOnly = /<p[^>]*>\s*<(strong|b)>\s*([^<]{3,110}?)\s*<\/\1>\s*<\/p>/gi;
+  const isHeadingText = (text: string) => !/[.:,;!]$/.test(text.trim());
+
+  const hasH2 = /<h2\b/i.test(work);
+  const hasH3 = /<h3\b/i.test(work);
+
+  // <h3> used as the top-level section heading with no <h2> anywhere: shift it up one level.
+  if (!hasH2 && hasH3) {
+    work = work.replace(/<h3\b([^>]*)>([\s\S]*?)<\/h3>/gi, (_m, attrs, inner) => {
+      edits++;
+      return `<h2${attrs}>${inner}</h2>`;
+    });
+  }
+
+  // Bold-only paragraphs become sub-headings (<h3>) under existing sections, or top-level (<h2>) if none exist.
+  const level = hasH2 || hasH3 ? "h3" : "h2";
+  work = work.replace(boldOnly, (match, _tag, text) => {
+    if (!isHeadingText(text)) return match;
+    edits++;
+    return `<${level}>${text}</${level}>`;
+  });
+
+  work = work.replace(new RegExp(`${MASK}(\d+)@@`, "g"), (_m, i) => masked[Number(i)] ?? "");
+  return { html: work, edits };
+}
+
 export function autoFormatArticleHtml(rawHtml: string): AutoFormatResult {
   if (!rawHtml) return { cleaned: "", changesCount: 0 };
   let changesCount = 0;
@@ -387,6 +427,11 @@ export function autoFormatArticleHtml(rawHtml: string): AutoFormatResult {
   const balanced = balanceDivTags(cleaned);
   cleaned = balanced.html;
   changesCount += balanced.edits;
+
+  // 11. Promote bold-only section titles to real headings and fix H2/H3 hierarchy
+  const promoted = promoteSectionHeadings(cleaned);
+  cleaned = promoted.html;
+  changesCount += promoted.edits;
 
   return { cleaned: cleaned.trim(), changesCount };
 }

@@ -36,6 +36,8 @@ export const Route = createFileRoute("/ai-news")({
                 content:
                     "Real-time AI-structured regulatory updates, alerts, and guidance from US FDA, CDSCO India, European Commission (EU MDR/IVDR), and MDSAP.",
             },
+            // DEV-04: auto-generated items stay out of the index until a named consultant reviews each one.
+            { name: "robots", content: "noindex, follow" },
             {
                 property: "og:title",
                 content: "Live AI Regulatory Intelligence Feed | NKB Regovanta",

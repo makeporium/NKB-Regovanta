@@ -2,7 +2,7 @@
   "slug": "ivdr-class-d-verification-notified-bodies",
   "title": "Class D IVD Verification: Coordinate the Product Evidence and Batch Workflow",
   "description": "Prepare Class D IVD verification with clear configurations, performance evidence, batch records, and notified-body or reference-laboratory interfaces.",
-  "service": "/services/eu/ivdr",
+  "service": "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
   "intro": "For a Class D IVD, certification planning and routine batch operations cannot be treated as unrelated projects. The manufacturer needs to understand which evidence supports the product and how the applicable verification arrangements affect ongoing supply. Misalignment between the technical team, quality unit, notified body, and laboratory can create avoidable uncertainty close to release.",
   "sections": [
     {

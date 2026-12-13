@@ -11,19 +11,29 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiNewsRouteImport } from './routes/ai-news'
+import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RegulatoryUpdatesRouteImport } from './routes/regulatory-updates'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SiteMapRouteImport } from './routes/site-map'
 import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
 import { Route as SitemapPostsDotxmlRouteImport } from './routes/sitemap-posts[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
@@ -34,9 +44,9 @@ import { Route as CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRou
 import { Route as CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRouteImport } from './routes/case-studies.the-algorithm-can-do-more-should-the-label'
 import { Route as CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRouteImport } from './routes/case-studies.using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
-import { Route as IndustriesCosmeticsRouteImport } from './routes/industries.cosmetics'
-import { Route as IndustriesIvdRouteImport } from './routes/industries.ivd'
-import { Route as IndustriesMedicalDevicesRouteImport } from './routes/industries.medical-devices'
+import { Route as IndustriesCosmeticsRegulatoryComplianceSupportRouteImport } from './routes/industries.cosmetics-regulatory-compliance-support'
+import { Route as IndustriesIvdRegulatoryMarketAccessSupportRouteImport } from './routes/industries.ivd-regulatory-market-access-support'
+import { Route as IndustriesMedicalDeviceRegulatoryQualitySupportRouteImport } from './routes/industries.medical-device-regulatory-quality-support'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as InsightsBiologicalEvaluationTestingMedicalDevicesIso10993RouteImport } from './routes/insights.biological-evaluation-testing-medical-devices-iso-10993'
@@ -81,26 +91,37 @@ import { Route as InsightsUsabilityTestingMedicalDevicesIec62366RouteImport } fr
 import { Route as MarketsIndexRouteImport } from './routes/markets.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesAustraliaRouteImport } from './routes/services.australia'
+import { Route as ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRouteImport } from './routes/services.australia-tga-medical-device-registration-consulting'
 import { Route as ServicesBrazilRouteImport } from './routes/services.brazil'
+import { Route as ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRouteImport } from './routes/services.brazil-anvisa-medical-device-registration-consulting'
 import { Route as ServicesCanadaRouteImport } from './routes/services.canada'
+import { Route as ServicesCdscoMedicalDeviceRegistrationIndiaRouteImport } from './routes/services.cdsco-medical-device-registration-india'
 import { Route as ServicesDrugDeviceCombinationProductConsultingRouteImport } from './routes/services.drug-device-combination-product-consulting'
 import { Route as ServicesDrugLicensesImportersIndiaForm10Form41RouteImport } from './routes/services.drug-licenses-importers-india-form-10-form-41'
 import { Route as ServicesEuRouteImport } from './routes/services.eu'
+import { Route as ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRouteImport } from './routes/services.eu-mdr-ivdr-regulatory-consulting-ce-marking'
 import { Route as ServicesGlobalMarketAccessConsultingMedicalDevicesRouteImport } from './routes/services.global-market-access-consulting-medical-devices'
 import { Route as ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRouteImport } from './routes/services.global-medical-device-ivd-regulatory-affairs-consulting'
+import { Route as ServicesHealthCanadaMedicalDeviceLicensingConsultingRouteImport } from './routes/services.health-canada-medical-device-licensing-consulting'
 import { Route as ServicesIecAdCodeRegistrationIndiaRouteImport } from './routes/services.iec-ad-code-registration-india'
 import { Route as ServicesIndiaRouteImport } from './routes/services.india'
 import { Route as ServicesIso13485ImplementationCertificationConsultingRouteImport } from './routes/services.iso-13485-implementation-certification-consulting'
 import { Route as ServicesMdsapRouteImport } from './routes/services.mdsap'
+import { Route as ServicesMdsapAuditReadinessConsultingRouteImport } from './routes/services.mdsap-audit-readiness-consulting'
 import { Route as ServicesMedicalDeviceAuditComplianceSupportRouteImport } from './routes/services.medical-device-audit-compliance-support'
 import { Route as ServicesMedicalDeviceIvdRegulatoryDueDiligenceRouteImport } from './routes/services.medical-device-ivd-regulatory-due-diligence'
 import { Route as ServicesMedicalDeviceTechnicalDocumentationConsultingRouteImport } from './routes/services.medical-device-technical-documentation-consulting'
 import { Route as ServicesNewZealandRouteImport } from './routes/services.new-zealand'
+import { Route as ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRouteImport } from './routes/services.new-zealand-medsafe-medical-device-registration-consulting'
 import { Route as ServicesPcPndtRegistrationConsultantCertificateIndiaRouteImport } from './routes/services.pc-pndt-registration-consultant-certificate-india'
 import { Route as ServicesPharmaceuticalCleanroomManufacturingEquipmentRouteImport } from './routes/services.pharmaceutical-cleanroom-manufacturing-equipment'
 import { Route as ServicesSaudiArabiaRouteImport } from './routes/services.saudi-arabia'
+import { Route as ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRouteImport } from './routes/services.saudi-arabia-sfda-medical-device-registration-consulting'
 import { Route as ServicesUaeRouteImport } from './routes/services.uae'
+import { Route as ServicesUaeMohapMedicalDeviceRegistrationConsultingRouteImport } from './routes/services.uae-mohap-medical-device-registration-consulting'
 import { Route as ServicesUkRouteImport } from './routes/services.uk'
+import { Route as ServicesUkMhraMedicalDeviceRegistrationUkcaRouteImport } from './routes/services.uk-mhra-medical-device-registration-ukca'
+import { Route as ServicesUsFdaMedicalDeviceRegulatoryConsultingRouteImport } from './routes/services.us-fda-medical-device-regulatory-consulting'
 import { Route as ServicesUsaRouteImport } from './routes/services.usa'
 import { Route as ServicesWpcApprovalWirelessMedicalDevicesIndiaRouteImport } from './routes/services.wpc-approval-wireless-medical-devices-india'
 import { Route as AdminBlogCategoriesRouteImport } from './routes/admin.blog.categories'
@@ -125,13 +146,14 @@ import { Route as AdminSettingsSearchConsoleRouteImport } from './routes/admin.s
 import { Route as AdminSettingsSitemapRouteImport } from './routes/admin.settings.sitemap'
 import { Route as AdminSettingsUsersRouteImport } from './routes/admin.settings.users'
 import { Route as ApiAdminLinkScanRouteImport } from './routes/api.admin.link-scan'
-import { Route as IndustriesCosmeticsEuRouteImport } from './routes/industries.cosmetics_.eu'
-import { Route as IndustriesCosmeticsUkRouteImport } from './routes/industries.cosmetics_.uk'
-import { Route as IndustriesCosmeticsUsaRouteImport } from './routes/industries.cosmetics_.usa'
-import { Route as IndustriesIvdEuRouteImport } from './routes/industries.ivd_.eu'
-import { Route as IndustriesIvdIndiaRouteImport } from './routes/industries.ivd_.india'
-import { Route as IndustriesIvdUsaRouteImport } from './routes/industries.ivd_.usa'
-import { Route as ServicesAustraliaIndexRouteImport } from './routes/services.australia.index'
+import { Route as IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.eu-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.india-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.uk-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.usa-cosmetics-regulatory-compliance'
+import { Route as IndustriesIvdEuIvdRegulatoryComplianceRouteImport } from './routes/industries.ivd_.eu-ivd-regulatory-compliance'
+import { Route as IndustriesIvdIndiaIvdRegulatoryComplianceRouteImport } from './routes/industries.ivd_.india-ivd-regulatory-compliance'
+import { Route as IndustriesIvdUsaIvdRegulatoryComplianceRouteImport } from './routes/industries.ivd_.usa-ivd-regulatory-compliance'
+import { Route as InsightsCategoryCategoryRouteImport } from './routes/insights.category.$category'
 import { Route as ServicesAustraliaAustraliaImporterDistributorAndSupplyChainComplianceRouteImport } from './routes/services.australia.australia-importer-distributor-and-supply-chain-compliance'
 import { Route as ServicesAustraliaAustraliaTgaSamdAiAndCybersecuritySupportRouteImport } from './routes/services.australia.australia-tga-samd-ai-and-cybersecurity-support'
 import { Route as ServicesAustraliaAustralianLabellingIfuAndAusudidComplianceRouteImport } from './routes/services.australia.australian-labelling-ifu-and-ausudid-compliance'
@@ -149,7 +171,6 @@ import { Route as ServicesAustraliaTgaPostMarketSurveillancePmsPlansRouteImport 
 import { Route as ServicesAustraliaTgaPostMarketVigilanceMdirAndRecallManagementRouteImport } from './routes/services.australia.tga-post-market-vigilance-mdir-and-recall-management'
 import { Route as ServicesAustraliaTgaTechnicalDocumentationAndEssentialPrinciplesRouteImport } from './routes/services.australia.tga-technical-documentation-and-essential-principles'
 import { Route as ServicesAustraliaTgaTestingStrategyAndLaboratoryCoordinationAustraliaRouteImport } from './routes/services.australia.tga-testing-strategy-and-laboratory-coordination-australia'
-import { Route as ServicesBrazilIndexRouteImport } from './routes/services.brazil.index'
 import { Route as ServicesBrazilAnvisaBgmpAndCbpfComplianceRdc6652022RouteImport } from './routes/services.brazil.anvisa-bgmp-and-cbpf-compliance-rdc-665-2022'
 import { Route as ServicesBrazilAnvisaChangesVariationsAndRevalidacaoSupportRouteImport } from './routes/services.brazil.anvisa-changes-variations-and-revalidacao-support'
 import { Route as ServicesBrazilAnvisaExigenciaAndInspectionResponseStrategyRouteImport } from './routes/services.brazil.anvisa-exigencia-and-inspection-response-strategy'
@@ -165,7 +186,6 @@ import { Route as ServicesBrazilAnvisaTechnovigilanceServicesBrazilRouteImport }
 import { Route as ServicesBrazilAnvisaTecnovigilanciaAndPostMarketSurveillanceRouteImport } from './routes/services.brazil.anvisa-tecnovigilancia-and-post-market-surveillance'
 import { Route as ServicesBrazilAnvisaTestingStrategyAndLaboratoryCoordinationRouteImport } from './routes/services.brazil.anvisa-testing-strategy-and-laboratory-coordination'
 import { Route as ServicesBrazilBrazilRegistrationHolderBrhAndAnvisaInterfaceRouteImport } from './routes/services.brazil.brazil-registration-holder-brh-and-anvisa-interface'
-import { Route as ServicesCanadaIndexRouteImport } from './routes/services.canada.index'
 import { Route as ServicesCanadaCanadaMedicalDeviceSupplyChainAndImporterComplianceRouteImport } from './routes/services.canada.canada-medical-device-supply-chain-and-importer-compliance'
 import { Route as ServicesCanadaHealthCanadaInspectionReadinessAndDefenseRouteImport } from './routes/services.canada.health-canada-inspection-readiness-and-defense'
 import { Route as ServicesCanadaHealthCanadaIvdRegistrationAndPerformanceStrategyRouteImport } from './routes/services.canada.health-canada-ivd-registration-and-performance-strategy'
@@ -181,12 +201,13 @@ import { Route as ServicesCanadaHealthCanadaSamdAndCybersecurityComplianceRouteI
 import { Route as ServicesCanadaHealthCanadaTechnicalDocumentationAndEvidenceStrategyRouteImport } from './routes/services.canada.health-canada-technical-documentation-and-evidence-strategy'
 import { Route as ServicesCanadaHealthCanadaTestingStrategyAndLaboratoryCoordinationRouteImport } from './routes/services.canada.health-canada-testing-strategy-and-laboratory-coordination'
 import { Route as ServicesCanadaMdsapCanadaAndIso13485QualitySystemReadinessRouteImport } from './routes/services.canada.mdsap-canada-and-iso-13485-quality-system-readiness'
-import { Route as ServicesEuIndexRouteImport } from './routes/services.eu.index'
 import { Route as ServicesEuArticle117RouteImport } from './routes/services.eu.article-117'
 import { Route as ServicesEuCeMarkingRouteImport } from './routes/services.eu.ce-marking'
 import { Route as ServicesEuCeRegistrationRouteImport } from './routes/services.eu.ce-registration'
 import { Route as ServicesEuChangeAssessmentRouteImport } from './routes/services.eu.change-assessment'
 import { Route as ServicesEuClassDIvdrRouteImport } from './routes/services.eu.class-d-ivdr'
+import { Route as ServicesEuEuIvdr2017746RegulatoryConsultingRouteImport } from './routes/services.eu.eu-ivdr-2017-746-regulatory-consulting'
+import { Route as ServicesEuEuMdr2017745RegulatoryConsultingRouteImport } from './routes/services.eu.eu-mdr-2017-745-regulatory-consulting'
 import { Route as ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRouteImport } from './routes/services.eu.eu-mdr-and-ivdr-labeling-and-ifu-compliance'
 import { Route as ServicesEuEuMdrAndIvdrQmsIntegrationAndPrrcRouteImport } from './routes/services.eu.eu-mdr-and-ivdr-qms-integration-and-prrc'
 import { Route as ServicesEuEuMdrAndIvdrQualificationAndClassificationRouteImport } from './routes/services.eu.eu-mdr-and-ivdr-qualification-and-classification'
@@ -197,18 +218,15 @@ import { Route as ServicesEuEuNotifiedBodyTechnicalReviewAndDeficiencyResponseRo
 import { Route as ServicesEuEuPostMarketSurveillancePmsAndVigilanceSupportRouteImport } from './routes/services.eu.eu-post-market-surveillance-pms-and-vigilance-support'
 import { Route as ServicesEuEudamedUdiAndEconomicOperatorComplianceRouteImport } from './routes/services.eu.eudamed-udi-and-economic-operator-compliance'
 import { Route as ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRouteImport } from './routes/services.eu.european-authorized-representative-ec-rep-ear-services'
-import { Route as ServicesEuIvdrRouteImport } from './routes/services.eu.ivdr'
 import { Route as ServicesEuIvdrAnalyticalPerformanceRouteImport } from './routes/services.eu.ivdr-analytical-performance'
 import { Route as ServicesEuIvdrClassificationRouteImport } from './routes/services.eu.ivdr-classification'
 import { Route as ServicesEuIvdrClinicalPerformanceRouteImport } from './routes/services.eu.ivdr-clinical-performance'
 import { Route as ServicesEuIvdrPerformanceEvaluationRouteImport } from './routes/services.eu.ivdr-performance-evaluation'
 import { Route as ServicesEuIvdrPmpfRouteImport } from './routes/services.eu.ivdr-pmpf'
-import { Route as ServicesEuMdrRouteImport } from './routes/services.eu.mdr'
 import { Route as ServicesEuMdrIvdrTransitionRouteImport } from './routes/services.eu.mdr-ivdr-transition'
 import { Route as ServicesEuNotifiedBodyRouteImport } from './routes/services.eu.notified-body'
 import { Route as ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRouteImport } from './routes/services.eu.post-market-clinical-follow-up-pmcf-strategy-and-execution'
 import { Route as ServicesEuTechnicalDocumentationRouteImport } from './routes/services.eu.technical-documentation'
-import { Route as ServicesIndiaIndexRouteImport } from './routes/services.india.index'
 import { Route as ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5RouteImport } from './routes/services.india.class-a-and-b-manufacturing-forms-md-3-and-md-5'
 import { Route as ServicesIndiaClassAImportRegistrationAsPerGsr777eRouteImport } from './routes/services.india.class-a-import-registration-as-per-gsr-777e'
 import { Route as ServicesIndiaClassAManufacturingRegistrationGsr777eRouteImport } from './routes/services.india.class-a-manufacturing-registration-gsr-777e'
@@ -228,7 +246,6 @@ import { Route as ServicesIndiaNeutralCodeCertificateSpecialCodeRouteImport } fr
 import { Route as ServicesIndiaNonConvictionCertificateNccRouteImport } from './routes/services.india.non-conviction-certificate-ncc'
 import { Route as ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21RouteImport } from './routes/services.india.patient-personal-use-device-import-forms-md-20-md-21'
 import { Route as ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17RouteImport } from './routes/services.india.test-license-for-ivd-devices-forms-md-16-md-17'
-import { Route as ServicesMdsapIndexRouteImport } from './routes/services.mdsap.index'
 import { Route as ServicesMdsapAuditDocumentationRouteImport } from './routes/services.mdsap.audit-documentation'
 import { Route as ServicesMdsapCapaRemediationRouteImport } from './routes/services.mdsap.capa-remediation'
 import { Route as ServicesMdsapComplaintVigilanceRouteImport } from './routes/services.mdsap.complaint-vigilance'
@@ -241,21 +258,19 @@ import { Route as ServicesMdsapProcessReadinessRouteImport } from './routes/serv
 import { Route as ServicesMdsapProductionSupplierValidationRouteImport } from './routes/services.mdsap.production-supplier-validation'
 import { Route as ServicesMdsapQmsAlignmentRouteImport } from './routes/services.mdsap.qms-alignment'
 import { Route as ServicesMdsapStrategyScopeRouteImport } from './routes/services.mdsap.strategy-scope'
-import { Route as ServicesNewZealandIndexRouteImport } from './routes/services.new-zealand.index'
 import { Route as ServicesNewZealandChangeNotificationAndLifecycleSupportNewZealandRouteImport } from './routes/services.new-zealand.change-notification-and-lifecycle-support-new-zealand'
 import { Route as ServicesNewZealandImporterDistributorAndSupplyChainComplianceNewZealandRouteImport } from './routes/services.new-zealand.importer-distributor-and-supply-chain-compliance-new-zealand'
 import { Route as ServicesNewZealandIvdRegulatoryAndPerformanceEvidenceSupportNewZealandRouteImport } from './routes/services.new-zealand.ivd-regulatory-and-performance-evidence-support-new-zealand'
 import { Route as ServicesNewZealandLabellingIfuAndAdvertisingComplianceNewZealandRouteImport } from './routes/services.new-zealand.labelling-ifu-and-advertising-compliance-new-zealand'
 import { Route as ServicesNewZealandMedsafeQueriesSafetyReviewAndTechnicalResponseRouteImport } from './routes/services.new-zealand.medsafe-queries-safety-review-and-technical-response'
 import { Route as ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRouteImport } from './routes/services.new-zealand.medsafe-technical-documentation-and-evidence-new-zealand'
+import { Route as ServicesNewZealandNewZealandSponsorServicesMedsafeRouteImport } from './routes/services.new-zealand.new-zealand-sponsor-services-medsafe'
 import { Route as ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRouteImport } from './routes/services.new-zealand.post-market-surveillance-adverse-events-and-recall-support-new-zealand'
 import { Route as ServicesNewZealandQmsComplianceRouteImport } from './routes/services.new-zealand.qms-compliance'
 import { Route as ServicesNewZealandRegulatoryStrategyAndProductClassificationNewZealandRouteImport } from './routes/services.new-zealand.regulatory-strategy-and-product-classification-new-zealand'
 import { Route as ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRouteImport } from './routes/services.new-zealand.samd-software-ai-and-cybersecurity-new-zealand'
-import { Route as ServicesNewZealandSponsorRouteImport } from './routes/services.new-zealand.sponsor'
 import { Route as ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRouteImport } from './routes/services.new-zealand.testing-strategy-and-laboratory-coordination-new-zealand'
 import { Route as ServicesNewZealandWandNotificationRouteImport } from './routes/services.new-zealand.wand-notification'
-import { Route as ServicesSaudiArabiaIndexRouteImport } from './routes/services.saudi-arabia.index'
 import { Route as ServicesSaudiArabiaAuthorizedRepresentativeRouteImport } from './routes/services.saudi-arabia.authorized-representative'
 import { Route as ServicesSaudiArabiaChangesRenewalAndLifecycleSupportSfdaRouteImport } from './routes/services.saudi-arabia.changes-renewal-and-lifecycle-support-sfda'
 import { Route as ServicesSaudiArabiaIvdRegistrationAndPerformanceEvidenceSfdaRouteImport } from './routes/services.saudi-arabia.ivd-registration-and-performance-evidence-sfda'
@@ -269,7 +284,6 @@ import { Route as ServicesSaudiArabiaSfdaQueriesDeficiencyResponseAndTechnicalRe
 import { Route as ServicesSaudiArabiaSfdaRegulatoryStrategyAndProductClassificationRouteImport } from './routes/services.saudi-arabia.sfda-regulatory-strategy-and-product-classification'
 import { Route as ServicesSaudiArabiaTechnicalDocumentationAndEssentialPrinciplesSfdaRouteImport } from './routes/services.saudi-arabia.technical-documentation-and-essential-principles-sfda'
 import { Route as ServicesSaudiArabiaTestingStrategyAndLaboratoryCoordinationSfdaRouteImport } from './routes/services.saudi-arabia.testing-strategy-and-laboratory-coordination-sfda'
-import { Route as ServicesUaeIndexRouteImport } from './routes/services.uae.index'
 import { Route as ServicesUaeChangesVariationsRenewalAndLifecycleSupportUaeRouteImport } from './routes/services.uae.changes-variations-renewal-and-lifecycle-support-uae'
 import { Route as ServicesUaeEcasMoiatConformityAssessmentWhereSeparatelyApplicableRouteImport } from './routes/services.uae.ecas-moiat-conformity-assessment-where-separately-applicable'
 import { Route as ServicesUaeIvdRegistrationAndPerformanceEvidenceUaeRouteImport } from './routes/services.uae.ivd-registration-and-performance-evidence-uae'
@@ -284,7 +298,6 @@ import { Route as ServicesUaeTechnicalDocumentationAndSafetyPerformanceEvidenceU
 import { Route as ServicesUaeTestingStrategyAndLaboratoryCoordinationUaeRouteImport } from './routes/services.uae.testing-strategy-and-laboratory-coordination-uae'
 import { Route as ServicesUaeUaeLocalApplicantMarketingAuthorizationHolderAndRegulatoryInterfaceRouteImport } from './routes/services.uae.uae-local-applicant-marketing-authorization-holder-and-regulatory-interface'
 import { Route as ServicesUaeUaeMohapRegulatoryStrategyAndProductClassificationRouteImport } from './routes/services.uae.uae-mohap-regulatory-strategy-and-product-classification'
-import { Route as ServicesUkIndexRouteImport } from './routes/services.uk.index'
 import { Route as ServicesUkCeRecognitionAndUkcaMarketAccessStrategyRouteImport } from './routes/services.uk.ce-recognition-and-ukca-market-access-strategy'
 import { Route as ServicesUkMhraDorsDeviceRegistrationSystemRouteImport } from './routes/services.uk.mhra-dors-device-registration-system'
 import { Route as ServicesUkMhraLiaisonRouteImport } from './routes/services.uk.mhra-liaison'
@@ -297,7 +310,6 @@ import { Route as ServicesUkUkRegulatoryAndClinicalWritingServicesRouteImport } 
 import { Route as ServicesUkUkResponsiblePersonUkrpServicesRouteImport } from './routes/services.uk.uk-responsible-person-ukrp-services'
 import { Route as ServicesUkUkVigilanceAndFieldSafetyCorrectiveActionFscaRouteImport } from './routes/services.uk.uk-vigilance-and-field-safety-corrective-action-fsca'
 import { Route as ServicesUkUkcaLabelingAndArtworkComplianceRouteImport } from './routes/services.uk.ukca-labeling-and-artwork-compliance'
-import { Route as ServicesUsaIndexRouteImport } from './routes/services.usa.index'
 import { Route as ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRouteImport } from './routes/services.usa.fda-510k-premarket-notification-and-clearance-consulting'
 import { Route as ServicesUsaFda513gRequestsForInformationRouteImport } from './routes/services.usa.fda-513g-requests-for-information'
 import { Route as ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRouteImport } from './routes/services.usa.fda-additional-information-and-deficiency-response'
@@ -315,7 +327,6 @@ import { Route as ServicesUsaUsAgentServicesForForeignEstablishmentsRouteImport 
 import { Route as ServicesUsaUsFdaDeNovoClassificationPathwayRouteImport } from './routes/services.usa.us-fda-de-novo-classification-pathway'
 import { Route as ServicesUsaUsFdaMedicalDeviceTestingStrategyAndStandardsComplianceRouteImport } from './routes/services.usa.us-fda-medical-device-testing-strategy-and-standards-compliance'
 import { Route as ServicesUsaUsFdaPremarketApprovalPmaSupportRouteImport } from './routes/services.usa.us-fda-premarket-approval-pma-support'
-import { Route as IndustriesCosmeticsIndiaIndexRouteImport } from './routes/industries.cosmetics_.india.index'
 import { Route as IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRouteImport } from './routes/industries.cosmetics_.india.cosmetic-manufacturing-license-in-india'
 import { Route as IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRouteImport } from './routes/industries.cosmetics_.india.cosmetics-registration-for-importers-in-india'
 import { Route as IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRouteImport } from './routes/industries.medical-devices_.india.medical-device-manufacturing-and-loan-licensing-in-india'
@@ -331,6 +342,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -339,6 +355,11 @@ const AdminRoute = AdminRouteImport.update({
 const AiNewsRoute = AiNewsRouteImport.update({
   id: '/ai-news',
   path: '/ai-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CaseStudiesRoute = CaseStudiesRouteImport.update({
@@ -351,6 +372,26 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegulatoryUpdatesRoute = RegulatoryUpdatesRouteImport.update({
   id: '/regulatory-updates',
   path: '/regulatory-updates',
@@ -359,6 +400,16 @@ const RegulatoryUpdatesRoute = RegulatoryUpdatesRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteMapRoute = SiteMapRouteImport.update({
+  id: '/site-map',
+  path: '/site-map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
@@ -374,6 +425,11 @@ const SitemapPostsDotxmlRoute = SitemapPostsDotxmlRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThankYouRoute = ThankYouRouteImport.update({
@@ -395,6 +451,11 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => AdminRoute,
+} as any)
+const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
+  id: '/authors/$slug',
+  path: '/authors/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
@@ -460,20 +521,22 @@ const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
   path: '/industries/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndustriesCosmeticsRoute = IndustriesCosmeticsRouteImport.update({
-  id: '/industries/cosmetics',
-  path: '/industries/cosmetics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndustriesIvdRoute = IndustriesIvdRouteImport.update({
-  id: '/industries/ivd',
-  path: '/industries/ivd',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndustriesMedicalDevicesRoute =
-  IndustriesMedicalDevicesRouteImport.update({
-    id: '/industries/medical-devices',
-    path: '/industries/medical-devices',
+const IndustriesCosmeticsRegulatoryComplianceSupportRoute =
+  IndustriesCosmeticsRegulatoryComplianceSupportRouteImport.update({
+    id: '/industries/cosmetics-regulatory-compliance-support',
+    path: '/industries/cosmetics-regulatory-compliance-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesIvdRegulatoryMarketAccessSupportRoute =
+  IndustriesIvdRegulatoryMarketAccessSupportRouteImport.update({
+    id: '/industries/ivd-regulatory-market-access-support',
+    path: '/industries/ivd-regulatory-market-access-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesMedicalDeviceRegulatoryQualitySupportRoute =
+  IndustriesMedicalDeviceRegulatoryQualitySupportRouteImport.update({
+    id: '/industries/medical-device-regulatory-quality-support',
+    path: '/industries/medical-device-regulatory-quality-support',
     getParentRoute: () => rootRouteImport,
   } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
@@ -740,16 +803,34 @@ const ServicesAustraliaRoute = ServicesAustraliaRouteImport.update({
   path: '/services/australia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute =
+  ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRouteImport.update({
+    id: '/services/australia-tga-medical-device-registration-consulting',
+    path: '/services/australia-tga-medical-device-registration-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesBrazilRoute = ServicesBrazilRouteImport.update({
   id: '/services/brazil',
   path: '/services/brazil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute =
+  ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRouteImport.update({
+    id: '/services/brazil-anvisa-medical-device-registration-consulting',
+    path: '/services/brazil-anvisa-medical-device-registration-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesCanadaRoute = ServicesCanadaRouteImport.update({
   id: '/services/canada',
   path: '/services/canada',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesCdscoMedicalDeviceRegistrationIndiaRoute =
+  ServicesCdscoMedicalDeviceRegistrationIndiaRouteImport.update({
+    id: '/services/cdsco-medical-device-registration-india',
+    path: '/services/cdsco-medical-device-registration-india',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesDrugDeviceCombinationProductConsultingRoute =
   ServicesDrugDeviceCombinationProductConsultingRouteImport.update({
     id: '/services/drug-device-combination-product-consulting',
@@ -767,6 +848,12 @@ const ServicesEuRoute = ServicesEuRouteImport.update({
   path: '/services/eu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute =
+  ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRouteImport.update({
+    id: '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking',
+    path: '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesGlobalMarketAccessConsultingMedicalDevicesRoute =
   ServicesGlobalMarketAccessConsultingMedicalDevicesRouteImport.update({
     id: '/services/global-market-access-consulting-medical-devices',
@@ -777,6 +864,12 @@ const ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute =
   ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRouteImport.update({
     id: '/services/global-medical-device-ivd-regulatory-affairs-consulting',
     path: '/services/global-medical-device-ivd-regulatory-affairs-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute =
+  ServicesHealthCanadaMedicalDeviceLicensingConsultingRouteImport.update({
+    id: '/services/health-canada-medical-device-licensing-consulting',
+    path: '/services/health-canada-medical-device-licensing-consulting',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ServicesIecAdCodeRegistrationIndiaRoute =
@@ -801,6 +894,12 @@ const ServicesMdsapRoute = ServicesMdsapRouteImport.update({
   path: '/services/mdsap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesMdsapAuditReadinessConsultingRoute =
+  ServicesMdsapAuditReadinessConsultingRouteImport.update({
+    id: '/services/mdsap-audit-readiness-consulting',
+    path: '/services/mdsap-audit-readiness-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesMedicalDeviceAuditComplianceSupportRoute =
   ServicesMedicalDeviceAuditComplianceSupportRouteImport.update({
     id: '/services/medical-device-audit-compliance-support',
@@ -824,6 +923,14 @@ const ServicesNewZealandRoute = ServicesNewZealandRouteImport.update({
   path: '/services/new-zealand',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute =
+  ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRouteImport.update(
+    {
+      id: '/services/new-zealand-medsafe-medical-device-registration-consulting',
+      path: '/services/new-zealand-medsafe-medical-device-registration-consulting',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ServicesPcPndtRegistrationConsultantCertificateIndiaRoute =
   ServicesPcPndtRegistrationConsultantCertificateIndiaRouteImport.update({
     id: '/services/pc-pndt-registration-consultant-certificate-india',
@@ -841,16 +948,40 @@ const ServicesSaudiArabiaRoute = ServicesSaudiArabiaRouteImport.update({
   path: '/services/saudi-arabia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute =
+  ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRouteImport.update({
+    id: '/services/saudi-arabia-sfda-medical-device-registration-consulting',
+    path: '/services/saudi-arabia-sfda-medical-device-registration-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesUaeRoute = ServicesUaeRouteImport.update({
   id: '/services/uae',
   path: '/services/uae',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute =
+  ServicesUaeMohapMedicalDeviceRegistrationConsultingRouteImport.update({
+    id: '/services/uae-mohap-medical-device-registration-consulting',
+    path: '/services/uae-mohap-medical-device-registration-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesUkRoute = ServicesUkRouteImport.update({
   id: '/services/uk',
   path: '/services/uk',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesUkMhraMedicalDeviceRegistrationUkcaRoute =
+  ServicesUkMhraMedicalDeviceRegistrationUkcaRouteImport.update({
+    id: '/services/uk-mhra-medical-device-registration-ukca',
+    path: '/services/uk-mhra-medical-device-registration-ukca',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute =
+  ServicesUsFdaMedicalDeviceRegulatoryConsultingRouteImport.update({
+    id: '/services/us-fda-medical-device-regulatory-consulting',
+    path: '/services/us-fda-medical-device-regulatory-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesUsaRoute = ServicesUsaRouteImport.update({
   id: '/services/usa',
   path: '/services/usa',
@@ -973,41 +1104,54 @@ const ApiAdminLinkScanRoute = ApiAdminLinkScanRouteImport.update({
   path: '/api/admin/link-scan',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndustriesCosmeticsEuRoute = IndustriesCosmeticsEuRouteImport.update({
-  id: '/industries/cosmetics_/eu',
-  path: '/industries/cosmetics/eu',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndustriesCosmeticsUkRoute = IndustriesCosmeticsUkRouteImport.update({
-  id: '/industries/cosmetics_/uk',
-  path: '/industries/cosmetics/uk',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndustriesCosmeticsUsaRoute = IndustriesCosmeticsUsaRouteImport.update({
-  id: '/industries/cosmetics_/usa',
-  path: '/industries/cosmetics/usa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndustriesIvdEuRoute = IndustriesIvdEuRouteImport.update({
-  id: '/industries/ivd_/eu',
-  path: '/industries/ivd/eu',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndustriesIvdIndiaRoute = IndustriesIvdIndiaRouteImport.update({
-  id: '/industries/ivd_/india',
-  path: '/industries/ivd/india',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndustriesIvdUsaRoute = IndustriesIvdUsaRouteImport.update({
-  id: '/industries/ivd_/usa',
-  path: '/industries/ivd/usa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesAustraliaIndexRoute = ServicesAustraliaIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesAustraliaRoute,
-} as any)
+const IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/eu-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/eu-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/india-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/india-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/uk-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/uk-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/usa-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/usa-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesIvdEuIvdRegulatoryComplianceRoute =
+  IndustriesIvdEuIvdRegulatoryComplianceRouteImport.update({
+    id: '/industries/ivd_/eu-ivd-regulatory-compliance',
+    path: '/industries/ivd/eu-ivd-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesIvdIndiaIvdRegulatoryComplianceRoute =
+  IndustriesIvdIndiaIvdRegulatoryComplianceRouteImport.update({
+    id: '/industries/ivd_/india-ivd-regulatory-compliance',
+    path: '/industries/ivd/india-ivd-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesIvdUsaIvdRegulatoryComplianceRoute =
+  IndustriesIvdUsaIvdRegulatoryComplianceRouteImport.update({
+    id: '/industries/ivd_/usa-ivd-regulatory-compliance',
+    path: '/industries/ivd/usa-ivd-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsCategoryCategoryRoute =
+  InsightsCategoryCategoryRouteImport.update({
+    id: '/insights/category/$category',
+    path: '/insights/category/$category',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesAustraliaAustraliaImporterDistributorAndSupplyChainComplianceRoute =
   ServicesAustraliaAustraliaImporterDistributorAndSupplyChainComplianceRouteImport.update(
     {
@@ -1126,11 +1270,6 @@ const ServicesAustraliaTgaTestingStrategyAndLaboratoryCoordinationAustraliaRoute
       getParentRoute: () => ServicesAustraliaRoute,
     } as any,
   )
-const ServicesBrazilIndexRoute = ServicesBrazilIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesBrazilRoute,
-} as any)
 const ServicesBrazilAnvisaBgmpAndCbpfComplianceRdc6652022Route =
   ServicesBrazilAnvisaBgmpAndCbpfComplianceRdc6652022RouteImport.update({
     id: '/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022',
@@ -1237,11 +1376,6 @@ const ServicesBrazilBrazilRegistrationHolderBrhAndAnvisaInterfaceRoute =
       getParentRoute: () => ServicesBrazilRoute,
     } as any,
   )
-const ServicesCanadaIndexRoute = ServicesCanadaIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesCanadaRoute,
-} as any)
 const ServicesCanadaCanadaMedicalDeviceSupplyChainAndImporterComplianceRoute =
   ServicesCanadaCanadaMedicalDeviceSupplyChainAndImporterComplianceRouteImport.update(
     {
@@ -1350,11 +1484,6 @@ const ServicesCanadaMdsapCanadaAndIso13485QualitySystemReadinessRoute =
     path: '/mdsap-canada-and-iso-13485-quality-system-readiness',
     getParentRoute: () => ServicesCanadaRoute,
   } as any)
-const ServicesEuIndexRoute = ServicesEuIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesEuRoute,
-} as any)
 const ServicesEuArticle117Route = ServicesEuArticle117RouteImport.update({
   id: '/article-117',
   path: '/article-117',
@@ -1382,6 +1511,18 @@ const ServicesEuClassDIvdrRoute = ServicesEuClassDIvdrRouteImport.update({
   path: '/class-d-ivdr',
   getParentRoute: () => ServicesEuRoute,
 } as any)
+const ServicesEuEuIvdr2017746RegulatoryConsultingRoute =
+  ServicesEuEuIvdr2017746RegulatoryConsultingRouteImport.update({
+    id: '/eu-ivdr-2017-746-regulatory-consulting',
+    path: '/eu-ivdr-2017-746-regulatory-consulting',
+    getParentRoute: () => ServicesEuRoute,
+  } as any)
+const ServicesEuEuMdr2017745RegulatoryConsultingRoute =
+  ServicesEuEuMdr2017745RegulatoryConsultingRouteImport.update({
+    id: '/eu-mdr-2017-745-regulatory-consulting',
+    path: '/eu-mdr-2017-745-regulatory-consulting',
+    getParentRoute: () => ServicesEuRoute,
+  } as any)
 const ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute =
   ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRouteImport.update({
     id: '/eu-mdr-and-ivdr-labeling-and-ifu-compliance',
@@ -1444,11 +1585,6 @@ const ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute =
     path: '/european-authorized-representative-ec-rep-ear-services',
     getParentRoute: () => ServicesEuRoute,
   } as any)
-const ServicesEuIvdrRoute = ServicesEuIvdrRouteImport.update({
-  id: '/ivdr',
-  path: '/ivdr',
-  getParentRoute: () => ServicesEuRoute,
-} as any)
 const ServicesEuIvdrAnalyticalPerformanceRoute =
   ServicesEuIvdrAnalyticalPerformanceRouteImport.update({
     id: '/ivdr-analytical-performance',
@@ -1478,11 +1614,6 @@ const ServicesEuIvdrPmpfRoute = ServicesEuIvdrPmpfRouteImport.update({
   path: '/ivdr-pmpf',
   getParentRoute: () => ServicesEuRoute,
 } as any)
-const ServicesEuMdrRoute = ServicesEuMdrRouteImport.update({
-  id: '/mdr',
-  path: '/mdr',
-  getParentRoute: () => ServicesEuRoute,
-} as any)
 const ServicesEuMdrIvdrTransitionRoute =
   ServicesEuMdrIvdrTransitionRouteImport.update({
     id: '/mdr-ivdr-transition',
@@ -1508,11 +1639,6 @@ const ServicesEuTechnicalDocumentationRoute =
     path: '/technical-documentation',
     getParentRoute: () => ServicesEuRoute,
   } as any)
-const ServicesIndiaIndexRoute = ServicesIndiaIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesIndiaRoute,
-} as any)
 const ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route =
   ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5RouteImport.update({
     id: '/class-a-and-b-manufacturing-forms-md-3-and-md-5',
@@ -1635,11 +1761,6 @@ const ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route =
     path: '/test-license-for-ivd-devices-forms-md-16-md-17',
     getParentRoute: () => ServicesIndiaRoute,
   } as any)
-const ServicesMdsapIndexRoute = ServicesMdsapIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesMdsapRoute,
-} as any)
 const ServicesMdsapAuditDocumentationRoute =
   ServicesMdsapAuditDocumentationRouteImport.update({
     id: '/audit-documentation',
@@ -1711,11 +1832,6 @@ const ServicesMdsapStrategyScopeRoute =
     path: '/strategy-scope',
     getParentRoute: () => ServicesMdsapRoute,
   } as any)
-const ServicesNewZealandIndexRoute = ServicesNewZealandIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesNewZealandRoute,
-} as any)
 const ServicesNewZealandChangeNotificationAndLifecycleSupportNewZealandRoute =
   ServicesNewZealandChangeNotificationAndLifecycleSupportNewZealandRouteImport.update(
     {
@@ -1764,6 +1880,12 @@ const ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute 
       getParentRoute: () => ServicesNewZealandRoute,
     } as any,
   )
+const ServicesNewZealandNewZealandSponsorServicesMedsafeRoute =
+  ServicesNewZealandNewZealandSponsorServicesMedsafeRouteImport.update({
+    id: '/new-zealand-sponsor-services-medsafe',
+    path: '/new-zealand-sponsor-services-medsafe',
+    getParentRoute: () => ServicesNewZealandRoute,
+  } as any)
 const ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute =
   ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRouteImport.update(
     {
@@ -1792,12 +1914,6 @@ const ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute =
     path: '/samd-software-ai-and-cybersecurity-new-zealand',
     getParentRoute: () => ServicesNewZealandRoute,
   } as any)
-const ServicesNewZealandSponsorRoute =
-  ServicesNewZealandSponsorRouteImport.update({
-    id: '/sponsor',
-    path: '/sponsor',
-    getParentRoute: () => ServicesNewZealandRoute,
-  } as any)
 const ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute =
   ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRouteImport.update(
     {
@@ -1811,12 +1927,6 @@ const ServicesNewZealandWandNotificationRoute =
     id: '/wand-notification',
     path: '/wand-notification',
     getParentRoute: () => ServicesNewZealandRoute,
-  } as any)
-const ServicesSaudiArabiaIndexRoute =
-  ServicesSaudiArabiaIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => ServicesSaudiArabiaRoute,
   } as any)
 const ServicesSaudiArabiaAuthorizedRepresentativeRoute =
   ServicesSaudiArabiaAuthorizedRepresentativeRouteImport.update({
@@ -1912,11 +2022,6 @@ const ServicesSaudiArabiaTestingStrategyAndLaboratoryCoordinationSfdaRoute =
       getParentRoute: () => ServicesSaudiArabiaRoute,
     } as any,
   )
-const ServicesUaeIndexRoute = ServicesUaeIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesUaeRoute,
-} as any)
 const ServicesUaeChangesVariationsRenewalAndLifecycleSupportUaeRoute =
   ServicesUaeChangesVariationsRenewalAndLifecycleSupportUaeRouteImport.update({
     id: '/changes-variations-renewal-and-lifecycle-support-uae',
@@ -2015,11 +2120,6 @@ const ServicesUaeUaeMohapRegulatoryStrategyAndProductClassificationRoute =
       getParentRoute: () => ServicesUaeRoute,
     } as any,
   )
-const ServicesUkIndexRoute = ServicesUkIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesUkRoute,
-} as any)
 const ServicesUkCeRecognitionAndUkcaMarketAccessStrategyRoute =
   ServicesUkCeRecognitionAndUkcaMarketAccessStrategyRouteImport.update({
     id: '/ce-recognition-and-ukca-market-access-strategy',
@@ -2091,11 +2191,6 @@ const ServicesUkUkcaLabelingAndArtworkComplianceRoute =
     path: '/ukca-labeling-and-artwork-compliance',
     getParentRoute: () => ServicesUkRoute,
   } as any)
-const ServicesUsaIndexRoute = ServicesUsaIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesUsaRoute,
-} as any)
 const ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRoute =
   ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRouteImport.update(
     {
@@ -2204,12 +2299,6 @@ const ServicesUsaUsFdaPremarketApprovalPmaSupportRoute =
     path: '/us-fda-premarket-approval-pma-support',
     getParentRoute: () => ServicesUsaRoute,
   } as any)
-const IndustriesCosmeticsIndiaIndexRoute =
-  IndustriesCosmeticsIndiaIndexRouteImport.update({
-    id: '/industries/cosmetics_/india/',
-    path: '/industries/cosmetics/india/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute =
   IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRouteImport.update(
     {
@@ -2246,18 +2335,28 @@ const IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersI
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
   '/admin': typeof AdminRouteWithChildren
   '/ai-news': typeof AiNewsRoute
+  '/careers': typeof CareersRoute
   '/case-studies': typeof CaseStudiesRouteWithChildren
   '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/regulatory-updates': typeof RegulatoryUpdatesRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/search': typeof SearchRoute
+  '/site-map': typeof SiteMapRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-posts.xml': typeof SitemapPostsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/login': typeof AdminLoginRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/australia-tga-artg-inclusion-case-study': typeof CaseStudiesAustraliaTgaArtgInclusionCaseStudyRoute
   '/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature': typeof CaseStudiesAvoidingDuplicateSimulatedUseWorkByLeveragingAnAlreadyMarketedSafetyFeatureRoute
@@ -2265,9 +2364,9 @@ export interface FileRoutesByFullPath {
   '/case-studies/medical-device-testing-strategy-test-smarter-cover-more': typeof CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRoute
   '/case-studies/the-algorithm-can-do-more-should-the-label': typeof CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRoute
   '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need': typeof CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRoute
-  '/industries/cosmetics': typeof IndustriesCosmeticsRoute
-  '/industries/ivd': typeof IndustriesIvdRoute
-  '/industries/medical-devices': typeof IndustriesMedicalDevicesRoute
+  '/industries/cosmetics-regulatory-compliance-support': typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
+  '/industries/ivd-regulatory-market-access-support': typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
+  '/industries/medical-device-regulatory-quality-support': typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/insights/biological-evaluation-testing-medical-devices-iso-10993': typeof InsightsBiologicalEvaluationTestingMedicalDevicesIso10993Route
   '/insights/borderline-medical-device-classification-strategy': typeof InsightsBorderlineMedicalDeviceClassificationStrategyRoute
@@ -2309,26 +2408,37 @@ export interface FileRoutesByFullPath {
   '/insights/understanding-prrc-eu-mdr-ivdr': typeof InsightsUnderstandingPrrcEuMdrIvdrRoute
   '/insights/usability-testing-medical-devices-iec-62366': typeof InsightsUsabilityTestingMedicalDevicesIec62366Route
   '/services/australia': typeof ServicesAustraliaRouteWithChildren
+  '/services/australia-tga-medical-device-registration-consulting': typeof ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute
   '/services/brazil': typeof ServicesBrazilRouteWithChildren
+  '/services/brazil-anvisa-medical-device-registration-consulting': typeof ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute
   '/services/canada': typeof ServicesCanadaRouteWithChildren
+  '/services/cdsco-medical-device-registration-india': typeof ServicesCdscoMedicalDeviceRegistrationIndiaRoute
   '/services/drug-device-combination-product-consulting': typeof ServicesDrugDeviceCombinationProductConsultingRoute
   '/services/drug-licenses-importers-india-form-10-form-41': typeof ServicesDrugLicensesImportersIndiaForm10Form41Route
   '/services/eu': typeof ServicesEuRouteWithChildren
+  '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking': typeof ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute
   '/services/global-market-access-consulting-medical-devices': typeof ServicesGlobalMarketAccessConsultingMedicalDevicesRoute
   '/services/global-medical-device-ivd-regulatory-affairs-consulting': typeof ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute
+  '/services/health-canada-medical-device-licensing-consulting': typeof ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute
   '/services/iec-ad-code-registration-india': typeof ServicesIecAdCodeRegistrationIndiaRoute
   '/services/india': typeof ServicesIndiaRouteWithChildren
   '/services/iso-13485-implementation-certification-consulting': typeof ServicesIso13485ImplementationCertificationConsultingRoute
   '/services/mdsap': typeof ServicesMdsapRouteWithChildren
+  '/services/mdsap-audit-readiness-consulting': typeof ServicesMdsapAuditReadinessConsultingRoute
   '/services/medical-device-audit-compliance-support': typeof ServicesMedicalDeviceAuditComplianceSupportRoute
   '/services/medical-device-ivd-regulatory-due-diligence': typeof ServicesMedicalDeviceIvdRegulatoryDueDiligenceRoute
   '/services/medical-device-technical-documentation-consulting': typeof ServicesMedicalDeviceTechnicalDocumentationConsultingRoute
   '/services/new-zealand': typeof ServicesNewZealandRouteWithChildren
+  '/services/new-zealand-medsafe-medical-device-registration-consulting': typeof ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute
   '/services/pc-pndt-registration-consultant-certificate-india': typeof ServicesPcPndtRegistrationConsultantCertificateIndiaRoute
   '/services/pharmaceutical-cleanroom-manufacturing-equipment': typeof ServicesPharmaceuticalCleanroomManufacturingEquipmentRoute
   '/services/saudi-arabia': typeof ServicesSaudiArabiaRouteWithChildren
+  '/services/saudi-arabia-sfda-medical-device-registration-consulting': typeof ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute
   '/services/uae': typeof ServicesUaeRouteWithChildren
+  '/services/uae-mohap-medical-device-registration-consulting': typeof ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute
   '/services/uk': typeof ServicesUkRouteWithChildren
+  '/services/uk-mhra-medical-device-registration-ukca': typeof ServicesUkMhraMedicalDeviceRegistrationUkcaRoute
+  '/services/us-fda-medical-device-regulatory-consulting': typeof ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute
   '/services/usa': typeof ServicesUsaRouteWithChildren
   '/services/wpc-approval-wireless-medical-devices-india': typeof ServicesWpcApprovalWirelessMedicalDevicesIndiaRoute
   '/admin/': typeof AdminIndexRoute
@@ -2360,12 +2470,14 @@ export interface FileRoutesByFullPath {
   '/admin/settings/sitemap': typeof AdminSettingsSitemapRoute
   '/admin/settings/users': typeof AdminSettingsUsersRoute
   '/api/admin/link-scan': typeof ApiAdminLinkScanRoute
-  '/industries/cosmetics/eu': typeof IndustriesCosmeticsEuRoute
-  '/industries/cosmetics/uk': typeof IndustriesCosmeticsUkRoute
-  '/industries/cosmetics/usa': typeof IndustriesCosmeticsUsaRoute
-  '/industries/ivd/eu': typeof IndustriesIvdEuRoute
-  '/industries/ivd/india': typeof IndustriesIvdIndiaRoute
-  '/industries/ivd/usa': typeof IndustriesIvdUsaRoute
+  '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  '/industries/ivd/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
+  '/industries/ivd/india-ivd-regulatory-compliance': typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
+  '/industries/ivd/usa-ivd-regulatory-compliance': typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
+  '/insights/category/$category': typeof InsightsCategoryCategoryRoute
   '/services/australia/australia-importer-distributor-and-supply-chain-compliance': typeof ServicesAustraliaAustraliaImporterDistributorAndSupplyChainComplianceRoute
   '/services/australia/australia-tga-samd-ai-and-cybersecurity-support': typeof ServicesAustraliaAustraliaTgaSamdAiAndCybersecuritySupportRoute
   '/services/australia/australian-labelling-ifu-and-ausudid-compliance': typeof ServicesAustraliaAustralianLabellingIfuAndAusudidComplianceRoute
@@ -2418,6 +2530,8 @@ export interface FileRoutesByFullPath {
   '/services/eu/ce-registration': typeof ServicesEuCeRegistrationRoute
   '/services/eu/change-assessment': typeof ServicesEuChangeAssessmentRoute
   '/services/eu/class-d-ivdr': typeof ServicesEuClassDIvdrRoute
+  '/services/eu/eu-ivdr-2017-746-regulatory-consulting': typeof ServicesEuEuIvdr2017746RegulatoryConsultingRoute
+  '/services/eu/eu-mdr-2017-745-regulatory-consulting': typeof ServicesEuEuMdr2017745RegulatoryConsultingRoute
   '/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance': typeof ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute
   '/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc': typeof ServicesEuEuMdrAndIvdrQmsIntegrationAndPrrcRoute
   '/services/eu/eu-mdr-and-ivdr-qualification-and-classification': typeof ServicesEuEuMdrAndIvdrQualificationAndClassificationRoute
@@ -2428,13 +2542,11 @@ export interface FileRoutesByFullPath {
   '/services/eu/eu-post-market-surveillance-pms-and-vigilance-support': typeof ServicesEuEuPostMarketSurveillancePmsAndVigilanceSupportRoute
   '/services/eu/eudamed-udi-and-economic-operator-compliance': typeof ServicesEuEudamedUdiAndEconomicOperatorComplianceRoute
   '/services/eu/european-authorized-representative-ec-rep-ear-services': typeof ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute
-  '/services/eu/ivdr': typeof ServicesEuIvdrRoute
   '/services/eu/ivdr-analytical-performance': typeof ServicesEuIvdrAnalyticalPerformanceRoute
   '/services/eu/ivdr-classification': typeof ServicesEuIvdrClassificationRoute
   '/services/eu/ivdr-clinical-performance': typeof ServicesEuIvdrClinicalPerformanceRoute
   '/services/eu/ivdr-performance-evaluation': typeof ServicesEuIvdrPerformanceEvaluationRoute
   '/services/eu/ivdr-pmpf': typeof ServicesEuIvdrPmpfRoute
-  '/services/eu/mdr': typeof ServicesEuMdrRoute
   '/services/eu/mdr-ivdr-transition': typeof ServicesEuMdrIvdrTransitionRoute
   '/services/eu/notified-body': typeof ServicesEuNotifiedBodyRoute
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
@@ -2476,11 +2588,11 @@ export interface FileRoutesByFullPath {
   '/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand': typeof ServicesNewZealandLabellingIfuAndAdvertisingComplianceNewZealandRoute
   '/services/new-zealand/medsafe-queries-safety-review-and-technical-response': typeof ServicesNewZealandMedsafeQueriesSafetyReviewAndTechnicalResponseRoute
   '/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand': typeof ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute
+  '/services/new-zealand/new-zealand-sponsor-services-medsafe': typeof ServicesNewZealandNewZealandSponsorServicesMedsafeRoute
   '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand': typeof ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute
   '/services/new-zealand/qms-compliance': typeof ServicesNewZealandQmsComplianceRoute
   '/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand': typeof ServicesNewZealandRegulatoryStrategyAndProductClassificationNewZealandRoute
   '/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand': typeof ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute
-  '/services/new-zealand/sponsor': typeof ServicesNewZealandSponsorRoute
   '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand': typeof ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute
   '/services/new-zealand/wand-notification': typeof ServicesNewZealandWandNotificationRoute
   '/services/saudi-arabia/authorized-representative': typeof ServicesSaudiArabiaAuthorizedRepresentativeRoute
@@ -2539,36 +2651,34 @@ export interface FileRoutesByFullPath {
   '/services/usa/us-fda-de-novo-classification-pathway': typeof ServicesUsaUsFdaDeNovoClassificationPathwayRoute
   '/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance': typeof ServicesUsaUsFdaMedicalDeviceTestingStrategyAndStandardsComplianceRoute
   '/services/usa/us-fda-premarket-approval-pma-support': typeof ServicesUsaUsFdaPremarketApprovalPmaSupportRoute
-  '/services/australia/': typeof ServicesAustraliaIndexRoute
-  '/services/brazil/': typeof ServicesBrazilIndexRoute
-  '/services/canada/': typeof ServicesCanadaIndexRoute
-  '/services/eu/': typeof ServicesEuIndexRoute
-  '/services/india/': typeof ServicesIndiaIndexRoute
-  '/services/mdsap/': typeof ServicesMdsapIndexRoute
-  '/services/new-zealand/': typeof ServicesNewZealandIndexRoute
-  '/services/saudi-arabia/': typeof ServicesSaudiArabiaIndexRoute
-  '/services/uae/': typeof ServicesUaeIndexRoute
-  '/services/uk/': typeof ServicesUkIndexRoute
-  '/services/usa/': typeof ServicesUsaIndexRoute
   '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india': typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india': typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
   '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
-  '/industries/cosmetics/india/': typeof IndustriesCosmeticsIndiaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
   '/ai-news': typeof AiNewsRoute
+  '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/regulatory-updates': typeof RegulatoryUpdatesRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/search': typeof SearchRoute
+  '/site-map': typeof SiteMapRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-posts.xml': typeof SitemapPostsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/login': typeof AdminLoginRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/australia-tga-artg-inclusion-case-study': typeof CaseStudiesAustraliaTgaArtgInclusionCaseStudyRoute
   '/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature': typeof CaseStudiesAvoidingDuplicateSimulatedUseWorkByLeveragingAnAlreadyMarketedSafetyFeatureRoute
@@ -2576,9 +2686,9 @@ export interface FileRoutesByTo {
   '/case-studies/medical-device-testing-strategy-test-smarter-cover-more': typeof CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRoute
   '/case-studies/the-algorithm-can-do-more-should-the-label': typeof CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRoute
   '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need': typeof CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRoute
-  '/industries/cosmetics': typeof IndustriesCosmeticsRoute
-  '/industries/ivd': typeof IndustriesIvdRoute
-  '/industries/medical-devices': typeof IndustriesMedicalDevicesRoute
+  '/industries/cosmetics-regulatory-compliance-support': typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
+  '/industries/ivd-regulatory-market-access-support': typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
+  '/industries/medical-device-regulatory-quality-support': typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/insights/biological-evaluation-testing-medical-devices-iso-10993': typeof InsightsBiologicalEvaluationTestingMedicalDevicesIso10993Route
   '/insights/borderline-medical-device-classification-strategy': typeof InsightsBorderlineMedicalDeviceClassificationStrategyRoute
@@ -2619,17 +2729,39 @@ export interface FileRoutesByTo {
   '/insights/samd-classification-submission-usfda': typeof InsightsSamdClassificationSubmissionUsfdaRoute
   '/insights/understanding-prrc-eu-mdr-ivdr': typeof InsightsUnderstandingPrrcEuMdrIvdrRoute
   '/insights/usability-testing-medical-devices-iec-62366': typeof InsightsUsabilityTestingMedicalDevicesIec62366Route
+  '/services/australia': typeof ServicesAustraliaRouteWithChildren
+  '/services/australia-tga-medical-device-registration-consulting': typeof ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute
+  '/services/brazil': typeof ServicesBrazilRouteWithChildren
+  '/services/brazil-anvisa-medical-device-registration-consulting': typeof ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute
+  '/services/canada': typeof ServicesCanadaRouteWithChildren
+  '/services/cdsco-medical-device-registration-india': typeof ServicesCdscoMedicalDeviceRegistrationIndiaRoute
   '/services/drug-device-combination-product-consulting': typeof ServicesDrugDeviceCombinationProductConsultingRoute
   '/services/drug-licenses-importers-india-form-10-form-41': typeof ServicesDrugLicensesImportersIndiaForm10Form41Route
+  '/services/eu': typeof ServicesEuRouteWithChildren
+  '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking': typeof ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute
   '/services/global-market-access-consulting-medical-devices': typeof ServicesGlobalMarketAccessConsultingMedicalDevicesRoute
   '/services/global-medical-device-ivd-regulatory-affairs-consulting': typeof ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute
+  '/services/health-canada-medical-device-licensing-consulting': typeof ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute
   '/services/iec-ad-code-registration-india': typeof ServicesIecAdCodeRegistrationIndiaRoute
+  '/services/india': typeof ServicesIndiaRouteWithChildren
   '/services/iso-13485-implementation-certification-consulting': typeof ServicesIso13485ImplementationCertificationConsultingRoute
+  '/services/mdsap': typeof ServicesMdsapRouteWithChildren
+  '/services/mdsap-audit-readiness-consulting': typeof ServicesMdsapAuditReadinessConsultingRoute
   '/services/medical-device-audit-compliance-support': typeof ServicesMedicalDeviceAuditComplianceSupportRoute
   '/services/medical-device-ivd-regulatory-due-diligence': typeof ServicesMedicalDeviceIvdRegulatoryDueDiligenceRoute
   '/services/medical-device-technical-documentation-consulting': typeof ServicesMedicalDeviceTechnicalDocumentationConsultingRoute
+  '/services/new-zealand': typeof ServicesNewZealandRouteWithChildren
+  '/services/new-zealand-medsafe-medical-device-registration-consulting': typeof ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute
   '/services/pc-pndt-registration-consultant-certificate-india': typeof ServicesPcPndtRegistrationConsultantCertificateIndiaRoute
   '/services/pharmaceutical-cleanroom-manufacturing-equipment': typeof ServicesPharmaceuticalCleanroomManufacturingEquipmentRoute
+  '/services/saudi-arabia': typeof ServicesSaudiArabiaRouteWithChildren
+  '/services/saudi-arabia-sfda-medical-device-registration-consulting': typeof ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute
+  '/services/uae': typeof ServicesUaeRouteWithChildren
+  '/services/uae-mohap-medical-device-registration-consulting': typeof ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute
+  '/services/uk': typeof ServicesUkRouteWithChildren
+  '/services/uk-mhra-medical-device-registration-ukca': typeof ServicesUkMhraMedicalDeviceRegistrationUkcaRoute
+  '/services/us-fda-medical-device-regulatory-consulting': typeof ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute
+  '/services/usa': typeof ServicesUsaRouteWithChildren
   '/services/wpc-approval-wireless-medical-devices-india': typeof ServicesWpcApprovalWirelessMedicalDevicesIndiaRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
@@ -2660,12 +2792,14 @@ export interface FileRoutesByTo {
   '/admin/settings/sitemap': typeof AdminSettingsSitemapRoute
   '/admin/settings/users': typeof AdminSettingsUsersRoute
   '/api/admin/link-scan': typeof ApiAdminLinkScanRoute
-  '/industries/cosmetics/eu': typeof IndustriesCosmeticsEuRoute
-  '/industries/cosmetics/uk': typeof IndustriesCosmeticsUkRoute
-  '/industries/cosmetics/usa': typeof IndustriesCosmeticsUsaRoute
-  '/industries/ivd/eu': typeof IndustriesIvdEuRoute
-  '/industries/ivd/india': typeof IndustriesIvdIndiaRoute
-  '/industries/ivd/usa': typeof IndustriesIvdUsaRoute
+  '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  '/industries/ivd/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
+  '/industries/ivd/india-ivd-regulatory-compliance': typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
+  '/industries/ivd/usa-ivd-regulatory-compliance': typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
+  '/insights/category/$category': typeof InsightsCategoryCategoryRoute
   '/services/australia/australia-importer-distributor-and-supply-chain-compliance': typeof ServicesAustraliaAustraliaImporterDistributorAndSupplyChainComplianceRoute
   '/services/australia/australia-tga-samd-ai-and-cybersecurity-support': typeof ServicesAustraliaAustraliaTgaSamdAiAndCybersecuritySupportRoute
   '/services/australia/australian-labelling-ifu-and-ausudid-compliance': typeof ServicesAustraliaAustralianLabellingIfuAndAusudidComplianceRoute
@@ -2718,6 +2852,8 @@ export interface FileRoutesByTo {
   '/services/eu/ce-registration': typeof ServicesEuCeRegistrationRoute
   '/services/eu/change-assessment': typeof ServicesEuChangeAssessmentRoute
   '/services/eu/class-d-ivdr': typeof ServicesEuClassDIvdrRoute
+  '/services/eu/eu-ivdr-2017-746-regulatory-consulting': typeof ServicesEuEuIvdr2017746RegulatoryConsultingRoute
+  '/services/eu/eu-mdr-2017-745-regulatory-consulting': typeof ServicesEuEuMdr2017745RegulatoryConsultingRoute
   '/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance': typeof ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute
   '/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc': typeof ServicesEuEuMdrAndIvdrQmsIntegrationAndPrrcRoute
   '/services/eu/eu-mdr-and-ivdr-qualification-and-classification': typeof ServicesEuEuMdrAndIvdrQualificationAndClassificationRoute
@@ -2728,13 +2864,11 @@ export interface FileRoutesByTo {
   '/services/eu/eu-post-market-surveillance-pms-and-vigilance-support': typeof ServicesEuEuPostMarketSurveillancePmsAndVigilanceSupportRoute
   '/services/eu/eudamed-udi-and-economic-operator-compliance': typeof ServicesEuEudamedUdiAndEconomicOperatorComplianceRoute
   '/services/eu/european-authorized-representative-ec-rep-ear-services': typeof ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute
-  '/services/eu/ivdr': typeof ServicesEuIvdrRoute
   '/services/eu/ivdr-analytical-performance': typeof ServicesEuIvdrAnalyticalPerformanceRoute
   '/services/eu/ivdr-classification': typeof ServicesEuIvdrClassificationRoute
   '/services/eu/ivdr-clinical-performance': typeof ServicesEuIvdrClinicalPerformanceRoute
   '/services/eu/ivdr-performance-evaluation': typeof ServicesEuIvdrPerformanceEvaluationRoute
   '/services/eu/ivdr-pmpf': typeof ServicesEuIvdrPmpfRoute
-  '/services/eu/mdr': typeof ServicesEuMdrRoute
   '/services/eu/mdr-ivdr-transition': typeof ServicesEuMdrIvdrTransitionRoute
   '/services/eu/notified-body': typeof ServicesEuNotifiedBodyRoute
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
@@ -2776,11 +2910,11 @@ export interface FileRoutesByTo {
   '/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand': typeof ServicesNewZealandLabellingIfuAndAdvertisingComplianceNewZealandRoute
   '/services/new-zealand/medsafe-queries-safety-review-and-technical-response': typeof ServicesNewZealandMedsafeQueriesSafetyReviewAndTechnicalResponseRoute
   '/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand': typeof ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute
+  '/services/new-zealand/new-zealand-sponsor-services-medsafe': typeof ServicesNewZealandNewZealandSponsorServicesMedsafeRoute
   '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand': typeof ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute
   '/services/new-zealand/qms-compliance': typeof ServicesNewZealandQmsComplianceRoute
   '/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand': typeof ServicesNewZealandRegulatoryStrategyAndProductClassificationNewZealandRoute
   '/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand': typeof ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute
-  '/services/new-zealand/sponsor': typeof ServicesNewZealandSponsorRoute
   '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand': typeof ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute
   '/services/new-zealand/wand-notification': typeof ServicesNewZealandWandNotificationRoute
   '/services/saudi-arabia/authorized-representative': typeof ServicesSaudiArabiaAuthorizedRepresentativeRoute
@@ -2839,39 +2973,37 @@ export interface FileRoutesByTo {
   '/services/usa/us-fda-de-novo-classification-pathway': typeof ServicesUsaUsFdaDeNovoClassificationPathwayRoute
   '/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance': typeof ServicesUsaUsFdaMedicalDeviceTestingStrategyAndStandardsComplianceRoute
   '/services/usa/us-fda-premarket-approval-pma-support': typeof ServicesUsaUsFdaPremarketApprovalPmaSupportRoute
-  '/services/australia': typeof ServicesAustraliaIndexRoute
-  '/services/brazil': typeof ServicesBrazilIndexRoute
-  '/services/canada': typeof ServicesCanadaIndexRoute
-  '/services/eu': typeof ServicesEuIndexRoute
-  '/services/india': typeof ServicesIndiaIndexRoute
-  '/services/mdsap': typeof ServicesMdsapIndexRoute
-  '/services/new-zealand': typeof ServicesNewZealandIndexRoute
-  '/services/saudi-arabia': typeof ServicesSaudiArabiaIndexRoute
-  '/services/uae': typeof ServicesUaeIndexRoute
-  '/services/uk': typeof ServicesUkIndexRoute
-  '/services/usa': typeof ServicesUsaIndexRoute
   '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india': typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india': typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
   '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
-  '/industries/cosmetics/india': typeof IndustriesCosmeticsIndiaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
   '/admin': typeof AdminRouteWithChildren
   '/ai-news': typeof AiNewsRoute
+  '/careers': typeof CareersRoute
   '/case-studies': typeof CaseStudiesRouteWithChildren
   '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/regulatory-updates': typeof RegulatoryUpdatesRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/search': typeof SearchRoute
+  '/site-map': typeof SiteMapRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-posts.xml': typeof SitemapPostsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/login': typeof AdminLoginRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/australia-tga-artg-inclusion-case-study': typeof CaseStudiesAustraliaTgaArtgInclusionCaseStudyRoute
   '/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature': typeof CaseStudiesAvoidingDuplicateSimulatedUseWorkByLeveragingAnAlreadyMarketedSafetyFeatureRoute
@@ -2879,9 +3011,9 @@ export interface FileRoutesById {
   '/case-studies/medical-device-testing-strategy-test-smarter-cover-more': typeof CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRoute
   '/case-studies/the-algorithm-can-do-more-should-the-label': typeof CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRoute
   '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need': typeof CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRoute
-  '/industries/cosmetics': typeof IndustriesCosmeticsRoute
-  '/industries/ivd': typeof IndustriesIvdRoute
-  '/industries/medical-devices': typeof IndustriesMedicalDevicesRoute
+  '/industries/cosmetics-regulatory-compliance-support': typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
+  '/industries/ivd-regulatory-market-access-support': typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
+  '/industries/medical-device-regulatory-quality-support': typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/insights/biological-evaluation-testing-medical-devices-iso-10993': typeof InsightsBiologicalEvaluationTestingMedicalDevicesIso10993Route
   '/insights/borderline-medical-device-classification-strategy': typeof InsightsBorderlineMedicalDeviceClassificationStrategyRoute
@@ -2923,26 +3055,37 @@ export interface FileRoutesById {
   '/insights/understanding-prrc-eu-mdr-ivdr': typeof InsightsUnderstandingPrrcEuMdrIvdrRoute
   '/insights/usability-testing-medical-devices-iec-62366': typeof InsightsUsabilityTestingMedicalDevicesIec62366Route
   '/services/australia': typeof ServicesAustraliaRouteWithChildren
+  '/services/australia-tga-medical-device-registration-consulting': typeof ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute
   '/services/brazil': typeof ServicesBrazilRouteWithChildren
+  '/services/brazil-anvisa-medical-device-registration-consulting': typeof ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute
   '/services/canada': typeof ServicesCanadaRouteWithChildren
+  '/services/cdsco-medical-device-registration-india': typeof ServicesCdscoMedicalDeviceRegistrationIndiaRoute
   '/services/drug-device-combination-product-consulting': typeof ServicesDrugDeviceCombinationProductConsultingRoute
   '/services/drug-licenses-importers-india-form-10-form-41': typeof ServicesDrugLicensesImportersIndiaForm10Form41Route
   '/services/eu': typeof ServicesEuRouteWithChildren
+  '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking': typeof ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute
   '/services/global-market-access-consulting-medical-devices': typeof ServicesGlobalMarketAccessConsultingMedicalDevicesRoute
   '/services/global-medical-device-ivd-regulatory-affairs-consulting': typeof ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute
+  '/services/health-canada-medical-device-licensing-consulting': typeof ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute
   '/services/iec-ad-code-registration-india': typeof ServicesIecAdCodeRegistrationIndiaRoute
   '/services/india': typeof ServicesIndiaRouteWithChildren
   '/services/iso-13485-implementation-certification-consulting': typeof ServicesIso13485ImplementationCertificationConsultingRoute
   '/services/mdsap': typeof ServicesMdsapRouteWithChildren
+  '/services/mdsap-audit-readiness-consulting': typeof ServicesMdsapAuditReadinessConsultingRoute
   '/services/medical-device-audit-compliance-support': typeof ServicesMedicalDeviceAuditComplianceSupportRoute
   '/services/medical-device-ivd-regulatory-due-diligence': typeof ServicesMedicalDeviceIvdRegulatoryDueDiligenceRoute
   '/services/medical-device-technical-documentation-consulting': typeof ServicesMedicalDeviceTechnicalDocumentationConsultingRoute
   '/services/new-zealand': typeof ServicesNewZealandRouteWithChildren
+  '/services/new-zealand-medsafe-medical-device-registration-consulting': typeof ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute
   '/services/pc-pndt-registration-consultant-certificate-india': typeof ServicesPcPndtRegistrationConsultantCertificateIndiaRoute
   '/services/pharmaceutical-cleanroom-manufacturing-equipment': typeof ServicesPharmaceuticalCleanroomManufacturingEquipmentRoute
   '/services/saudi-arabia': typeof ServicesSaudiArabiaRouteWithChildren
+  '/services/saudi-arabia-sfda-medical-device-registration-consulting': typeof ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute
   '/services/uae': typeof ServicesUaeRouteWithChildren
+  '/services/uae-mohap-medical-device-registration-consulting': typeof ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute
   '/services/uk': typeof ServicesUkRouteWithChildren
+  '/services/uk-mhra-medical-device-registration-ukca': typeof ServicesUkMhraMedicalDeviceRegistrationUkcaRoute
+  '/services/us-fda-medical-device-regulatory-consulting': typeof ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute
   '/services/usa': typeof ServicesUsaRouteWithChildren
   '/services/wpc-approval-wireless-medical-devices-india': typeof ServicesWpcApprovalWirelessMedicalDevicesIndiaRoute
   '/admin/': typeof AdminIndexRoute
@@ -2974,12 +3117,14 @@ export interface FileRoutesById {
   '/admin/settings/sitemap': typeof AdminSettingsSitemapRoute
   '/admin/settings/users': typeof AdminSettingsUsersRoute
   '/api/admin/link-scan': typeof ApiAdminLinkScanRoute
-  '/industries/cosmetics_/eu': typeof IndustriesCosmeticsEuRoute
-  '/industries/cosmetics_/uk': typeof IndustriesCosmeticsUkRoute
-  '/industries/cosmetics_/usa': typeof IndustriesCosmeticsUsaRoute
-  '/industries/ivd_/eu': typeof IndustriesIvdEuRoute
-  '/industries/ivd_/india': typeof IndustriesIvdIndiaRoute
-  '/industries/ivd_/usa': typeof IndustriesIvdUsaRoute
+  '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  '/industries/ivd_/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
+  '/industries/ivd_/india-ivd-regulatory-compliance': typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
+  '/industries/ivd_/usa-ivd-regulatory-compliance': typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
+  '/insights/category/$category': typeof InsightsCategoryCategoryRoute
   '/services/australia/australia-importer-distributor-and-supply-chain-compliance': typeof ServicesAustraliaAustraliaImporterDistributorAndSupplyChainComplianceRoute
   '/services/australia/australia-tga-samd-ai-and-cybersecurity-support': typeof ServicesAustraliaAustraliaTgaSamdAiAndCybersecuritySupportRoute
   '/services/australia/australian-labelling-ifu-and-ausudid-compliance': typeof ServicesAustraliaAustralianLabellingIfuAndAusudidComplianceRoute
@@ -3032,6 +3177,8 @@ export interface FileRoutesById {
   '/services/eu/ce-registration': typeof ServicesEuCeRegistrationRoute
   '/services/eu/change-assessment': typeof ServicesEuChangeAssessmentRoute
   '/services/eu/class-d-ivdr': typeof ServicesEuClassDIvdrRoute
+  '/services/eu/eu-ivdr-2017-746-regulatory-consulting': typeof ServicesEuEuIvdr2017746RegulatoryConsultingRoute
+  '/services/eu/eu-mdr-2017-745-regulatory-consulting': typeof ServicesEuEuMdr2017745RegulatoryConsultingRoute
   '/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance': typeof ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute
   '/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc': typeof ServicesEuEuMdrAndIvdrQmsIntegrationAndPrrcRoute
   '/services/eu/eu-mdr-and-ivdr-qualification-and-classification': typeof ServicesEuEuMdrAndIvdrQualificationAndClassificationRoute
@@ -3042,13 +3189,11 @@ export interface FileRoutesById {
   '/services/eu/eu-post-market-surveillance-pms-and-vigilance-support': typeof ServicesEuEuPostMarketSurveillancePmsAndVigilanceSupportRoute
   '/services/eu/eudamed-udi-and-economic-operator-compliance': typeof ServicesEuEudamedUdiAndEconomicOperatorComplianceRoute
   '/services/eu/european-authorized-representative-ec-rep-ear-services': typeof ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute
-  '/services/eu/ivdr': typeof ServicesEuIvdrRoute
   '/services/eu/ivdr-analytical-performance': typeof ServicesEuIvdrAnalyticalPerformanceRoute
   '/services/eu/ivdr-classification': typeof ServicesEuIvdrClassificationRoute
   '/services/eu/ivdr-clinical-performance': typeof ServicesEuIvdrClinicalPerformanceRoute
   '/services/eu/ivdr-performance-evaluation': typeof ServicesEuIvdrPerformanceEvaluationRoute
   '/services/eu/ivdr-pmpf': typeof ServicesEuIvdrPmpfRoute
-  '/services/eu/mdr': typeof ServicesEuMdrRoute
   '/services/eu/mdr-ivdr-transition': typeof ServicesEuMdrIvdrTransitionRoute
   '/services/eu/notified-body': typeof ServicesEuNotifiedBodyRoute
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
@@ -3090,11 +3235,11 @@ export interface FileRoutesById {
   '/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand': typeof ServicesNewZealandLabellingIfuAndAdvertisingComplianceNewZealandRoute
   '/services/new-zealand/medsafe-queries-safety-review-and-technical-response': typeof ServicesNewZealandMedsafeQueriesSafetyReviewAndTechnicalResponseRoute
   '/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand': typeof ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute
+  '/services/new-zealand/new-zealand-sponsor-services-medsafe': typeof ServicesNewZealandNewZealandSponsorServicesMedsafeRoute
   '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand': typeof ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute
   '/services/new-zealand/qms-compliance': typeof ServicesNewZealandQmsComplianceRoute
   '/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand': typeof ServicesNewZealandRegulatoryStrategyAndProductClassificationNewZealandRoute
   '/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand': typeof ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute
-  '/services/new-zealand/sponsor': typeof ServicesNewZealandSponsorRoute
   '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand': typeof ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute
   '/services/new-zealand/wand-notification': typeof ServicesNewZealandWandNotificationRoute
   '/services/saudi-arabia/authorized-representative': typeof ServicesSaudiArabiaAuthorizedRepresentativeRoute
@@ -3153,40 +3298,38 @@ export interface FileRoutesById {
   '/services/usa/us-fda-de-novo-classification-pathway': typeof ServicesUsaUsFdaDeNovoClassificationPathwayRoute
   '/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance': typeof ServicesUsaUsFdaMedicalDeviceTestingStrategyAndStandardsComplianceRoute
   '/services/usa/us-fda-premarket-approval-pma-support': typeof ServicesUsaUsFdaPremarketApprovalPmaSupportRoute
-  '/services/australia/': typeof ServicesAustraliaIndexRoute
-  '/services/brazil/': typeof ServicesBrazilIndexRoute
-  '/services/canada/': typeof ServicesCanadaIndexRoute
-  '/services/eu/': typeof ServicesEuIndexRoute
-  '/services/india/': typeof ServicesIndiaIndexRoute
-  '/services/mdsap/': typeof ServicesMdsapIndexRoute
-  '/services/new-zealand/': typeof ServicesNewZealandIndexRoute
-  '/services/saudi-arabia/': typeof ServicesSaudiArabiaIndexRoute
-  '/services/uae/': typeof ServicesUaeIndexRoute
-  '/services/uk/': typeof ServicesUkIndexRoute
-  '/services/usa/': typeof ServicesUsaIndexRoute
   '/industries/cosmetics_/india/cosmetic-manufacturing-license-in-india': typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   '/industries/cosmetics_/india/cosmetics-registration-for-importers-in-india': typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   '/industries/medical-devices_/india/medical-device-manufacturing-and-loan-licensing-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
   '/industries/medical-devices_/india/medical-device-regulatory-solutions-for-importers-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
-  '/industries/cosmetics_/india/': typeof IndustriesCosmeticsIndiaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/accessibility'
     | '/admin'
     | '/ai-news'
+    | '/careers'
     | '/case-studies'
     | '/contact'
+    | '/cookie-policy'
+    | '/disclaimer'
+    | '/faq'
+    | '/privacy-policy'
     | '/regulatory-updates'
     | '/robots.txt'
+    | '/search'
+    | '/site-map'
     | '/sitemap-pages.xml'
     | '/sitemap-posts.xml'
     | '/sitemap.xml'
+    | '/terms'
     | '/thank-you'
     | '/admin/dashboard'
     | '/admin/login'
+    | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/australia-tga-artg-inclusion-case-study'
     | '/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature'
@@ -3194,9 +3337,9 @@ export interface FileRouteTypes {
     | '/case-studies/medical-device-testing-strategy-test-smarter-cover-more'
     | '/case-studies/the-algorithm-can-do-more-should-the-label'
     | '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
-    | '/industries/cosmetics'
-    | '/industries/ivd'
-    | '/industries/medical-devices'
+    | '/industries/cosmetics-regulatory-compliance-support'
+    | '/industries/ivd-regulatory-market-access-support'
+    | '/industries/medical-device-regulatory-quality-support'
     | '/insights/$slug'
     | '/insights/biological-evaluation-testing-medical-devices-iso-10993'
     | '/insights/borderline-medical-device-classification-strategy'
@@ -3238,26 +3381,37 @@ export interface FileRouteTypes {
     | '/insights/understanding-prrc-eu-mdr-ivdr'
     | '/insights/usability-testing-medical-devices-iec-62366'
     | '/services/australia'
+    | '/services/australia-tga-medical-device-registration-consulting'
     | '/services/brazil'
+    | '/services/brazil-anvisa-medical-device-registration-consulting'
     | '/services/canada'
+    | '/services/cdsco-medical-device-registration-india'
     | '/services/drug-device-combination-product-consulting'
     | '/services/drug-licenses-importers-india-form-10-form-41'
     | '/services/eu'
+    | '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking'
     | '/services/global-market-access-consulting-medical-devices'
     | '/services/global-medical-device-ivd-regulatory-affairs-consulting'
+    | '/services/health-canada-medical-device-licensing-consulting'
     | '/services/iec-ad-code-registration-india'
     | '/services/india'
     | '/services/iso-13485-implementation-certification-consulting'
     | '/services/mdsap'
+    | '/services/mdsap-audit-readiness-consulting'
     | '/services/medical-device-audit-compliance-support'
     | '/services/medical-device-ivd-regulatory-due-diligence'
     | '/services/medical-device-technical-documentation-consulting'
     | '/services/new-zealand'
+    | '/services/new-zealand-medsafe-medical-device-registration-consulting'
     | '/services/pc-pndt-registration-consultant-certificate-india'
     | '/services/pharmaceutical-cleanroom-manufacturing-equipment'
     | '/services/saudi-arabia'
+    | '/services/saudi-arabia-sfda-medical-device-registration-consulting'
     | '/services/uae'
+    | '/services/uae-mohap-medical-device-registration-consulting'
     | '/services/uk'
+    | '/services/uk-mhra-medical-device-registration-ukca'
+    | '/services/us-fda-medical-device-regulatory-consulting'
     | '/services/usa'
     | '/services/wpc-approval-wireless-medical-devices-india'
     | '/admin/'
@@ -3289,12 +3443,14 @@ export interface FileRouteTypes {
     | '/admin/settings/sitemap'
     | '/admin/settings/users'
     | '/api/admin/link-scan'
-    | '/industries/cosmetics/eu'
-    | '/industries/cosmetics/uk'
-    | '/industries/cosmetics/usa'
-    | '/industries/ivd/eu'
-    | '/industries/ivd/india'
-    | '/industries/ivd/usa'
+    | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
+    | '/industries/ivd/eu-ivd-regulatory-compliance'
+    | '/industries/ivd/india-ivd-regulatory-compliance'
+    | '/industries/ivd/usa-ivd-regulatory-compliance'
+    | '/insights/category/$category'
     | '/services/australia/australia-importer-distributor-and-supply-chain-compliance'
     | '/services/australia/australia-tga-samd-ai-and-cybersecurity-support'
     | '/services/australia/australian-labelling-ifu-and-ausudid-compliance'
@@ -3347,6 +3503,8 @@ export interface FileRouteTypes {
     | '/services/eu/ce-registration'
     | '/services/eu/change-assessment'
     | '/services/eu/class-d-ivdr'
+    | '/services/eu/eu-ivdr-2017-746-regulatory-consulting'
+    | '/services/eu/eu-mdr-2017-745-regulatory-consulting'
     | '/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance'
     | '/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc'
     | '/services/eu/eu-mdr-and-ivdr-qualification-and-classification'
@@ -3357,13 +3515,11 @@ export interface FileRouteTypes {
     | '/services/eu/eu-post-market-surveillance-pms-and-vigilance-support'
     | '/services/eu/eudamed-udi-and-economic-operator-compliance'
     | '/services/eu/european-authorized-representative-ec-rep-ear-services'
-    | '/services/eu/ivdr'
     | '/services/eu/ivdr-analytical-performance'
     | '/services/eu/ivdr-classification'
     | '/services/eu/ivdr-clinical-performance'
     | '/services/eu/ivdr-performance-evaluation'
     | '/services/eu/ivdr-pmpf'
-    | '/services/eu/mdr'
     | '/services/eu/mdr-ivdr-transition'
     | '/services/eu/notified-body'
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
@@ -3405,11 +3561,11 @@ export interface FileRouteTypes {
     | '/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand'
     | '/services/new-zealand/medsafe-queries-safety-review-and-technical-response'
     | '/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand'
+    | '/services/new-zealand/new-zealand-sponsor-services-medsafe'
     | '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand'
     | '/services/new-zealand/qms-compliance'
     | '/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand'
     | '/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand'
-    | '/services/new-zealand/sponsor'
     | '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand'
     | '/services/new-zealand/wand-notification'
     | '/services/saudi-arabia/authorized-representative'
@@ -3468,36 +3624,34 @@ export interface FileRouteTypes {
     | '/services/usa/us-fda-de-novo-classification-pathway'
     | '/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance'
     | '/services/usa/us-fda-premarket-approval-pma-support'
-    | '/services/australia/'
-    | '/services/brazil/'
-    | '/services/canada/'
-    | '/services/eu/'
-    | '/services/india/'
-    | '/services/mdsap/'
-    | '/services/new-zealand/'
-    | '/services/saudi-arabia/'
-    | '/services/uae/'
-    | '/services/uk/'
-    | '/services/usa/'
     | '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india'
     | '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india'
     | '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india'
     | '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india'
-    | '/industries/cosmetics/india/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/accessibility'
     | '/ai-news'
+    | '/careers'
     | '/contact'
+    | '/cookie-policy'
+    | '/disclaimer'
+    | '/faq'
+    | '/privacy-policy'
     | '/regulatory-updates'
     | '/robots.txt'
+    | '/search'
+    | '/site-map'
     | '/sitemap-pages.xml'
     | '/sitemap-posts.xml'
     | '/sitemap.xml'
+    | '/terms'
     | '/thank-you'
     | '/admin/dashboard'
     | '/admin/login'
+    | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/australia-tga-artg-inclusion-case-study'
     | '/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature'
@@ -3505,9 +3659,9 @@ export interface FileRouteTypes {
     | '/case-studies/medical-device-testing-strategy-test-smarter-cover-more'
     | '/case-studies/the-algorithm-can-do-more-should-the-label'
     | '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
-    | '/industries/cosmetics'
-    | '/industries/ivd'
-    | '/industries/medical-devices'
+    | '/industries/cosmetics-regulatory-compliance-support'
+    | '/industries/ivd-regulatory-market-access-support'
+    | '/industries/medical-device-regulatory-quality-support'
     | '/insights/$slug'
     | '/insights/biological-evaluation-testing-medical-devices-iso-10993'
     | '/insights/borderline-medical-device-classification-strategy'
@@ -3548,17 +3702,39 @@ export interface FileRouteTypes {
     | '/insights/samd-classification-submission-usfda'
     | '/insights/understanding-prrc-eu-mdr-ivdr'
     | '/insights/usability-testing-medical-devices-iec-62366'
+    | '/services/australia'
+    | '/services/australia-tga-medical-device-registration-consulting'
+    | '/services/brazil'
+    | '/services/brazil-anvisa-medical-device-registration-consulting'
+    | '/services/canada'
+    | '/services/cdsco-medical-device-registration-india'
     | '/services/drug-device-combination-product-consulting'
     | '/services/drug-licenses-importers-india-form-10-form-41'
+    | '/services/eu'
+    | '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking'
     | '/services/global-market-access-consulting-medical-devices'
     | '/services/global-medical-device-ivd-regulatory-affairs-consulting'
+    | '/services/health-canada-medical-device-licensing-consulting'
     | '/services/iec-ad-code-registration-india'
+    | '/services/india'
     | '/services/iso-13485-implementation-certification-consulting'
+    | '/services/mdsap'
+    | '/services/mdsap-audit-readiness-consulting'
     | '/services/medical-device-audit-compliance-support'
     | '/services/medical-device-ivd-regulatory-due-diligence'
     | '/services/medical-device-technical-documentation-consulting'
+    | '/services/new-zealand'
+    | '/services/new-zealand-medsafe-medical-device-registration-consulting'
     | '/services/pc-pndt-registration-consultant-certificate-india'
     | '/services/pharmaceutical-cleanroom-manufacturing-equipment'
+    | '/services/saudi-arabia'
+    | '/services/saudi-arabia-sfda-medical-device-registration-consulting'
+    | '/services/uae'
+    | '/services/uae-mohap-medical-device-registration-consulting'
+    | '/services/uk'
+    | '/services/uk-mhra-medical-device-registration-ukca'
+    | '/services/us-fda-medical-device-regulatory-consulting'
+    | '/services/usa'
     | '/services/wpc-approval-wireless-medical-devices-india'
     | '/admin'
     | '/blog'
@@ -3589,12 +3765,14 @@ export interface FileRouteTypes {
     | '/admin/settings/sitemap'
     | '/admin/settings/users'
     | '/api/admin/link-scan'
-    | '/industries/cosmetics/eu'
-    | '/industries/cosmetics/uk'
-    | '/industries/cosmetics/usa'
-    | '/industries/ivd/eu'
-    | '/industries/ivd/india'
-    | '/industries/ivd/usa'
+    | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
+    | '/industries/ivd/eu-ivd-regulatory-compliance'
+    | '/industries/ivd/india-ivd-regulatory-compliance'
+    | '/industries/ivd/usa-ivd-regulatory-compliance'
+    | '/insights/category/$category'
     | '/services/australia/australia-importer-distributor-and-supply-chain-compliance'
     | '/services/australia/australia-tga-samd-ai-and-cybersecurity-support'
     | '/services/australia/australian-labelling-ifu-and-ausudid-compliance'
@@ -3647,6 +3825,8 @@ export interface FileRouteTypes {
     | '/services/eu/ce-registration'
     | '/services/eu/change-assessment'
     | '/services/eu/class-d-ivdr'
+    | '/services/eu/eu-ivdr-2017-746-regulatory-consulting'
+    | '/services/eu/eu-mdr-2017-745-regulatory-consulting'
     | '/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance'
     | '/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc'
     | '/services/eu/eu-mdr-and-ivdr-qualification-and-classification'
@@ -3657,13 +3837,11 @@ export interface FileRouteTypes {
     | '/services/eu/eu-post-market-surveillance-pms-and-vigilance-support'
     | '/services/eu/eudamed-udi-and-economic-operator-compliance'
     | '/services/eu/european-authorized-representative-ec-rep-ear-services'
-    | '/services/eu/ivdr'
     | '/services/eu/ivdr-analytical-performance'
     | '/services/eu/ivdr-classification'
     | '/services/eu/ivdr-clinical-performance'
     | '/services/eu/ivdr-performance-evaluation'
     | '/services/eu/ivdr-pmpf'
-    | '/services/eu/mdr'
     | '/services/eu/mdr-ivdr-transition'
     | '/services/eu/notified-body'
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
@@ -3705,11 +3883,11 @@ export interface FileRouteTypes {
     | '/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand'
     | '/services/new-zealand/medsafe-queries-safety-review-and-technical-response'
     | '/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand'
+    | '/services/new-zealand/new-zealand-sponsor-services-medsafe'
     | '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand'
     | '/services/new-zealand/qms-compliance'
     | '/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand'
     | '/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand'
-    | '/services/new-zealand/sponsor'
     | '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand'
     | '/services/new-zealand/wand-notification'
     | '/services/saudi-arabia/authorized-representative'
@@ -3768,38 +3946,36 @@ export interface FileRouteTypes {
     | '/services/usa/us-fda-de-novo-classification-pathway'
     | '/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance'
     | '/services/usa/us-fda-premarket-approval-pma-support'
-    | '/services/australia'
-    | '/services/brazil'
-    | '/services/canada'
-    | '/services/eu'
-    | '/services/india'
-    | '/services/mdsap'
-    | '/services/new-zealand'
-    | '/services/saudi-arabia'
-    | '/services/uae'
-    | '/services/uk'
-    | '/services/usa'
     | '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india'
     | '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india'
     | '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india'
     | '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india'
-    | '/industries/cosmetics/india'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/accessibility'
     | '/admin'
     | '/ai-news'
+    | '/careers'
     | '/case-studies'
     | '/contact'
+    | '/cookie-policy'
+    | '/disclaimer'
+    | '/faq'
+    | '/privacy-policy'
     | '/regulatory-updates'
     | '/robots.txt'
+    | '/search'
+    | '/site-map'
     | '/sitemap-pages.xml'
     | '/sitemap-posts.xml'
     | '/sitemap.xml'
+    | '/terms'
     | '/thank-you'
     | '/admin/dashboard'
     | '/admin/login'
+    | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/australia-tga-artg-inclusion-case-study'
     | '/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature'
@@ -3807,9 +3983,9 @@ export interface FileRouteTypes {
     | '/case-studies/medical-device-testing-strategy-test-smarter-cover-more'
     | '/case-studies/the-algorithm-can-do-more-should-the-label'
     | '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
-    | '/industries/cosmetics'
-    | '/industries/ivd'
-    | '/industries/medical-devices'
+    | '/industries/cosmetics-regulatory-compliance-support'
+    | '/industries/ivd-regulatory-market-access-support'
+    | '/industries/medical-device-regulatory-quality-support'
     | '/insights/$slug'
     | '/insights/biological-evaluation-testing-medical-devices-iso-10993'
     | '/insights/borderline-medical-device-classification-strategy'
@@ -3851,26 +4027,37 @@ export interface FileRouteTypes {
     | '/insights/understanding-prrc-eu-mdr-ivdr'
     | '/insights/usability-testing-medical-devices-iec-62366'
     | '/services/australia'
+    | '/services/australia-tga-medical-device-registration-consulting'
     | '/services/brazil'
+    | '/services/brazil-anvisa-medical-device-registration-consulting'
     | '/services/canada'
+    | '/services/cdsco-medical-device-registration-india'
     | '/services/drug-device-combination-product-consulting'
     | '/services/drug-licenses-importers-india-form-10-form-41'
     | '/services/eu'
+    | '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking'
     | '/services/global-market-access-consulting-medical-devices'
     | '/services/global-medical-device-ivd-regulatory-affairs-consulting'
+    | '/services/health-canada-medical-device-licensing-consulting'
     | '/services/iec-ad-code-registration-india'
     | '/services/india'
     | '/services/iso-13485-implementation-certification-consulting'
     | '/services/mdsap'
+    | '/services/mdsap-audit-readiness-consulting'
     | '/services/medical-device-audit-compliance-support'
     | '/services/medical-device-ivd-regulatory-due-diligence'
     | '/services/medical-device-technical-documentation-consulting'
     | '/services/new-zealand'
+    | '/services/new-zealand-medsafe-medical-device-registration-consulting'
     | '/services/pc-pndt-registration-consultant-certificate-india'
     | '/services/pharmaceutical-cleanroom-manufacturing-equipment'
     | '/services/saudi-arabia'
+    | '/services/saudi-arabia-sfda-medical-device-registration-consulting'
     | '/services/uae'
+    | '/services/uae-mohap-medical-device-registration-consulting'
     | '/services/uk'
+    | '/services/uk-mhra-medical-device-registration-ukca'
+    | '/services/us-fda-medical-device-regulatory-consulting'
     | '/services/usa'
     | '/services/wpc-approval-wireless-medical-devices-india'
     | '/admin/'
@@ -3902,12 +4089,14 @@ export interface FileRouteTypes {
     | '/admin/settings/sitemap'
     | '/admin/settings/users'
     | '/api/admin/link-scan'
-    | '/industries/cosmetics_/eu'
-    | '/industries/cosmetics_/uk'
-    | '/industries/cosmetics_/usa'
-    | '/industries/ivd_/eu'
-    | '/industries/ivd_/india'
-    | '/industries/ivd_/usa'
+    | '/industries/cosmetics_/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/india-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/uk-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/usa-cosmetics-regulatory-compliance'
+    | '/industries/ivd_/eu-ivd-regulatory-compliance'
+    | '/industries/ivd_/india-ivd-regulatory-compliance'
+    | '/industries/ivd_/usa-ivd-regulatory-compliance'
+    | '/insights/category/$category'
     | '/services/australia/australia-importer-distributor-and-supply-chain-compliance'
     | '/services/australia/australia-tga-samd-ai-and-cybersecurity-support'
     | '/services/australia/australian-labelling-ifu-and-ausudid-compliance'
@@ -3960,6 +4149,8 @@ export interface FileRouteTypes {
     | '/services/eu/ce-registration'
     | '/services/eu/change-assessment'
     | '/services/eu/class-d-ivdr'
+    | '/services/eu/eu-ivdr-2017-746-regulatory-consulting'
+    | '/services/eu/eu-mdr-2017-745-regulatory-consulting'
     | '/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance'
     | '/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc'
     | '/services/eu/eu-mdr-and-ivdr-qualification-and-classification'
@@ -3970,13 +4161,11 @@ export interface FileRouteTypes {
     | '/services/eu/eu-post-market-surveillance-pms-and-vigilance-support'
     | '/services/eu/eudamed-udi-and-economic-operator-compliance'
     | '/services/eu/european-authorized-representative-ec-rep-ear-services'
-    | '/services/eu/ivdr'
     | '/services/eu/ivdr-analytical-performance'
     | '/services/eu/ivdr-classification'
     | '/services/eu/ivdr-clinical-performance'
     | '/services/eu/ivdr-performance-evaluation'
     | '/services/eu/ivdr-pmpf'
-    | '/services/eu/mdr'
     | '/services/eu/mdr-ivdr-transition'
     | '/services/eu/notified-body'
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
@@ -4018,11 +4207,11 @@ export interface FileRouteTypes {
     | '/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand'
     | '/services/new-zealand/medsafe-queries-safety-review-and-technical-response'
     | '/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand'
+    | '/services/new-zealand/new-zealand-sponsor-services-medsafe'
     | '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand'
     | '/services/new-zealand/qms-compliance'
     | '/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand'
     | '/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand'
-    | '/services/new-zealand/sponsor'
     | '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand'
     | '/services/new-zealand/wand-notification'
     | '/services/saudi-arabia/authorized-representative'
@@ -4081,41 +4270,39 @@ export interface FileRouteTypes {
     | '/services/usa/us-fda-de-novo-classification-pathway'
     | '/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance'
     | '/services/usa/us-fda-premarket-approval-pma-support'
-    | '/services/australia/'
-    | '/services/brazil/'
-    | '/services/canada/'
-    | '/services/eu/'
-    | '/services/india/'
-    | '/services/mdsap/'
-    | '/services/new-zealand/'
-    | '/services/saudi-arabia/'
-    | '/services/uae/'
-    | '/services/uk/'
-    | '/services/usa/'
     | '/industries/cosmetics_/india/cosmetic-manufacturing-license-in-india'
     | '/industries/cosmetics_/india/cosmetics-registration-for-importers-in-india'
     | '/industries/medical-devices_/india/medical-device-manufacturing-and-loan-licensing-in-india'
     | '/industries/medical-devices_/india/medical-device-regulatory-solutions-for-importers-in-india'
-    | '/industries/cosmetics_/india/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccessibilityRoute: typeof AccessibilityRoute
   AdminRoute: typeof AdminRouteWithChildren
   AiNewsRoute: typeof AiNewsRoute
+  CareersRoute: typeof CareersRoute
   CaseStudiesRoute: typeof CaseStudiesRouteWithChildren
   ContactRoute: typeof ContactRoute
+  CookiePolicyRoute: typeof CookiePolicyRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  FaqRoute: typeof FaqRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RegulatoryUpdatesRoute: typeof RegulatoryUpdatesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SearchRoute: typeof SearchRoute
+  SiteMapRoute: typeof SiteMapRoute
   SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
   SitemapPostsDotxmlRoute: typeof SitemapPostsDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
+  AuthorsSlugRoute: typeof AuthorsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
-  IndustriesCosmeticsRoute: typeof IndustriesCosmeticsRoute
-  IndustriesIvdRoute: typeof IndustriesIvdRoute
-  IndustriesMedicalDevicesRoute: typeof IndustriesMedicalDevicesRoute
+  IndustriesCosmeticsRegulatoryComplianceSupportRoute: typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
+  IndustriesIvdRegulatoryMarketAccessSupportRoute: typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
+  IndustriesMedicalDeviceRegulatoryQualitySupportRoute: typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   InsightsBiologicalEvaluationTestingMedicalDevicesIso10993Route: typeof InsightsBiologicalEvaluationTestingMedicalDevicesIso10993Route
   InsightsBorderlineMedicalDeviceClassificationStrategyRoute: typeof InsightsBorderlineMedicalDeviceClassificationStrategyRoute
@@ -4157,26 +4344,37 @@ export interface RootRouteChildren {
   InsightsUnderstandingPrrcEuMdrIvdrRoute: typeof InsightsUnderstandingPrrcEuMdrIvdrRoute
   InsightsUsabilityTestingMedicalDevicesIec62366Route: typeof InsightsUsabilityTestingMedicalDevicesIec62366Route
   ServicesAustraliaRoute: typeof ServicesAustraliaRouteWithChildren
+  ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute: typeof ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute
   ServicesBrazilRoute: typeof ServicesBrazilRouteWithChildren
+  ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute: typeof ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute
   ServicesCanadaRoute: typeof ServicesCanadaRouteWithChildren
+  ServicesCdscoMedicalDeviceRegistrationIndiaRoute: typeof ServicesCdscoMedicalDeviceRegistrationIndiaRoute
   ServicesDrugDeviceCombinationProductConsultingRoute: typeof ServicesDrugDeviceCombinationProductConsultingRoute
   ServicesDrugLicensesImportersIndiaForm10Form41Route: typeof ServicesDrugLicensesImportersIndiaForm10Form41Route
   ServicesEuRoute: typeof ServicesEuRouteWithChildren
+  ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute: typeof ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute
   ServicesGlobalMarketAccessConsultingMedicalDevicesRoute: typeof ServicesGlobalMarketAccessConsultingMedicalDevicesRoute
   ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute: typeof ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute
+  ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute: typeof ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute
   ServicesIecAdCodeRegistrationIndiaRoute: typeof ServicesIecAdCodeRegistrationIndiaRoute
   ServicesIndiaRoute: typeof ServicesIndiaRouteWithChildren
   ServicesIso13485ImplementationCertificationConsultingRoute: typeof ServicesIso13485ImplementationCertificationConsultingRoute
   ServicesMdsapRoute: typeof ServicesMdsapRouteWithChildren
+  ServicesMdsapAuditReadinessConsultingRoute: typeof ServicesMdsapAuditReadinessConsultingRoute
   ServicesMedicalDeviceAuditComplianceSupportRoute: typeof ServicesMedicalDeviceAuditComplianceSupportRoute
   ServicesMedicalDeviceIvdRegulatoryDueDiligenceRoute: typeof ServicesMedicalDeviceIvdRegulatoryDueDiligenceRoute
   ServicesMedicalDeviceTechnicalDocumentationConsultingRoute: typeof ServicesMedicalDeviceTechnicalDocumentationConsultingRoute
   ServicesNewZealandRoute: typeof ServicesNewZealandRouteWithChildren
+  ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute: typeof ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute
   ServicesPcPndtRegistrationConsultantCertificateIndiaRoute: typeof ServicesPcPndtRegistrationConsultantCertificateIndiaRoute
   ServicesPharmaceuticalCleanroomManufacturingEquipmentRoute: typeof ServicesPharmaceuticalCleanroomManufacturingEquipmentRoute
   ServicesSaudiArabiaRoute: typeof ServicesSaudiArabiaRouteWithChildren
+  ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute: typeof ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute
   ServicesUaeRoute: typeof ServicesUaeRouteWithChildren
+  ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute: typeof ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute
   ServicesUkRoute: typeof ServicesUkRouteWithChildren
+  ServicesUkMhraMedicalDeviceRegistrationUkcaRoute: typeof ServicesUkMhraMedicalDeviceRegistrationUkcaRoute
+  ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute: typeof ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute
   ServicesUsaRoute: typeof ServicesUsaRouteWithChildren
   ServicesWpcApprovalWirelessMedicalDevicesIndiaRoute: typeof ServicesWpcApprovalWirelessMedicalDevicesIndiaRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -4185,17 +4383,18 @@ export interface RootRouteChildren {
   MarketsIndexRoute: typeof MarketsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiAdminLinkScanRoute: typeof ApiAdminLinkScanRoute
-  IndustriesCosmeticsEuRoute: typeof IndustriesCosmeticsEuRoute
-  IndustriesCosmeticsUkRoute: typeof IndustriesCosmeticsUkRoute
-  IndustriesCosmeticsUsaRoute: typeof IndustriesCosmeticsUsaRoute
-  IndustriesIvdEuRoute: typeof IndustriesIvdEuRoute
-  IndustriesIvdIndiaRoute: typeof IndustriesIvdIndiaRoute
-  IndustriesIvdUsaRoute: typeof IndustriesIvdUsaRoute
+  IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  IndustriesIvdEuIvdRegulatoryComplianceRoute: typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
+  IndustriesIvdIndiaIvdRegulatoryComplianceRoute: typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
+  IndustriesIvdUsaIvdRegulatoryComplianceRoute: typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
+  InsightsCategoryCategoryRoute: typeof InsightsCategoryCategoryRoute
   IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute: typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute: typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
   IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute: typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
-  IndustriesCosmeticsIndiaIndexRoute: typeof IndustriesCosmeticsIndiaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -4214,6 +4413,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -4226,6 +4432,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-news'
       fullPath: '/ai-news'
       preLoaderRoute: typeof AiNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/case-studies': {
@@ -4242,6 +4455,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/regulatory-updates': {
       id: '/regulatory-updates'
       path: '/regulatory-updates'
@@ -4254,6 +4495,20 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/site-map': {
+      id: '/site-map'
+      path: '/site-map'
+      fullPath: '/site-map'
+      preLoaderRoute: typeof SiteMapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-pages.xml': {
@@ -4275,6 +4530,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thank-you': {
@@ -4304,6 +4566,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/authors/$slug': {
+      id: '/authors/$slug'
+      path: '/authors/$slug'
+      fullPath: '/authors/$slug'
+      preLoaderRoute: typeof AuthorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/': {
       id: '/blog/'
@@ -4375,25 +4644,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/cosmetics': {
-      id: '/industries/cosmetics'
-      path: '/industries/cosmetics'
-      fullPath: '/industries/cosmetics'
-      preLoaderRoute: typeof IndustriesCosmeticsRouteImport
+    '/industries/cosmetics-regulatory-compliance-support': {
+      id: '/industries/cosmetics-regulatory-compliance-support'
+      path: '/industries/cosmetics-regulatory-compliance-support'
+      fullPath: '/industries/cosmetics-regulatory-compliance-support'
+      preLoaderRoute: typeof IndustriesCosmeticsRegulatoryComplianceSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/ivd': {
-      id: '/industries/ivd'
-      path: '/industries/ivd'
-      fullPath: '/industries/ivd'
-      preLoaderRoute: typeof IndustriesIvdRouteImport
+    '/industries/ivd-regulatory-market-access-support': {
+      id: '/industries/ivd-regulatory-market-access-support'
+      path: '/industries/ivd-regulatory-market-access-support'
+      fullPath: '/industries/ivd-regulatory-market-access-support'
+      preLoaderRoute: typeof IndustriesIvdRegulatoryMarketAccessSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/medical-devices': {
-      id: '/industries/medical-devices'
-      path: '/industries/medical-devices'
-      fullPath: '/industries/medical-devices'
-      preLoaderRoute: typeof IndustriesMedicalDevicesRouteImport
+    '/industries/medical-device-regulatory-quality-support': {
+      id: '/industries/medical-device-regulatory-quality-support'
+      path: '/industries/medical-device-regulatory-quality-support'
+      fullPath: '/industries/medical-device-regulatory-quality-support'
+      preLoaderRoute: typeof IndustriesMedicalDeviceRegulatoryQualitySupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights/': {
@@ -4704,6 +4973,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAustraliaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/australia-tga-medical-device-registration-consulting': {
+      id: '/services/australia-tga-medical-device-registration-consulting'
+      path: '/services/australia-tga-medical-device-registration-consulting'
+      fullPath: '/services/australia-tga-medical-device-registration-consulting'
+      preLoaderRoute: typeof ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/brazil': {
       id: '/services/brazil'
       path: '/services/brazil'
@@ -4711,11 +4987,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesBrazilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/brazil-anvisa-medical-device-registration-consulting': {
+      id: '/services/brazil-anvisa-medical-device-registration-consulting'
+      path: '/services/brazil-anvisa-medical-device-registration-consulting'
+      fullPath: '/services/brazil-anvisa-medical-device-registration-consulting'
+      preLoaderRoute: typeof ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/canada': {
       id: '/services/canada'
       path: '/services/canada'
       fullPath: '/services/canada'
       preLoaderRoute: typeof ServicesCanadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/cdsco-medical-device-registration-india': {
+      id: '/services/cdsco-medical-device-registration-india'
+      path: '/services/cdsco-medical-device-registration-india'
+      fullPath: '/services/cdsco-medical-device-registration-india'
+      preLoaderRoute: typeof ServicesCdscoMedicalDeviceRegistrationIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/drug-device-combination-product-consulting': {
@@ -4739,6 +5029,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesEuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking': {
+      id: '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking'
+      path: '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking'
+      fullPath: '/services/eu-mdr-ivdr-regulatory-consulting-ce-marking'
+      preLoaderRoute: typeof ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/global-market-access-consulting-medical-devices': {
       id: '/services/global-market-access-consulting-medical-devices'
       path: '/services/global-market-access-consulting-medical-devices'
@@ -4751,6 +5048,13 @@ declare module '@tanstack/react-router' {
       path: '/services/global-medical-device-ivd-regulatory-affairs-consulting'
       fullPath: '/services/global-medical-device-ivd-regulatory-affairs-consulting'
       preLoaderRoute: typeof ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/health-canada-medical-device-licensing-consulting': {
+      id: '/services/health-canada-medical-device-licensing-consulting'
+      path: '/services/health-canada-medical-device-licensing-consulting'
+      fullPath: '/services/health-canada-medical-device-licensing-consulting'
+      preLoaderRoute: typeof ServicesHealthCanadaMedicalDeviceLicensingConsultingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/iec-ad-code-registration-india': {
@@ -4781,6 +5085,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesMdsapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/mdsap-audit-readiness-consulting': {
+      id: '/services/mdsap-audit-readiness-consulting'
+      path: '/services/mdsap-audit-readiness-consulting'
+      fullPath: '/services/mdsap-audit-readiness-consulting'
+      preLoaderRoute: typeof ServicesMdsapAuditReadinessConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/medical-device-audit-compliance-support': {
       id: '/services/medical-device-audit-compliance-support'
       path: '/services/medical-device-audit-compliance-support'
@@ -4809,6 +5120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesNewZealandRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/new-zealand-medsafe-medical-device-registration-consulting': {
+      id: '/services/new-zealand-medsafe-medical-device-registration-consulting'
+      path: '/services/new-zealand-medsafe-medical-device-registration-consulting'
+      fullPath: '/services/new-zealand-medsafe-medical-device-registration-consulting'
+      preLoaderRoute: typeof ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/pc-pndt-registration-consultant-certificate-india': {
       id: '/services/pc-pndt-registration-consultant-certificate-india'
       path: '/services/pc-pndt-registration-consultant-certificate-india'
@@ -4830,6 +5148,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSaudiArabiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/saudi-arabia-sfda-medical-device-registration-consulting': {
+      id: '/services/saudi-arabia-sfda-medical-device-registration-consulting'
+      path: '/services/saudi-arabia-sfda-medical-device-registration-consulting'
+      fullPath: '/services/saudi-arabia-sfda-medical-device-registration-consulting'
+      preLoaderRoute: typeof ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/uae': {
       id: '/services/uae'
       path: '/services/uae'
@@ -4837,11 +5162,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesUaeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/uae-mohap-medical-device-registration-consulting': {
+      id: '/services/uae-mohap-medical-device-registration-consulting'
+      path: '/services/uae-mohap-medical-device-registration-consulting'
+      fullPath: '/services/uae-mohap-medical-device-registration-consulting'
+      preLoaderRoute: typeof ServicesUaeMohapMedicalDeviceRegistrationConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/uk': {
       id: '/services/uk'
       path: '/services/uk'
       fullPath: '/services/uk'
       preLoaderRoute: typeof ServicesUkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/uk-mhra-medical-device-registration-ukca': {
+      id: '/services/uk-mhra-medical-device-registration-ukca'
+      path: '/services/uk-mhra-medical-device-registration-ukca'
+      fullPath: '/services/uk-mhra-medical-device-registration-ukca'
+      preLoaderRoute: typeof ServicesUkMhraMedicalDeviceRegistrationUkcaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/us-fda-medical-device-regulatory-consulting': {
+      id: '/services/us-fda-medical-device-regulatory-consulting'
+      path: '/services/us-fda-medical-device-regulatory-consulting'
+      fullPath: '/services/us-fda-medical-device-regulatory-consulting'
+      preLoaderRoute: typeof ServicesUsFdaMedicalDeviceRegulatoryConsultingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/usa': {
@@ -5012,54 +5358,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminLinkScanRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/cosmetics_/eu': {
-      id: '/industries/cosmetics_/eu'
-      path: '/industries/cosmetics/eu'
-      fullPath: '/industries/cosmetics/eu'
-      preLoaderRoute: typeof IndustriesCosmeticsEuRouteImport
+    '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/eu-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/cosmetics_/uk': {
-      id: '/industries/cosmetics_/uk'
-      path: '/industries/cosmetics/uk'
-      fullPath: '/industries/cosmetics/uk'
-      preLoaderRoute: typeof IndustriesCosmeticsUkRouteImport
+    '/industries/cosmetics_/india-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/india-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/india-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/india-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/cosmetics_/usa': {
-      id: '/industries/cosmetics_/usa'
-      path: '/industries/cosmetics/usa'
-      fullPath: '/industries/cosmetics/usa'
-      preLoaderRoute: typeof IndustriesCosmeticsUsaRouteImport
+    '/industries/cosmetics_/uk-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/uk-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/ivd_/eu': {
-      id: '/industries/ivd_/eu'
-      path: '/industries/ivd/eu'
-      fullPath: '/industries/ivd/eu'
-      preLoaderRoute: typeof IndustriesIvdEuRouteImport
+    '/industries/cosmetics_/usa-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/usa-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/ivd_/india': {
-      id: '/industries/ivd_/india'
-      path: '/industries/ivd/india'
-      fullPath: '/industries/ivd/india'
-      preLoaderRoute: typeof IndustriesIvdIndiaRouteImport
+    '/industries/ivd_/eu-ivd-regulatory-compliance': {
+      id: '/industries/ivd_/eu-ivd-regulatory-compliance'
+      path: '/industries/ivd/eu-ivd-regulatory-compliance'
+      fullPath: '/industries/ivd/eu-ivd-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesIvdEuIvdRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/ivd_/usa': {
-      id: '/industries/ivd_/usa'
-      path: '/industries/ivd/usa'
-      fullPath: '/industries/ivd/usa'
-      preLoaderRoute: typeof IndustriesIvdUsaRouteImport
+    '/industries/ivd_/india-ivd-regulatory-compliance': {
+      id: '/industries/ivd_/india-ivd-regulatory-compliance'
+      path: '/industries/ivd/india-ivd-regulatory-compliance'
+      fullPath: '/industries/ivd/india-ivd-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesIvdIndiaIvdRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/australia/': {
-      id: '/services/australia/'
-      path: '/'
-      fullPath: '/services/australia/'
-      preLoaderRoute: typeof ServicesAustraliaIndexRouteImport
-      parentRoute: typeof ServicesAustraliaRoute
+    '/industries/ivd_/usa-ivd-regulatory-compliance': {
+      id: '/industries/ivd_/usa-ivd-regulatory-compliance'
+      path: '/industries/ivd/usa-ivd-regulatory-compliance'
+      fullPath: '/industries/ivd/usa-ivd-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesIvdUsaIvdRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/category/$category': {
+      id: '/insights/category/$category'
+      path: '/insights/category/$category'
+      fullPath: '/insights/category/$category'
+      preLoaderRoute: typeof InsightsCategoryCategoryRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/services/australia/australia-importer-distributor-and-supply-chain-compliance': {
       id: '/services/australia/australia-importer-distributor-and-supply-chain-compliance'
@@ -5180,13 +5533,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAustraliaTgaTestingStrategyAndLaboratoryCoordinationAustraliaRouteImport
       parentRoute: typeof ServicesAustraliaRoute
     }
-    '/services/brazil/': {
-      id: '/services/brazil/'
-      path: '/'
-      fullPath: '/services/brazil/'
-      preLoaderRoute: typeof ServicesBrazilIndexRouteImport
-      parentRoute: typeof ServicesBrazilRoute
-    }
     '/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022': {
       id: '/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022'
       path: '/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022'
@@ -5291,13 +5637,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/brazil/brazil-registration-holder-brh-and-anvisa-interface'
       preLoaderRoute: typeof ServicesBrazilBrazilRegistrationHolderBrhAndAnvisaInterfaceRouteImport
       parentRoute: typeof ServicesBrazilRoute
-    }
-    '/services/canada/': {
-      id: '/services/canada/'
-      path: '/'
-      fullPath: '/services/canada/'
-      preLoaderRoute: typeof ServicesCanadaIndexRouteImport
-      parentRoute: typeof ServicesCanadaRoute
     }
     '/services/canada/canada-medical-device-supply-chain-and-importer-compliance': {
       id: '/services/canada/canada-medical-device-supply-chain-and-importer-compliance'
@@ -5404,13 +5743,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCanadaMdsapCanadaAndIso13485QualitySystemReadinessRouteImport
       parentRoute: typeof ServicesCanadaRoute
     }
-    '/services/eu/': {
-      id: '/services/eu/'
-      path: '/'
-      fullPath: '/services/eu/'
-      preLoaderRoute: typeof ServicesEuIndexRouteImport
-      parentRoute: typeof ServicesEuRoute
-    }
     '/services/eu/article-117': {
       id: '/services/eu/article-117'
       path: '/article-117'
@@ -5444,6 +5776,20 @@ declare module '@tanstack/react-router' {
       path: '/class-d-ivdr'
       fullPath: '/services/eu/class-d-ivdr'
       preLoaderRoute: typeof ServicesEuClassDIvdrRouteImport
+      parentRoute: typeof ServicesEuRoute
+    }
+    '/services/eu/eu-ivdr-2017-746-regulatory-consulting': {
+      id: '/services/eu/eu-ivdr-2017-746-regulatory-consulting'
+      path: '/eu-ivdr-2017-746-regulatory-consulting'
+      fullPath: '/services/eu/eu-ivdr-2017-746-regulatory-consulting'
+      preLoaderRoute: typeof ServicesEuEuIvdr2017746RegulatoryConsultingRouteImport
+      parentRoute: typeof ServicesEuRoute
+    }
+    '/services/eu/eu-mdr-2017-745-regulatory-consulting': {
+      id: '/services/eu/eu-mdr-2017-745-regulatory-consulting'
+      path: '/eu-mdr-2017-745-regulatory-consulting'
+      fullPath: '/services/eu/eu-mdr-2017-745-regulatory-consulting'
+      preLoaderRoute: typeof ServicesEuEuMdr2017745RegulatoryConsultingRouteImport
       parentRoute: typeof ServicesEuRoute
     }
     '/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance': {
@@ -5516,13 +5862,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRouteImport
       parentRoute: typeof ServicesEuRoute
     }
-    '/services/eu/ivdr': {
-      id: '/services/eu/ivdr'
-      path: '/ivdr'
-      fullPath: '/services/eu/ivdr'
-      preLoaderRoute: typeof ServicesEuIvdrRouteImport
-      parentRoute: typeof ServicesEuRoute
-    }
     '/services/eu/ivdr-analytical-performance': {
       id: '/services/eu/ivdr-analytical-performance'
       path: '/ivdr-analytical-performance'
@@ -5558,13 +5897,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesEuIvdrPmpfRouteImport
       parentRoute: typeof ServicesEuRoute
     }
-    '/services/eu/mdr': {
-      id: '/services/eu/mdr'
-      path: '/mdr'
-      fullPath: '/services/eu/mdr'
-      preLoaderRoute: typeof ServicesEuMdrRouteImport
-      parentRoute: typeof ServicesEuRoute
-    }
     '/services/eu/mdr-ivdr-transition': {
       id: '/services/eu/mdr-ivdr-transition'
       path: '/mdr-ivdr-transition'
@@ -5592,13 +5924,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/eu/technical-documentation'
       preLoaderRoute: typeof ServicesEuTechnicalDocumentationRouteImport
       parentRoute: typeof ServicesEuRoute
-    }
-    '/services/india/': {
-      id: '/services/india/'
-      path: '/'
-      fullPath: '/services/india/'
-      preLoaderRoute: typeof ServicesIndiaIndexRouteImport
-      parentRoute: typeof ServicesIndiaRoute
     }
     '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': {
       id: '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
@@ -5733,13 +6058,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17RouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
-    '/services/mdsap/': {
-      id: '/services/mdsap/'
-      path: '/'
-      fullPath: '/services/mdsap/'
-      preLoaderRoute: typeof ServicesMdsapIndexRouteImport
-      parentRoute: typeof ServicesMdsapRoute
-    }
     '/services/mdsap/audit-documentation': {
       id: '/services/mdsap/audit-documentation'
       path: '/audit-documentation'
@@ -5824,13 +6142,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesMdsapStrategyScopeRouteImport
       parentRoute: typeof ServicesMdsapRoute
     }
-    '/services/new-zealand/': {
-      id: '/services/new-zealand/'
-      path: '/'
-      fullPath: '/services/new-zealand/'
-      preLoaderRoute: typeof ServicesNewZealandIndexRouteImport
-      parentRoute: typeof ServicesNewZealandRoute
-    }
     '/services/new-zealand/change-notification-and-lifecycle-support-new-zealand': {
       id: '/services/new-zealand/change-notification-and-lifecycle-support-new-zealand'
       path: '/change-notification-and-lifecycle-support-new-zealand'
@@ -5873,6 +6184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRouteImport
       parentRoute: typeof ServicesNewZealandRoute
     }
+    '/services/new-zealand/new-zealand-sponsor-services-medsafe': {
+      id: '/services/new-zealand/new-zealand-sponsor-services-medsafe'
+      path: '/new-zealand-sponsor-services-medsafe'
+      fullPath: '/services/new-zealand/new-zealand-sponsor-services-medsafe'
+      preLoaderRoute: typeof ServicesNewZealandNewZealandSponsorServicesMedsafeRouteImport
+      parentRoute: typeof ServicesNewZealandRoute
+    }
     '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand': {
       id: '/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand'
       path: '/post-market-surveillance-adverse-events-and-recall-support-new-zealand'
@@ -5901,13 +6219,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRouteImport
       parentRoute: typeof ServicesNewZealandRoute
     }
-    '/services/new-zealand/sponsor': {
-      id: '/services/new-zealand/sponsor'
-      path: '/sponsor'
-      fullPath: '/services/new-zealand/sponsor'
-      preLoaderRoute: typeof ServicesNewZealandSponsorRouteImport
-      parentRoute: typeof ServicesNewZealandRoute
-    }
     '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand': {
       id: '/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand'
       path: '/testing-strategy-and-laboratory-coordination-new-zealand'
@@ -5921,13 +6232,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/new-zealand/wand-notification'
       preLoaderRoute: typeof ServicesNewZealandWandNotificationRouteImport
       parentRoute: typeof ServicesNewZealandRoute
-    }
-    '/services/saudi-arabia/': {
-      id: '/services/saudi-arabia/'
-      path: '/'
-      fullPath: '/services/saudi-arabia/'
-      preLoaderRoute: typeof ServicesSaudiArabiaIndexRouteImport
-      parentRoute: typeof ServicesSaudiArabiaRoute
     }
     '/services/saudi-arabia/authorized-representative': {
       id: '/services/saudi-arabia/authorized-representative'
@@ -6019,13 +6323,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/saudi-arabia/testing-strategy-and-laboratory-coordination-sfda'
       preLoaderRoute: typeof ServicesSaudiArabiaTestingStrategyAndLaboratoryCoordinationSfdaRouteImport
       parentRoute: typeof ServicesSaudiArabiaRoute
-    }
-    '/services/uae/': {
-      id: '/services/uae/'
-      path: '/'
-      fullPath: '/services/uae/'
-      preLoaderRoute: typeof ServicesUaeIndexRouteImport
-      parentRoute: typeof ServicesUaeRoute
     }
     '/services/uae/changes-variations-renewal-and-lifecycle-support-uae': {
       id: '/services/uae/changes-variations-renewal-and-lifecycle-support-uae'
@@ -6125,13 +6422,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesUaeUaeMohapRegulatoryStrategyAndProductClassificationRouteImport
       parentRoute: typeof ServicesUaeRoute
     }
-    '/services/uk/': {
-      id: '/services/uk/'
-      path: '/'
-      fullPath: '/services/uk/'
-      preLoaderRoute: typeof ServicesUkIndexRouteImport
-      parentRoute: typeof ServicesUkRoute
-    }
     '/services/uk/ce-recognition-and-ukca-market-access-strategy': {
       id: '/services/uk/ce-recognition-and-ukca-market-access-strategy'
       path: '/ce-recognition-and-ukca-market-access-strategy'
@@ -6215,13 +6505,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/uk/ukca-labeling-and-artwork-compliance'
       preLoaderRoute: typeof ServicesUkUkcaLabelingAndArtworkComplianceRouteImport
       parentRoute: typeof ServicesUkRoute
-    }
-    '/services/usa/': {
-      id: '/services/usa/'
-      path: '/'
-      fullPath: '/services/usa/'
-      preLoaderRoute: typeof ServicesUsaIndexRouteImport
-      parentRoute: typeof ServicesUsaRoute
     }
     '/services/usa/fda-510k-premarket-notification-and-clearance-consulting': {
       id: '/services/usa/fda-510k-premarket-notification-and-clearance-consulting'
@@ -6341,13 +6624,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/usa/us-fda-premarket-approval-pma-support'
       preLoaderRoute: typeof ServicesUsaUsFdaPremarketApprovalPmaSupportRouteImport
       parentRoute: typeof ServicesUsaRoute
-    }
-    '/industries/cosmetics_/india/': {
-      id: '/industries/cosmetics_/india/'
-      path: '/industries/cosmetics/india'
-      fullPath: '/industries/cosmetics/india/'
-      preLoaderRoute: typeof IndustriesCosmeticsIndiaIndexRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/industries/cosmetics_/india/cosmetic-manufacturing-license-in-india': {
       id: '/industries/cosmetics_/india/cosmetic-manufacturing-license-in-india'
@@ -6484,7 +6760,6 @@ interface ServicesAustraliaRouteChildren {
   ServicesAustraliaTgaPostMarketVigilanceMdirAndRecallManagementRoute: typeof ServicesAustraliaTgaPostMarketVigilanceMdirAndRecallManagementRoute
   ServicesAustraliaTgaTechnicalDocumentationAndEssentialPrinciplesRoute: typeof ServicesAustraliaTgaTechnicalDocumentationAndEssentialPrinciplesRoute
   ServicesAustraliaTgaTestingStrategyAndLaboratoryCoordinationAustraliaRoute: typeof ServicesAustraliaTgaTestingStrategyAndLaboratoryCoordinationAustraliaRoute
-  ServicesAustraliaIndexRoute: typeof ServicesAustraliaIndexRoute
 }
 
 const ServicesAustraliaRouteChildren: ServicesAustraliaRouteChildren = {
@@ -6522,7 +6797,6 @@ const ServicesAustraliaRouteChildren: ServicesAustraliaRouteChildren = {
     ServicesAustraliaTgaTechnicalDocumentationAndEssentialPrinciplesRoute,
   ServicesAustraliaTgaTestingStrategyAndLaboratoryCoordinationAustraliaRoute:
     ServicesAustraliaTgaTestingStrategyAndLaboratoryCoordinationAustraliaRoute,
-  ServicesAustraliaIndexRoute: ServicesAustraliaIndexRoute,
 }
 
 const ServicesAustraliaRouteWithChildren =
@@ -6544,7 +6818,6 @@ interface ServicesBrazilRouteChildren {
   ServicesBrazilAnvisaTecnovigilanciaAndPostMarketSurveillanceRoute: typeof ServicesBrazilAnvisaTecnovigilanciaAndPostMarketSurveillanceRoute
   ServicesBrazilAnvisaTestingStrategyAndLaboratoryCoordinationRoute: typeof ServicesBrazilAnvisaTestingStrategyAndLaboratoryCoordinationRoute
   ServicesBrazilBrazilRegistrationHolderBrhAndAnvisaInterfaceRoute: typeof ServicesBrazilBrazilRegistrationHolderBrhAndAnvisaInterfaceRoute
-  ServicesBrazilIndexRoute: typeof ServicesBrazilIndexRoute
 }
 
 const ServicesBrazilRouteChildren: ServicesBrazilRouteChildren = {
@@ -6578,7 +6851,6 @@ const ServicesBrazilRouteChildren: ServicesBrazilRouteChildren = {
     ServicesBrazilAnvisaTestingStrategyAndLaboratoryCoordinationRoute,
   ServicesBrazilBrazilRegistrationHolderBrhAndAnvisaInterfaceRoute:
     ServicesBrazilBrazilRegistrationHolderBrhAndAnvisaInterfaceRoute,
-  ServicesBrazilIndexRoute: ServicesBrazilIndexRoute,
 }
 
 const ServicesBrazilRouteWithChildren = ServicesBrazilRoute._addFileChildren(
@@ -6601,7 +6873,6 @@ interface ServicesCanadaRouteChildren {
   ServicesCanadaHealthCanadaTechnicalDocumentationAndEvidenceStrategyRoute: typeof ServicesCanadaHealthCanadaTechnicalDocumentationAndEvidenceStrategyRoute
   ServicesCanadaHealthCanadaTestingStrategyAndLaboratoryCoordinationRoute: typeof ServicesCanadaHealthCanadaTestingStrategyAndLaboratoryCoordinationRoute
   ServicesCanadaMdsapCanadaAndIso13485QualitySystemReadinessRoute: typeof ServicesCanadaMdsapCanadaAndIso13485QualitySystemReadinessRoute
-  ServicesCanadaIndexRoute: typeof ServicesCanadaIndexRoute
 }
 
 const ServicesCanadaRouteChildren: ServicesCanadaRouteChildren = {
@@ -6635,7 +6906,6 @@ const ServicesCanadaRouteChildren: ServicesCanadaRouteChildren = {
     ServicesCanadaHealthCanadaTestingStrategyAndLaboratoryCoordinationRoute,
   ServicesCanadaMdsapCanadaAndIso13485QualitySystemReadinessRoute:
     ServicesCanadaMdsapCanadaAndIso13485QualitySystemReadinessRoute,
-  ServicesCanadaIndexRoute: ServicesCanadaIndexRoute,
 }
 
 const ServicesCanadaRouteWithChildren = ServicesCanadaRoute._addFileChildren(
@@ -6648,6 +6918,8 @@ interface ServicesEuRouteChildren {
   ServicesEuCeRegistrationRoute: typeof ServicesEuCeRegistrationRoute
   ServicesEuChangeAssessmentRoute: typeof ServicesEuChangeAssessmentRoute
   ServicesEuClassDIvdrRoute: typeof ServicesEuClassDIvdrRoute
+  ServicesEuEuIvdr2017746RegulatoryConsultingRoute: typeof ServicesEuEuIvdr2017746RegulatoryConsultingRoute
+  ServicesEuEuMdr2017745RegulatoryConsultingRoute: typeof ServicesEuEuMdr2017745RegulatoryConsultingRoute
   ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute: typeof ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute
   ServicesEuEuMdrAndIvdrQmsIntegrationAndPrrcRoute: typeof ServicesEuEuMdrAndIvdrQmsIntegrationAndPrrcRoute
   ServicesEuEuMdrAndIvdrQualificationAndClassificationRoute: typeof ServicesEuEuMdrAndIvdrQualificationAndClassificationRoute
@@ -6658,18 +6930,15 @@ interface ServicesEuRouteChildren {
   ServicesEuEuPostMarketSurveillancePmsAndVigilanceSupportRoute: typeof ServicesEuEuPostMarketSurveillancePmsAndVigilanceSupportRoute
   ServicesEuEudamedUdiAndEconomicOperatorComplianceRoute: typeof ServicesEuEudamedUdiAndEconomicOperatorComplianceRoute
   ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute: typeof ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute
-  ServicesEuIvdrRoute: typeof ServicesEuIvdrRoute
   ServicesEuIvdrAnalyticalPerformanceRoute: typeof ServicesEuIvdrAnalyticalPerformanceRoute
   ServicesEuIvdrClassificationRoute: typeof ServicesEuIvdrClassificationRoute
   ServicesEuIvdrClinicalPerformanceRoute: typeof ServicesEuIvdrClinicalPerformanceRoute
   ServicesEuIvdrPerformanceEvaluationRoute: typeof ServicesEuIvdrPerformanceEvaluationRoute
   ServicesEuIvdrPmpfRoute: typeof ServicesEuIvdrPmpfRoute
-  ServicesEuMdrRoute: typeof ServicesEuMdrRoute
   ServicesEuMdrIvdrTransitionRoute: typeof ServicesEuMdrIvdrTransitionRoute
   ServicesEuNotifiedBodyRoute: typeof ServicesEuNotifiedBodyRoute
   ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute: typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
   ServicesEuTechnicalDocumentationRoute: typeof ServicesEuTechnicalDocumentationRoute
-  ServicesEuIndexRoute: typeof ServicesEuIndexRoute
 }
 
 const ServicesEuRouteChildren: ServicesEuRouteChildren = {
@@ -6678,6 +6947,10 @@ const ServicesEuRouteChildren: ServicesEuRouteChildren = {
   ServicesEuCeRegistrationRoute: ServicesEuCeRegistrationRoute,
   ServicesEuChangeAssessmentRoute: ServicesEuChangeAssessmentRoute,
   ServicesEuClassDIvdrRoute: ServicesEuClassDIvdrRoute,
+  ServicesEuEuIvdr2017746RegulatoryConsultingRoute:
+    ServicesEuEuIvdr2017746RegulatoryConsultingRoute,
+  ServicesEuEuMdr2017745RegulatoryConsultingRoute:
+    ServicesEuEuMdr2017745RegulatoryConsultingRoute,
   ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute:
     ServicesEuEuMdrAndIvdrLabelingAndIfuComplianceRoute,
   ServicesEuEuMdrAndIvdrQmsIntegrationAndPrrcRoute:
@@ -6698,7 +6971,6 @@ const ServicesEuRouteChildren: ServicesEuRouteChildren = {
     ServicesEuEudamedUdiAndEconomicOperatorComplianceRoute,
   ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute:
     ServicesEuEuropeanAuthorizedRepresentativeEcRepEarServicesRoute,
-  ServicesEuIvdrRoute: ServicesEuIvdrRoute,
   ServicesEuIvdrAnalyticalPerformanceRoute:
     ServicesEuIvdrAnalyticalPerformanceRoute,
   ServicesEuIvdrClassificationRoute: ServicesEuIvdrClassificationRoute,
@@ -6707,13 +6979,11 @@ const ServicesEuRouteChildren: ServicesEuRouteChildren = {
   ServicesEuIvdrPerformanceEvaluationRoute:
     ServicesEuIvdrPerformanceEvaluationRoute,
   ServicesEuIvdrPmpfRoute: ServicesEuIvdrPmpfRoute,
-  ServicesEuMdrRoute: ServicesEuMdrRoute,
   ServicesEuMdrIvdrTransitionRoute: ServicesEuMdrIvdrTransitionRoute,
   ServicesEuNotifiedBodyRoute: ServicesEuNotifiedBodyRoute,
   ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute:
     ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute,
   ServicesEuTechnicalDocumentationRoute: ServicesEuTechnicalDocumentationRoute,
-  ServicesEuIndexRoute: ServicesEuIndexRoute,
 }
 
 const ServicesEuRouteWithChildren = ServicesEuRoute._addFileChildren(
@@ -6740,7 +7010,6 @@ interface ServicesIndiaRouteChildren {
   ServicesIndiaNonConvictionCertificateNccRoute: typeof ServicesIndiaNonConvictionCertificateNccRoute
   ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route: typeof ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route
   ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route: typeof ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route
-  ServicesIndiaIndexRoute: typeof ServicesIndiaIndexRoute
 }
 
 const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
@@ -6782,7 +7051,6 @@ const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
     ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route,
   ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route:
     ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route,
-  ServicesIndiaIndexRoute: ServicesIndiaIndexRoute,
 }
 
 const ServicesIndiaRouteWithChildren = ServicesIndiaRoute._addFileChildren(
@@ -6802,7 +7070,6 @@ interface ServicesMdsapRouteChildren {
   ServicesMdsapProductionSupplierValidationRoute: typeof ServicesMdsapProductionSupplierValidationRoute
   ServicesMdsapQmsAlignmentRoute: typeof ServicesMdsapQmsAlignmentRoute
   ServicesMdsapStrategyScopeRoute: typeof ServicesMdsapStrategyScopeRoute
-  ServicesMdsapIndexRoute: typeof ServicesMdsapIndexRoute
 }
 
 const ServicesMdsapRouteChildren: ServicesMdsapRouteChildren = {
@@ -6820,7 +7087,6 @@ const ServicesMdsapRouteChildren: ServicesMdsapRouteChildren = {
     ServicesMdsapProductionSupplierValidationRoute,
   ServicesMdsapQmsAlignmentRoute: ServicesMdsapQmsAlignmentRoute,
   ServicesMdsapStrategyScopeRoute: ServicesMdsapStrategyScopeRoute,
-  ServicesMdsapIndexRoute: ServicesMdsapIndexRoute,
 }
 
 const ServicesMdsapRouteWithChildren = ServicesMdsapRoute._addFileChildren(
@@ -6834,14 +7100,13 @@ interface ServicesNewZealandRouteChildren {
   ServicesNewZealandLabellingIfuAndAdvertisingComplianceNewZealandRoute: typeof ServicesNewZealandLabellingIfuAndAdvertisingComplianceNewZealandRoute
   ServicesNewZealandMedsafeQueriesSafetyReviewAndTechnicalResponseRoute: typeof ServicesNewZealandMedsafeQueriesSafetyReviewAndTechnicalResponseRoute
   ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute: typeof ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute
+  ServicesNewZealandNewZealandSponsorServicesMedsafeRoute: typeof ServicesNewZealandNewZealandSponsorServicesMedsafeRoute
   ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute: typeof ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute
   ServicesNewZealandQmsComplianceRoute: typeof ServicesNewZealandQmsComplianceRoute
   ServicesNewZealandRegulatoryStrategyAndProductClassificationNewZealandRoute: typeof ServicesNewZealandRegulatoryStrategyAndProductClassificationNewZealandRoute
   ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute: typeof ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute
-  ServicesNewZealandSponsorRoute: typeof ServicesNewZealandSponsorRoute
   ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute: typeof ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute
   ServicesNewZealandWandNotificationRoute: typeof ServicesNewZealandWandNotificationRoute
-  ServicesNewZealandIndexRoute: typeof ServicesNewZealandIndexRoute
 }
 
 const ServicesNewZealandRouteChildren: ServicesNewZealandRouteChildren = {
@@ -6857,6 +7122,8 @@ const ServicesNewZealandRouteChildren: ServicesNewZealandRouteChildren = {
     ServicesNewZealandMedsafeQueriesSafetyReviewAndTechnicalResponseRoute,
   ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute:
     ServicesNewZealandMedsafeTechnicalDocumentationAndEvidenceNewZealandRoute,
+  ServicesNewZealandNewZealandSponsorServicesMedsafeRoute:
+    ServicesNewZealandNewZealandSponsorServicesMedsafeRoute,
   ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute:
     ServicesNewZealandPostMarketSurveillanceAdverseEventsAndRecallSupportNewZealandRoute,
   ServicesNewZealandQmsComplianceRoute: ServicesNewZealandQmsComplianceRoute,
@@ -6864,12 +7131,10 @@ const ServicesNewZealandRouteChildren: ServicesNewZealandRouteChildren = {
     ServicesNewZealandRegulatoryStrategyAndProductClassificationNewZealandRoute,
   ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute:
     ServicesNewZealandSamdSoftwareAiAndCybersecurityNewZealandRoute,
-  ServicesNewZealandSponsorRoute: ServicesNewZealandSponsorRoute,
   ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute:
     ServicesNewZealandTestingStrategyAndLaboratoryCoordinationNewZealandRoute,
   ServicesNewZealandWandNotificationRoute:
     ServicesNewZealandWandNotificationRoute,
-  ServicesNewZealandIndexRoute: ServicesNewZealandIndexRoute,
 }
 
 const ServicesNewZealandRouteWithChildren =
@@ -6889,7 +7154,6 @@ interface ServicesSaudiArabiaRouteChildren {
   ServicesSaudiArabiaSfdaRegulatoryStrategyAndProductClassificationRoute: typeof ServicesSaudiArabiaSfdaRegulatoryStrategyAndProductClassificationRoute
   ServicesSaudiArabiaTechnicalDocumentationAndEssentialPrinciplesSfdaRoute: typeof ServicesSaudiArabiaTechnicalDocumentationAndEssentialPrinciplesSfdaRoute
   ServicesSaudiArabiaTestingStrategyAndLaboratoryCoordinationSfdaRoute: typeof ServicesSaudiArabiaTestingStrategyAndLaboratoryCoordinationSfdaRoute
-  ServicesSaudiArabiaIndexRoute: typeof ServicesSaudiArabiaIndexRoute
 }
 
 const ServicesSaudiArabiaRouteChildren: ServicesSaudiArabiaRouteChildren = {
@@ -6919,7 +7183,6 @@ const ServicesSaudiArabiaRouteChildren: ServicesSaudiArabiaRouteChildren = {
     ServicesSaudiArabiaTechnicalDocumentationAndEssentialPrinciplesSfdaRoute,
   ServicesSaudiArabiaTestingStrategyAndLaboratoryCoordinationSfdaRoute:
     ServicesSaudiArabiaTestingStrategyAndLaboratoryCoordinationSfdaRoute,
-  ServicesSaudiArabiaIndexRoute: ServicesSaudiArabiaIndexRoute,
 }
 
 const ServicesSaudiArabiaRouteWithChildren =
@@ -6940,7 +7203,6 @@ interface ServicesUaeRouteChildren {
   ServicesUaeTestingStrategyAndLaboratoryCoordinationUaeRoute: typeof ServicesUaeTestingStrategyAndLaboratoryCoordinationUaeRoute
   ServicesUaeUaeLocalApplicantMarketingAuthorizationHolderAndRegulatoryInterfaceRoute: typeof ServicesUaeUaeLocalApplicantMarketingAuthorizationHolderAndRegulatoryInterfaceRoute
   ServicesUaeUaeMohapRegulatoryStrategyAndProductClassificationRoute: typeof ServicesUaeUaeMohapRegulatoryStrategyAndProductClassificationRoute
-  ServicesUaeIndexRoute: typeof ServicesUaeIndexRoute
 }
 
 const ServicesUaeRouteChildren: ServicesUaeRouteChildren = {
@@ -6971,7 +7233,6 @@ const ServicesUaeRouteChildren: ServicesUaeRouteChildren = {
     ServicesUaeUaeLocalApplicantMarketingAuthorizationHolderAndRegulatoryInterfaceRoute,
   ServicesUaeUaeMohapRegulatoryStrategyAndProductClassificationRoute:
     ServicesUaeUaeMohapRegulatoryStrategyAndProductClassificationRoute,
-  ServicesUaeIndexRoute: ServicesUaeIndexRoute,
 }
 
 const ServicesUaeRouteWithChildren = ServicesUaeRoute._addFileChildren(
@@ -6991,7 +7252,6 @@ interface ServicesUkRouteChildren {
   ServicesUkUkResponsiblePersonUkrpServicesRoute: typeof ServicesUkUkResponsiblePersonUkrpServicesRoute
   ServicesUkUkVigilanceAndFieldSafetyCorrectiveActionFscaRoute: typeof ServicesUkUkVigilanceAndFieldSafetyCorrectiveActionFscaRoute
   ServicesUkUkcaLabelingAndArtworkComplianceRoute: typeof ServicesUkUkcaLabelingAndArtworkComplianceRoute
-  ServicesUkIndexRoute: typeof ServicesUkIndexRoute
 }
 
 const ServicesUkRouteChildren: ServicesUkRouteChildren = {
@@ -7017,7 +7277,6 @@ const ServicesUkRouteChildren: ServicesUkRouteChildren = {
     ServicesUkUkVigilanceAndFieldSafetyCorrectiveActionFscaRoute,
   ServicesUkUkcaLabelingAndArtworkComplianceRoute:
     ServicesUkUkcaLabelingAndArtworkComplianceRoute,
-  ServicesUkIndexRoute: ServicesUkIndexRoute,
 }
 
 const ServicesUkRouteWithChildren = ServicesUkRoute._addFileChildren(
@@ -7042,7 +7301,6 @@ interface ServicesUsaRouteChildren {
   ServicesUsaUsFdaDeNovoClassificationPathwayRoute: typeof ServicesUsaUsFdaDeNovoClassificationPathwayRoute
   ServicesUsaUsFdaMedicalDeviceTestingStrategyAndStandardsComplianceRoute: typeof ServicesUsaUsFdaMedicalDeviceTestingStrategyAndStandardsComplianceRoute
   ServicesUsaUsFdaPremarketApprovalPmaSupportRoute: typeof ServicesUsaUsFdaPremarketApprovalPmaSupportRoute
-  ServicesUsaIndexRoute: typeof ServicesUsaIndexRoute
 }
 
 const ServicesUsaRouteChildren: ServicesUsaRouteChildren = {
@@ -7079,7 +7337,6 @@ const ServicesUsaRouteChildren: ServicesUsaRouteChildren = {
     ServicesUsaUsFdaMedicalDeviceTestingStrategyAndStandardsComplianceRoute,
   ServicesUsaUsFdaPremarketApprovalPmaSupportRoute:
     ServicesUsaUsFdaPremarketApprovalPmaSupportRoute,
-  ServicesUsaIndexRoute: ServicesUsaIndexRoute,
 }
 
 const ServicesUsaRouteWithChildren = ServicesUsaRoute._addFileChildren(
@@ -7089,20 +7346,33 @@ const ServicesUsaRouteWithChildren = ServicesUsaRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccessibilityRoute: AccessibilityRoute,
   AdminRoute: AdminRouteWithChildren,
   AiNewsRoute: AiNewsRoute,
+  CareersRoute: CareersRoute,
   CaseStudiesRoute: CaseStudiesRouteWithChildren,
   ContactRoute: ContactRoute,
+  CookiePolicyRoute: CookiePolicyRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  FaqRoute: FaqRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   RegulatoryUpdatesRoute: RegulatoryUpdatesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  SearchRoute: SearchRoute,
+  SiteMapRoute: SiteMapRoute,
   SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
   SitemapPostsDotxmlRoute: SitemapPostsDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
+  AuthorsSlugRoute: AuthorsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
-  IndustriesCosmeticsRoute: IndustriesCosmeticsRoute,
-  IndustriesIvdRoute: IndustriesIvdRoute,
-  IndustriesMedicalDevicesRoute: IndustriesMedicalDevicesRoute,
+  IndustriesCosmeticsRegulatoryComplianceSupportRoute:
+    IndustriesCosmeticsRegulatoryComplianceSupportRoute,
+  IndustriesIvdRegulatoryMarketAccessSupportRoute:
+    IndustriesIvdRegulatoryMarketAccessSupportRoute,
+  IndustriesMedicalDeviceRegulatoryQualitySupportRoute:
+    IndustriesMedicalDeviceRegulatoryQualitySupportRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   InsightsBiologicalEvaluationTestingMedicalDevicesIso10993Route:
     InsightsBiologicalEvaluationTestingMedicalDevicesIso10993Route,
@@ -7178,23 +7448,35 @@ const rootRouteChildren: RootRouteChildren = {
   InsightsUsabilityTestingMedicalDevicesIec62366Route:
     InsightsUsabilityTestingMedicalDevicesIec62366Route,
   ServicesAustraliaRoute: ServicesAustraliaRouteWithChildren,
+  ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute:
+    ServicesAustraliaTgaMedicalDeviceRegistrationConsultingRoute,
   ServicesBrazilRoute: ServicesBrazilRouteWithChildren,
+  ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute:
+    ServicesBrazilAnvisaMedicalDeviceRegistrationConsultingRoute,
   ServicesCanadaRoute: ServicesCanadaRouteWithChildren,
+  ServicesCdscoMedicalDeviceRegistrationIndiaRoute:
+    ServicesCdscoMedicalDeviceRegistrationIndiaRoute,
   ServicesDrugDeviceCombinationProductConsultingRoute:
     ServicesDrugDeviceCombinationProductConsultingRoute,
   ServicesDrugLicensesImportersIndiaForm10Form41Route:
     ServicesDrugLicensesImportersIndiaForm10Form41Route,
   ServicesEuRoute: ServicesEuRouteWithChildren,
+  ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute:
+    ServicesEuMdrIvdrRegulatoryConsultingCeMarkingRoute,
   ServicesGlobalMarketAccessConsultingMedicalDevicesRoute:
     ServicesGlobalMarketAccessConsultingMedicalDevicesRoute,
   ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute:
     ServicesGlobalMedicalDeviceIvdRegulatoryAffairsConsultingRoute,
+  ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute:
+    ServicesHealthCanadaMedicalDeviceLicensingConsultingRoute,
   ServicesIecAdCodeRegistrationIndiaRoute:
     ServicesIecAdCodeRegistrationIndiaRoute,
   ServicesIndiaRoute: ServicesIndiaRouteWithChildren,
   ServicesIso13485ImplementationCertificationConsultingRoute:
     ServicesIso13485ImplementationCertificationConsultingRoute,
   ServicesMdsapRoute: ServicesMdsapRouteWithChildren,
+  ServicesMdsapAuditReadinessConsultingRoute:
+    ServicesMdsapAuditReadinessConsultingRoute,
   ServicesMedicalDeviceAuditComplianceSupportRoute:
     ServicesMedicalDeviceAuditComplianceSupportRoute,
   ServicesMedicalDeviceIvdRegulatoryDueDiligenceRoute:
@@ -7202,13 +7484,23 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesMedicalDeviceTechnicalDocumentationConsultingRoute:
     ServicesMedicalDeviceTechnicalDocumentationConsultingRoute,
   ServicesNewZealandRoute: ServicesNewZealandRouteWithChildren,
+  ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute:
+    ServicesNewZealandMedsafeMedicalDeviceRegistrationConsultingRoute,
   ServicesPcPndtRegistrationConsultantCertificateIndiaRoute:
     ServicesPcPndtRegistrationConsultantCertificateIndiaRoute,
   ServicesPharmaceuticalCleanroomManufacturingEquipmentRoute:
     ServicesPharmaceuticalCleanroomManufacturingEquipmentRoute,
   ServicesSaudiArabiaRoute: ServicesSaudiArabiaRouteWithChildren,
+  ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute:
+    ServicesSaudiArabiaSfdaMedicalDeviceRegistrationConsultingRoute,
   ServicesUaeRoute: ServicesUaeRouteWithChildren,
+  ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute:
+    ServicesUaeMohapMedicalDeviceRegistrationConsultingRoute,
   ServicesUkRoute: ServicesUkRouteWithChildren,
+  ServicesUkMhraMedicalDeviceRegistrationUkcaRoute:
+    ServicesUkMhraMedicalDeviceRegistrationUkcaRoute,
+  ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute:
+    ServicesUsFdaMedicalDeviceRegulatoryConsultingRoute,
   ServicesUsaRoute: ServicesUsaRouteWithChildren,
   ServicesWpcApprovalWirelessMedicalDevicesIndiaRoute:
     ServicesWpcApprovalWirelessMedicalDevicesIndiaRoute,
@@ -7218,12 +7510,21 @@ const rootRouteChildren: RootRouteChildren = {
   MarketsIndexRoute: MarketsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiAdminLinkScanRoute: ApiAdminLinkScanRoute,
-  IndustriesCosmeticsEuRoute: IndustriesCosmeticsEuRoute,
-  IndustriesCosmeticsUkRoute: IndustriesCosmeticsUkRoute,
-  IndustriesCosmeticsUsaRoute: IndustriesCosmeticsUsaRoute,
-  IndustriesIvdEuRoute: IndustriesIvdEuRoute,
-  IndustriesIvdIndiaRoute: IndustriesIvdIndiaRoute,
-  IndustriesIvdUsaRoute: IndustriesIvdUsaRoute,
+  IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute,
+  IndustriesIvdEuIvdRegulatoryComplianceRoute:
+    IndustriesIvdEuIvdRegulatoryComplianceRoute,
+  IndustriesIvdIndiaIvdRegulatoryComplianceRoute:
+    IndustriesIvdIndiaIvdRegulatoryComplianceRoute,
+  IndustriesIvdUsaIvdRegulatoryComplianceRoute:
+    IndustriesIvdUsaIvdRegulatoryComplianceRoute,
+  InsightsCategoryCategoryRoute: InsightsCategoryCategoryRoute,
   IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute:
     IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute,
   IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute:
@@ -7232,7 +7533,6 @@ const rootRouteChildren: RootRouteChildren = {
     IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute,
   IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute:
     IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute,
-  IndustriesCosmeticsIndiaIndexRoute: IndustriesCosmeticsIndiaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/human-factors-engineering-medical-device-design.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/human-factors-engineering-medica
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/human-factors-engineering-medical-device-design" }],
   }),
+  loader: () => fetchArticleOverride("human-factors-engineering-medical-device-design"),
   component: ArticlePage,
 });
 

@@ -59,7 +59,7 @@ function Iso13485() {
           <div className="flex flex-col justify-center py-6 pr-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-navy mb-3">ISO 13485</p>
             <h1 className="font-display font-extrabold leading-tight text-navy" style={{ fontSize: "clamp(26px, 3vw, 38px)" }}>
-              ISO 13485 Implementation &amp;<br />Certification Consulting
+              ISO 13485 Implementation &amp;{" "}<br />Certification Consulting
             </h1>
             <p className="mt-2 text-sm font-bold text-accent">
               Build a QMS That Works Beyond Certification

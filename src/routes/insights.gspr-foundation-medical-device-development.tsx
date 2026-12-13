@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/gspr-foundation-medical-device-development.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/gspr-foundation-medical-device-d
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/gspr-foundation-medical-device-development" }],
   }),
+  loader: () => fetchArticleOverride("gspr-foundation-medical-device-development"),
   component: ArticlePage,
 });
 

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/fda-510k-program-modernization-safety-standards.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/fda-510k-program-modernization-s
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/fda-510k-program-modernization-safety-standards" }],
   }),
+  loader: () => fetchArticleOverride("fda-510k-program-modernization-safety-standards"),
   component: ArticlePage,
 });
 

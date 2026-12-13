@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/dental-scanners-manufacturing-regulatory-standards.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/dental-scanners-manufacturing-re
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/dental-scanners-manufacturing-regulatory-standards" }],
   }),
+  loader: () => fetchArticleOverride("dental-scanners-manufacturing-regulatory-standards"),
   component: ArticlePage,
 });
 

@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import { Link, useLoaderData } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { Eye } from 'lucide-react';
@@ -15,49 +15,47 @@ type Article = {
 
 const sources = sourceCatalog as Record<string, { label: string; url: string }>;
 
-const originalArticleCache = new Map<string, { dbContent: any; checked: boolean }>();
+type DbArticle = {
+  title: string;
+  content_html: string;
+  excerpt?: string | undefined;
+  featured_image?: string | undefined;
+  featured_image_alt?: string | undefined;
+  updated_at?: string | undefined;
+  status?: string | undefined;
+};
+
+const originalArticleCache = new Map<string, { dbContent: DbArticle | null; checked: boolean }>();
 
 // Tracks articles whose admin-edited version is actively loading
 export function OriginalArticle({ article }: { article: Article }) {
   const cached = originalArticleCache.get(article.slug);
-  const [dbContent, setDbContent] = useState<{
-    title: string;
-    content_html: string;
-    excerpt?: string;
-    featured_image?: string;
-    featured_image_alt?: string;
-    updated_at?: string;
-    status?: string;
-  } | null>(cached ? cached.dbContent : null);
-  const [checked, setChecked] = useState(cached ? cached.checked : false);
+  // Server-loaded override (see fetchArticleOverride): the server HTML already has the final article.
+  const loaded = useLoaderData({
+    from: `/insights/${article.slug}` as never,
+    select: (d: unknown) => (d as { override?: DbArticle | null } | undefined)?.override ?? null,
+  }) as DbArticle | null;
+  const [dbContent, setDbContent] = useState<DbArticle | null>(cached ? cached.dbContent : loaded);
+  const [checked, setChecked] = useState(true);
   const [isPreview, setIsPreview] = useState(false);
 
+  // Only draft previews need a browser-side fetch (drafts are never loaded on the server).
   useEffect(() => {
     const isDraftPreview =
-      typeof window !== 'undefined' &&
-      (new URLSearchParams(window.location.search).get('preview') === '1' ||
-        new URLSearchParams(window.location.search).get('preview') === 'true');
-
-    setIsPreview(isDraftPreview);
-
-    let query = supabase
+      new URLSearchParams(window.location.search).get('preview') === '1' ||
+      new URLSearchParams(window.location.search).get('preview') === 'true';
+    if (!isDraftPreview) return;
+    setIsPreview(true);
+    setChecked(false);
+    supabase
       .from('blog_posts')
       .select('title, content_html, excerpt, featured_image, featured_image_alt, updated_at, status')
-      .eq('slug', article.slug);
-
-    if (!isDraftPreview) {
-      query = query.eq('status', 'published');
-    }
-
-    query.maybeSingle().then(({ data }) => {
-      let finalData = null;
-      if (data && data.content_html && data.content_html.trim().length > 50) {
-        finalData = data;
-        setDbContent(data);
-      }
-      originalArticleCache.set(article.slug, { dbContent: finalData, checked: true });
-      setChecked(true);
-    });
+      .eq('slug', article.slug)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data && data.content_html && data.content_html.trim().length > 50) setDbContent(data);
+        setChecked(true);
+      });
   }, [article.slug]);
 
   // While DB check is in flight, show a minimal spinner to avoid flash

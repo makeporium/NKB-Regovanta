@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { ArrowLeft, CheckCircle2, FileText, Globe2, ShieldCheck } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { DynamicOrStaticArticle } from "@/components/site/DynamicOrStaticArticle";
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/insights/india-mdr-2026-rule-63")({
       { rel: "canonical", href: "https://www.nkbregovanta.com/insights/india-mdr-2026-rule-63" },
     ],
   }),
+  loader: () => fetchArticleOverride("india-mdr-2026-rule-63"),
   component: ArticlePage,
 });
 

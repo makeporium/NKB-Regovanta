@@ -356,11 +356,11 @@ function RegulatoryDueDiligencePage() {
 
   const relatedServices = [
     { label: "Design History File (DHF) Audit", to: "/services/medical-device-technical-documentation-consulting" },
-    { label: "CE Marking & EU MDR Compliance", to: "/services/eu" },
-    { label: "UKCA Marking & UKRP Support", to: "/services/uk" },
-    { label: "US FDA 510(k), PMA & Agent Services", to: "/services/usa" },
+    { label: "CE Marking & EU MDR Compliance", to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+    { label: "UKCA Marking & UKRP Support", to: "/services/uk-mhra-medical-device-registration-ukca" },
+    { label: "US FDA 510(k), PMA & Agent Services", to: "/services/us-fda-medical-device-regulatory-consulting" },
     { label: "Drug-Device Combination Products", to: "/services/drug-device-combination-product-consulting" },
-    { label: "CDSCO India Regulatory Licensing", to: "/services/india" },
+    { label: "CDSCO India Regulatory Licensing", to: "/services/cdsco-medical-device-registration-india" },
     { label: "ISO 13485 & MDSAP Quality Systems", to: "/services/iso-13485-implementation-certification-consulting" },
     { label: "Audit & Regulatory Inspection Readiness", to: "/services/medical-device-audit-compliance-support" },
   ];

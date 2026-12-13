@@ -94,13 +94,13 @@ function PMAPage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/usa" className="hover:text-navy transition-colors">USA FDA</Link>
+            <Link to="/services/us-fda-medical-device-regulatory-consulting" className="hover:text-navy transition-colors">USA FDA</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Premarket Approval (PMA) Support</span>
           </div>
 
           <Link
-            to="/services/usa"
+            to="/services/us-fda-medical-device-regulatory-consulting"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to US FDA Services

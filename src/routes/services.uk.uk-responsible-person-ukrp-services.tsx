@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FormConsent } from "@/components/site/FormConsent";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -132,7 +133,7 @@ function UKRPServicePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
-            to="/services/uk"
+            to="/services/uk-mhra-medical-device-registration-ukca"
             className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to UK Regulatory Services
@@ -575,6 +576,7 @@ function UKRPServicePage() {
                   />
                 </div>
 
+                <FormConsent id="privacy-consent-routes-services-uk-uk-responsible-person" />
                 <button
                   type="submit"
                   disabled={isSubmitting}

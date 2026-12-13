@@ -11,7 +11,7 @@ const serviceCategories = [
       { to: "/services/global-medical-device-ivd-regulatory-affairs-consulting", label: "Global Medical Device & IVD Registration" },
       { to: "/services/drug-device-combination-product-consulting", label: "Drug-Device Combination Product Consulting" },
       { to: "/services/medical-device-ivd-regulatory-due-diligence", label: "Regulatory Due Diligence for Devices & IVDs" },
-      { to: "/industries/cosmetics", label: "Cosmetics Regulatory & Market Access" },
+      { to: "/industries/cosmetics-regulatory-compliance-support", label: "Cosmetics Regulatory & Market Access" },
       { to: "/services/drug-licenses-importers-india-form-10-form-41", label: "Drug Licenses for Importers (Form 41/10)" },
       { to: "/services/global-market-access-consulting-medical-devices", label: "Market Access Strategy" },
       { to: "/services/pharmaceutical-cleanroom-manufacturing-equipment", label: "Manufacturing & Facilities" },
@@ -21,7 +21,7 @@ const serviceCategories = [
     category: "Quality, Technical & Special Approvals",
     items: [
       { to: "/services/iso-13485-implementation-certification-consulting", label: "ISO 13485 & QMS" },
-      { to: "/services/mdsap", label: "MDSAP Audit Readiness" },
+      { to: "/services/mdsap-audit-readiness-consulting", label: "MDSAP Audit Readiness" },
       { to: "/services/medical-device-technical-documentation-consulting", label: "Technical Documentation & DHF" },
       { to: "/services/medical-device-audit-compliance-support", label: "Audit & Compliance Support" },
       { to: "/services/wpc-approval-wireless-medical-devices-india", label: "WPC Wireless Device Approval" },
@@ -37,16 +37,16 @@ const services = [
 ];
 
 const supportedCountriesNav = [
-  { name: "India", code: "in", auth: "CDSCO Registration", to: "/services/india" },
-  { name: "USA", code: "us", auth: "FDA 510(k) & US Agent", to: "/services/usa" },
-  { name: "EU", code: "eu", auth: "CE Marking MDR/IVDR", to: "/services/eu" },
-  { name: "UK", code: "gb", auth: "MHRA & UKRP Services", to: "/services/uk" },
-  { name: "Canada", code: "ca", auth: "Health Canada MDL", to: "/services/canada" },
-  { name: "Australia", code: "au", auth: "TGA ARTG Inclusion", to: "/services/australia" },
-  { name: "Brazil", code: "br", auth: "ANVISA Registration", to: "/services/brazil" },
-  { name: "Saudi Arabia", code: "sa", auth: "SFDA Medical Devices", to: "/services/saudi-arabia" },
-  { name: "UAE", code: "ae", auth: "MOHAP Medical Approval", to: "/services/uae" },
-  { name: "New Zealand", code: "nz", auth: "Medsafe WAND & Agent", to: "/services/new-zealand" },
+  { name: "India", code: "in", auth: "CDSCO Registration", to: "/services/cdsco-medical-device-registration-india" },
+  { name: "USA", code: "us", auth: "FDA 510(k) & US Agent", to: "/services/us-fda-medical-device-regulatory-consulting" },
+  { name: "EU", code: "eu", auth: "CE Marking MDR/IVDR", to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+  { name: "UK", code: "gb", auth: "MHRA & UKRP Services", to: "/services/uk-mhra-medical-device-registration-ukca" },
+  { name: "Canada", code: "ca", auth: "Health Canada MDL", to: "/services/health-canada-medical-device-licensing-consulting" },
+  { name: "Australia", code: "au", auth: "TGA ARTG Inclusion", to: "/services/australia-tga-medical-device-registration-consulting" },
+  { name: "Brazil", code: "br", auth: "ANVISA Registration", to: "/services/brazil-anvisa-medical-device-registration-consulting" },
+  { name: "Saudi Arabia", code: "sa", auth: "SFDA Medical Devices", to: "/services/saudi-arabia-sfda-medical-device-registration-consulting" },
+  { name: "UAE", code: "ae", auth: "MOHAP Medical Approval", to: "/services/uae-mohap-medical-device-registration-consulting" },
+  { name: "New Zealand", code: "nz", auth: "Medsafe WAND & Agent", to: "/services/new-zealand-medsafe-medical-device-registration-consulting" },
 ];
 
 const nav = [
@@ -191,9 +191,9 @@ export function Header() {
                         to={c.to}
                         className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-navy/85 hover:bg-blue-50/70 hover:text-navy transition-all"
                       >
-                        <img
-                          src={`https://flagcdn.com/w40/${c.code}.png`}
-                          srcSet={`https://flagcdn.com/w80/${c.code}.png 2x`}
+                        <img loading="lazy" decoding="async"
+                          src={`/flags/w40/${c.code}.png`}
+                          srcSet={`/flags/w80/${c.code}.png 2x`}
                           alt={c.name}
                           className="w-5.5 h-3.5 object-cover rounded-xs border border-gray-200 shrink-0 shadow-2xs"
                         />
@@ -329,8 +329,8 @@ export function Header() {
                         className="flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-navy"
                         activeProps={{ className: "text-navy font-bold" }}
                       >
-                        <img
-                          src={`https://flagcdn.com/w40/${c.code}.png`}
+                        <img loading="lazy" decoding="async"
+                          src={`/flags/w40/${c.code}.png`}
                           alt={c.name}
                           className="w-4.5 h-3 object-cover rounded-xs border border-gray-200 shrink-0"
                         />

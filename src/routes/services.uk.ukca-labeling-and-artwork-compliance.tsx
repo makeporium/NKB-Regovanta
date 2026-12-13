@@ -81,13 +81,13 @@ function UKLabelingPage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/uk" className="hover:text-navy transition-colors">United Kingdom</Link>
+            <Link to="/services/uk-mhra-medical-device-registration-ukca" className="hover:text-navy transition-colors">United Kingdom</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Labeling &amp; Artwork</span>
           </div>
 
           <Link
-            to="/services/uk"
+            to="/services/uk-mhra-medical-device-registration-ukca"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview

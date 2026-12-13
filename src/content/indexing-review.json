@@ -1,7 +1,7 @@
 [
   {
-    "file": "industries.cosmetics_.eu.tsx",
-    "route": "/industries/cosmetics/eu",
+    "file": "industries.cosmetics_.eu-cosmetics-regulatory-compliance.tsx",
+    "route": "/industries/cosmetics/eu-cosmetics-regulatory-compliance",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -48,8 +48,8 @@
     "searchConsole": null
   },
   {
-    "file": "industries.cosmetics_.india.index.tsx",
-    "route": "/industries/cosmetics/india",
+    "file": "industries.cosmetics_.india-cosmetics-regulatory-compliance.tsx",
+    "route": "/industries/cosmetics/india-cosmetics-regulatory-compliance",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -64,8 +64,8 @@
     "searchConsole": null
   },
   {
-    "file": "industries.cosmetics_.uk.tsx",
-    "route": "/industries/cosmetics/uk",
+    "file": "industries.cosmetics_.uk-cosmetics-regulatory-compliance.tsx",
+    "route": "/industries/cosmetics/uk-cosmetics-regulatory-compliance",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -84,8 +84,8 @@
     }
   },
   {
-    "file": "industries.cosmetics_.usa.tsx",
-    "route": "/industries/cosmetics/usa",
+    "file": "industries.cosmetics_.usa-cosmetics-regulatory-compliance.tsx",
+    "route": "/industries/cosmetics/usa-cosmetics-regulatory-compliance",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -100,8 +100,8 @@
     "searchConsole": null
   },
   {
-    "file": "industries.ivd_.eu.tsx",
-    "route": "/industries/ivd/eu",
+    "file": "industries.ivd_.eu-ivd-regulatory-compliance.tsx",
+    "route": "/industries/ivd/eu-ivd-regulatory-compliance",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -120,8 +120,8 @@
     }
   },
   {
-    "file": "industries.ivd_.india.tsx",
-    "route": "/industries/ivd/india",
+    "file": "industries.ivd_.india-ivd-regulatory-compliance.tsx",
+    "route": "/industries/ivd/india-ivd-regulatory-compliance",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -136,8 +136,8 @@
     "searchConsole": null
   },
   {
-    "file": "industries.ivd_.usa.tsx",
-    "route": "/industries/ivd/usa",
+    "file": "industries.ivd_.usa-ivd-regulatory-compliance.tsx",
+    "route": "/industries/ivd/usa-ivd-regulatory-compliance",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -1061,7 +1061,7 @@
     "indexable": false,
     "category": "placeholder",
     "reason": "Generic liaison promises without a Canadian query process or concrete deliverables.",
-    "relatedPage": "/services/canada",
+    "relatedPage": "/services/health-canada-medical-device-licensing-consulting",
     "contentEvidence": [
       "Health Canada Regulatory Liaison Support",
       "Navigate the complexities of the Canada regulatory landscape with our comprehensive Health Canada Liaison Support support.",
@@ -1141,7 +1141,7 @@
     "indexable": false,
     "category": "placeholder",
     "reason": "Generic maintenance text does not explain MDL versus MDEL renewal responsibilities.",
-    "relatedPage": "/services/canada",
+    "relatedPage": "/services/health-canada-medical-device-licensing-consulting",
     "contentEvidence": [
       "Health Canada MDL &amp; MDEL Annual Renewals",
       "Navigate the complexities of the Canada regulatory landscape with our comprehensive License Maintenance & Renewals support.",
@@ -2254,8 +2254,8 @@
     "searchConsole": null
   },
   {
-    "file": "services.new-zealand.sponsor.tsx",
-    "route": "/services/new-zealand/sponsor",
+    "file": "services.new-zealand.new-zealand-sponsor-services-medsafe.tsx",
+    "route": "/services/new-zealand/new-zealand-sponsor-services-medsafe",
     "reviewDate": "2026-09-07",
     "previouslyNoindex": true,
     "indexable": true,
@@ -2565,7 +2565,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the change management guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Design, raw material, or engineering specification changes planned for a MOHAP-registered device",
       "Manufacturing site relocation, contract sterilizer change, or critical supplier change",
@@ -2581,7 +2581,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the classification guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Introducing a new medical device, IVD, software, or combination product into the UAE market",
       "Formal confirmation is required regarding whether the product requires MOHAP registration",
@@ -2597,7 +2597,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the ecas guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "A medical device or accessory includes electrical, low-voltage (LVD), or wireless radio components regulated by MOIAT",
       "Screening whether finished equipment or accessories require separate ECAS Certificate of Conformity (CoC)",
@@ -2613,7 +2613,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the ivd guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Commercializing a new in vitro diagnostic (IVD) reagent, kit, or instrument in the UAE market",
       "Transitioning an existing CE-marked (IVDR) or FDA-cleared diagnostic assay to MOHAP registration",
@@ -2629,7 +2629,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the labeling guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Preparing Arabic and English product labels, packaging artwork, and IFUs for UAE market launch",
       "Verifying commercial brochures, leaflets, and promotional materials against registered MOHAP claims",
@@ -2645,7 +2645,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the local applicant guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "A foreign manufacturer without a commercial presence in the UAE requires an authorized local applicant",
       "Selecting and qualifying a licensed medical warehouse or marketing office to submit MOHAP registrations",
@@ -2661,7 +2661,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the mohap queries guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "An official MOHAP deficiency letter or technical query has been issued in the electronic portal",
       "A medical equipment registration application faces scientific, clinical, or quality objections from the committee",
@@ -2677,7 +2677,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the mohap registration guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Registering medical equipment, consumables, IVDs, or SaMD with MOHAP for legal importation and sale in the UAE",
       "Transitioning an existing product line to current MOHAP electronic portal standards",
@@ -2693,7 +2693,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the post market guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Medical devices, equipment, or IVDs are actively marketed in the UAE requiring statutory post-market vigilance",
       "A serious adverse event, patient injury, or technical malfunction occurs within the UAE or overseas",
@@ -2709,7 +2709,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the qms inspection guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Preparing for a MOHAP regulatory inspection of a licensed medical warehouse or marketing office",
       "Aligning quality management procedures with ISO 13485 and UAE Good Distribution Practice (GDP)",
@@ -2725,7 +2725,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the software guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Standalone software (SaMD), mobile medical apps, or cloud-based clinical platforms entering the UAE",
       "Incorporating Artificial Intelligence (AI) or Machine Learning (ML) algorithms for diagnostic or predictive purposes",
@@ -2741,7 +2741,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the supply chain guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Establishing a commercial distribution channel with licensed UAE medical warehouses and marketing offices",
       "Setting up importation clearance procedures and customs compliance for MOHAP-registered devices",
@@ -2757,7 +2757,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the technical documentation guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Compiling a comprehensive technical dossier for Class I, II, III, or IV MOHAP registration",
       "Adapting an overseas EU MDR/IVDR technical file or US FDA 510(k)/PMA dossier for the UAE market",
@@ -2773,7 +2773,7 @@
     "indexable": false,
     "category": "outdated-regulator",
     "reason": "Still describes MOHAP as the current medical-device submission/regulatory interface. EDE now operates relevant services; update the testing strategy guidance and authority references before indexing.",
-    "relatedPage": "/services/uae",
+    "relatedPage": "/services/uae-mohap-medical-device-registration-consulting",
     "contentEvidence": [
       "Existing global test reports do not fully cover the specific product configurations intended for the UAE",
       "MOHAP or technical evaluators request additional pre-clinical safety, electrical, biological, or chemical test data",
@@ -3229,7 +3229,7 @@
     "indexable": false,
     "category": "placeholder",
     "reason": "Generic template lacks UDI applicability, identifiers or GUDID workflow.",
-    "relatedPage": "/services/usa",
+    "relatedPage": "/services/us-fda-medical-device-regulatory-consulting",
     "contentEvidence": [
       "FDA UDI &amp; GUDID Compliance Solutions",
       "Navigate the complexities of the US FDA regulatory landscape with our comprehensive UDI & GUDID Solutions support.",

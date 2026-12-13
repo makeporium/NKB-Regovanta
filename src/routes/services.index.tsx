@@ -54,7 +54,7 @@ const services = [
     icon: Sparkles,
     title: "Cosmetics Regulatory & Global Market Access",
     text: "CDSCO COS-1/COS-2 import registration, US FDA MoCRA compliance, EU/UK Responsible Person (RP), CPSR, and international notifications.",
-    to: "/industries/cosmetics",
+    to: "/industries/cosmetics-regulatory-compliance-support",
   },
   {
     icon: Pill,
@@ -90,7 +90,7 @@ const services = [
     icon: Globe2,
     title: "MDSAP",
     text: "Prepare your Quality Management System for global MDSAP audits.",
-    to: "/services/mdsap",
+    to: "/services/mdsap-audit-readiness-consulting",
   },
   {
     icon: FileCheck,

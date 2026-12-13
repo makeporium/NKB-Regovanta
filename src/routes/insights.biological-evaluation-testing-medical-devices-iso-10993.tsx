@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/biological-evaluation-testing-medical-devices-iso-10993.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/biological-evaluation-testing-me
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/biological-evaluation-testing-medical-devices-iso-10993" }],
   }),
+  loader: () => fetchArticleOverride("biological-evaluation-testing-medical-devices-iso-10993"),
   component: ArticlePage,
 });
 

@@ -1,8 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Mail, MapPin, Phone, Loader2, AlertCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, Loader2, AlertCircle } from "lucide-react";
 import { PageHero } from "@/components/site/Bits";
 import { CountryCodeSelect } from "@/components/site/CountryCodeSelect";
+import { FormConsent } from "@/components/site/FormConsent";
+import { PRODUCT_TYPE_OPTIONS, SERVICE_OPTIONS, TARGET_MARKET_OPTIONS, whatsappUrl } from "@/lib/enquiryOptions";
+import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -55,6 +58,7 @@ function Contact() {
       const data = await res.json().catch(() => null);
 
       if (res.ok && data?.success !== false) {
+        trackEvent("form_submit", { form_name: "contact", service: String(formData.get("service") || ""), target_market: String(formData.get("target_market") || "") });
         navigate({ to: "/thank-you" });
       } else {
         setErrorMessage(
@@ -120,6 +124,7 @@ function Contact() {
                 method="POST"
                 onSubmit={handleSubmit}
                 className="grid gap-4 sm:grid-cols-2"
+                data-form-name="contact"
               >
                 <input type="hidden" name="access_key" value="52b40877-c175-4aca-852e-bb2a7e62a86a" />
                 <input type="hidden" name="redirect" value="https://www.nkbregovanta.com/thank-you" />
@@ -159,17 +164,34 @@ function Contact() {
                   <label htmlFor="service" className="text-xs font-semibold text-navy">Service / Area of Interest</label>
                   <select id="service" name="service" required className="w-full rounded-sm border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-accent">
                     <option value="">Select a service</option>
-                    <option value="regulatory-affairs">Regulatory Affairs</option>
-                    <option value="iso-13485">ISO 13485 / QMS</option>
-                    <option value="mdsap">MDSAP</option>
-                    <option value="market-access">Market Access</option>
-                    <option value="other">Other</option>
+                    {SERVICE_OPTIONS.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="target_market" className="text-xs font-semibold text-navy">Target Market</label>
+                  <select id="target_market" name="target_market" className="w-full rounded-sm border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-accent">
+                    <option value="">Select market</option>
+                    {TARGET_MARKET_OPTIONS.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="product_type" className="text-xs font-semibold text-navy">Product Type</label>
+                  <select id="product_type" name="product_type" className="w-full rounded-sm border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-accent">
+                    <option value="">Select product type</option>
+                    {PRODUCT_TYPE_OPTIONS.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
                   <label htmlFor="message" className="text-xs font-semibold text-navy">Message / Project Details</label>
                   <textarea id="message" name="message" required rows={4} className="w-full rounded-sm border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-accent"></textarea>
                 </div>
+                <FormConsent id="contact-privacy-consent" />
                 <div className="sm:col-span-2 mt-2">
                   <button
                     type="submit"
@@ -214,6 +236,15 @@ function Contact() {
                         <a href="tel:+919513699000" className="hover:text-accent transition-colors">+91 95136 99000</a>
                         <a href="tel:+918400039062" className="hover:text-accent transition-colors">+91 84000 39062</a>
                       </div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-full bg-surface p-3">
+                      <MessageCircle className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">WhatsApp</div>
+                      <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="mt-1 inline-block font-semibold text-navy hover:text-accent transition-colors">Chat with us on WhatsApp</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">

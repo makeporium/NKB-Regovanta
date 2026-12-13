@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/regulation-eu-2024-1860-mdr-ivdr-transition.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/regulation-eu-2024-1860-mdr-ivdr
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/regulation-eu-2024-1860-mdr-ivdr-transition" }],
   }),
+  loader: () => fetchArticleOverride("regulation-eu-2024-1860-mdr-ivdr-transition"),
   component: ArticlePage,
 });
 

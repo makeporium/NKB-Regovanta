@@ -122,13 +122,13 @@ function NZClassificationPage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/new-zealand" className="hover:text-navy transition-colors">New Zealand</Link>
+            <Link to="/services/new-zealand-medsafe-medical-device-registration-consulting" className="hover:text-navy transition-colors">New Zealand</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Product Classification</span>
           </div>
 
           <Link
-            to="/services/new-zealand"
+            to="/services/new-zealand-medsafe-medical-device-registration-consulting"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to New Zealand Overview

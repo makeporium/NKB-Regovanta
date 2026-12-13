@@ -28,9 +28,9 @@ import {
     MessageSquareQuote,
 } from "lucide-react";
 import heroImage from "@/assets/hero-global.optimized.webp";
-import imgPharmaEquipment from "@/assets/mfg-pharma-equipment.jpg";
+import imgPharmaEquipment from "@/assets/mfg-pharma-equipment.optimized.webp";
 import imgCleanroomSolutions from "@/assets/mfg-cleanroom-solutions.jpg";
-import imgHealthcareProducts from "@/assets/mfg-healthcare-products.jpg";
+import imgHealthcareProducts from "@/assets/mfg-healthcare-products.optimized.webp";
 import imgComplianceSupport from "@/assets/mfg-compliance-support.optimized.webp";
 
 // Client Logos
@@ -153,7 +153,7 @@ const expertise = [
     {
         title: "Cosmetics",
         icon: FlaskConical,
-        link: "/industries/cosmetics" as const,
+        link: "/industries/cosmetics-regulatory-compliance-support" as const,
         items: [
             "Regulatory Assessment",
             "Product Compliance",
@@ -316,16 +316,16 @@ const trustCredentials = [
 ];
 
 const supportedCountries = [
-    { name: "India", code: "in", auth: "CDSCO", to: "/services/india" },
-    { name: "USA", code: "us", auth: "FDA", to: "/services/usa" },
-    { name: "EU", code: "eu", auth: "CE MDR/IVDR", to: "/services/eu" },
-    { name: "UK", code: "gb", auth: "MHRA", to: "/services/uk" },
-    { name: "Canada", code: "ca", auth: "Health Canada", to: "/services/canada" },
-    { name: "Australia", code: "au", auth: "TGA", to: "/services/australia" },
-    { name: "Brazil", code: "br", auth: "ANVISA", to: "/services/brazil" },
-    { name: "Saudi Arabia", code: "sa", auth: "SFDA", to: "/services/saudi-arabia" },
-    { name: "UAE", code: "ae", auth: "MOHAP", to: "/services/uae" },
-    { name: "New Zealand", code: "nz", auth: "Medsafe", to: "/services/new-zealand" },
+    { name: "India", code: "in", auth: "CDSCO", to: "/services/cdsco-medical-device-registration-india" },
+    { name: "USA", code: "us", auth: "FDA", to: "/services/us-fda-medical-device-regulatory-consulting" },
+    { name: "EU", code: "eu", auth: "CE MDR/IVDR", to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+    { name: "UK", code: "gb", auth: "MHRA", to: "/services/uk-mhra-medical-device-registration-ukca" },
+    { name: "Canada", code: "ca", auth: "Health Canada", to: "/services/health-canada-medical-device-licensing-consulting" },
+    { name: "Australia", code: "au", auth: "TGA", to: "/services/australia-tga-medical-device-registration-consulting" },
+    { name: "Brazil", code: "br", auth: "ANVISA", to: "/services/brazil-anvisa-medical-device-registration-consulting" },
+    { name: "Saudi Arabia", code: "sa", auth: "SFDA", to: "/services/saudi-arabia-sfda-medical-device-registration-consulting" },
+    { name: "UAE", code: "ae", auth: "MOHAP", to: "/services/uae-mohap-medical-device-registration-consulting" },
+    { name: "New Zealand", code: "nz", auth: "Medsafe", to: "/services/new-zealand-medsafe-medical-device-registration-consulting" },
 ];
 
 const clientTestimonials = [
@@ -457,34 +457,6 @@ function Index() {
     }, [isHovered]);
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "ProfessionalService",
-                        "name": "NKB Regovanta",
-                        "alternateName": "NKB Regovanta Solutions",
-                        "url": "https://www.nkbregovanta.com",
-                        "logo": "https://www.nkbregovanta.com/og-image.png",
-                        "image": "https://www.nkbregovanta.com/og-image.png",
-                        "description": "Global regulatory consulting firm specialising in medical device registration, IVD compliance, pharmaceutical licensing, and ISO 13485 quality management across India (CDSCO), USA (FDA), EU (MDR/IVDR), UK (MHRA), and international markets.",
-                        "serviceType": [
-                            "Medical Device Regulatory Consulting",
-                            "FDA 510(k) Submission",
-                            "CDSCO Medical Device Licensing",
-                            "EU MDR CE Marking",
-                            "ISO 13485 QMS Implementation",
-                            "MDSAP Audit Readiness"
-                        ],
-                        "areaServed": ["India", "United States", "European Union", "United Kingdom", "Canada", "Australia", "Brazil", "Saudi Arabia", "UAE"],
-                        "address": {
-                            "@type": "PostalAddress",
-                            "addressCountry": "IN"
-                        }
-                    })
-                }}
-            />
             {/* ── HERO ── */}
             <section className="bg-gradient-to-r from-white via-blue-50/60 to-blue-200/80 overflow-hidden pb-2 lg:pb-2 pt-0">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -516,17 +488,17 @@ function Index() {
                             {/* Regulatory Authorities Strip */}
                             <div className="mt-4 flex flex-wrap gap-x-2 gap-y-1 items-center">
                                 {([
-                                    { label: "CDSCO India", to: "/services/india" },
-                                    { label: "USFDA 510(k)", to: "/services/usa" },
-                                    { label: "US FDA De Novo & PMA", to: "/services/usa" },
-                                    { label: "EU MDR", to: "/services/eu" },
-                                    { label: "EU IVDR", to: "/services/eu" },
-                                    { label: "UK MHRA", to: "/services/uk" },
-                                    { label: "Health Canada", to: "/services/canada" },
-                                    { label: "TGA", to: "/services/australia" },
-                                    { label: "ANVISA", to: "/services/brazil" },
-                                    { label: "SFDA", to: "/services/saudi-arabia" },
-                                    { label: "MOHAP", to: "/services/uae" },
+                                    { label: "CDSCO India", to: "/services/cdsco-medical-device-registration-india" },
+                                    { label: "USFDA 510(k)", to: "/services/us-fda-medical-device-regulatory-consulting" },
+                                    { label: "US FDA De Novo & PMA", to: "/services/us-fda-medical-device-regulatory-consulting" },
+                                    { label: "EU MDR", to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+                                    { label: "EU IVDR", to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+                                    { label: "UK MHRA", to: "/services/uk-mhra-medical-device-registration-ukca" },
+                                    { label: "Health Canada", to: "/services/health-canada-medical-device-licensing-consulting" },
+                                    { label: "TGA", to: "/services/australia-tga-medical-device-registration-consulting" },
+                                    { label: "ANVISA", to: "/services/brazil-anvisa-medical-device-registration-consulting" },
+                                    { label: "SFDA", to: "/services/saudi-arabia-sfda-medical-device-registration-consulting" },
+                                    { label: "MOHAP", to: "/services/uae-mohap-medical-device-registration-consulting" },
                                 ] as const).map(({ label, to }, i, arr) => (
                                     <span key={label} className="flex items-center gap-x-2">
                                         <Link to={to} className="text-[10.5px] font-bold text-navy/70 hover:text-[#0b3a96] transition-colors">{label}</Link>
@@ -658,8 +630,8 @@ function Index() {
                                 {/* Clean Circular Flag with shadow */}
                                 <div className="w-12 h-12 rounded-full p-0.5 bg-white shadow-xs border border-gray-200 group-hover:border-[#0b3a96]/50 group-hover:scale-105 transition-all mb-2 flex items-center justify-center overflow-hidden">
                                     <img
-                                        src={`https://flagcdn.com/w80/${c.code}.png`}
-                                        srcSet={`https://flagcdn.com/w160/${c.code}.png 2x`}
+                                        src={`/flags/w80/${c.code}.png`}
+                                        srcSet={`/flags/w160/${c.code}.png 2x`}
                                         alt={`${c.name} Flag`}
                                         className="w-full h-full object-cover rounded-full"
                                         loading="lazy"
@@ -1095,7 +1067,7 @@ function Index() {
                                                 </h4>
                                                 {t.countryCode && (
                                                     <img
-                                                        src={`https://flagcdn.com/w40/${t.countryCode}.png`}
+                                                        src={`/flags/w40/${t.countryCode}.png`}
                                                         alt="Lithuania European Union Client Partner - NKB Regovanta" loading="lazy" decoding="async"
                                                         title="Lithuania (EU)"
                                                         className="w-4 h-3 object-cover rounded-xs border border-gray-200 inline-block shadow-2xs"

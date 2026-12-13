@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/samd-classification-submission-usfda.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/samd-classification-submission-u
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/samd-classification-submission-usfda" }],
   }),
+  loader: () => fetchArticleOverride("samd-classification-submission-usfda"),
   component: ArticlePage,
 });
 

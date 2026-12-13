@@ -92,8 +92,8 @@ function EUIVDRAnalyticalPerformancePage() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
                 { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu" },
-                { "@type": "ListItem", position: 4, name: "EU IVDR", item: "https://www.nkbregovanta.com/services/eu/ivdr" },
+                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
+                { "@type": "ListItem", position: 4, name: "EU IVDR", item: "https://www.nkbregovanta.com/services/eu/eu-ivdr-2017-746-regulatory-consulting" },
                 { "@type": "ListItem", position: 5, name: "Analytical Performance", item: "https://www.nkbregovanta.com/services/eu/ivdr-analytical-performance" },
               ],
             },
@@ -109,15 +109,15 @@ function EUIVDRAnalyticalPerformancePage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu" className="hover:text-navy transition-colors">European Union</Link>
+            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="hover:text-navy transition-colors">European Union</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu/ivdr" className="hover:text-navy transition-colors">EU IVDR</Link>
+            <Link to="/services/eu/eu-ivdr-2017-746-regulatory-consulting" className="hover:text-navy transition-colors">EU IVDR</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Analytical Performance</span>
           </div>
 
           <Link
-            to="/services/eu/ivdr"
+            to="/services/eu/eu-ivdr-2017-746-regulatory-consulting"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to EU IVDR Overview

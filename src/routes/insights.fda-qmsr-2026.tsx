@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { ArrowLeft } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { DynamicOrStaticArticle } from "@/components/site/DynamicOrStaticArticle";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/insights/fda-qmsr-2026")({
       { rel: "canonical", href: "https://www.nkbregovanta.com/insights/fda-qmsr-2026" },
     ],
   }),
+  loader: () => fetchArticleOverride("fda-qmsr-2026"),
   component: Article,
 });
 

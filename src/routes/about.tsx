@@ -17,7 +17,7 @@ import {
     X,
     Factory,
 } from "lucide-react";
-import imgPharmaEquipment from "@/assets/mfg-pharma-equipment.jpg";
+import imgPharmaEquipment from "@/assets/mfg-pharma-equipment.optimized.webp";
 import imgUsha from "@/assets/usha new.jpeg";
 import imgSaurav from "@/assets/saurav.optimized.webp";
 import imgDaniel from "@/assets/daniel.optimized.webp";
@@ -61,20 +61,6 @@ export const Route = createFileRoute("/about")({
         ],
         links: [
             { rel: "canonical", href: "https://www.nkbregovanta.com/about" },
-        ],
-        scripts: [
-            {
-                type: "application/ld+json",
-                children: JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Organization",
-                    name: "NKB Regovanta",
-                    url: "https://www.nkbregovanta.com",
-                    logo: "https://www.nkbregovanta.com/logo.png",
-                    description: "Global medical device regulatory consultants specializing in US FDA, CDSCO, EU MDR/IVDR, and ISO 13485 compliance.",
-                    sameAs: [],
-                }),
-            },
         ],
     }),
     component: About,
@@ -122,23 +108,6 @@ function About() {
     const [selectedExpert, setSelectedExpert] = useState<typeof experts[0] | null>(null);
     return (
         <div className="bg-white">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Organization",
-                        "name": "NKB Regovanta",
-                        "url": "https://www.nkbregovanta.com",
-                        "logo": "https://www.nkbregovanta.com/og-image.png",
-                        "description": "Global medical device regulatory affairs and quality management consulting firm specializing in US FDA, CDSCO, EU MDR/IVDR, and ISO 13485 compliance.",
-                        "founder": {
-                            "@type": "Person",
-                            "name": "Usha S."
-                        }
-                    })
-                }}
-            />
             {/* 1. HERO SECTION */}
             <section className="relative min-h-[600px] bg-navy flex items-center pt-16 pb-12 overflow-hidden">
                 <img width={1983} height={793}
@@ -192,7 +161,7 @@ function About() {
             <section className="relative bg-surface border-b border-border overflow-hidden">
                 {/* Mobile banner image — fades into the panel below instead of a hard edge */}
                 <div className="sm:hidden h-56 w-full overflow-hidden">
-                    <img width={1983} height={793}
+                    <img loading="lazy" decoding="async" width={1983} height={793}
                         src={imgIndiaGlobe}
                         alt="From India to the world"
                         className="h-full w-full object-cover"
@@ -299,20 +268,20 @@ function About() {
                         </p>
 
                         <div className="flex flex-wrap gap-3">
-                            <Link to="/services/india" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
-                                <img src="https://flagcdn.com/w20/in.png" alt="India flag - CDSCO Regulatory Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> INDIA
+                            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
+                                <img src="/flags/w20/in.png" alt="India flag - CDSCO Regulatory Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> INDIA
                             </Link>
-                            <Link to="/services/usa" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
-                                <img src="https://flagcdn.com/w20/us.png" alt="USA flag - US FDA Regulatory Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> USA
+                            <Link to="/services/us-fda-medical-device-regulatory-consulting" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
+                                <img src="/flags/w20/us.png" alt="USA flag - US FDA Regulatory Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> USA
                             </Link>
-                            <Link to="/services/eu" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
-                                <img src="https://flagcdn.com/w20/eu.png" alt="European Union flag - EU MDR and IVDR Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> EU
+                            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
+                                <img src="/flags/w20/eu.png" alt="European Union flag - EU MDR and IVDR Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> EU
                             </Link>
-                            <Link to="/services/uk" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
-                                <img src="https://flagcdn.com/w20/gb.png" alt="UK flag - UK MHRA & UKRP Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> UK
+                            <Link to="/services/uk-mhra-medical-device-registration-ukca" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
+                                <img src="/flags/w20/gb.png" alt="UK flag - UK MHRA & UKRP Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> UK
                             </Link>
-                            <Link to="/services/canada" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
-                                <img src="https://flagcdn.com/w20/ca.png" alt="Canada flag - Health Canada MDL Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> CANADA
+                            <Link to="/services/health-canada-medical-device-licensing-consulting" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
+                                <img src="/flags/w20/ca.png" alt="Canada flag - Health Canada MDL Consulting" loading="lazy" decoding="async" className="w-4 h-auto" /> CANADA
                             </Link>
                             <Link to="/markets" className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm text-xs font-bold text-navy border border-border hover:-translate-y-1 hover:shadow-md hover:border-accent/40 transition-all duration-300">
                                 <Globe2 className="w-3 h-3 text-navy/50" /> APAC
@@ -348,7 +317,7 @@ function About() {
                                     Regulatory, quality, scientific and market-access support across the product lifecycle.
                                 </p>
                                 <div className="pt-3 mt-auto border-t border-slate-100">
-                                    <Link to="/industries/medical-devices" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-navy hover:text-[#0b3a96] transition-colors group">
+                                    <Link to="/industries/medical-device-regulatory-quality-support" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-navy hover:text-[#0b3a96] transition-colors group">
                                         <span>Explore</span>
                                         <ArrowRight className="h-3.5 w-3.5 text-[#dca85b] group-hover:translate-x-1 transition-transform" />
                                     </Link>
@@ -374,7 +343,7 @@ function About() {
                                     Regulatory strategy, performance evidence, quality and market readiness for diagnostic technologies.
                                 </p>
                                 <div className="pt-3 mt-auto border-t border-slate-100">
-                                    <Link to="/industries/ivd" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-navy hover:text-[#0b3a96] transition-colors group">
+                                    <Link to="/industries/ivd-regulatory-market-access-support" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-navy hover:text-[#0b3a96] transition-colors group">
                                         <span>Explore</span>
                                         <ArrowRight className="h-3.5 w-3.5 text-[#dca85b] group-hover:translate-x-1 transition-transform" />
                                     </Link>
@@ -426,7 +395,7 @@ function About() {
                                     Product safety, regulatory compliance, quality and market requirements.
                                 </p>
                                 <div className="pt-3 mt-auto border-t border-slate-100">
-                                    <Link to="/industries/cosmetics" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-navy hover:text-[#0b3a96] transition-colors group">
+                                    <Link to="/industries/cosmetics-regulatory-compliance-support" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-navy hover:text-[#0b3a96] transition-colors group">
                                         <span>Explore</span>
                                         <ArrowRight className="h-3.5 w-3.5 text-[#dca85b] group-hover:translate-x-1 transition-transform" />
                                     </Link>
@@ -716,7 +685,7 @@ function About() {
                                 <div className="p-6 flex gap-4 items-start border-b border-border/50">
                                     <div className="w-20 h-20 rounded-full bg-surface shrink-0 overflow-hidden flex items-center justify-center border border-border shadow-sm">
                                         {expert.img ? (
-                                            <img src={expert.img} alt={expert.name} className="w-full h-full object-cover object-[center_top]" onError={(e) => { e.currentTarget.style.display = 'none'; (e.currentTarget.nextElementSibling as HTMLElement)?.classList.remove('hidden') }} />
+                                            <img loading="lazy" decoding="async" src={expert.img} alt={expert.name} className="w-full h-full object-cover object-[center_top]" onError={(e) => { e.currentTarget.style.display = 'none'; (e.currentTarget.nextElementSibling as HTMLElement)?.classList.remove('hidden') }} />
                                         ) : null}
                                         <div className={`text-navy font-bold text-xl ${expert.img ? 'hidden' : ''}`}>{expert.name.charAt(0)}</div>
                                     </div>
@@ -769,7 +738,7 @@ function About() {
                                 {/* Photo */}
                                 <div className="w-20 h-20 rounded-full shrink-0 overflow-hidden flex items-center justify-center border-2 border-[#dca85b] shadow-lg bg-navy/50">
                                     {selectedExpert.img ? (
-                                        <img
+                                        <img loading="lazy" decoding="async"
                                             src={selectedExpert.img}
                                             alt={selectedExpert.name}
                                             className="w-full h-full object-cover object-[center_top]"

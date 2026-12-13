@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { ArrowLeft } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { DynamicOrStaticArticle } from "@/components/site/DynamicOrStaticArticle";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/insights/eu-mdr-2026-eudamed-classificati
       { rel: "canonical", href: "https://www.nkbregovanta.com/insights/eu-mdr-2026-eudamed-classification-and-compliance-priorities" },
     ],
   }),
+  loader: () => fetchArticleOverride("eu-mdr-2026-eudamed-classification-and-compliance-priorities"),
   component: Article,
 });
 

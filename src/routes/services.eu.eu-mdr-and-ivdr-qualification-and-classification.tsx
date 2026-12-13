@@ -85,7 +85,7 @@ function EUClassificationPage() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
                 { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu" },
+                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
                 { "@type": "ListItem", position: 4, name: "Classification", item: "https://www.nkbregovanta.com/services/eu/eu-mdr-and-ivdr-qualification-and-classification" },
               ],
             },
@@ -101,13 +101,13 @@ function EUClassificationPage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu" className="hover:text-navy transition-colors">European Union</Link>
+            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="hover:text-navy transition-colors">European Union</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Qualification &amp; Classification</span>
           </div>
 
           <Link
-            to="/services/eu"
+            to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to EU Services Hub

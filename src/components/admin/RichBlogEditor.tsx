@@ -170,13 +170,13 @@ export const STATIC_INTERNAL_LINKS: InternalLinkOption[] = [
   },
   {
     title: "EU MDR (Regulation EU 2017/745) & CE Marking",
-    url: "/services/eu/mdr",
+    url: "/services/eu/eu-mdr-2017-745-regulatory-consulting",
     category: "Services",
     keywords: ["eu mdr", "mdr 2017/745", "ce marking", "ce mark", "notified body", "european medical device regulation"],
   },
   {
     title: "EU IVDR (Regulation EU 2017/746) Consulting",
-    url: "/services/eu/ivdr",
+    url: "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
     category: "Services",
     keywords: ["ivdr", "eu ivdr", "2017/746", "class d ivd", "in vitro diagnostic regulation"],
   },
@@ -188,7 +188,7 @@ export const STATIC_INTERNAL_LINKS: InternalLinkOption[] = [
   },
   {
     title: "MDSAP Certification Consulting",
-    url: "/services/mdsap",
+    url: "/services/mdsap-audit-readiness-consulting",
     category: "Services",
     keywords: ["mdsap", "medical device single audit program"],
   },
@@ -240,13 +240,13 @@ export const STATIC_INTERNAL_LINKS: InternalLinkOption[] = [
   // Industries
   {
     title: "Medical Devices Regulatory Consulting",
-    url: "/industries/medical-devices",
+    url: "/industries/medical-device-regulatory-quality-support",
     category: "Industries",
     keywords: ["medical devices", "implants", "surgical instruments", "hospital equipment"],
   },
   {
     title: "In Vitro Diagnostics (IVD) Consulting",
-    url: "/industries/ivd",
+    url: "/industries/ivd-regulatory-market-access-support",
     category: "Industries",
     keywords: ["ivd", "in vitro diagnostics", "reagents", "diagnostic assays", "test kits"],
   },
@@ -264,7 +264,7 @@ export const STATIC_INTERNAL_LINKS: InternalLinkOption[] = [
   },
   {
     title: "Cosmetics & Personal Care Regulatory",
-    url: "/industries/cosmetics",
+    url: "/industries/cosmetics-regulatory-compliance-support",
     category: "Industries",
     keywords: ["cosmetics", "cosmetic registration", "personal care compliance"],
   },

@@ -91,7 +91,7 @@ function UKAuditReadinessPage() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
                 { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "United Kingdom", item: "https://www.nkbregovanta.com/services/uk" },
+                { "@type": "ListItem", position: 3, name: "United Kingdom", item: "https://www.nkbregovanta.com/services/uk-mhra-medical-device-registration-ukca" },
                 { "@type": "ListItem", position: 4, name: "Approved Body Readiness", item: "https://www.nkbregovanta.com/services/uk/uk-approved-body-and-conformity-assessment-readiness" },
               ],
             },
@@ -107,13 +107,13 @@ function UKAuditReadinessPage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/uk" className="hover:text-navy transition-colors">United Kingdom</Link>
+            <Link to="/services/uk-mhra-medical-device-registration-ukca" className="hover:text-navy transition-colors">United Kingdom</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Approved Body Readiness</span>
           </div>
 
           <Link
-            to="/services/uk"
+            to="/services/uk-mhra-medical-device-registration-ukca"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview

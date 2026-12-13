@@ -31,7 +31,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   timezone: "Asia/Kolkata",
   image_size_limit_kb: "200",
   session_timeout_minutes: "30",
-  ga4_measurement_id: "",
+  // Fallback so analytics still loads if the database is slow; the admin value (settings table) overrides it.
+  ga4_measurement_id: "G-BLQ56M50KG",
   search_console_tag: "",
   gtm_container_id: "",
   logo_url: "/favicon.png",
@@ -48,22 +49,56 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   robots_txt: "User-agent: *\nAllow: /\nSitemap: https://www.nkbregovanta.com/sitemap.xml",
 };
 
-export const settingsService = {
-  async getAll(): Promise<SiteSettings> {
-    try {
-      const { data, error } = await supabase.from("settings").select("key, value");
-      if (error || !data) {
-        console.warn("Using default settings fallback:", error?.message);
-        return { ...DEFAULT_SETTINGS };
-      }
-      const settingsMap: Record<string, string> = {};
-      for (const row of data) {
-        settingsMap[row.key] = row.value;
-      }
-      return { ...DEFAULT_SETTINGS, ...settingsMap };
-    } catch {
+// In-memory cache for the public site layout. Every page render and every client-side navigation used to wait
+// on a Supabase round trip (0.4-4 s) before showing anything; now the layout never waits on the database for long.
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const FIRST_LOAD_TIMEOUT_MS = 1200;
+let settingsCache: { value: SiteSettings; at: number } | null = null;
+let inFlight: Promise<SiteSettings> | null = null;
+
+async function fetchSettings(): Promise<SiteSettings> {
+  try {
+    const { data, error } = await supabase.from("settings").select("key, value");
+    if (error || !data) {
+      console.warn("Using default settings fallback:", error?.message);
       return { ...DEFAULT_SETTINGS };
     }
+    const settingsMap: Record<string, string> = {};
+    for (const row of data) {
+      settingsMap[row.key] = row.value;
+    }
+    const value = { ...DEFAULT_SETTINGS, ...settingsMap };
+    settingsCache = { value, at: Date.now() };
+    return value;
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+function refreshSettings(): Promise<SiteSettings> {
+  if (!inFlight) inFlight = fetchSettings().finally(() => { inFlight = null; });
+  return inFlight;
+}
+
+export const settingsService = {
+  /** Fresh read from the database (used by the admin screens). */
+  async getAll(): Promise<SiteSettings> {
+    return refreshSettings();
+  },
+
+  /**
+   * Fast read for the public layout: serves from memory when it can (refreshing in the background once stale),
+   * and never waits more than ~1.2 s for the database on a cold start (falls back to the code defaults).
+   */
+  async getCached(): Promise<SiteSettings> {
+    if (settingsCache) {
+      if (Date.now() - settingsCache.at > CACHE_TTL_MS) void refreshSettings();
+      return settingsCache.value;
+    }
+    return Promise.race([
+      refreshSettings(),
+      new Promise<SiteSettings>((resolve) => setTimeout(() => resolve({ ...DEFAULT_SETTINGS }), FIRST_LOAD_TIMEOUT_MS)),
+    ]);
   },
 
   async updateMany(updates: Partial<SiteSettings>): Promise<{ success: boolean; error?: string }> {
@@ -76,6 +111,7 @@ export const settingsService = {
 
       const { error } = await supabase.from("settings").upsert(rows, { onConflict: "key" });
       if (error) return { success: false, error: error.message };
+      settingsCache = null; // next public read picks up the change
       return { success: true };
     } catch (e: any) {
       return { success: false, error: e.message || "Failed to update settings" };

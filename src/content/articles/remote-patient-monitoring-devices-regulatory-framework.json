@@ -2,7 +2,7 @@
   "slug": "remote-patient-monitoring-devices-regulatory-framework",
   "title": "Remote Patient Monitoring: Define the Clinical Workflow Before the Device Boundary",
   "description": "Assess remote-monitoring systems through their measurement claims, alerts, data flow, home-use conditions, and clinical responsibilities.",
-  "service": "/services/usa",
+  "service": "/services/us-fda-medical-device-regulatory-consulting",
   "intro": "Remote monitoring is a workflow, not one regulatory category. A system may include a sensor, mobile app, communications service, analytical software, and a clinician dashboard. Its safety depends on how those parts work together and on what users believe will happen when a measurement changes. Start by defining that end-to-end use case.",
   "sections": [
     {

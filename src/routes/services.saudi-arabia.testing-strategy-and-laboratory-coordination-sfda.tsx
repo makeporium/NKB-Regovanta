@@ -137,13 +137,13 @@ function SaudiTestingStrategyPage() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/saudi-arabia" className="hover:text-navy transition-colors">Saudi Arabia</Link>
+            <Link to="/services/saudi-arabia-sfda-medical-device-registration-consulting" className="hover:text-navy transition-colors">Saudi Arabia</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Testing Strategy</span>
           </div>
 
           <Link
-            to="/services/saudi-arabia"
+            to="/services/saudi-arabia-sfda-medical-device-registration-consulting"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Saudi Arabia Overview

@@ -59,9 +59,9 @@ function ForManufacturer() {
           <div className="flex items-center gap-2 text-[11px] text-navy/60 font-semibold mb-8">
             <Link to="/industries" className="hover:text-navy transition-colors">Industries</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/industries/cosmetics" className="hover:text-navy transition-colors">Cosmetics</Link>
+            <Link to="/industries/cosmetics-regulatory-compliance-support" className="hover:text-navy transition-colors">Cosmetics</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/industries/cosmetics/india" className="hover:text-navy transition-colors">India</Link>
+            <Link to="/industries/cosmetics/india-cosmetics-regulatory-compliance" className="hover:text-navy transition-colors">India</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">For Manufacturers</span>
           </div>

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/ce-marking-process-medical-devices-eu-mdr.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/ce-marking-process-medical-devic
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/ce-marking-process-medical-devices-eu-mdr" }],
   }),
+  loader: () => fetchArticleOverride("ce-marking-process-medical-devices-eu-mdr"),
   component: ArticlePage,
 });
 

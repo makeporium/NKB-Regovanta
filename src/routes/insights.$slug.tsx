@@ -20,6 +20,7 @@ import {
   Tag,
 } from "lucide-react";
 import { toast } from "sonner";
+import { NOT_DATA_URI, resolveFeaturedImage } from "@/lib/postImage";
 import { CTABand } from "@/components/site/Bits";
 
 interface FaqItem {
@@ -45,8 +46,11 @@ interface ArticleDetail {
   publish_date_ist?: string | undefined;
   updated_at?: string | undefined;
   status: string;
+  reviewer?: { name: string; slug?: string | undefined; role?: string | undefined } | undefined;
+  reviewed_at?: string | undefined;
   author?: {
     name: string;
+    slug?: string | undefined;
     role?: string | undefined;
     avatar_url?: string | undefined;
     bio?: string | undefined;
@@ -152,7 +156,7 @@ export const Route = createFileRoute("/insights/$slug")({
       return cached.result;
     }
     try {
-      const [postResult, seoResult] = await Promise.all([
+      const [postResult, seoResult, imageResult] = await Promise.all([
         supabase
           .from("blog_posts")
           .select(`
@@ -161,21 +165,28 @@ export const Route = createFileRoute("/insights/$slug")({
             slug,
             content_html,
             excerpt,
-            featured_image,
             featured_image_alt,
             featured_image_caption,
             publish_date_ist,
             updated_at,
             status,
-            authors (name, credentials, photo_url, bio),
+            authors (name, slug, credentials, photo_url, bio),
             blog_categories (name, slug)
           `)
           .eq("slug", slug)
           .maybeSingle(),
         supabase
           .from("seo_meta")
-          .select("*")
+          // Explicit columns: og_image / twitter_image can hold a base64 copy of the featured image (hundreds of KB)
+          .select("seo_title, meta_description, focus_keyword, canonical_url, robots_index, robots_follow, og_title, og_description")
           .eq("target_url", `/insights/${slug}`)
+          .maybeSingle(),
+        // Featured image fetched separately, and never as base64 (up to ~400 KB per post in the database).
+        supabase
+          .from("blog_posts")
+          .select("featured_image")
+          .eq("slug", slug)
+          .not("featured_image", "like", NOT_DATA_URI)
           .maybeSingle(),
       ]);
 
@@ -198,13 +209,41 @@ export const Route = createFileRoute("/insights/$slug")({
         .map((r: any) => r.blog_tags)
         .filter(Boolean);
 
+      // DEV-12: optional named reviewer. Uses separate queries so a database without the reviewer
+      // columns (see supabase/migrations/20261211_reviewer_fields.sql) simply shows no reviewer line.
+      let reviewer: ArticleDetail["reviewer"];
+      let reviewedAt: string | undefined;
+      try {
+        const { data: rv, error: rvErr } = await supabase
+          .from("blog_posts")
+          .select("reviewer_id, reviewed_at")
+          .eq("id", data.id)
+          .maybeSingle();
+        const row = rv as { reviewer_id?: string | null; reviewed_at?: string | null } | null;
+        if (!rvErr && row?.reviewer_id) {
+          const { data: rev } = await supabase
+            .from("authors")
+            .select("name, slug, credentials")
+            .eq("id", row.reviewer_id)
+            .maybeSingle();
+          if (rev) {
+            reviewer = { name: rev.name, slug: rev.slug, role: rev.credentials ?? undefined };
+            reviewedAt = row.reviewed_at ?? undefined;
+          }
+        }
+      } catch {
+        // reviewer columns not present yet
+      }
+
       const item: ArticleDetail = {
+        reviewer,
+        reviewed_at: reviewedAt,
         id: data.id,
         title: data.title,
         slug: data.slug,
         content_html: cleanedHtml,
         excerpt: data.excerpt,
-        featured_image: data.featured_image,
+        featured_image: resolveFeaturedImage(slug, imageResult.data?.featured_image),
         featured_image_alt: data.featured_image_alt,
         featured_image_caption: data.featured_image_caption,
         publish_date_ist: data.publish_date_ist,
@@ -213,6 +252,7 @@ export const Route = createFileRoute("/insights/$slug")({
         author: (data as any).authors
           ? {
               name: (data as any).authors.name,
+              slug: (data as any).authors.slug,
               role: (data as any).authors.credentials,
               avatar_url: (data as any).authors.photo_url,
               bio: (data as any).authors.bio,
@@ -285,14 +325,24 @@ export const Route = createFileRoute("/insights/$slug")({
           "@type": "Person",
           name: authorName,
           jobTitle: post.author?.role || "Regulatory Affairs Specialist",
+          ...(post.author?.slug ? { url: `https://www.nkbregovanta.com/authors/${post.author.slug}` } : {}),
         },
+        ...(post.reviewer
+          ? {
+              reviewedBy: {
+                "@type": "Person",
+                name: post.reviewer.name,
+                ...(post.reviewer.slug ? { url: `https://www.nkbregovanta.com/authors/${post.reviewer.slug}` } : {}),
+              },
+            }
+          : {}),
         publisher: {
           "@type": "Organization",
           name: "NKB Regovanta Solutions Pvt. Ltd.",
           url: "https://www.nkbregovanta.com",
           logo: {
             "@type": "ImageObject",
-            url: "https://www.nkbregovanta.com/favicon.png",
+            url: "https://www.nkbregovanta.com/logo-square.png",
           },
         },
       },
@@ -306,19 +356,7 @@ export const Route = createFileRoute("/insights/$slug")({
       },
     ];
 
-    if (faqs && faqs.length > 0) {
-      schemaList.push({
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: f.answer,
-          },
-        })),
-      });
-    }
+    // DEV-09: FAQPage markup removed (visible FAQ sections stay; no duplicate-question schema).
 
     const schemaGraph = {
       "@context": "https://schema.org",
@@ -572,11 +610,37 @@ function DynamicInsightArticlePage() {
             )}
             <div>
               <div className="font-bold text-slate-900">
-                {article.author?.name || "NKB Regulatory Intelligence"}
+                {article.author?.slug ? (
+                  <Link to={`/authors/${article.author.slug}` as "/"} rel="author" className="hover:text-[#0b3a96] hover:underline">
+                    {article.author.name}
+                  </Link>
+                ) : (
+                  article.author?.name || "NKB Regulatory Intelligence"
+                )}
               </div>
               <div className="text-xs text-slate-500">
                 {article.author?.role || "Medical Device & IVD Regulatory Practice"}
               </div>
+              {article.reviewer && (
+                <div className="mt-0.5 text-xs text-slate-500">
+                  Reviewed by{" "}
+                  {article.reviewer.slug ? (
+                    <Link to={`/authors/${article.reviewer.slug}` as "/"} className="font-semibold text-slate-700 hover:text-[#0b3a96] hover:underline">
+                      {article.reviewer.name}
+                    </Link>
+                  ) : (
+                    <span className="font-semibold text-slate-700">{article.reviewer.name}</span>
+                  )}
+                  {article.reviewed_at && (
+                    <>
+                      ,{" "}
+                      <time dateTime={article.reviewed_at}>
+                        {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(article.reviewed_at))}
+                      </time>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -759,7 +823,7 @@ function DynamicInsightArticlePage() {
             {article.author?.bio && (
               <div className="my-12 flex flex-col gap-5 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/60 to-slate-50 p-6 sm:flex-row sm:items-center sm:gap-6 shadow-2xs">
                 {article.author.avatar_url && (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={article.author.avatar_url}
                     alt={article.author.name}
                     className="h-20 w-20 rounded-full border-2 border-white object-cover shadow-sm shrink-0"

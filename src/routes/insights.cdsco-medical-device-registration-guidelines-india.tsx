@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/cdsco-medical-device-registration-guidelines-india.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/cdsco-medical-device-registratio
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/cdsco-medical-device-registration-guidelines-india" }],
   }),
+  loader: () => fetchArticleOverride("cdsco-medical-device-registration-guidelines-india"),
   component: ArticlePage,
 });
 

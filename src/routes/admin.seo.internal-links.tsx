@@ -319,7 +319,7 @@ function InternalLinksPage() {
                   required
                   value={sourceUrl}
                   onChange={(e) => setSourceUrl(e.target.value)}
-                  placeholder="/services/india"
+                  placeholder="/services/cdsco-medical-device-registration-india"
                   className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono text-slate-800 focus:border-[#0b3a96] focus:outline-none"
                 />
               </div>

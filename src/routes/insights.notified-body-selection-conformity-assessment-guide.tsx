@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/notified-body-selection-conformity-assessment-guide.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/notified-body-selection-conformi
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/notified-body-selection-conformity-assessment-guide" }],
   }),
+  loader: () => fetchArticleOverride("notified-body-selection-conformity-assessment-guide"),
   component: ArticlePage,
 });
 

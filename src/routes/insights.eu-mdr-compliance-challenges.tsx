@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { ArrowLeft, CheckCircle2, AlertTriangle, HelpCircle, FileText, Layers } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { DynamicOrStaticArticle } from "@/components/site/DynamicOrStaticArticle";
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/insights/eu-mdr-compliance-challenges")({
       { rel: "canonical", href: "https://www.nkbregovanta.com/insights/eu-mdr-compliance-challenges" },
     ],
   }),
+  loader: () => fetchArticleOverride("eu-mdr-compliance-challenges"),
   component: ArticlePage,
 });
 

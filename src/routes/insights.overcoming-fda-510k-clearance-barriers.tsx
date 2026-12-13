@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/overcoming-fda-510k-clearance-barriers.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/overcoming-fda-510k-clearance-ba
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/overcoming-fda-510k-clearance-barriers" }],
   }),
+  loader: () => fetchArticleOverride("overcoming-fda-510k-clearance-barriers"),
   component: ArticlePage,
 });
 

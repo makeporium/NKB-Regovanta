@@ -56,10 +56,25 @@ function BlogPostEditorPage() {
 
   // Relationships
   const [authorId, setAuthorId] = useState("");
+  // DEV-12: reviewer shown as "Reviewed by [name], [date]" on the post (needs reviewer_id / reviewed_at columns).
+  const [reviewerId, setReviewerId] = useState("");
+  const [reviewedAt, setReviewedAt] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [authors, setAuthors] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
+
+  // Saved separately so a database that has not yet been migrated (no reviewer columns) never blocks publishing.
+  async function saveReviewer(postId: string | null) {
+    if (!postId || (!reviewerId && !reviewedAt)) return;
+    const { error } = await supabase
+      .from("blog_posts")
+      .update({ reviewer_id: reviewerId || null, reviewed_at: reviewedAt ? new Date(reviewedAt).toISOString() : null })
+      .eq("id", postId);
+    if (error) {
+      console.warn("Reviewer fields were not saved. Run supabase/migrations/20261211_reviewer_fields.sql first.", error.message);
+    }
+  }
   const [tags, setTags] = useState<any[]>([]);
 
   // Featured Image
@@ -122,6 +137,8 @@ function BlogPostEditorPage() {
               setPublishDateIst(toIstDatetimeLocalString(post.publish_date_ist));
             }
             if (post.author_id) setAuthorId(post.author_id);
+            if (post.reviewer_id) setReviewerId(post.reviewer_id);
+            if (post.reviewed_at) setReviewedAt(String(post.reviewed_at).slice(0, 10));
             if (post.category_id) setCategoryId(post.category_id);
             setFeaturedImage(post.featured_image || "");
             setFeaturedImageAlt(post.featured_image_alt || "");
@@ -330,6 +347,7 @@ function BlogPostEditorPage() {
           .eq("id", resolvedEditId);
 
         if (postErr) throw postErr;
+        await saveReviewer(resolvedEditId);
 
         // Sync tags: remove old, insert new
         const { error: tagDeleteError } = await supabase.from("blog_post_tags").delete().eq("post_id", resolvedEditId);
@@ -361,6 +379,7 @@ function BlogPostEditorPage() {
 
         if (postErr) throw postErr;
         currentPostId = post?.id || null;
+        await saveReviewer(currentPostId);
 
         // Attach Tags
         if (selectedTagIds.length > 0 && currentPostId) {
@@ -771,6 +790,29 @@ function BlogPostEditorPage() {
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Reviewed by (optional)</label>
+              <select
+                value={reviewerId}
+                onChange={(e) => setReviewerId(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:bg-white focus:border-[#0b3a96] focus:outline-none transition"
+              >
+                <option value="">No reviewer</option>
+                {authors.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name} ({a.credentials || "Specialist"})
+                  </option>
+                ))}
+              </select>
+              <input
+                type="date"
+                value={reviewedAt}
+                onChange={(e) => setReviewedAt(e.target.value)}
+                aria-label="Review date"
+                className="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:bg-white focus:border-[#0b3a96] focus:outline-none transition"
+              />
             </div>
 
             <div>

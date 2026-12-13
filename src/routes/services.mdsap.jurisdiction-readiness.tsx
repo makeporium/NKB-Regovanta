@@ -95,7 +95,7 @@ function JurisdictionReadinessPage() {
               Services
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/mdsap" className="hover:text-navy transition-colors">
+            <Link to="/services/mdsap-audit-readiness-consulting" className="hover:text-navy transition-colors">
               MDSAP
             </Link>
             <ChevronRight className="h-3 w-3" />
@@ -103,7 +103,7 @@ function JurisdictionReadinessPage() {
           </div>
 
           <Link
-            to="/services/mdsap"
+            to="/services/mdsap-audit-readiness-consulting"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to MDSAP Hub
@@ -143,8 +143,8 @@ function JurisdictionReadinessPage() {
                 <div>
                   <div className="flex justify-center mb-2">
                     <img
-                      src={`https://flagcdn.com/w80/${c.code}.png`}
-                      srcSet={`https://flagcdn.com/w160/${c.code}.png 2x`}
+                      src={`/flags/w80/${c.code}.png`}
+                      srcSet={`/flags/w160/${c.code}.png 2x`}
                       alt={`${c.name} Flag`}
                       className="w-12 h-7.5 object-cover rounded shadow-2xs border border-gray-200"
                       loading="lazy"

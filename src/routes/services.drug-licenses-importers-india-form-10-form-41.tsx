@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { FormConsent } from "@/components/site/FormConsent";
 import { useState } from "react";
 import { 
   Pill, 
@@ -293,8 +294,8 @@ function DrugLicensesForImportersPage() {
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
-                Drug Licenses for Importers in India
-                <span className="block text-[#F5C754] mt-2">
+                Drug Licenses for Importers in India{" "}
+<span className="block text-[#F5C754] mt-2">
                   Form 10, Form 41 & Wholesale Authorizations
                 </span>
               </h1>
@@ -461,6 +462,7 @@ function DrugLicensesForImportersPage() {
                     />
                   </div>
 
+                  <FormConsent id="privacy-consent-routes-services-drug-licenses-importers-" />
                   <button
                     type="submit"
                     disabled={isSubmitting}

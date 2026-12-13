@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/ce-marking-digital-health-technologies.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/ce-marking-digital-health-techno
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/ce-marking-digital-health-technologies" }],
   }),
+  loader: () => fetchArticleOverride("ce-marking-digital-health-technologies"),
   component: ArticlePage,
 });
 

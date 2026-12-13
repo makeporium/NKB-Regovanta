@@ -7,15 +7,17 @@ export function PageHero({
   title,
   description,
   children,
+  compact = false,
 }: {
   eyebrow: string;
   title: ReactNode;
   description?: string;
   children?: ReactNode;
+  compact?: boolean;
 }) {
   return (
     <section className="border-b border-border bg-surface">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
+      <div className={`mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 ${compact ? "py-6 lg:py-8" : "gap-10 py-16 lg:py-20"}`}>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-5xl">

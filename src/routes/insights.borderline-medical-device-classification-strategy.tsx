@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/borderline-medical-device-classification-strategy.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/borderline-medical-device-classi
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/borderline-medical-device-classification-strategy" }],
   }),
+  loader: () => fetchArticleOverride("borderline-medical-device-classification-strategy"),
   component: ArticlePage,
 });
 

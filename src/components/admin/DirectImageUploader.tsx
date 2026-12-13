@@ -141,11 +141,30 @@ export function DirectImageUploader({
         suggestedAltFallback ||
         cleanName.replace(/\.[^/.]+$/, "").replace(/-/g, " ");
 
+      // Store the image as a real file in Supabase Storage and keep only its URL in the database. Saving the image
+      // as base64 text inside the database made every article query and page many hundred KB heavier.
+      // If the storage bucket has not been created yet (see supabase/migrations/20261213_storage_and_images.sql),
+      // fall back to the old base64 behaviour so uploading never breaks.
+      let storedUrl = processed.dataUrl;
+      try {
+        const blob = await (await fetch(processed.dataUrl)).blob();
+        const baseName = cleanName.replace(/\.[^.]+$/, "") || "image";
+        const objectPath = `${new Date().getFullYear()}/${Date.now()}-${baseName}.webp`;
+        const { error: uploadError } = await supabase.storage
+          .from("blog-images")
+          .upload(objectPath, blob, { contentType: "image/webp", cacheControl: "31536000", upsert: false });
+        if (uploadError) throw uploadError;
+        storedUrl = supabase.storage.from("blog-images").getPublicUrl(objectPath).data.publicUrl;
+      } catch (storageErr: any) {
+        console.warn("Storage upload unavailable, saving image inline instead:", storageErr?.message);
+        toast.warning("Image saved inline (storage bucket not set up yet). Ask a developer to run the storage SQL script.");
+      }
+
       const { data: savedImage, error } = await supabase
         .from("images")
         .insert({
           filename: cleanName,
-          url: processed.dataUrl,
+          url: storedUrl,
           file_size: processed.size,
           width: processed.width,
           height: processed.height,
@@ -160,7 +179,7 @@ export function DirectImageUploader({
         console.warn("Could not register in images table, using direct asset URL:", error.message);
       }
 
-      onImageChange(processed.dataUrl);
+      onImageChange(storedUrl);
       if (!altText.trim()) {
         onAltChange(generatedAlt);
       }

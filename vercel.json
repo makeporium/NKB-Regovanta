@@ -820,6 +820,126 @@
       "source": "/case-studies/fda-simulated-use",
       "destination": "/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature",
       "permanent": true
+    },
+    {
+      "source": "/services/india",
+      "destination": "/services/cdsco-medical-device-registration-india",
+      "permanent": true
+    },
+    {
+      "source": "/services/usa",
+      "destination": "/services/us-fda-medical-device-regulatory-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/eu",
+      "destination": "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+      "permanent": true
+    },
+    {
+      "source": "/services/uk",
+      "destination": "/services/uk-mhra-medical-device-registration-ukca",
+      "permanent": true
+    },
+    {
+      "source": "/services/canada",
+      "destination": "/services/health-canada-medical-device-licensing-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/australia",
+      "destination": "/services/australia-tga-medical-device-registration-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/brazil",
+      "destination": "/services/brazil-anvisa-medical-device-registration-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/saudi-arabia",
+      "destination": "/services/saudi-arabia-sfda-medical-device-registration-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/uae",
+      "destination": "/services/uae-mohap-medical-device-registration-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/new-zealand",
+      "destination": "/services/new-zealand-medsafe-medical-device-registration-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/mdsap",
+      "destination": "/services/mdsap-audit-readiness-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/eu/mdr",
+      "destination": "/services/eu/eu-mdr-2017-745-regulatory-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/eu/ivdr",
+      "destination": "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/new-zealand/sponsor",
+      "destination": "/services/new-zealand/new-zealand-sponsor-services-medsafe",
+      "permanent": true
+    },
+    {
+      "source": "/industries/medical-devices",
+      "destination": "/industries/medical-device-regulatory-quality-support",
+      "permanent": true
+    },
+    {
+      "source": "/industries/cosmetics",
+      "destination": "/industries/cosmetics-regulatory-compliance-support",
+      "permanent": true
+    },
+    {
+      "source": "/industries/ivd",
+      "destination": "/industries/ivd-regulatory-market-access-support",
+      "permanent": true
+    },
+    {
+      "source": "/industries/cosmetics/eu",
+      "destination": "/industries/cosmetics/eu-cosmetics-regulatory-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/industries/cosmetics/india",
+      "destination": "/industries/cosmetics/india-cosmetics-regulatory-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/industries/cosmetics/uk",
+      "destination": "/industries/cosmetics/uk-cosmetics-regulatory-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/industries/cosmetics/usa",
+      "destination": "/industries/cosmetics/usa-cosmetics-regulatory-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/industries/ivd/eu",
+      "destination": "/industries/ivd/eu-ivd-regulatory-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/industries/ivd/india",
+      "destination": "/industries/ivd/india-ivd-regulatory-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/industries/ivd/usa",
+      "destination": "/industries/ivd/usa-ivd-regulatory-compliance",
+      "permanent": true
     }
   ],
   "headers": [
@@ -865,15 +985,27 @@
     {
       "source": "/sitemap-pages.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=UTF-8" },
-        { "key": "Cache-Control", "value": "no-store, max-age=0, must-revalidate" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=UTF-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/sitemap-posts.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=UTF-8" },
-        { "key": "Cache-Control", "value": "no-store, max-age=0, must-revalidate" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=UTF-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
       ]
     }
   ]

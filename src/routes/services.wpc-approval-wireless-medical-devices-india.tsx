@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { FormConsent } from "@/components/site/FormConsent";
 import { useState } from "react";
 import { 
   Wifi, 
@@ -290,8 +291,8 @@ function WpcWirelessMedicalDevicesPage() {
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
-                WPC Approval & Regulatory Compliance
-                <span className="block text-[#F5C754] mt-2">
+                WPC Approval & Regulatory Compliance{" "}
+<span className="block text-[#F5C754] mt-2">
                   For Wireless Medical Devices in India
                 </span>
               </h1>
@@ -447,6 +448,7 @@ function WpcWirelessMedicalDevicesPage() {
                       </p>
                     )}
 
+                    <FormConsent id="privacy-consent-routes-services-wpc-approval-wireless-me" />
                     <button
                       type="submit"
                       disabled={status === "submitting"}

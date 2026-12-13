@@ -1,0 +1,8 @@
+/* TEAM */
+Company: NKB Regovanta Solutions Private Limited
+Location: Lucknow, Uttar Pradesh, India
+Contact: contact@nkbregovanta.com
+
+/* SITE */
+Website: https://www.nkbregovanta.com
+Standards: HTML5, CSS3, React, TanStack Start

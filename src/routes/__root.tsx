@@ -3,6 +3,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  redirect,
   useRouter,
   useRouterState,
   HeadContent,
@@ -15,6 +16,10 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { QueryPopup } from "../components/site/QueryPopup";
+import { CookieConsent } from "../components/site/CookieConsent";
+import { renamedTo } from "../lib/slugRenames";
+import { AnalyticsEvents } from "../components/site/AnalyticsEvents";
+import { ServiceBreadcrumbs, ServiceRelatedAndForm, isServicePath } from "../components/site/ServicePageExtras";
 import { Toaster } from "../components/ui/sonner";
 import { toast } from "sonner";
 import { WifiOff } from "lucide-react";
@@ -57,14 +62,34 @@ function NotFoundComponent() {
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
           </Link>
+          <Link
+            to="/search"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Search the site
+          </Link>
+          <Link
+            to="/site-map"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            View sitemap
+          </Link>
         </div>
+        <p className="mt-6 text-xs text-muted-foreground">
+          Popular:{" "}
+          <Link to="/services" className="underline">Services</Link>
+          {" · "}
+          <Link to="/insights" className="underline">Insights</Link>
+          {" · "}
+          <Link to="/contact" className="underline">Contact</Link>
+        </p>
       </div>
     </div>
   );
@@ -124,7 +149,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: () => settingsService.getAll(),
+  // Old hub URLs that moved to descriptive slugs: permanent redirect (vercel.json does the same in production).
+  beforeLoad: ({ location }) => {
+    const target = renamedTo(location.pathname);
+    if (target) throw redirect({ href: target + (location.searchStr ?? ""), statusCode: 301 });
+  },
+  loader: () => settingsService.getCached(),
   head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
@@ -179,12 +209,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image:alt", content: "NKB Regovanta Logo & Brand Banner" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800;900&display=swap",
-      },
+      // Fonts are self-hosted (public/fonts, declared in styles.css): no third-party request, nothing render-blocking.
+      { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/inter-latin.woff2", crossOrigin: "anonymous" },
+      { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/montserrat-latin.woff2", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -223,11 +250,22 @@ const structuredDataGraph = {
       "logo": {
         "@type": "ImageObject",
         "@id": "https://www.nkbregovanta.com/#logo",
-        "url": "https://www.nkbregovanta.com/favicon.png",
+        "url": "https://www.nkbregovanta.com/logo-square.png",
+        "width": 600,
+        "height": 600,
         "caption": "NKB Regovanta Logo"
       },
       "image": "https://www.nkbregovanta.com/og-image.png",
       "description": "NKB Regovanta Solutions Pvt. Ltd. is a premier global regulatory affairs, quality systems (ISO 13485 / MDSAP), CDSCO licensing (MD-14/15, MD-3 to MD-9, Form 41/10), US FDA 510(k), and EU MDR/IVDR market access consulting firm for Medical Devices, IVDs, Pharmaceuticals, and Cosmetics.",
+      "founder": { "@type": "Person", "name": "Usha S." },
+      "serviceType": [
+        "Medical Device Regulatory Consulting",
+        "FDA 510(k) Submission",
+        "CDSCO Medical Device Licensing",
+        "EU MDR CE Marking",
+        "ISO 13485 QMS Implementation",
+        "MDSAP Audit Readiness"
+      ],
       "email": "contact@nkbregovanta.com",
       "telephone": ["+919180351425", "+919513699000", "+918400039062"],
       "priceRange": "$$$",
@@ -281,32 +319,11 @@ const structuredDataGraph = {
 };
 
 function RootShell({ children }: { children: ReactNode }) {
-  const settings = Route.useLoaderData();
-  const gtmId = /^GTM-[A-Z0-9]+$/i.test(settings.gtm_container_id) ? settings.gtm_container_id : "";
-  const ga4Id = /^G-[A-Z0-9]+$/i.test(settings.ga4_measurement_id) ? settings.ga4_measurement_id : "";
+  // GA4 / GTM are no longer injected here: they load client-side only after the visitor
+  // accepts analytics cookies (see CookieConsent).
   return (
     <html lang="en">
       <head>
-        {gtmId && <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
- new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
- j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
- 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`,
-          }}
-        />}
-
-        {ga4Id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`} />}
-        {ga4Id && <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
- function gtag(){dataLayer.push(arguments);}
- gtag('js', new Date());
-gtag('config', ${JSON.stringify(ga4Id)});`,
-          }}
-        />}
-
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
@@ -319,14 +336,6 @@ gtag('config', ${JSON.stringify(ga4Id)});`,
         />
       </head>
       <body>
-        {gtmId && <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>}
         {children}
         <Scripts />
       </body>
@@ -345,6 +354,13 @@ function decodeHtmlEntities(str: string): string {
     .replace(/&gt;/g, ">");
 }
 
+type SeoCacheEntry = {
+  data: any;
+  schema: any;
+  pageRow: any;
+};
+const seoCache = new Map<string, SeoCacheEntry>();
+
 function ClientSeoManager() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -352,25 +368,33 @@ function ClientSeoManager() {
     if (pathname.startsWith("/admin")) return;
 
     const cleanPath = pathname.replace(/\/$/, "") || "/";
-    async function loadSeo() {
+    async function loadSeo(force = false) {
       try {
-        const [{ data }, { data: schema }, { data: pageRow }] = await Promise.all([
-          supabase
-            .from("seo_meta")
-            .select("seo_title, meta_description, canonical_url, og_title, og_description, twitter_title, twitter_description, robots_index, robots_follow")
-            .eq("target_url", cleanPath)
-            .maybeSingle(),
-          supabase
-            .from("schema_data")
-            .select("custom_json, is_enabled")
-            .eq("target_url", cleanPath)
-            .maybeSingle(),
-          supabase
-            .from("pages")
-            .select("h1")
-            .eq("url_path", cleanPath)
-            .maybeSingle(),
-        ]);
+        // Cached per page for the session: revisiting a page no longer costs three database round trips.
+        if (force) seoCache.delete(cleanPath);
+        let entry = seoCache.get(cleanPath);
+        if (!entry) {
+          const [seoRes, schemaRes, pageRes] = await Promise.all([
+            supabase
+              .from("seo_meta")
+              .select("seo_title, meta_description, canonical_url, og_title, og_description, twitter_title, twitter_description, robots_index, robots_follow")
+              .eq("target_url", cleanPath)
+              .maybeSingle(),
+            supabase
+              .from("schema_data")
+              .select("custom_json, is_enabled")
+              .eq("target_url", cleanPath)
+              .maybeSingle(),
+            supabase
+              .from("pages")
+              .select("h1")
+              .eq("url_path", cleanPath)
+              .maybeSingle(),
+          ]);
+          entry = { data: seoRes.data, schema: schemaRes.data, pageRow: pageRes.data };
+          seoCache.set(cleanPath, entry);
+        }
+        const { data, schema, pageRow } = entry as SeoCacheEntry;
 
         const targetCanonical = data?.canonical_url || `https://www.nkbregovanta.com${cleanPath}`;
         let canonicalEl = document.querySelector('link[rel="canonical"]');
@@ -383,9 +407,13 @@ function ClientSeoManager() {
 
         if (!data) return;
 
+        // DEV-10: the server-rendered robots value is the single source of truth. The client only
+        // applies a database override when it is more restrictive (noindex / nofollow), so it never
+        // rewrites "index, follow, max-snippet..." into a different "index, follow".
         const robotsMeta = document.querySelector('meta[name="robots"]');
-        if (robotsMeta && data.robots_index && data.robots_follow) {
-          robotsMeta.setAttribute("content", `${data.robots_index}, ${data.robots_follow}`);
+        const dbRobots = `${data.robots_index || ""}, ${data.robots_follow || ""}`;
+        if (robotsMeta && /\b(noindex|nofollow)\b/i.test(dbRobots)) {
+          robotsMeta.setAttribute("content", dbRobots);
         }
 
         if (data.seo_title) {
@@ -394,9 +422,16 @@ function ClientSeoManager() {
 
         if (pageRow?.h1) {
           const h1El = document.querySelector("h1");
-          const cleanH1 = decodeHtmlEntities(pageRow.h1.trim());
-          if (h1El && h1El.textContent?.trim() !== cleanH1) {
+          // Database H1s often contain line breaks / indentation from the original <br> layout, so compare
+          // whitespace-normalised text. Rewriting the heading drops its styled <span>s (and their font size),
+          // which made some page headlines shrink: carry the size over when a rewrite is really needed.
+          const norm = (t: string) => t.replace(/\s+/g, " ").trim();
+          const cleanH1 = norm(decodeHtmlEntities(pageRow.h1));
+          if (h1El && norm(h1El.textContent || "") !== cleanH1) {
+            const sized = h1El.querySelector("span") as HTMLElement | null;
+            const fontSize = sized ? sized.style.fontSize || getComputedStyle(sized).fontSize : "";
             h1El.textContent = cleanH1;
+            if (fontSize) h1El.style.fontSize = fontSize;
           }
         }
 
@@ -438,7 +473,10 @@ function ClientSeoManager() {
         document.getElementById("admin-managed-schema")?.remove();
         if (schema?.is_enabled && schema.custom_json) {
           const raw = String(schema.custom_json).replace(/<script[^>]*>|<\/script>/gi, "").trim();
-          JSON.parse(raw);
+          const parsed = JSON.parse(raw);
+          // DEV-09: no client-injected FAQPage, and never a second Organization/ProfessionalService node.
+          const types = JSON.stringify(parsed).match(/"@type"\s*:\s*(\[[^\]]*\]|"[^"]*")/g) || [];
+          if (types.some((t: string) => /FAQPage|Organization|ProfessionalService/.test(t))) return;
           const script = document.createElement("script");
           script.id = "admin-managed-schema";
           script.type = "application/ld+json";
@@ -450,14 +488,17 @@ function ClientSeoManager() {
       }
     }
 
-    loadSeo();
+    // Not needed for first paint: run when the browser is idle.
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    const timer = idle ? idle(() => void loadSeo()) : window.setTimeout(() => void loadSeo(), 300);
 
     const handleSeoChanged = () => {
-      loadSeo();
+      loadSeo(true);
     };
 
     window.addEventListener("nkb_seo_changed", handleSeoChanged);
     return () => {
+      if (!idle) window.clearTimeout(timer as number);
       window.removeEventListener("nkb_seo_changed", handleSeoChanged);
     };
   }, [pathname]);
@@ -668,6 +709,17 @@ function MainContentWrapper({ cleanPath }: { cleanPath: string }) {
     );
   }
 
+  if (isServicePath(cleanPath)) {
+    // Shared service/industry template pieces (DEV-08, DEV-09, DEV-17).
+    return (
+      <>
+        <ServiceBreadcrumbs path={cleanPath} />
+        <Outlet />
+        <ServiceRelatedAndForm path={cleanPath} />
+      </>
+    );
+  }
+
   return <Outlet />;
 }
 
@@ -676,6 +728,9 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const cleanPath = pathname.replace(/\/$/, "") || "/";
   const isAdmin = pathname.startsWith("/admin");
+  const settings = Route.useLoaderData();
+  const gtmId = /^GTM-[A-Z0-9]+$/i.test(settings.gtm_container_id) ? settings.gtm_container_id : "";
+  const ga4Id = /^G-[A-Z0-9]+$/i.test(settings.ga4_measurement_id) ? settings.ga4_measurement_id : "";
 
   useEffect(() => {
     // Preload known page overrides on app boot for 0ms transitions
@@ -714,6 +769,7 @@ function RootComponent() {
       <TopProgressBar />
       <NetworkStatusMonitor />
       <ClientSeoManager />
+      <AnalyticsEvents />
       <div className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">
@@ -723,6 +779,7 @@ function RootComponent() {
         <Footer />
         <QueryPopup />
       </div>
+      <CookieConsent ga4Id={ga4Id} gtmId={gtmId} />
       <Toaster />
     </QueryClientProvider>
   );

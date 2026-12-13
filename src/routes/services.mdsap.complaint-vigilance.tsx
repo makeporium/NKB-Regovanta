@@ -92,7 +92,7 @@ function ComplaintVigilancePage() {
               Services
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/services/mdsap" className="hover:text-navy transition-colors">
+            <Link to="/services/mdsap-audit-readiness-consulting" className="hover:text-navy transition-colors">
               MDSAP
             </Link>
             <ChevronRight className="h-3 w-3" />
@@ -100,7 +100,7 @@ function ComplaintVigilancePage() {
           </div>
 
           <Link
-            to="/services/mdsap"
+            to="/services/mdsap-audit-readiness-consulting"
             className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
           >
             <ArrowLeft className="h-4 w-4" /> Back to MDSAP Hub

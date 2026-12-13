@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/clinical-evaluation-equivalence-medical-devices.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/clinical-evaluation-equivalence-
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/clinical-evaluation-equivalence-medical-devices" }],
   }),
+  loader: () => fetchArticleOverride("clinical-evaluation-equivalence-medical-devices"),
   component: ArticlePage,
 });
 

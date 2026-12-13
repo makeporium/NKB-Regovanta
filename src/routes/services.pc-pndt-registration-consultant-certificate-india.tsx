@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { FormConsent } from "@/components/site/FormConsent";
 import { useState } from "react";
 import { 
   Activity, 
@@ -256,8 +257,8 @@ function PcPndtCertificatePage() {
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
-                PC-PNDT Registration Consultant & Certificate
-                <span className="block text-[#F5C754] mt-2">
+                PC-PNDT Registration Consultant & Certificate{" "}
+<span className="block text-[#F5C754] mt-2">
                   For Ultrasound & Imaging Medical Devices (Form A & B)
                 </span>
               </h1>
@@ -412,6 +413,7 @@ function PcPndtCertificatePage() {
                       </p>
                     )}
 
+                    <FormConsent id="privacy-consent-routes-services-pc-pndt-registration-con" />
                     <button
                       type="submit"
                       disabled={status === "submitting"}

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchArticleOverride } from "@/lib/articleOverride";
 import { OriginalArticle } from "@/components/site/OriginalArticle";
 import article from "@/content/articles/dynamic-risk-management-software-medical-devices.json";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/insights/dynamic-risk-management-software
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/insights/dynamic-risk-management-software-medical-devices" }],
   }),
+  loader: () => fetchArticleOverride("dynamic-risk-management-software-medical-devices"),
   component: ArticlePage,
 });
 
