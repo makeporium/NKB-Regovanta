@@ -4,7 +4,7 @@
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "33e9522a42aa618224a4c4c122b9669e9cb12d4ba5a8a289d13104e563689935"
+    "contentSha256": "9b43d2b0a44c4249664b2ebc360a520d2d9c88444f3c11b716525eb25f7dd707"
   },
   {
     "slug": "fda-qmsr-compliance-guide",
@@ -25,7 +25,7 @@
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "0191a0644609abf6e1f4f051b94313a7dbd6123661c8bb5ef1c3f62c0858a14d"
+    "contentSha256": "28b2e1289e4439d0f7d0cd9ab08ddd70efe51278df8830e8757fc407fe81b5f3"
   },
   {
     "slug": "qms-documentation-iso-13485-compliance",
@@ -74,7 +74,7 @@
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "e8474682627f0b1ce60d588544c3ac08060296a382021965979d585efc4d6147"
+    "contentSha256": "25e4d8265c342aa4b1beb02eae4ff8a4e714697f874eb6edd211a4948ba5e89c"
   },
   {
     "slug": "iec-62304-medical-device-software-lifecycle",
@@ -88,14 +88,14 @@
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "85875cb0ae7cbf927bdde2f3b8462aaee41a31c8a24821d070c9007febf9f4d0"
+    "contentSha256": "e89e4b2c7e4d7437305324f6466da2125e2550f584f8b983fb00726bcd4dbc88"
   },
   {
     "slug": "ivdr-class-d-verification-notified-bodies",
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "e82567469acdf5f32077f20c0a1169b9d2fc72ed264dd236c34856b478a65766"
+    "contentSha256": "ac7954c974e9fa503a1d4ca2db1f717f7ccf84711ca0be9cbc2f0e51a787004b"
   },
   {
     "slug": "dental-scanners-manufacturing-regulatory-standards",
@@ -144,7 +144,7 @@
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "19e1870d80b76404cae59a5cbaf5a56eb8d38aa140c33409ca9d4ae316462fd2"
+    "contentSha256": "e0681ba189823cfdc4f8e8333f9b16a868c26192eef3e8ed510c8c3ba083c3d0"
   },
   {
     "slug": "biological-evaluation-testing-medical-devices-iso-10993",
@@ -200,14 +200,14 @@
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "eb3b4c53701987c98c68a23a413e2d22073819d4e97d8797f4e746530fd57bcb"
+    "contentSha256": "365e7a95dde20101954e66734ef76f27d893e13c109587df94dd014dfbfe05cd"
   },
   {
     "slug": "samd-classification-submission-usfda",
     "replacementDate": "2026-09-07",
     "status": "original-source-checked",
     "indexable": true,
-    "contentSha256": "4e92c31c41d0db6e5716a024c90cf0b07bd92b30f8b60efccd416e0d1d38ae05"
+    "contentSha256": "f165a0bd27716cca35b786bb2169743949add66c939a6f95947d1442ae501ffe"
   },
   {
     "slug": "fda-q-sub-pre-submission-meeting-guide",

@@ -12,11 +12,12 @@
     "format": "prettier --write .",
     "seo:sitemap": "node scripts/generate_sitemap.cjs",
     "seo:schema": "node scripts/generate_schema_coverage.cjs",
+    "seo:nav": "node scripts/generate_nav.cjs",
     "seo:check": "node scripts/check_seo.cjs",
     "seo:sync": "node scripts/sync_seo_to_routes.cjs",
     "seo:sync-admin-routes": "node scripts/sync_admin_routes.cjs",
     "typecheck": "tsc --noEmit",
-    "prebuild": "npm run seo:sitemap && npm run seo:schema && npm run seo:check && npm run typecheck",
+    "prebuild": "npm run seo:sitemap && npm run seo:schema && npm run seo:nav && npm run seo:check && npm run typecheck",
     "test:seo": "node --test scripts/seo.test.cjs"
   },
   "dependencies": {

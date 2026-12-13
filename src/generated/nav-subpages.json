@@ -1,0 +1,593 @@
+{
+  "/services/india/": [
+    {
+      "to": "/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10",
+      "label": "CDSCO Class C & D Loan Manufacturing"
+    },
+    {
+      "to": "/services/india/free-sale-certificate-fsc",
+      "label": "CDSCO Free Sale Certificate (FSC)"
+    },
+    {
+      "to": "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25",
+      "label": "CDSCO IVD Clinical Performance (MD-24/25)"
+    },
+    {
+      "to": "/services/india/test-license-for-ivd-devices-forms-md-16-md-17",
+      "label": "CDSCO IVD Test License (MD-16/17)"
+    },
+    {
+      "to": "/services/india/market-standing-certificate-msc",
+      "label": "CDSCO Market Standing Certificate (MSC)"
+    },
+    {
+      "to": "/services/india/md-42-medical-device-registration-certificate",
+      "label": "CDSCO MD-42 Registration Certificate"
+    },
+    {
+      "to": "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+      "label": "CDSCO Medical Device Licensing & Approvals"
+    },
+    {
+      "to": "/services/india/neutral-code-certificate-special-code",
+      "label": "CDSCO Neutral Code Certificate"
+    },
+    {
+      "to": "/services/india/non-conviction-certificate-ncc",
+      "label": "CDSCO Non-Conviction Certificate (NCC)"
+    },
+    {
+      "to": "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+      "label": "CDSCO Novel IVD Import Authorization"
+    },
+    {
+      "to": "/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6",
+      "label": "Class A & B Loan License India (MD-4/6)"
+    },
+    {
+      "to": "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
+      "label": "Class A & B Manufacturing License (MD-5)"
+    },
+    {
+      "to": "/services/india/class-a-import-registration-as-per-gsr-777e",
+      "label": "Class A Import Registration (GSR 777(E))"
+    },
+    {
+      "to": "/services/india/class-a-manufacturing-registration-gsr-777e",
+      "label": "Class A Manufacturing (GSR 777(E))"
+    },
+    {
+      "to": "/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9",
+      "label": "Class C & D Manufacturing License (MD-9)"
+    },
+    {
+      "to": "/services/india/in-vitro-diagnostic-regulatory-services",
+      "label": "In-Vitro Diagnostic Regulatory India"
+    },
+    {
+      "to": "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19",
+      "label": "Investigational Device Import CDSCO"
+    },
+    {
+      "to": "/services/india/patient-personal-use-device-import-forms-md-20-md-21",
+      "label": "Patient Device Import India (MD-20/21)"
+    },
+    {
+      "to": "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
+      "label": "Predicate Device Import License (MD-15)"
+    }
+  ],
+  "/services/usa/": [
+    {
+      "to": "/services/usa/fda-510k-premarket-notification-and-clearance-consulting",
+      "label": "FDA 510(k) Clearance Consultant"
+    },
+    {
+      "to": "/services/usa/fda-additional-information-and-deficiency-response",
+      "label": "FDA Deficiency Response Consulting"
+    },
+    {
+      "to": "/services/usa/fda-medical-device-classification-and-pathway-assessment",
+      "label": "FDA Device Classification Assessment"
+    },
+    {
+      "to": "/services/usa/fda-post-clearance-and-device-lifecycle-support",
+      "label": "FDA Device Lifecycle Management"
+    },
+    {
+      "to": "/services/usa/fda-establishment-registration-and-device-listing",
+      "label": "FDA Establishment Registration"
+    },
+    {
+      "to": "/services/usa/fda-estar-dossier-preparation-and-submission",
+      "label": "FDA eSTAR Dossier Preparation"
+    },
+    {
+      "to": "/services/usa/fda-predicate-and-substantial-equivalence-strategy",
+      "label": "FDA Predicate Device Strategy"
+    },
+    {
+      "to": "/services/usa/fda-q-submission-and-pre-submission-consulting",
+      "label": "FDA Q-Submission (Pre-Sub) Consulting"
+    },
+    {
+      "to": "/services/usa/fda-qmsr-and-inspection-preparation",
+      "label": "FDA QMSR & Inspection Preparation"
+    },
+    {
+      "to": "/services/usa/global-market-access",
+      "label": "Global Market Access Strategy"
+    },
+    {
+      "to": "/services/usa/us-fda-de-novo-classification-pathway",
+      "label": "US FDA De Novo Classification"
+    },
+    {
+      "to": "/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance",
+      "label": "US FDA Device Testing Strategy"
+    },
+    {
+      "to": "/services/usa/us-agent-services-for-foreign-establishments",
+      "label": "US FDA US Agent Services"
+    }
+  ],
+  "/services/eu/": [
+    {
+      "to": "/services/eu/ce-marking",
+      "label": "EU CE Marking Certification Consultant"
+    },
+    {
+      "to": "/services/eu/class-d-ivdr",
+      "label": "EU IVDR Class D Consulting"
+    },
+    {
+      "to": "/services/eu/ivdr-classification",
+      "label": "EU IVDR Classification Consultant"
+    },
+    {
+      "to": "/services/eu/ivdr-pmpf",
+      "label": "EU IVDR PMPF & PMS Consulting"
+    },
+    {
+      "to": "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
+      "label": "EU IVDR Regulatory Compliance Consultant"
+    },
+    {
+      "to": "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance",
+      "label": "EU MDR & IVDR Labeling Compliance"
+    },
+    {
+      "to": "/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc",
+      "label": "EU MDR & IVDR QMS Consultant"
+    },
+    {
+      "to": "/services/eu/mdr-ivdr-transition",
+      "label": "EU MDR & IVDR Transition Consultant"
+    },
+    {
+      "to": "/services/eu/article-117",
+      "label": "EU MDR Article 117 Consulting"
+    },
+    {
+      "to": "/services/eu/change-assessment",
+      "label": "EU MDR Change Assessment Consultant"
+    },
+    {
+      "to": "/services/eu/eu-mdr-and-ivdr-qualification-and-classification",
+      "label": "EU MDR Classification Consultant"
+    },
+    {
+      "to": "/services/eu/eu-mdr-clinical-evaluation-and-cer-strategy",
+      "label": "EU MDR Clinical Evaluation CER"
+    },
+    {
+      "to": "/services/eu/eu-mdr-2017-745-regulatory-consulting",
+      "label": "EU MDR Compliance & CE Marking"
+    },
+    {
+      "to": "/services/eu/technical-documentation",
+      "label": "EU MDR Technical Documentation"
+    },
+    {
+      "to": "/services/eu/eu-mdr-testing-strategy-and-laboratory-coordination",
+      "label": "EU Medical Device Testing Strategy"
+    },
+    {
+      "to": "/services/eu/notified-body",
+      "label": "EU Notified Body Audit Readiness"
+    },
+    {
+      "to": "/services/eu/eu-notified-body-technical-review-and-deficiency-response",
+      "label": "EU Notified Body Deficiency Response"
+    },
+    {
+      "to": "/services/eu/eu-mdr-software-and-samd-regulatory-consulting",
+      "label": "EU SaMD & Cybersecurity Consultant"
+    },
+    {
+      "to": "/services/eu/eudamed-udi-and-economic-operator-compliance",
+      "label": "EUDAMED Registration & UDI"
+    },
+    {
+      "to": "/services/eu/european-authorized-representative-ec-rep-ear-services",
+      "label": "European Authorized Representative"
+    },
+    {
+      "to": "/services/eu/ivdr-analytical-performance",
+      "label": "IVDR Analytical Performance Strategy"
+    },
+    {
+      "to": "/services/eu/ivdr-clinical-performance",
+      "label": "IVDR Clinical Performance Studies"
+    },
+    {
+      "to": "/services/eu/ivdr-performance-evaluation",
+      "label": "IVDR Performance Evaluation PER"
+    },
+    {
+      "to": "/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution",
+      "label": "Post-Market Clinical Follow-Up PMCF"
+    }
+  ],
+  "/services/uk/": [
+    {
+      "to": "/services/uk/mhra-registration",
+      "label": "MHRA Medical Device Registration"
+    },
+    {
+      "to": "/services/uk/uk-approved-body-and-conformity-assessment-readiness",
+      "label": "UK Approved Body Audit Readiness"
+    },
+    {
+      "to": "/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
+      "label": "UK MDR Technical Documentation"
+    },
+    {
+      "to": "/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
+      "label": "UK MHRA Vigilance & FSCA Consulting"
+    },
+    {
+      "to": "/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur",
+      "label": "UK Post-Market Surveillance PMS"
+    },
+    {
+      "to": "/services/uk/uk-responsible-person-ukrp-services",
+      "label": "UK Responsible Person UKRP Services"
+    },
+    {
+      "to": "/services/uk/ce-recognition-and-ukca-market-access-strategy",
+      "label": "UKCA Marking & CE Recognition Strategy"
+    }
+  ],
+  "/services/canada/": [
+    {
+      "to": "/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
+      "label": "Canada Medical Device Supply Chain"
+    },
+    {
+      "to": "/services/canada/health-canada-medical-device-and-ivd-classification",
+      "label": "Health Canada Device Classification"
+    },
+    {
+      "to": "/services/canada/health-canada-testing-strategy-and-laboratory-coordination",
+      "label": "Health Canada Device Testing Strategy"
+    },
+    {
+      "to": "/services/canada/health-canada-technical-documentation-and-evidence-strategy",
+      "label": "Health Canada IMDRF ToC Technical Dossier"
+    },
+    {
+      "to": "/services/canada/health-canada-inspection-readiness-and-defense",
+      "label": "Health Canada Inspection Defense"
+    },
+    {
+      "to": "/services/canada/health-canada-ivd-registration-and-performance-strategy",
+      "label": "Health Canada IVD Regulatory Strategy"
+    },
+    {
+      "to": "/services/canada/health-canada-labelling-and-bilingual-ifu-compliance",
+      "label": "Health Canada Labelling Compliance"
+    },
+    {
+      "to": "/services/canada/health-canada-medical-device-establishment-licence-mdel",
+      "label": "Health Canada MDEL Consulting"
+    },
+    {
+      "to": "/services/canada/health-canada-medical-device-licence-mdl-application",
+      "label": "Health Canada MDL Application"
+    },
+    {
+      "to": "/services/canada/health-canada-mdl-amendments-and-significant-changes",
+      "label": "Health Canada MDL Licence Amendments"
+    },
+    {
+      "to": "/services/canada/health-canada-post-market-surveillance-and-mpr",
+      "label": "Health Canada Post-Market Surveillance"
+    },
+    {
+      "to": "/services/canada/health-canada-samd-and-cybersecurity-compliance",
+      "label": "Health Canada SaMD & Cybersecurity"
+    },
+    {
+      "to": "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness",
+      "label": "MDSAP & ISO 13485 for Health Canada"
+    }
+  ],
+  "/services/australia/": [
+    {
+      "to": "/services/australia/australia-importer-distributor-and-supply-chain-compliance",
+      "label": "Australia Medical Device Supply Chain"
+    },
+    {
+      "to": "/services/australia/tga-ivd-regulatory-strategy-and-artg-inclusion",
+      "label": "Australia TGA IVD Consultant"
+    },
+    {
+      "to": "/services/australia/australia-tga-samd-ai-and-cybersecurity-support",
+      "label": "Australia TGA SaMD & AI Consultant"
+    },
+    {
+      "to": "/services/australia/tga-testing-strategy-and-laboratory-coordination-australia",
+      "label": "Australia TGA Testing Strategy"
+    },
+    {
+      "to": "/services/australia/tga-application-audit-defense-and-rfi-support",
+      "label": "TGA Application Audit Defense"
+    },
+    {
+      "to": "/services/australia/tga-artg-inclusion-strategy-and-application-preparation",
+      "label": "TGA ARTG Inclusion Consultant"
+    },
+    {
+      "to": "/services/australia/tga-artg-variations-and-significant-change-support",
+      "label": "TGA ARTG Variations & Changes"
+    },
+    {
+      "to": "/services/australia/tga-australian-sponsor-services-and-governance",
+      "label": "TGA Australian Sponsor Services"
+    },
+    {
+      "to": "/services/australia/tga-clinical-evidence-and-benefit-risk-strategy",
+      "label": "TGA Clinical Evidence & CER"
+    },
+    {
+      "to": "/services/australia/tga-technical-documentation-and-essential-principles",
+      "label": "TGA Essential Principles Documentation"
+    },
+    {
+      "to": "/services/australia/australian-labelling-ifu-and-ausudid-compliance",
+      "label": "TGA Labelling & AusUDID Compliance"
+    },
+    {
+      "to": "/services/australia/tga-manufacturer-evidence-and-conformity-assessment",
+      "label": "TGA Manufacturer Evidence Strategy"
+    },
+    {
+      "to": "/services/australia/tga-medical-device-and-ivd-classification",
+      "label": "TGA Medical Device Classification"
+    },
+    {
+      "to": "/services/australia/tga-post-market-vigilance-mdir-and-recall-management",
+      "label": "TGA Post-Market Vigilance & MDIR"
+    }
+  ],
+  "/services/brazil/": [
+    {
+      "to": "/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022",
+      "label": "ANVISA BGMP & CBPF Compliance"
+    },
+    {
+      "to": "/services/brazil/anvisa-changes-variations-and-revalidacao-support",
+      "label": "ANVISA Changes & Revalidação (Brazil)"
+    },
+    {
+      "to": "/services/brazil/anvisa-medical-device-and-ivd-classification-brazil",
+      "label": "ANVISA Device Classification (Brazil)"
+    },
+    {
+      "to": "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
+      "label": "ANVISA Device Registration (Brazil)"
+    },
+    {
+      "to": "/services/brazil/anvisa-exigencia-and-inspection-response-strategy",
+      "label": "ANVISA Exigência & Inspection Response"
+    },
+    {
+      "to": "/services/brazil/anvisa-ivd-registration-and-performance-evidence-rdc-830-2023",
+      "label": "ANVISA IVD Registration Services"
+    },
+    {
+      "to": "/services/brazil/anvisa-portuguese-labeling-udi-and-siud-compliance",
+      "label": "ANVISA Labeling, UDI & SIUD Compliance"
+    },
+    {
+      "to": "/services/brazil/anvisa-samd-software-ai-and-cybersecurity-regulatory-consulting",
+      "label": "ANVISA SaMD & Software Regulatory Consulting"
+    },
+    {
+      "to": "/services/brazil/anvisa-technical-dossier-and-safety-performance-evidence",
+      "label": "ANVISA Technical Dossier (Brazil)"
+    },
+    {
+      "to": "/services/brazil/anvisa-tecnovigilancia-and-post-market-surveillance",
+      "label": "ANVISA Tecnovigilância (Brazil)"
+    },
+    {
+      "to": "/services/brazil/anvisa-testing-strategy-and-laboratory-coordination",
+      "label": "ANVISA Testing Strategy (Brazil)"
+    },
+    {
+      "to": "/services/brazil/brazil-registration-holder-brh-and-anvisa-interface",
+      "label": "Brazil Registration Holder (BRH) Support"
+    }
+  ],
+  "/services/saudi-arabia/": [
+    {
+      "to": "/services/saudi-arabia/authorized-representative",
+      "label": "Saudi AR Services & SFDA Compliance"
+    },
+    {
+      "to": "/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification",
+      "label": "SFDA Device & IVD Classification"
+    },
+    {
+      "to": "/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda",
+      "label": "SFDA Device Labeling & UDI Compliance"
+    },
+    {
+      "to": "/services/saudi-arabia/testing-strategy-and-laboratory-coordination-sfda",
+      "label": "SFDA Device Testing Strategy"
+    },
+    {
+      "to": "/services/saudi-arabia/sfda-inspection-and-quality-system-readiness",
+      "label": "SFDA Inspection & QMS Readiness"
+    },
+    {
+      "to": "/services/saudi-arabia/ivd-registration-and-performance-evidence-sfda",
+      "label": "SFDA IVD Registration & Performance"
+    },
+    {
+      "to": "/services/saudi-arabia/mdma-application-and-technical-file-strategy",
+      "label": "SFDA MDMA Application Strategy"
+    },
+    {
+      "to": "/services/saudi-arabia/medical-device-establishment-licensing-and-local-supply-chain",
+      "label": "SFDA Medical Device Establishment Licensing"
+    },
+    {
+      "to": "/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda",
+      "label": "SFDA Post-Market Surveillance & Vigilance"
+    },
+    {
+      "to": "/services/saudi-arabia/sfda-queries-deficiency-response-and-technical-review-support",
+      "label": "SFDA Queries & Deficiency Response"
+    },
+    {
+      "to": "/services/saudi-arabia/samd-software-ai-and-cybersecurity-sfda",
+      "label": "SFDA SaMD, AI & Software Consulting"
+    },
+    {
+      "to": "/services/saudi-arabia/technical-documentation-and-essential-principles-sfda",
+      "label": "SFDA Technical Documentation Services"
+    },
+    {
+      "to": "/services/saudi-arabia/changes-renewal-and-lifecycle-support-sfda",
+      "label": "SFDA Variations & MDMA Renewal Support"
+    }
+  ],
+  "/services/uae/": [],
+  "/services/new-zealand/": [
+    {
+      "to": "/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand",
+      "label": "Medical Device Labelling New Zealand"
+    },
+    {
+      "to": "/services/new-zealand/medsafe-queries-safety-review-and-technical-response",
+      "label": "Medsafe Inquiries & Technical Response"
+    },
+    {
+      "to": "/services/new-zealand/change-notification-and-lifecycle-support-new-zealand",
+      "label": "Medsafe WAND Change Management"
+    },
+    {
+      "to": "/services/new-zealand/ivd-regulatory-and-performance-evidence-support-new-zealand",
+      "label": "New Zealand IVD Regulatory Support"
+    },
+    {
+      "to": "/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand",
+      "label": "NZ Device Testing Strategy & Lab Support"
+    },
+    {
+      "to": "/services/new-zealand/importer-distributor-and-supply-chain-compliance-new-zealand",
+      "label": "NZ Importer & Supply Chain Compliance"
+    },
+    {
+      "to": "/services/new-zealand/regulatory-strategy-and-product-classification-new-zealand",
+      "label": "NZ Medical Device Classification"
+    },
+    {
+      "to": "/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand",
+      "label": "NZ Post-Market & Recall Support"
+    },
+    {
+      "to": "/services/new-zealand/qms-compliance",
+      "label": "NZ QMS & Sponsor Compliance Readiness"
+    },
+    {
+      "to": "/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand",
+      "label": "NZ SaMD, AI & Cybersecurity Consulting"
+    },
+    {
+      "to": "/services/new-zealand/new-zealand-sponsor-services-medsafe",
+      "label": "NZ Sponsor Services & Representation"
+    },
+    {
+      "to": "/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand",
+      "label": "NZ Technical Documentation & Safety"
+    },
+    {
+      "to": "/services/new-zealand/wand-notification",
+      "label": "NZ WAND Notification & Medsafe Database"
+    }
+  ],
+  "/services/mdsap/": [
+    {
+      "to": "/services/mdsap/qms-alignment",
+      "label": "ISO 13485 to MDSAP QMS Alignment"
+    },
+    {
+      "to": "/services/mdsap/audit-documentation",
+      "label": "MDSAP Audit Documentation Preparation"
+    },
+    {
+      "to": "/services/mdsap/complaint-vigilance",
+      "label": "MDSAP Complaint Handling & Vigilance"
+    },
+    {
+      "to": "/services/mdsap/jurisdiction-readiness",
+      "label": "MDSAP Country Regulatory Readiness"
+    },
+    {
+      "to": "/services/mdsap/design-controls",
+      "label": "MDSAP Design & Development Control Readiness"
+    },
+    {
+      "to": "/services/mdsap/capa-remediation",
+      "label": "MDSAP Nonconformity & CAPA Remediation"
+    },
+    {
+      "to": "/services/mdsap/post-certification",
+      "label": "MDSAP Post-Certification Support"
+    },
+    {
+      "to": "/services/mdsap/process-readiness",
+      "label": "MDSAP Process-Based Audit Readiness"
+    },
+    {
+      "to": "/services/mdsap/production-supplier-validation",
+      "label": "MDSAP Production & Supplier Validation"
+    },
+    {
+      "to": "/services/mdsap/gap-assessment",
+      "label": "MDSAP QMS Gap Assessment Consulting"
+    },
+    {
+      "to": "/services/mdsap/strategy-scope",
+      "label": "MDSAP Regulatory Strategy & Scope Assessment"
+    },
+    {
+      "to": "/services/mdsap/mock-audits",
+      "label": "Mock MDSAP Audits & Interview Preparation"
+    }
+  ],
+  "/industries/cosmetics/india/": [
+    {
+      "to": "/industries/cosmetics/india/cosmetics-registration-for-importers-in-india",
+      "label": "Cosmetics Import Registration India"
+    },
+    {
+      "to": "/industries/cosmetics/india/cosmetic-manufacturing-license-in-india",
+      "label": "Cosmetics Manufacturing License in India"
+    }
+  ]
+}
