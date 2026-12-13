@@ -2,6 +2,7 @@ import { supabase } from "@/lib/supabase";
 import { allArticles, type StaticInsight } from "@/content/insightsStatic";
 import localImages from "@/content/insight-images.json";
 import vercelRedirectedInsights from "@/generated/redirected-insights.json";
+import { versionAssetUrl } from "@/lib/postImage";
 
 // DEV-11: data + helpers for the paginated Insights hub and its category pages.
 // The listing is built on the server (route loader) so every post is a plain <a href> in the HTML.
@@ -92,7 +93,8 @@ export async function fetchInsightsIndex(): Promise<InsightsIndexData> {
 export function mergeArticles(data: InsightsIndexData): InsightCard[] {
   const images = localImages as Record<string, string>;
   const bySlug = new Map(data.posts.map((p) => [p.slug, p]));
-  const pickImage = (slug: string, fallback: string) => data.urlImages[slug] || images[slug] || fallback;
+  const pickImage = (slug: string, fallback: string) =>
+    versionAssetUrl(data.urlImages[slug] || images[slug] || fallback) ?? fallback;
 
   const staticCards: InsightCard[] = allArticles.map((art) => {
     const slug = art.route.replace(/^\/insights\//, "");
