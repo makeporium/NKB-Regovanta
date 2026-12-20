@@ -896,6 +896,11 @@
     ]
   },
   {
+    "route": "/services/india/authorized-agent-in-india",
+    "canonical": "https://www.nkbregovanta.com/services/india/authorized-agent-in-india",
+    "legacyRoutes": []
+  },
+  {
     "route": "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
     "canonical": "https://www.nkbregovanta.com/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
     "legacyRoutes": [

@@ -65,6 +65,10 @@
       "label": "In-Vitro Diagnostic Regulatory India"
     },
     {
+      "to": "/services/india/authorized-agent-in-india",
+      "label": "Independent Authorized Agent in India (AIR)"
+    },
+    {
       "to": "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19",
       "label": "Investigational Device Import CDSCO"
     },

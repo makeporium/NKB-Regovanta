@@ -227,6 +227,7 @@ import { Route as ServicesEuMdrIvdrTransitionRouteImport } from './routes/servic
 import { Route as ServicesEuNotifiedBodyRouteImport } from './routes/services.eu.notified-body'
 import { Route as ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRouteImport } from './routes/services.eu.post-market-clinical-follow-up-pmcf-strategy-and-execution'
 import { Route as ServicesEuTechnicalDocumentationRouteImport } from './routes/services.eu.technical-documentation'
+import { Route as ServicesIndiaAuthorizedAgentInIndiaRouteImport } from './routes/services.india.authorized-agent-in-india'
 import { Route as ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5RouteImport } from './routes/services.india.class-a-and-b-manufacturing-forms-md-3-and-md-5'
 import { Route as ServicesIndiaClassAImportRegistrationAsPerGsr777eRouteImport } from './routes/services.india.class-a-import-registration-as-per-gsr-777e'
 import { Route as ServicesIndiaClassAManufacturingRegistrationGsr777eRouteImport } from './routes/services.india.class-a-manufacturing-registration-gsr-777e'
@@ -1639,6 +1640,12 @@ const ServicesEuTechnicalDocumentationRoute =
     path: '/technical-documentation',
     getParentRoute: () => ServicesEuRoute,
   } as any)
+const ServicesIndiaAuthorizedAgentInIndiaRoute =
+  ServicesIndiaAuthorizedAgentInIndiaRouteImport.update({
+    id: '/authorized-agent-in-india',
+    path: '/authorized-agent-in-india',
+    getParentRoute: () => ServicesIndiaRoute,
+  } as any)
 const ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route =
   ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5RouteImport.update({
     id: '/class-a-and-b-manufacturing-forms-md-3-and-md-5',
@@ -2551,6 +2558,7 @@ export interface FileRoutesByFullPath {
   '/services/eu/notified-body': typeof ServicesEuNotifiedBodyRoute
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
   '/services/eu/technical-documentation': typeof ServicesEuTechnicalDocumentationRoute
+  '/services/india/authorized-agent-in-india': typeof ServicesIndiaAuthorizedAgentInIndiaRoute
   '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   '/services/india/class-a-import-registration-as-per-gsr-777e': typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   '/services/india/class-a-manufacturing-registration-gsr-777e': typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
@@ -2873,6 +2881,7 @@ export interface FileRoutesByTo {
   '/services/eu/notified-body': typeof ServicesEuNotifiedBodyRoute
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
   '/services/eu/technical-documentation': typeof ServicesEuTechnicalDocumentationRoute
+  '/services/india/authorized-agent-in-india': typeof ServicesIndiaAuthorizedAgentInIndiaRoute
   '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   '/services/india/class-a-import-registration-as-per-gsr-777e': typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   '/services/india/class-a-manufacturing-registration-gsr-777e': typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
@@ -3198,6 +3207,7 @@ export interface FileRoutesById {
   '/services/eu/notified-body': typeof ServicesEuNotifiedBodyRoute
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
   '/services/eu/technical-documentation': typeof ServicesEuTechnicalDocumentationRoute
+  '/services/india/authorized-agent-in-india': typeof ServicesIndiaAuthorizedAgentInIndiaRoute
   '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   '/services/india/class-a-import-registration-as-per-gsr-777e': typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   '/services/india/class-a-manufacturing-registration-gsr-777e': typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
@@ -3524,6 +3534,7 @@ export interface FileRouteTypes {
     | '/services/eu/notified-body'
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
     | '/services/eu/technical-documentation'
+    | '/services/india/authorized-agent-in-india'
     | '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
     | '/services/india/class-a-import-registration-as-per-gsr-777e'
     | '/services/india/class-a-manufacturing-registration-gsr-777e'
@@ -3846,6 +3857,7 @@ export interface FileRouteTypes {
     | '/services/eu/notified-body'
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
     | '/services/eu/technical-documentation'
+    | '/services/india/authorized-agent-in-india'
     | '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
     | '/services/india/class-a-import-registration-as-per-gsr-777e'
     | '/services/india/class-a-manufacturing-registration-gsr-777e'
@@ -4170,6 +4182,7 @@ export interface FileRouteTypes {
     | '/services/eu/notified-body'
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
     | '/services/eu/technical-documentation'
+    | '/services/india/authorized-agent-in-india'
     | '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
     | '/services/india/class-a-import-registration-as-per-gsr-777e'
     | '/services/india/class-a-manufacturing-registration-gsr-777e'
@@ -5925,6 +5938,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesEuTechnicalDocumentationRouteImport
       parentRoute: typeof ServicesEuRoute
     }
+    '/services/india/authorized-agent-in-india': {
+      id: '/services/india/authorized-agent-in-india'
+      path: '/authorized-agent-in-india'
+      fullPath: '/services/india/authorized-agent-in-india'
+      preLoaderRoute: typeof ServicesIndiaAuthorizedAgentInIndiaRouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
     '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': {
       id: '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
       path: '/class-a-and-b-manufacturing-forms-md-3-and-md-5'
@@ -6991,6 +7011,7 @@ const ServicesEuRouteWithChildren = ServicesEuRoute._addFileChildren(
 )
 
 interface ServicesIndiaRouteChildren {
+  ServicesIndiaAuthorizedAgentInIndiaRoute: typeof ServicesIndiaAuthorizedAgentInIndiaRoute
   ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route: typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute: typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   ServicesIndiaClassAManufacturingRegistrationGsr777eRoute: typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
@@ -7013,6 +7034,8 @@ interface ServicesIndiaRouteChildren {
 }
 
 const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
+  ServicesIndiaAuthorizedAgentInIndiaRoute:
+    ServicesIndiaAuthorizedAgentInIndiaRoute,
   ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route:
     ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route,
   ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute:

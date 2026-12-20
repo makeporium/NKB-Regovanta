@@ -494,6 +494,11 @@
     "breadcrumb": false,
     "form": true
   },
+  "/services/india/authorized-agent-in-india": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
   "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5": {
     "service": true,
     "breadcrumb": false,

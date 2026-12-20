@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, ChevronDown, ChevronRight, ArrowRight, Mail, Phone, Linkedin, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -40,8 +40,98 @@ const COUNTRY_SECTION: Record<string, string> = {
   nz: "/services/new-zealand/",
 };
 
+const INDIA_IMPORTER_ROUTES = [
+  "/services/india/class-a-import-registration-as-per-gsr-777e",
+  "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
+  "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+  "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25",
+  "/services/india/test-license-for-ivd-devices-forms-md-16-md-17",
+  "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19",
+  "/services/india/patient-personal-use-device-import-forms-md-20-md-21",
+  "/services/india/md-42-medical-device-registration-certificate",
+  "/services/india/in-vitro-diagnostic-regulatory-services",
+];
+
+const INDIA_MANUFACTURER_ROUTES = [
+  "/services/india/class-a-manufacturing-registration-gsr-777e",
+  "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
+  "/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9",
+  "/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6",
+  "/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10",
+  "/services/india/free-sale-certificate-fsc",
+  "/services/india/market-standing-certificate-msc",
+  "/services/india/neutral-code-certificate-special-code",
+  "/services/india/non-conviction-certificate-ncc",
+  "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+];
+
+function buildIndiaCategoryNodes(): NavNode[] {
+  const indiaAll = subpages("/services/india/") ?? [];
+  const byRoute = new Map(indiaAll.map((item) => [item.to, item]));
+  const pick = (routes: string[]) => routes.map((r) => byRoute.get(r)).filter((x): x is NavNode => Boolean(x));
+
+  const assigned = new Set([
+    ...INDIA_IMPORTER_ROUTES,
+    ...INDIA_MANUFACTURER_ROUTES,
+    "/services/india/authorized-agent-in-india",
+  ]);
+  const extraImporter: NavNode[] = [];
+  const extraManufacturer: NavNode[] = [];
+  for (const item of indiaAll) {
+    if (assigned.has(item.to)) continue;
+    if (/manufactur|loan|fsc|msc|neutral|non-conviction/i.test(item.to)) extraManufacturer.push(item);
+    else extraImporter.push(item);
+  }
+
+  return [
+    {
+      to: "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
+      label: "For Importer",
+      note: "MD-14/15, GSR 777(E) & Import Clearances",
+      children: [
+        ...pick(INDIA_IMPORTER_ROUTES),
+        ...extraImporter,
+        { to: "/services/drug-licenses-importers-india-form-10-form-41", label: "Drug Licenses for Importers (Form 41/10)" },
+      ],
+    },
+    {
+      to: "/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india",
+      label: "For Manufacturer",
+      note: "MD-3/5/7/9, Loan Licenses & Certificates",
+      children: [...pick(INDIA_MANUFACTURER_ROUTES), ...extraManufacturer],
+    },
+    {
+      to: "/services/india/authorized-agent-in-india",
+      label: "Authorized Agent in India",
+      note: "AIR Representation, SUGAM & Approvals",
+      children: [
+        {
+          to: "/services/india/authorized-agent-in-india",
+          label: "Independent Authorized Agent Overview",
+        },
+        {
+          to: "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
+          label: "Independent AIR & Importer Strategy",
+        },
+        {
+          to: "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+          label: "CDSCO Licensing & AIR Services",
+        },
+        ...pick([
+          "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
+          "/services/india/class-a-import-registration-as-per-gsr-777e",
+          "/services/india/in-vitro-diagnostic-regulatory-services",
+          "/services/india/md-42-medical-device-registration-certificate",
+        ]),
+        { to: "/services/wpc-approval-wireless-medical-devices-india", label: "WPC Wireless Device Approval" },
+        { to: "/services/iec-ad-code-registration-india", label: "IEC & AD Code Registration" },
+      ],
+    },
+  ];
+}
+
 const countryNodes: NavNode[] = supportedCountriesNav.map((c) => {
-  const children = subpages(COUNTRY_SECTION[c.code] ?? "");
+  const children = c.code === "in" ? buildIndiaCategoryNodes() : subpages(COUNTRY_SECTION[c.code] ?? "");
   return { to: c.to, label: c.name, note: c.auth, flag: c.code, ...(children ? { children } : {}) };
 });
 
@@ -128,13 +218,26 @@ function FlyoutPanel({
   path: string[];
   onHover: (depth: number, to: string) => void;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [flipLeft, setFlipLeft] = useState(false);
   const open = items.find((item) => item.children && path[depth] === item.to);
+  const widthClass = depth === 1 ? "w-[255px]" : depth === 2 ? "w-[245px]" : "w-[285px]";
+
+  useEffect(() => {
+    if (!open?.children || !panelRef.current) {
+      setFlipLeft(false);
+      return;
+    }
+    const rect = panelRef.current.getBoundingClientRect();
+    setFlipLeft(rect.right + 290 > window.innerWidth - 12);
+  }, [open?.to, open?.children]);
+
   return (
-    <div className="relative">
+    <div ref={panelRef} className="relative">
       <div
         // Its own scroll area, sized to the screen: the mouse wheel scrolls this list, not the page
         // (overscroll-contain). The next-level flyout is rendered outside this box, so it is never clipped.
-        className="max-h-[calc(100vh-14rem)] w-[290px] overflow-y-auto overscroll-contain rounded-xl border border-gray-200 bg-white p-2 shadow-2xl"
+        className={`max-h-[calc(100vh-14rem)] ${widthClass} overflow-y-auto overscroll-contain rounded-xl border border-gray-200 bg-white p-2 shadow-2xl`}
       >
         {items.map((item) => {
           const active = path[depth] === item.to && Boolean(item.children);
@@ -159,7 +262,7 @@ function FlyoutPanel({
         })}
       </div>
       {open?.children && (
-        <div className="absolute left-full top-0 pl-1.5">
+        <div className={`absolute top-0 ${flipLeft ? "right-full pr-1.5" : "left-full pl-1.5"}`}>
           <FlyoutPanel items={open.children} depth={depth + 1} path={path} onHover={onHover} />
         </div>
       )}
@@ -311,7 +414,7 @@ export function Header() {
                 Services <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
               </Link>
 
-              <div className="invisible absolute -left-12 top-full z-50 w-[640px] translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="invisible absolute -left-24 top-full z-50 w-[600px] translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl">
                   <div className="grid grid-cols-2 gap-x-6 gap-y-2">
                     {serviceCategories.map((cat, i) => (
