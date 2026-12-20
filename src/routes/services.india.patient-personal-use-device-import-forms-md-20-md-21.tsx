@@ -1,4 +1,4 @@
-﻿import heroImg from "@/assets/cdsco-india-hero.optimized.webp";
+import heroImg from "@/assets/cdsco-india-hero.optimized.webp";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, HeartPulse, UserCircle, ShieldCheck, ArrowRight, FileCheck2, ClipboardCheck, Globe } from "lucide-react";
 
@@ -149,7 +149,7 @@ function PersonalUsePage() {
                 </p>
                 <p className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-gray-700">
                   This MD-20/MD-21 pathway is only for an individual patient and a limited quantity for personal treatment. Manufacturers, authorized agents, and commercial importers should use the{" "}
-                  <Link to="/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india" className="font-bold text-[#0b3a96] underline underline-offset-2">
+                  <Link to="/india-regulatory-services/medical-device-for-importer" className="font-bold text-[#0b3a96] underline underline-offset-2">
                     CDSCO MD-14/MD-15 commercial medical device import registration pathway
                   </Link>.
                 </p>

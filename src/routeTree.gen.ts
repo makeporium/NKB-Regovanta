@@ -43,6 +43,10 @@ import { Route as CaseStudiesConvertingALegacyTechnicalFileToMdrWithoutRebuildin
 import { Route as CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRouteImport } from './routes/case-studies.medical-device-testing-strategy-test-smarter-cover-more'
 import { Route as CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRouteImport } from './routes/case-studies.the-algorithm-can-do-more-should-the-label'
 import { Route as CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRouteImport } from './routes/case-studies.using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
+import { Route as IndiaRegulatoryServicesDiagnosticKitRouteImport } from './routes/india-regulatory-services.diagnostic-kit'
+import { Route as IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRouteImport } from './routes/india-regulatory-services.in-vitro-diagnostic-ivd-for-manufacturer'
+import { Route as IndiaRegulatoryServicesMedicalDeviceForImporterRouteImport } from './routes/india-regulatory-services.medical-device-for-importer'
+import { Route as IndiaRegulatoryServicesMedicalDeviceForManufacturerRouteImport } from './routes/india-regulatory-services.medical-device-for-manufacturer'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesCosmeticsRegulatoryComplianceSupportRouteImport } from './routes/industries.cosmetics-regulatory-compliance-support'
 import { Route as IndustriesIvdRegulatoryMarketAccessSupportRouteImport } from './routes/industries.ivd-regulatory-market-access-support'
@@ -235,7 +239,6 @@ import { Route as ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9RouteImport 
 import { Route as ServicesIndiaFreeSaleCertificateFscRouteImport } from './routes/services.india.free-sale-certificate-fsc'
 import { Route as ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27RouteImport } from './routes/services.india.import-authorization-for-novel-ivds-md-26-and-md-27'
 import { Route as ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15RouteImport } from './routes/services.india.import-license-for-predicate-medical-devices-forms-md-14-md-15'
-import { Route as ServicesIndiaInVitroDiagnosticRegulatoryServicesRouteImport } from './routes/services.india.in-vitro-diagnostic-regulatory-services'
 import { Route as ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19RouteImport } from './routes/services.india.investigational-devices-in-govt-hospitals-forms-md-18-md-19'
 import { Route as ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25RouteImport } from './routes/services.india.ivd-clinical-performance-evaluations-forms-md-24-md-25'
 import { Route as ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6RouteImport } from './routes/services.india.loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
@@ -331,7 +334,6 @@ import { Route as ServicesUsaUsFdaPremarketApprovalPmaSupportRouteImport } from 
 import { Route as IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRouteImport } from './routes/industries.cosmetics_.india.cosmetic-manufacturing-license-in-india'
 import { Route as IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRouteImport } from './routes/industries.cosmetics_.india.cosmetics-registration-for-importers-in-india'
 import { Route as IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRouteImport } from './routes/industries.medical-devices_.india.medical-device-manufacturing-and-loan-licensing-in-india'
-import { Route as IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRouteImport } from './routes/industries.medical-devices_.india.medical-device-regulatory-solutions-for-importers-in-india'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -517,6 +519,30 @@ const CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatib
       getParentRoute: () => CaseStudiesRoute,
     } as any,
   )
+const IndiaRegulatoryServicesDiagnosticKitRoute =
+  IndiaRegulatoryServicesDiagnosticKitRouteImport.update({
+    id: '/india-regulatory-services/diagnostic-kit',
+    path: '/india-regulatory-services/diagnostic-kit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute =
+  IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRouteImport.update({
+    id: '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer',
+    path: '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndiaRegulatoryServicesMedicalDeviceForImporterRoute =
+  IndiaRegulatoryServicesMedicalDeviceForImporterRouteImport.update({
+    id: '/india-regulatory-services/medical-device-for-importer',
+    path: '/india-regulatory-services/medical-device-for-importer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute =
+  IndiaRegulatoryServicesMedicalDeviceForManufacturerRouteImport.update({
+    id: '/india-regulatory-services/medical-device-for-manufacturer',
+    path: '/india-regulatory-services/medical-device-for-manufacturer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
   id: '/industries/',
   path: '/industries/',
@@ -1690,12 +1716,6 @@ const ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route =
       getParentRoute: () => ServicesIndiaRoute,
     } as any,
   )
-const ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute =
-  ServicesIndiaInVitroDiagnosticRegulatoryServicesRouteImport.update({
-    id: '/in-vitro-diagnostic-regulatory-services',
-    path: '/in-vitro-diagnostic-regulatory-services',
-    getParentRoute: () => ServicesIndiaRoute,
-  } as any)
 const ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route =
   ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19RouteImport.update(
     {
@@ -2330,14 +2350,6 @@ const IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInI
       getParentRoute: () => rootRouteImport,
     } as any,
   )
-const IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute =
-  IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRouteImport.update(
-    {
-      id: '/industries/medical-devices_/india/medical-device-regulatory-solutions-for-importers-in-india',
-      path: '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india',
-      getParentRoute: () => rootRouteImport,
-    } as any,
-  )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -2371,6 +2383,10 @@ export interface FileRoutesByFullPath {
   '/case-studies/medical-device-testing-strategy-test-smarter-cover-more': typeof CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRoute
   '/case-studies/the-algorithm-can-do-more-should-the-label': typeof CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRoute
   '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need': typeof CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRoute
+  '/india-regulatory-services/diagnostic-kit': typeof IndiaRegulatoryServicesDiagnosticKitRoute
+  '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer': typeof IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute
+  '/india-regulatory-services/medical-device-for-importer': typeof IndiaRegulatoryServicesMedicalDeviceForImporterRoute
+  '/india-regulatory-services/medical-device-for-manufacturer': typeof IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute
   '/industries/cosmetics-regulatory-compliance-support': typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
   '/industries/ivd-regulatory-market-access-support': typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
   '/industries/medical-device-regulatory-quality-support': typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
@@ -2566,7 +2582,6 @@ export interface FileRoutesByFullPath {
   '/services/india/free-sale-certificate-fsc': typeof ServicesIndiaFreeSaleCertificateFscRoute
   '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27': typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15': typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
-  '/services/india/in-vitro-diagnostic-regulatory-services': typeof ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute
   '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19': typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
   '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25': typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6': typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
@@ -2662,7 +2677,6 @@ export interface FileRoutesByFullPath {
   '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india': typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india': typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
-  '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -2694,6 +2708,10 @@ export interface FileRoutesByTo {
   '/case-studies/medical-device-testing-strategy-test-smarter-cover-more': typeof CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRoute
   '/case-studies/the-algorithm-can-do-more-should-the-label': typeof CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRoute
   '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need': typeof CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRoute
+  '/india-regulatory-services/diagnostic-kit': typeof IndiaRegulatoryServicesDiagnosticKitRoute
+  '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer': typeof IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute
+  '/india-regulatory-services/medical-device-for-importer': typeof IndiaRegulatoryServicesMedicalDeviceForImporterRoute
+  '/india-regulatory-services/medical-device-for-manufacturer': typeof IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute
   '/industries/cosmetics-regulatory-compliance-support': typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
   '/industries/ivd-regulatory-market-access-support': typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
   '/industries/medical-device-regulatory-quality-support': typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
@@ -2889,7 +2907,6 @@ export interface FileRoutesByTo {
   '/services/india/free-sale-certificate-fsc': typeof ServicesIndiaFreeSaleCertificateFscRoute
   '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27': typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15': typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
-  '/services/india/in-vitro-diagnostic-regulatory-services': typeof ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute
   '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19': typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
   '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25': typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6': typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
@@ -2985,7 +3002,6 @@ export interface FileRoutesByTo {
   '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india': typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india': typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
-  '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -3020,6 +3036,10 @@ export interface FileRoutesById {
   '/case-studies/medical-device-testing-strategy-test-smarter-cover-more': typeof CaseStudiesMedicalDeviceTestingStrategyTestSmarterCoverMoreRoute
   '/case-studies/the-algorithm-can-do-more-should-the-label': typeof CaseStudiesTheAlgorithmCanDoMoreShouldTheLabelRoute
   '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need': typeof CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRoute
+  '/india-regulatory-services/diagnostic-kit': typeof IndiaRegulatoryServicesDiagnosticKitRoute
+  '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer': typeof IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute
+  '/india-regulatory-services/medical-device-for-importer': typeof IndiaRegulatoryServicesMedicalDeviceForImporterRoute
+  '/india-regulatory-services/medical-device-for-manufacturer': typeof IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute
   '/industries/cosmetics-regulatory-compliance-support': typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
   '/industries/ivd-regulatory-market-access-support': typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
   '/industries/medical-device-regulatory-quality-support': typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
@@ -3215,7 +3235,6 @@ export interface FileRoutesById {
   '/services/india/free-sale-certificate-fsc': typeof ServicesIndiaFreeSaleCertificateFscRoute
   '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27': typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15': typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
-  '/services/india/in-vitro-diagnostic-regulatory-services': typeof ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute
   '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19': typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
   '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25': typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6': typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
@@ -3311,7 +3330,6 @@ export interface FileRoutesById {
   '/industries/cosmetics_/india/cosmetic-manufacturing-license-in-india': typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   '/industries/cosmetics_/india/cosmetics-registration-for-importers-in-india': typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   '/industries/medical-devices_/india/medical-device-manufacturing-and-loan-licensing-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
-  '/industries/medical-devices_/india/medical-device-regulatory-solutions-for-importers-in-india': typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -3347,6 +3365,10 @@ export interface FileRouteTypes {
     | '/case-studies/medical-device-testing-strategy-test-smarter-cover-more'
     | '/case-studies/the-algorithm-can-do-more-should-the-label'
     | '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
+    | '/india-regulatory-services/diagnostic-kit'
+    | '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer'
+    | '/india-regulatory-services/medical-device-for-importer'
+    | '/india-regulatory-services/medical-device-for-manufacturer'
     | '/industries/cosmetics-regulatory-compliance-support'
     | '/industries/ivd-regulatory-market-access-support'
     | '/industries/medical-device-regulatory-quality-support'
@@ -3542,7 +3564,6 @@ export interface FileRouteTypes {
     | '/services/india/free-sale-certificate-fsc'
     | '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27'
     | '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15'
-    | '/services/india/in-vitro-diagnostic-regulatory-services'
     | '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
     | '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25'
     | '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
@@ -3638,7 +3659,6 @@ export interface FileRouteTypes {
     | '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india'
     | '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india'
     | '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india'
-    | '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -3670,6 +3690,10 @@ export interface FileRouteTypes {
     | '/case-studies/medical-device-testing-strategy-test-smarter-cover-more'
     | '/case-studies/the-algorithm-can-do-more-should-the-label'
     | '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
+    | '/india-regulatory-services/diagnostic-kit'
+    | '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer'
+    | '/india-regulatory-services/medical-device-for-importer'
+    | '/india-regulatory-services/medical-device-for-manufacturer'
     | '/industries/cosmetics-regulatory-compliance-support'
     | '/industries/ivd-regulatory-market-access-support'
     | '/industries/medical-device-regulatory-quality-support'
@@ -3865,7 +3889,6 @@ export interface FileRouteTypes {
     | '/services/india/free-sale-certificate-fsc'
     | '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27'
     | '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15'
-    | '/services/india/in-vitro-diagnostic-regulatory-services'
     | '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
     | '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25'
     | '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
@@ -3961,7 +3984,6 @@ export interface FileRouteTypes {
     | '/industries/cosmetics/india/cosmetic-manufacturing-license-in-india'
     | '/industries/cosmetics/india/cosmetics-registration-for-importers-in-india'
     | '/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india'
-    | '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india'
   id:
     | '__root__'
     | '/'
@@ -3995,6 +4017,10 @@ export interface FileRouteTypes {
     | '/case-studies/medical-device-testing-strategy-test-smarter-cover-more'
     | '/case-studies/the-algorithm-can-do-more-should-the-label'
     | '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
+    | '/india-regulatory-services/diagnostic-kit'
+    | '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer'
+    | '/india-regulatory-services/medical-device-for-importer'
+    | '/india-regulatory-services/medical-device-for-manufacturer'
     | '/industries/cosmetics-regulatory-compliance-support'
     | '/industries/ivd-regulatory-market-access-support'
     | '/industries/medical-device-regulatory-quality-support'
@@ -4190,7 +4216,6 @@ export interface FileRouteTypes {
     | '/services/india/free-sale-certificate-fsc'
     | '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27'
     | '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15'
-    | '/services/india/in-vitro-diagnostic-regulatory-services'
     | '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
     | '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25'
     | '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
@@ -4286,7 +4311,6 @@ export interface FileRouteTypes {
     | '/industries/cosmetics_/india/cosmetic-manufacturing-license-in-india'
     | '/industries/cosmetics_/india/cosmetics-registration-for-importers-in-india'
     | '/industries/medical-devices_/india/medical-device-manufacturing-and-loan-licensing-in-india'
-    | '/industries/medical-devices_/india/medical-device-regulatory-solutions-for-importers-in-india'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -4313,6 +4337,10 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   AuthorsSlugRoute: typeof AuthorsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  IndiaRegulatoryServicesDiagnosticKitRoute: typeof IndiaRegulatoryServicesDiagnosticKitRoute
+  IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute: typeof IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute
+  IndiaRegulatoryServicesMedicalDeviceForImporterRoute: typeof IndiaRegulatoryServicesMedicalDeviceForImporterRoute
+  IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute: typeof IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute
   IndustriesCosmeticsRegulatoryComplianceSupportRoute: typeof IndustriesCosmeticsRegulatoryComplianceSupportRoute
   IndustriesIvdRegulatoryMarketAccessSupportRoute: typeof IndustriesIvdRegulatoryMarketAccessSupportRoute
   IndustriesMedicalDeviceRegulatoryQualitySupportRoute: typeof IndustriesMedicalDeviceRegulatoryQualitySupportRoute
@@ -4407,7 +4435,6 @@ export interface RootRouteChildren {
   IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute: typeof IndustriesCosmeticsIndiaCosmeticManufacturingLicenseInIndiaRoute
   IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute
   IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute: typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute
-  IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute: typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -4649,6 +4676,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need'
       preLoaderRoute: typeof CaseStudiesUsingPredicateAndMaterialEquivalenceToAvoidRepeatingBiocompatibilityTestingWithoutRegulatoryNeedRouteImport
       parentRoute: typeof CaseStudiesRoute
+    }
+    '/india-regulatory-services/diagnostic-kit': {
+      id: '/india-regulatory-services/diagnostic-kit'
+      path: '/india-regulatory-services/diagnostic-kit'
+      fullPath: '/india-regulatory-services/diagnostic-kit'
+      preLoaderRoute: typeof IndiaRegulatoryServicesDiagnosticKitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer': {
+      id: '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer'
+      path: '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer'
+      fullPath: '/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer'
+      preLoaderRoute: typeof IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/india-regulatory-services/medical-device-for-importer': {
+      id: '/india-regulatory-services/medical-device-for-importer'
+      path: '/india-regulatory-services/medical-device-for-importer'
+      fullPath: '/india-regulatory-services/medical-device-for-importer'
+      preLoaderRoute: typeof IndiaRegulatoryServicesMedicalDeviceForImporterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/india-regulatory-services/medical-device-for-manufacturer': {
+      id: '/india-regulatory-services/medical-device-for-manufacturer'
+      path: '/india-regulatory-services/medical-device-for-manufacturer'
+      fullPath: '/india-regulatory-services/medical-device-for-manufacturer'
+      preLoaderRoute: typeof IndiaRegulatoryServicesMedicalDeviceForManufacturerRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/industries/': {
       id: '/industries/'
@@ -5994,13 +6049,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15RouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
-    '/services/india/in-vitro-diagnostic-regulatory-services': {
-      id: '/services/india/in-vitro-diagnostic-regulatory-services'
-      path: '/in-vitro-diagnostic-regulatory-services'
-      fullPath: '/services/india/in-vitro-diagnostic-regulatory-services'
-      preLoaderRoute: typeof ServicesIndiaInVitroDiagnosticRegulatoryServicesRouteImport
-      parentRoute: typeof ServicesIndiaRoute
-    }
     '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19': {
       id: '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
       path: '/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
@@ -6666,13 +6714,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/medical-devices_/india/medical-device-regulatory-solutions-for-importers-in-india': {
-      id: '/industries/medical-devices_/india/medical-device-regulatory-solutions-for-importers-in-india'
-      path: '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india'
-      fullPath: '/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india'
-      preLoaderRoute: typeof IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -7019,7 +7060,6 @@ interface ServicesIndiaRouteChildren {
   ServicesIndiaFreeSaleCertificateFscRoute: typeof ServicesIndiaFreeSaleCertificateFscRoute
   ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route: typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route: typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
-  ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute: typeof ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute
   ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route: typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
   ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route: typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route: typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
@@ -7050,8 +7090,6 @@ const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
     ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route,
   ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route:
     ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route,
-  ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute:
-    ServicesIndiaInVitroDiagnosticRegulatoryServicesRoute,
   ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route:
     ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route,
   ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route:
@@ -7390,6 +7428,14 @@ const rootRouteChildren: RootRouteChildren = {
   ThankYouRoute: ThankYouRoute,
   AuthorsSlugRoute: AuthorsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
+  IndiaRegulatoryServicesDiagnosticKitRoute:
+    IndiaRegulatoryServicesDiagnosticKitRoute,
+  IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute:
+    IndiaRegulatoryServicesInVitroDiagnosticIvdForManufacturerRoute,
+  IndiaRegulatoryServicesMedicalDeviceForImporterRoute:
+    IndiaRegulatoryServicesMedicalDeviceForImporterRoute,
+  IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute:
+    IndiaRegulatoryServicesMedicalDeviceForManufacturerRoute,
   IndustriesCosmeticsRegulatoryComplianceSupportRoute:
     IndustriesCosmeticsRegulatoryComplianceSupportRoute,
   IndustriesIvdRegulatoryMarketAccessSupportRoute:
@@ -7554,8 +7600,6 @@ const rootRouteChildren: RootRouteChildren = {
     IndustriesCosmeticsIndiaCosmeticsRegistrationForImportersInIndiaRoute,
   IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute:
     IndustriesMedicalDevicesIndiaMedicalDeviceManufacturingAndLoanLicensingInIndiaRoute,
-  IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute:
-    IndustriesMedicalDevicesIndiaMedicalDeviceRegulatorySolutionsForImportersInIndiaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

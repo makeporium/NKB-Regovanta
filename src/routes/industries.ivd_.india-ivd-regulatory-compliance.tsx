@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight, FileCheck2, ShieldCheck, Microscope, Database, Stethoscope, AlertTriangle, CheckCircle2, ArrowRight } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import imgHero from "@/assets/industry-ivd.optimized.webp";
@@ -249,7 +249,7 @@ function IVDIndia() {
                             </p>
                         </div>
                         <Link
-                            to="/services/india/in-vitro-diagnostic-regulatory-services"
+                            to="/india-regulatory-services/diagnostic-kit"
                             className="shrink-0 inline-flex items-center gap-2 bg-[#0b3a96] hover:bg-navy text-white text-sm font-semibold px-6 py-3.5 rounded-lg transition-all shadow-xs hover:shadow-md group"
                         >
                             <span>Explore India IVD Regulatory Services</span>

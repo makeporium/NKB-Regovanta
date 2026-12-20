@@ -103,7 +103,12 @@
     },
     {
       "source": "/industries/medical-devices/india/for-importer",
-      "destination": "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
+      "destination": "/india-regulatory-services/medical-device-for-importer",
+      "permanent": true
+    },
+    {
+      "source": "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
+      "destination": "/india-regulatory-services/medical-device-for-importer",
       "permanent": true
     },
     {
@@ -428,7 +433,12 @@
     },
     {
       "source": "/services/india/ivd",
-      "destination": "/services/india/in-vitro-diagnostic-regulatory-services",
+      "destination": "/india-regulatory-services/diagnostic-kit",
+      "permanent": true
+    },
+    {
+      "source": "/services/india/in-vitro-diagnostic-regulatory-services",
+      "destination": "/india-regulatory-services/diagnostic-kit",
       "permanent": true
     },
     {

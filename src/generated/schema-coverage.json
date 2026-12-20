@@ -1,4 +1,24 @@
 {
+  "/india-regulatory-services/diagnostic-kit": {
+    "service": true,
+    "breadcrumb": true,
+    "form": true
+  },
+  "/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer": {
+    "service": true,
+    "breadcrumb": true,
+    "form": true
+  },
+  "/india-regulatory-services/medical-device-for-importer": {
+    "service": true,
+    "breadcrumb": true,
+    "form": true
+  },
+  "/india-regulatory-services/medical-device-for-manufacturer": {
+    "service": true,
+    "breadcrumb": true,
+    "form": true
+  },
   "/industries": {
     "service": false,
     "breadcrumb": false,
@@ -65,11 +85,6 @@
     "form": false
   },
   "/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india": {
-    "service": true,
-    "breadcrumb": false,
-    "form": true
-  },
-  "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india": {
     "service": true,
     "breadcrumb": false,
     "form": true
@@ -533,11 +548,6 @@
     "service": true,
     "breadcrumb": false,
     "form": false
-  },
-  "/services/india/in-vitro-diagnostic-regulatory-services": {
-    "service": true,
-    "breadcrumb": false,
-    "form": true
   },
   "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19": {
     "service": true,

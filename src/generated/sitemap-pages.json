@@ -87,6 +87,32 @@
     "legacyRoutes": []
   },
   {
+    "route": "/india-regulatory-services/diagnostic-kit",
+    "canonical": "https://www.nkbregovanta.com/india-regulatory-services/diagnostic-kit",
+    "legacyRoutes": [
+      "/services/india/ivd",
+      "/services/india/in-vitro-diagnostic-regulatory-services"
+    ]
+  },
+  {
+    "route": "/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer",
+    "canonical": "https://www.nkbregovanta.com/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/india-regulatory-services/medical-device-for-importer",
+    "canonical": "https://www.nkbregovanta.com/india-regulatory-services/medical-device-for-importer",
+    "legacyRoutes": [
+      "/industries/medical-devices/india/for-importer",
+      "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india"
+    ]
+  },
+  {
+    "route": "/india-regulatory-services/medical-device-for-manufacturer",
+    "canonical": "https://www.nkbregovanta.com/india-regulatory-services/medical-device-for-manufacturer",
+    "legacyRoutes": []
+  },
+  {
     "route": "/industries",
     "canonical": "https://www.nkbregovanta.com/industries",
     "legacyRoutes": []
@@ -180,13 +206,6 @@
     "canonical": "https://www.nkbregovanta.com/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india",
     "legacyRoutes": [
       "/industries/medical-devices/india/for-manufacturer"
-    ]
-  },
-  {
-    "route": "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
-    "canonical": "https://www.nkbregovanta.com/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
-    "legacyRoutes": [
-      "/industries/medical-devices/india/for-importer"
     ]
   },
   {
@@ -947,13 +966,6 @@
     "canonical": "https://www.nkbregovanta.com/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
     "legacyRoutes": [
       "/services/india/predicate-devices"
-    ]
-  },
-  {
-    "route": "/services/india/in-vitro-diagnostic-regulatory-services",
-    "canonical": "https://www.nkbregovanta.com/services/india/in-vitro-diagnostic-regulatory-services",
-    "legacyRoutes": [
-      "/services/india/ivd"
     ]
   },
   {

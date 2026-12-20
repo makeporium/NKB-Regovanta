@@ -622,7 +622,7 @@ function MedicalDevicesIndiaPage() {
               </p>
             </div>
             <Link
-              to="/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india"
+              to="/india-regulatory-services/medical-device-for-importer"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b3a96] hover:text-[#082b70] shrink-0"
             >
               Detailed Importer Portal <ArrowRight className="h-4 w-4" />
@@ -715,7 +715,7 @@ function MedicalDevicesIndiaPage() {
                 </div>
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <Link
-                    to="/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india"
+                    to="/india-regulatory-services/medical-device-for-importer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b3a96] hover:underline"
                   >
                     Read More About AIR Support <ChevronRight className="h-3.5 w-3.5" />
@@ -1142,7 +1142,7 @@ function MedicalDevicesIndiaPage() {
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between">
-                <Link to="/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india" className="text-xs font-bold text-[#0b3a96] hover:underline">
+                <Link to="/india-regulatory-services/medical-device-for-importer" className="text-xs font-bold text-[#0b3a96] hover:underline">
                   Read More
                 </Link>
                 <a href="#enquiry-form" className="px-3 py-1.5 rounded-lg bg-[#0b3a96] text-white text-xs font-bold hover:bg-[#082b70] transition-colors">

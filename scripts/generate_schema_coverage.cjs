@@ -8,7 +8,7 @@ const routesDir = path.join(project, "src/routes");
 const result = {};
 
 for (const file of fs.readdirSync(routesDir)) {
-  if (!/^(services|industries)\..*\.tsx$/.test(file)) continue;
+  if (!/^(services|industries|india-regulatory-services)\..*\.tsx$/.test(file)) continue;
   const source = fs.readFileSync(path.join(routesDir, file), "utf8");
   const match = source.match(/createFileRoute\(\s*["']([^"']+)["']/);
   if (!match) continue;

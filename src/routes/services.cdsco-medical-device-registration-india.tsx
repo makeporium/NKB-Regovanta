@@ -220,7 +220,7 @@ function IndiaCDSCOPage() {
                 <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
               </Link>
               <Link
-                to="/services/india/in-vitro-diagnostic-regulatory-services"
+                to="/india-regulatory-services/diagnostic-kit"
                 className="inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-white border border-[#0a3d96]/30 px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-[#0a3d96] shadow-md hover:bg-blue-50 transition-colors"
               >
                 IVD Regulatory Services
@@ -280,7 +280,7 @@ function IndiaCDSCOPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/services/india/in-vitro-diagnostic-regulatory-services"
+              to="/india-regulatory-services/diagnostic-kit"
               className="inline-flex items-center gap-3 rounded-lg bg-white border border-[#0a3d96]/30 px-6 py-3.5 text-sm font-bold text-[#0a3d96] shadow-sm hover:bg-blue-50"
             >
               IVD Regulatory Services

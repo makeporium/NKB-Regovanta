@@ -19,7 +19,7 @@ const supportedCountriesNav = [
 ];
 
 /** One entry in the cascading Services menu. `children` open in a flyout beside the item. */
-type NavNode = { to: string; label: string; note?: string; flag?: string; children?: NavNode[] };
+type NavNode = { to: string; label: string; note?: string; flag?: string; menuOnly?: boolean; children?: NavNode[] };
 
 // Sub-pages are generated at build time from the route files (scripts/generate_nav.cjs).
 const subpages = (prefix: string): NavNode[] | undefined => {
@@ -40,19 +40,21 @@ const COUNTRY_SECTION: Record<string, string> = {
   nz: "/services/new-zealand/",
 };
 
-const INDIA_IMPORTER_ROUTES = [
+const INDIA_IMPORTER_MD_ROUTES = [
   "/services/india/class-a-import-registration-as-per-gsr-777e",
   "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
-  "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
-  "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25",
-  "/services/india/test-license-for-ivd-devices-forms-md-16-md-17",
   "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19",
   "/services/india/patient-personal-use-device-import-forms-md-20-md-21",
   "/services/india/md-42-medical-device-registration-certificate",
-  "/services/india/in-vitro-diagnostic-regulatory-services",
 ];
 
-const INDIA_MANUFACTURER_ROUTES = [
+const INDIA_IMPORTER_IVD_ROUTES = [
+  "/services/india/test-license-for-ivd-devices-forms-md-16-md-17",
+  "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25",
+  "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+];
+
+const INDIA_MANUFACTURER_MD_ROUTES = [
   "/services/india/class-a-manufacturing-registration-gsr-777e",
   "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
   "/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9",
@@ -65,40 +67,80 @@ const INDIA_MANUFACTURER_ROUTES = [
   "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
 ];
 
+const INDIA_MANUFACTURER_IVD_ROUTES = [
+  "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25",
+  "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+];
+
 function buildIndiaCategoryNodes(): NavNode[] {
   const indiaAll = subpages("/services/india/") ?? [];
   const byRoute = new Map(indiaAll.map((item) => [item.to, item]));
   const pick = (routes: string[]) => routes.map((r) => byRoute.get(r)).filter((x): x is NavNode => Boolean(x));
 
   const assigned = new Set([
-    ...INDIA_IMPORTER_ROUTES,
-    ...INDIA_MANUFACTURER_ROUTES,
+    ...INDIA_IMPORTER_MD_ROUTES,
+    ...INDIA_IMPORTER_IVD_ROUTES,
+    ...INDIA_MANUFACTURER_MD_ROUTES,
     "/services/india/authorized-agent-in-india",
   ]);
-  const extraImporter: NavNode[] = [];
+  const extraImporterMd: NavNode[] = [];
+  const extraImporterIvd: NavNode[] = [];
   const extraManufacturer: NavNode[] = [];
   for (const item of indiaAll) {
     if (assigned.has(item.to)) continue;
     if (/manufactur|loan|fsc|msc|neutral|non-conviction/i.test(item.to)) extraManufacturer.push(item);
-    else extraImporter.push(item);
+    else if (/ivd|diagnostic/i.test(item.to)) extraImporterIvd.push(item);
+    else extraImporterMd.push(item);
   }
 
   return [
     {
-      to: "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
+      to: "#india-for-importer",
       label: "For Importer",
-      note: "MD-14/15, GSR 777(E) & Import Clearances",
+      note: "Medical Devices & IVD Import Pathways",
+      menuOnly: true,
       children: [
-        ...pick(INDIA_IMPORTER_ROUTES),
-        ...extraImporter,
-        { to: "/services/drug-licenses-importers-india-form-10-form-41", label: "Drug Licenses for Importers (Form 41/10)" },
+        {
+          to: "/india-regulatory-services/medical-device-for-importer",
+          label: "Medical Device Regulatory Services",
+          note: "MD-14/15, GSR 777(E) & Import Clearances",
+          children: [
+            ...pick(INDIA_IMPORTER_MD_ROUTES),
+            ...extraImporterMd,
+            { to: "/services/drug-licenses-importers-india-form-10-form-41", label: "Drug Licenses for Importers (Form 41/10)" },
+          ],
+        },
+        {
+          to: "/india-regulatory-services/diagnostic-kit",
+          label: "In-Vitro Diagnostic Regulatory Services",
+          note: "MD-14/15, MD-16/17, MD-24/25 & MD-26/27",
+          children: [...pick(INDIA_IMPORTER_IVD_ROUTES), ...extraImporterIvd],
+        },
       ],
     },
     {
-      to: "/industries/medical-devices/india/medical-device-manufacturing-and-loan-licensing-in-india",
+      to: "#india-for-manufacturer",
       label: "For Manufacturer",
-      note: "MD-3/5/7/9, Loan Licenses & Certificates",
-      children: [...pick(INDIA_MANUFACTURER_ROUTES), ...extraManufacturer],
+      note: "Medical Devices & IVD Mfg Pathways",
+      menuOnly: true,
+      children: [
+        {
+          to: "/india-regulatory-services/medical-device-for-manufacturer",
+          label: "Medical Device Regulatory Services",
+          note: "MD-3/5/7/9, Loan Licences & Certificates",
+          children: [...pick(INDIA_MANUFACTURER_MD_ROUTES), ...extraManufacturer],
+        },
+        {
+          to: "/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer",
+          label: "In-Vitro Diagnostic Regulatory Services",
+          note: "IVD Mfg MD-5/9, Loan MD-6/10 & MD-24/25",
+          children: [
+            ...pick(INDIA_MANUFACTURER_IVD_ROUTES),
+            { to: "/services/iso-13485-implementation-certification-consulting", label: "ISO 13485 & QMS Certification" },
+            { to: "/services/cdsco-medical-device-registration-india", label: "SUGAM & CDSCO Registration" },
+          ],
+        },
+      ],
     },
     {
       to: "/services/india/authorized-agent-in-india",
@@ -110,7 +152,7 @@ function buildIndiaCategoryNodes(): NavNode[] {
           label: "Independent Authorized Agent Overview",
         },
         {
-          to: "/industries/medical-devices/india/medical-device-regulatory-solutions-for-importers-in-india",
+          to: "/india-regulatory-services/medical-device-for-importer",
           label: "Independent AIR & Importer Strategy",
         },
         {
@@ -120,9 +162,9 @@ function buildIndiaCategoryNodes(): NavNode[] {
         ...pick([
           "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
           "/services/india/class-a-import-registration-as-per-gsr-777e",
-          "/services/india/in-vitro-diagnostic-regulatory-services",
           "/services/india/md-42-medical-device-registration-certificate",
         ]),
+        { to: "/india-regulatory-services/diagnostic-kit", label: "In-Vitro Diagnostic Regulatory Services" },
         { to: "/services/wpc-approval-wireless-medical-devices-india", label: "WPC Wireless Device Approval" },
         { to: "/services/iec-ad-code-registration-india", label: "IEC & AD Code Registration" },
       ],
@@ -212,11 +254,13 @@ function FlyoutPanel({
   depth,
   path,
   onHover,
+  onSelectGroup,
 }: {
   items: NavNode[];
   depth: number;
   path: string[];
   onHover: (depth: number, to: string) => void;
+  onSelectGroup: (depth: number, to: string) => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [flipLeft, setFlipLeft] = useState(false);
@@ -241,29 +285,50 @@ function FlyoutPanel({
       >
         {items.map((item) => {
           const active = path[depth] === item.to && Boolean(item.children);
-          return (
-            <Link
-              key={item.to}
-              to={item.to}
-              onMouseEnter={() => onHover(depth, item.to)}
-              onFocus={() => onHover(depth, item.to)}
-              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition-colors hover:bg-blue-50/80 hover:text-navy ${
-                active ? "bg-blue-50 text-navy" : "text-navy/85"
-              }`}
-            >
+          const rowClass = `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors hover:bg-blue-50/80 hover:text-navy ${
+            active ? "bg-blue-50 text-navy" : "text-navy/85"
+          }`;
+          const rowContent = (
+            <>
               {item.flag && <NavFlag code={item.flag} />}
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="leading-snug">{item.label}</span>
                 {item.note && <span className="truncate text-[10px] leading-tight text-navy/55">{item.note}</span>}
               </span>
               {item.children && <ChevronRight className={`h-3.5 w-3.5 shrink-0 ${active ? "text-[#0b3a96]" : "text-gray-400"}`} />}
+            </>
+          );
+          if (item.menuOnly) {
+            return (
+              <button
+                key={item.to}
+                type="button"
+                aria-expanded={active}
+                onClick={() => onSelectGroup(depth, item.to)}
+                onMouseEnter={() => onHover(depth, item.to)}
+                onFocus={() => onHover(depth, item.to)}
+                className={rowClass}
+              >
+                {rowContent}
+              </button>
+            );
+          }
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              onMouseEnter={() => onHover(depth, item.to)}
+              onFocus={() => onHover(depth, item.to)}
+              className={rowClass}
+            >
+              {rowContent}
             </Link>
           );
         })}
       </div>
       {open?.children && (
         <div className={`absolute top-0 ${flipLeft ? "right-full pr-1.5" : "left-full pl-1.5"}`}>
-          <FlyoutPanel items={open.children} depth={depth + 1} path={path} onHover={onHover} />
+          <FlyoutPanel items={open.children} depth={depth + 1} path={path} onHover={onHover} onSelectGroup={onSelectGroup} />
         </div>
       )}
     </div>
@@ -290,15 +355,26 @@ function MobileNavTree({
         return (
           <div key={item.to} className="flex flex-col">
             <div className="flex items-center justify-between gap-2">
-              <Link
-                to={item.to}
-                onClick={onNavigate}
-                className={`flex items-center gap-2 font-medium text-foreground/75 hover:text-navy ${level === 0 ? "text-sm" : "text-[13px]"}`}
-                activeProps={{ className: "text-navy font-bold" }}
-              >
-                {item.flag && <NavFlag code={item.flag} small />}
-                <span>{item.label}</span>
-              </Link>
+              {item.menuOnly ? (
+                <button
+                  type="button"
+                  onClick={() => toggle(item.to)}
+                  className={`flex flex-1 items-center gap-2 text-left font-medium text-foreground/75 hover:text-navy ${level === 0 ? "text-sm" : "text-[13px]"}`}
+                >
+                  {item.flag && <NavFlag code={item.flag} small />}
+                  <span>{item.label}</span>
+                </button>
+              ) : (
+                <Link
+                  to={item.to}
+                  onClick={onNavigate}
+                  className={`flex items-center gap-2 font-medium text-foreground/75 hover:text-navy ${level === 0 ? "text-sm" : "text-[13px]"}`}
+                  activeProps={{ className: "text-navy font-bold" }}
+                >
+                  {item.flag && <NavFlag code={item.flag} small />}
+                  <span>{item.label}</span>
+                </Link>
+              )}
               {item.children && (
                 <button
                   type="button"
@@ -347,6 +423,10 @@ export function Header() {
   const hoverMenu = (depth: number, to: string) => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     hoverTimer.current = setTimeout(() => setMenuPath((p) => [...p.slice(0, depth), to]), 120);
+  };
+  const openMenuImmediate = (depth: number, to: string) => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    setMenuPath((p) => [...p.slice(0, depth), to]);
   };
   const closeMenu = () => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
@@ -445,7 +525,7 @@ export function Header() {
                                 </Link>
                                 {open && item.children && (
                                   <div className="absolute left-full top-0 z-10 pl-1.5">
-                                    <FlyoutPanel items={item.children} depth={1} path={menuPath} onHover={hoverMenu} />
+                                    <FlyoutPanel items={item.children} depth={1} path={menuPath} onHover={hoverMenu} onSelectGroup={openMenuImmediate} />
                                   </div>
                                 )}
                               </div>

@@ -178,7 +178,7 @@ const productIndustries = [
     name: "In-Vitro Diagnostics (IVD)",
     desc: "Diagnostic reagent and analyser registrations, performance evaluations, and import filings.",
     icon: Microscope,
-    to: "/services/india/in-vitro-diagnostic-regulatory-services",
+    to: "/india-regulatory-services/diagnostic-kit",
   },
   {
     name: "Drugs & Pharmaceuticals",
