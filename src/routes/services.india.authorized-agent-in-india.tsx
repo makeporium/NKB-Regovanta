@@ -633,57 +633,222 @@ function AuthorizedAgentIndiaPage() {
         </div>
       </section>
 
-      {/* 2. NKB REGOVANTA - UNLOCKING GLOBAL OPPORTUNITIES + 6 INDUSTRY TILES + VERTICAL FLOWCHART */}
-      <section className="py-14 sm:py-20 bg-surface border-b border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5 space-y-4">
+      {/* 2. WHO IS AN AUTHORIZED AGENT? (Placed Immediately After Hero) */}
+      <section id="what-is-authorized-agent" className="py-14 sm:py-20 bg-surface border-b border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6 space-y-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-                Your Pathway to Success with Our Authorized Agent Services
+                Authorized Representative Definition &amp; Eligibility
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy leading-tight">
-                NKB Regovanta - Unlocking Global Opportunities
+                Who Is an Authorized Agent?
               </h2>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                Looking to enter India&apos;s fast-growing healthcare sector without compliance delays? Speak with our
-                team to explore how independent Authorized Agent representation helps international businesses establish a
-                confident regulatory presence in India.
+                An international company that does not have a registered subsidiary or physical branch in India must
+                appoint a local Authorized Agent (also called an Authorized Indian Representative or Registration Holder)
+                to register and oversee its regulated products in India.
               </p>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                NKB Regovanta acts as your dependable Authorized Agent for Medical Devices, IVDs, Pharmaceuticals,
-                Biologicals, Food, and Cosmetics - coordinating import documentation, authority interactions, and
-                post-approval compliance obligations cleanly.
+                Formally designated by the overseas manufacturer (typically via Power of Attorney), the Authorized
+                Representative serves as the official legal liaison accountable for regulatory filings, import
+                coordination, authority correspondence, and compliance governance on the manufacturer&apos;s behalf.
               </p>
+              <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                Depending on the applicable product legislation - such as MDR 2017 or the Drugs and Cosmetics Act - the
+                appointed entity must be legally established in India, hold relevant statutory licences where required
+                (such as Wholesale Drug Licences where applicable), and maintain active capability on government portals
+                like CDSCO SUGAM.
+              </p>
+
+              {/* Radial SVG Responsibilities Diagram */}
+              <div className="pt-2">
+                <svg
+                  viewBox="0 0 560 220"
+                  role="img"
+                  aria-label="Core responsibilities of an Authorized Agent in India"
+                  className="w-full h-auto rounded-md border border-slate-200 bg-white p-2"
+                >
+                  <line x1="280" y1="110" x2="95" y2="42" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <line x1="280" y1="110" x2="465" y2="42" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <line x1="280" y1="110" x2="95" y2="178" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <line x1="280" y1="110" x2="465" y2="178" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <line x1="280" y1="110" x2="280" y2="26" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
+
+                  <circle cx="280" cy="110" r="46" fill="#0b274e" stroke="#dca85b" strokeWidth="3" />
+                  <text x="280" y="105" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">
+                    Authorized
+                  </text>
+                  <text x="280" y="121" textAnchor="middle" fill="#dca85b" fontSize="11" fontWeight="700">
+                    Agent
+                  </text>
+
+                  <g>
+                    <rect x="195" y="10" width="170" height="28" rx="4" fill="#eff6ff" stroke="#93c5fd" />
+                    <text x="280" y="28" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
+                      Authority Communication
+                    </text>
+                  </g>
+                  <g>
+                    <rect x="12" y="26" width="166" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                    <text x="95" y="46" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
+                      Coordinating Applications
+                    </text>
+                  </g>
+                  <g>
+                    <rect x="382" y="26" width="166" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                    <text x="465" y="46" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
+                      Maintaining Documentation
+                    </text>
+                  </g>
+                  <g>
+                    <rect x="12" y="162" width="166" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                    <text x="95" y="182" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
+                      Import Coordination
+                    </text>
+                  </g>
+                  <g>
+                    <rect x="382" y="162" width="166" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                    <text x="465" y="182" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
+                      Post-Market Compliance
+                    </text>
+                  </g>
+                </svg>
+              </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-navy/70 mb-4">
-                Regulatory Representation Across Multiple Industries
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {productIndustries.map((item) => (
-                  <Link
-                    key={item.name}
-                    to={item.to as "/"}
-                    className="group flex items-start gap-3.5 rounded-md border border-slate-200 bg-white p-4 hover:border-[#0b3a96] transition-colors"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-blue-50 text-[#0b3a96] group-hover:bg-navy group-hover:text-white transition-colors">
-                      <item.icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-navy group-hover:text-[#0b3a96] transition-colors">
-                        {item.name}
-                      </h4>
-                      <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </Link>
-                ))}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
+                <img
+                  src={roleIllustration}
+                  alt="International medical device manufacturer transferring compliance dossiers to an Indian regulatory representative"
+                  loading="lazy"
+                  decoding="async"
+                  width={1152}
+                  height={864}
+                  className="w-full h-auto object-cover"
+                />
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
+      {/* 3. WHY IS AN AUTHORIZED AGENT REQUIRED? + HAVE A QUERY / REACH US + INDIA OFFICE */}
+      <section id="reach-us" className="py-14 sm:py-20 bg-white border-b border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            {/* Left: Why is an Authorized Agent required? */}
+            <div className="lg:col-span-7 space-y-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
+                Regulatory &amp; Commercial Importance
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy leading-tight">
+                Why Is an Authorized Agent Required?
+              </h2>
+              <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                An Authorized Agent simplifies Indian market entry by ensuring regulatory compliance, protecting your
+                licence ownership independently from commercial distributors, and giving foreign manufacturers a reliable
+                in-country operational anchor.
+              </p>
+
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0b3a96]">
+                Key reasons why an Authorized Agent is necessary:
+              </p>
+
+              <div className="divide-y divide-slate-200 border-y border-slate-200 bg-surface rounded-md px-5">
+                {whyAppointPoints.map((pt, i) => (
+                  <div key={pt.title} className="py-3.5 flex items-start gap-4">
+                    <span className="text-xs font-extrabold text-[#0b3a96] pt-0.5 tabular-nums">
+                      0{i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-navy">{pt.title}</h3>
+                      <p className="mt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">{pt.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* India Office Contact Strip */}
+              <div className="bg-navy text-white p-6 rounded-md border-l-4 border-[#dca85b] space-y-3">
+                <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#dca85b]">
+                  India Office - NKB Regovanta Solutions Pvt. Ltd.
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-white/85 pt-1">
+                  <div className="flex items-start gap-2">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#dca85b] mt-0.5" />
+                    <span>Building No 20, Awadh Kunj, Faridi Nagar, CIMAP, Lucknow, UP 226015, India</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <a href="tel:+919180351425" className="flex items-center gap-2 hover:text-[#dca85b] transition-colors">
+                      <Phone className="h-3.5 w-3.5 text-[#dca85b]" />
+                      <span>+91 91803 51425</span>
+                    </a>
+                    <a href="mailto:contact@nkbregovanta.com" className="flex items-center gap-2 hover:text-[#dca85b] transition-colors">
+                      <Mail className="h-3.5 w-3.5 text-[#dca85b]" />
+                      <span>contact@nkbregovanta.com</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Have a Query? Contact Box */}
+            <div className="lg:col-span-5">
+              <div className="rounded-md border border-slate-200 bg-surface p-6 sm:p-7 shadow-lg">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">Have a Query? Reach Us</p>
+                <h3 className="mt-1 text-xl font-extrabold text-navy">
+                  Let&apos;s Discuss Your India Market Entry Plans
+                </h3>
+                <p className="mt-1.5 mb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Have questions about product registration, regulatory representation, or import permissions? Share your
+                  product profile and our regulatory specialists will map your pathway.
+                </p>
+
+                <EnquiryForm
+                  subject="Authorized Agent in India - Have a Query"
+                  submitLabel="Talk to Our Experts"
+                  formName="authorized_agent_india_reach_us"
+                >
+                  <input type="hidden" name="source_page" value={PAGE_URL} />
+                  <Field id="aa-reach-name" label="Name *" wide>
+                    <input id="aa-reach-name" name="name" type="text" required placeholder="Your name" className={inputClass} />
+                  </Field>
+                  <Field id="aa-reach-email" label="Email Address *" wide>
+                    <input id="aa-reach-email" name="email" type="email" required placeholder="name@company.com" className={inputClass} />
+                  </Field>
+                  <Field id="aa-reach-cat" label="Product Category *" wide>
+                    <select id="aa-reach-cat" name="product_category" required defaultValue="" className={inputClass}>
+                      <option value="">Select product category</option>
+                      {heroCategoryPills.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field id="aa-reach-phone" label="Phone Number *" wide>
+                    <div className="flex h-10 items-stretch gap-2">
+                      <CountryCodeSelect name="countryCode" />
+                      <input id="aa-reach-phone" name="phone" type="tel" required placeholder="Contact number" className={`${inputClass} h-full`} />
+                    </div>
+                  </Field>
+                  <Field id="aa-reach-msg" label="Message *" wide>
+                    <textarea id="aa-reach-msg" name="message" required rows={3} placeholder="Tell us about your products and timeline..." className={inputClass} />
+                  </Field>
+                </EnquiryForm>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. HOW THE REPRESENTATION MODEL WORKS + NKB REGOVANTA - UNLOCKING GLOBAL OPPORTUNITIES */}
+      <section className="py-14 sm:py-20 bg-surface border-b border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
           {/* Vertical Circular Flowchart: Structured Connection */}
-          <div id="representation-model" className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 pt-8 border-t border-slate-200">
+          <div id="representation-model" className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
                 How the Representation Model Works
@@ -729,214 +894,50 @@ function AuthorizedAgentIndiaPage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 3. WHO IS AN AUTHORIZED AGENT? (Directly Answers What an Agent Is First, With Illustration + Radial SVG) */}
-      <section id="what-is-authorized-agent" className="py-14 sm:py-20 bg-white border-b border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-5">
+          {/* NKB Regovanta - Unlocking Global Opportunities + 6 Industry Tiles */}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start pt-10 border-t border-slate-200">
+            <div className="lg:col-span-5 space-y-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-                Authorized Representative Definition &amp; Eligibility
+                Your Pathway to Success with Our Authorized Agent Services
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy leading-tight">
-                Who Is an Authorized Agent?
+                NKB Regovanta - Unlocking Global Opportunities
               </h2>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                An international company that does not have a registered subsidiary or physical branch in India must
-                appoint a local Authorized Agent (also called an Authorized Indian Representative or Registration Holder)
-                to register and oversee its regulated products in India.
+                Looking to enter India&apos;s fast-growing healthcare sector without compliance delays? Speak with our
+                team to explore how independent Authorized Agent representation helps international businesses establish a
+                confident regulatory presence in India.
               </p>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                Formally designated by the overseas manufacturer (typically via Power of Attorney), the Authorized
-                Representative serves as the official legal liaison accountable for regulatory filings, import
-                coordination, authority correspondence, and compliance governance on the manufacturer&apos;s behalf.
+                NKB Regovanta acts as your dependable Authorized Agent for Medical Devices, IVDs, Pharmaceuticals,
+                Biologicals, Food, and Cosmetics - coordinating import documentation, authority interactions, and
+                post-approval compliance obligations cleanly.
               </p>
-              <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                Depending on the applicable product legislation - such as MDR 2017 or the Drugs and Cosmetics Act - the
-                appointed entity must be legally established in India, hold relevant statutory licences where required
-                (such as Wholesale Drug Licences where applicable), and maintain active capability on government portals
-                like CDSCO SUGAM.
-              </p>
-
-              {/* Radial SVG Responsibilities Diagram */}
-              <div className="pt-2">
-                <svg
-                  viewBox="0 0 560 220"
-                  role="img"
-                  aria-label="Core responsibilities of an Authorized Agent in India"
-                  className="w-full h-auto rounded-md border border-slate-200 bg-surface p-2"
-                >
-                  <line x1="280" y1="110" x2="95" y2="42" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <line x1="280" y1="110" x2="465" y2="42" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <line x1="280" y1="110" x2="95" y2="178" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <line x1="280" y1="110" x2="465" y2="178" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <line x1="280" y1="110" x2="280" y2="26" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="4 3" />
-
-                  <circle cx="280" cy="110" r="46" fill="#0b274e" stroke="#dca85b" strokeWidth="3" />
-                  <text x="280" y="105" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">
-                    Authorized
-                  </text>
-                  <text x="280" y="121" textAnchor="middle" fill="#dca85b" fontSize="11" fontWeight="700">
-                    Agent
-                  </text>
-
-                  <g>
-                    <rect x="195" y="10" width="170" height="28" rx="4" fill="#eff6ff" stroke="#93c5fd" />
-                    <text x="280" y="28" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
-                      Authority Communication
-                    </text>
-                  </g>
-                  <g>
-                    <rect x="12" y="26" width="166" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" />
-                    <text x="95" y="46" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
-                      Coordinating Applications
-                    </text>
-                  </g>
-                  <g>
-                    <rect x="382" y="26" width="166" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" />
-                    <text x="465" y="46" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
-                      Maintaining Documentation
-                    </text>
-                  </g>
-                  <g>
-                    <rect x="12" y="162" width="166" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" />
-                    <text x="95" y="182" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
-                      Import Coordination
-                    </text>
-                  </g>
-                  <g>
-                    <rect x="382" y="162" width="166" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" />
-                    <text x="465" y="182" textAnchor="middle" fill="#0f2340" fontSize="10.5" fontWeight="700">
-                      Post-Market Compliance
-                    </text>
-                  </g>
-                </svg>
-              </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
-                <img
-                  src={roleIllustration}
-                  alt="International medical device manufacturer transferring compliance dossiers to an Indian regulatory representative"
-                  loading="lazy"
-                  decoding="async"
-                  width={1152}
-                  height={864}
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. WHY IS AN AUTHORIZED AGENT REQUIRED? + HAVE A QUERY / REACH US + INDIA OFFICE */}
-      <section id="reach-us" className="py-14 sm:py-20 bg-surface border-b border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            {/* Left: Why is an Authorized Agent required? */}
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-                Regulatory &amp; Commercial Importance
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy leading-tight">
-                Why Is an Authorized Agent Required?
-              </h2>
-              <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                An Authorized Agent simplifies Indian market entry by ensuring regulatory compliance, protecting your
-                licence ownership independently from commercial distributors, and giving foreign manufacturers a reliable
-                in-country operational anchor.
-              </p>
-
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0b3a96]">
-                Key reasons why an Authorized Agent is necessary:
-              </p>
-
-              <div className="divide-y divide-slate-200 border-y border-slate-200 bg-white rounded-md px-5">
-                {whyAppointPoints.map((pt, i) => (
-                  <div key={pt.title} className="py-3.5 flex items-start gap-4">
-                    <span className="text-xs font-extrabold text-[#0b3a96] pt-0.5 tabular-nums">
-                      0{i + 1}
-                    </span>
+            <div className="lg:col-span-7">
+              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-navy/70 mb-4">
+                Regulatory Representation Across Multiple Industries
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {productIndustries.map((item) => (
+                  <Link
+                    key={item.name}
+                    to={item.to as "/"}
+                    className="group flex items-start gap-3.5 rounded-md border border-slate-200 bg-white p-4 hover:border-[#0b3a96] transition-colors"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-blue-50 text-[#0b3a96] group-hover:bg-navy group-hover:text-white transition-colors">
+                      <item.icon className="h-5 w-5" />
+                    </div>
                     <div>
-                      <h3 className="text-sm font-bold text-navy">{pt.title}</h3>
-                      <p className="mt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">{pt.desc}</p>
+                      <h4 className="text-sm font-bold text-navy group-hover:text-[#0b3a96] transition-colors">
+                        {item.name}
+                      </h4>
+                      <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                     </div>
-                  </div>
+                  </Link>
                 ))}
-              </div>
-
-              {/* India Office Contact Strip matching Original Page's Office Section */}
-              <div className="bg-navy text-white p-6 rounded-md border-l-4 border-[#dca85b] space-y-3">
-                <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#dca85b]">
-                  India Office - NKB Regovanta Solutions Pvt. Ltd.
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-white/85 pt-1">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#dca85b] mt-0.5" />
-                    <span>Building No 20, Awadh Kunj, Faridi Nagar, CIMAP, Lucknow, UP 226015, India</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <a href="tel:+919180351425" className="flex items-center gap-2 hover:text-[#dca85b] transition-colors">
-                      <Phone className="h-3.5 w-3.5 text-[#dca85b]" />
-                      <span>+91 91803 51425</span>
-                    </a>
-                    <a href="mailto:contact@nkbregovanta.com" className="flex items-center gap-2 hover:text-[#dca85b] transition-colors">
-                      <Mail className="h-3.5 w-3.5 text-[#dca85b]" />
-                      <span>contact@nkbregovanta.com</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Have a Query? Contact Box */}
-            <div className="lg:col-span-5">
-              <div className="rounded-md border border-slate-200 bg-white p-6 sm:p-7 shadow-lg">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">Have a Query? Reach Us</p>
-                <h3 className="mt-1 text-xl font-extrabold text-navy">
-                  Let&apos;s Discuss Your India Market Entry Plans
-                </h3>
-                <p className="mt-1.5 mb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Have questions about product registration, regulatory representation, or import permissions? Share your
-                  product profile and our regulatory specialists will map your pathway.
-                </p>
-
-                <EnquiryForm
-                  subject="Authorized Agent in India - Have a Query"
-                  submitLabel="Talk to Our Experts"
-                  formName="authorized_agent_india_reach_us"
-                >
-                  <input type="hidden" name="source_page" value={PAGE_URL} />
-                  <Field id="aa-reach-name" label="Name *" wide>
-                    <input id="aa-reach-name" name="name" type="text" required placeholder="Your name" className={inputClass} />
-                  </Field>
-                  <Field id="aa-reach-email" label="Email Address *" wide>
-                    <input id="aa-reach-email" name="email" type="email" required placeholder="name@company.com" className={inputClass} />
-                  </Field>
-                  <Field id="aa-reach-cat" label="Product Category *" wide>
-                    <select id="aa-reach-cat" name="product_category" required defaultValue="" className={inputClass}>
-                      <option value="">Select product category</option>
-                      {heroCategoryPills.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                  </Field>
-                  <Field id="aa-reach-phone" label="Phone Number *" wide>
-                    <div className="flex h-10 items-stretch gap-2">
-                      <CountryCodeSelect name="countryCode" />
-                      <input id="aa-reach-phone" name="phone" type="tel" required placeholder="Contact number" className={`${inputClass} h-full`} />
-                    </div>
-                  </Field>
-                  <Field id="aa-reach-msg" label="Message *" wide>
-                    <textarea id="aa-reach-msg" name="message" required rows={3} placeholder="Tell us about your products and timeline..." className={inputClass} />
-                  </Field>
-                </EnquiryForm>
               </div>
             </div>
           </div>
