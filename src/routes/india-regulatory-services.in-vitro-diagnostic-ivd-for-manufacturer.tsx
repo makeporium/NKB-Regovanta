@@ -719,30 +719,57 @@ function IVDForManufacturerPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-md border border-slate-200 bg-surface p-6 space-y-2">
-              <h3 className="text-base font-extrabold text-navy">Class A and B In-Vitro Diagnostics</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Low-to-moderate risk diagnostic products used in disease testing and monitoring. Class A covers general
-                reagents, specimen receptacles, and laboratory instruments, while Class B covers low-moderate risk assays
-                such as pregnancy, blood glucose, cholesterol, and fertility tests.
-              </p>
+            <div className="rounded-md border border-slate-200 bg-surface p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-2">
+                <h3 className="text-base font-extrabold text-navy">Class A and B In-Vitro Diagnostics</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Low-to-moderate risk diagnostic products used in disease testing and monitoring. Class A covers general
+                  reagents, specimen receptacles, and laboratory instruments, while Class B covers low-moderate risk assays
+                  such as pregnancy, blood glucose, cholesterol, and fertility tests.
+                </p>
+              </div>
+              <Link
+                to="/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5"
+                className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-            <div className="rounded-md border border-slate-200 bg-surface p-6 space-y-2">
-              <h3 className="text-base font-extrabold text-navy">Class C and D In-Vitro Diagnostics</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Moderate-high risk (Class C) and high-risk (Class D) diagnostic kits detecting serious or infectious
-                conditions with significant clinical impact. Manufacturing and distributing Class C or Class D IVDs
-                requires CDSCO authorization applied in Form MD-7 and granted in Form MD-9.
-              </p>
+            <div className="rounded-md border border-slate-200 bg-surface p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-2">
+                <h3 className="text-base font-extrabold text-navy">Class C and D In-Vitro Diagnostics</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Moderate-high risk (Class C) and high-risk (Class D) diagnostic kits detecting serious or infectious
+                  conditions with significant clinical impact. Manufacturing and distributing Class C or Class D IVDs
+                  requires CDSCO authorization applied in Form MD-7 and granted in Form MD-9.
+                </p>
+              </div>
+              <Link
+                to="/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9"
+                className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-            <div className="rounded-md border border-slate-200 bg-surface p-6 space-y-2">
-              <h3 className="text-base font-extrabold text-navy">New In-Vitro Diagnostics</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Novel IVDs not yet marketed in India (or carrying substantial modifications) undergo CDSCO review across
-                technical documentation, Clinical Performance Evaluation, and labelling. Building the Plant Master File
-                (40+ documents across 12 parameters), DMF, SUGAM, and ISO 13485 files aligns with the post-October
-                2023 Class C &amp; D licensing transition.
-              </p>
+            <div className="rounded-md border border-slate-200 bg-surface p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-2">
+                <h3 className="text-base font-extrabold text-navy">New In-Vitro Diagnostics</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Novel IVDs not yet marketed in India (or carrying substantial modifications) undergo CDSCO review across
+                  technical documentation, Clinical Performance Evaluation, and labelling. Building the Plant Master File
+                  (40+ documents across 12 parameters), DMF, SUGAM, and ISO 13485 files aligns with the post-October
+                  2023 Class C &amp; D licensing transition.
+                </p>
+              </div>
+              <Link
+                to="/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25"
+                className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </div>
