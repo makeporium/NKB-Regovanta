@@ -50,7 +50,7 @@ import logoTcs from "@/assets/clients/tcs.png";
 
 const PAGE_URL = "https://www.nkbregovanta.com/services/india/authorized-agent-in-india";
 const PAGE_DESC =
-  "Appoint NKB Regovanta as your independent Authorized Agent in India (AIR) for CDSCO medical devices, IVDs, pharmaceuticals, biologicals, food, and cosmetics.";
+  "Act as your Indian Authorized Agent for CDSCO registration, import licensing and post-market duties. Licence details and responsibilities explained.";
 
 const faqs = [
   {
@@ -84,7 +84,7 @@ const schemaGraph = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Independent Authorized Agent in India",
+      name: "Indian Authorized Agent for Foreign Medical Device and IVD Manufacturers",
       url: PAGE_URL,
       description: PAGE_DESC,
       areaServed: { "@type": "Country", name: "India" },
@@ -122,28 +122,28 @@ const schemaGraph = {
 export const Route = createFileRoute("/services/india/authorized-agent-in-india")({
   head: () => ({
     meta: [
-      { title: "Independent Authorized Agent in India (AIR) | NKB Regovanta" },
+      { title: "Indian Authorized Agent for Foreign Medical Device Manufacturers | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Appoint NKB Regovanta as your independent Authorized Agent in India (AIR) for CDSCO medical devices, IVDs, pharmaceuticals, biologicals, food, and cosmetics.",
+          "Act as your Indian Authorized Agent for CDSCO registration, import licensing and post-market duties. Licence details and responsibilities explained.",
       },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { property: "og:title", content: "Independent Authorized Agent in India (AIR) | NKB Regovanta" },
+      { property: "og:title", content: "Indian Authorized Agent for Foreign Medical Device Manufacturers | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Appoint NKB Regovanta as your independent Authorized Agent in India (AIR) for CDSCO medical devices, IVDs, pharmaceuticals, biologicals, food, and cosmetics.",
+          "Act as your Indian Authorized Agent for CDSCO registration, import licensing and post-market duties. Licence details and responsibilities explained.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/india/authorized-agent-in-india" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Independent Authorized Agent in India (AIR) | NKB Regovanta" },
+      { name: "twitter:title", content: "Indian Authorized Agent for Foreign Medical Device Manufacturers | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Appoint NKB Regovanta as your independent Authorized Agent in India (AIR) for CDSCO medical devices, IVDs, pharmaceuticals, biologicals, food, and cosmetics.",
+          "Act as your Indian Authorized Agent for CDSCO registration, import licensing and post-market duties. Licence details and responsibilities explained.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
@@ -518,8 +518,8 @@ function AuthorizedAgentIndiaPage() {
                 NKB Regovanta: Global Compliance &amp; Regulatory Expertise
               </p>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.1] tracking-tight text-white">
-                Independent Authorized Agent in India
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.12] tracking-tight text-white">
+                Indian Authorized Agent for Foreign Medical Device and IVD Manufacturers
               </h1>
 
               <p className="text-base sm:text-lg font-bold text-blue-200 leading-snug">
@@ -561,12 +561,6 @@ function AuthorizedAgentIndiaPage() {
                 >
                   <span>Explore Regulatory Support</span>
                   <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#reach-us"
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/30 bg-white/5 hover:bg-white/10 px-6 py-3 text-xs sm:text-sm font-semibold text-white transition"
-                >
-                  <span>Have a Query?</span>
                 </a>
               </div>
             </div>
