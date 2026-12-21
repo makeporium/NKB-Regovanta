@@ -158,7 +158,7 @@ const manufacturingServices = [
       "Conduct internal audits and pre-assessment readiness closure.",
       "Complete external audit verification to obtain ISO 13485 certification.",
     ],
-    to: "/services/iso-13485-implementation-certification-consulting",
+    to: "/services/india/iso-13485-certification-assistance",
   },
   {
     id: "clin-inv",
@@ -174,7 +174,7 @@ const manufacturingServices = [
       "Submit Form MD-22 addressed to the Central Licensing Authority (CDSCO) on the SUGAM portal with prescribed fees.",
       "Respond to Subject Expert Committee (SEC) or CDSCO clinical queries until Form MD-23 permission is issued.",
     ],
-    to: "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19",
+    to: "/services/india/clinical-investigation-license-india-forms-md-22-md-23",
   },
   {
     id: "new-md",
@@ -193,7 +193,7 @@ const manufacturingServices = [
       "Step 5: Generate and validate the draft Form MD-26 application on the portal.",
       "Step 6: Confirm final technical accuracy before submission and follow through with CDSCO until Form MD-27 grant.",
     ],
-    to: "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+    to: "/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27",
   },
   {
     id: "cd-mfg",
@@ -244,7 +244,7 @@ const manufacturingServices = [
       "Step 2: Upload self-attested corporate undertaking records showing company name and official address.",
       "Step 3: Upload Authorized Signatory ID proof, Certificate of Incorporation, and applicable manufacturing or wholesale licence records.",
     ],
-    to: "/services/cdsco-medical-device-registration-india",
+    to: "/services/india/sugam-registration-for-medical-devices-and-ivd",
   },
   {
     id: "test-mfg",
@@ -262,7 +262,7 @@ const manufacturingServices = [
       "Step 4: Remit prescribed statutory government fees.",
       "Step 5: Submit the application online to obtain Form MD-13 test manufacturing permission.",
     ],
-    to: "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+    to: "/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13",
   },
 ] as const;
 
@@ -765,29 +765,56 @@ function MedicalDeviceForManufacturerPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-md border border-slate-200 bg-surface p-6 space-y-2">
-              <h3 className="text-base font-extrabold text-navy">Class A and B Medical Devices</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Low-to-moderate risk products intended for diagnosis, monitoring, or prevention. Class A covers minimal
-                or non-invasive items (such as alcohol swabs and simple non-sterile instruments), while Class B covers
-                low-moderate risk items with limited invasiveness (such as thermometers, needles, and suction cannulas).
-              </p>
+            <div className="rounded-md border border-slate-200 bg-surface p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-2">
+                <h3 className="text-base font-extrabold text-navy">Class A and B Medical Devices</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Low-to-moderate risk products intended for diagnosis, monitoring, or prevention. Class A covers minimal
+                  or non-invasive items (such as alcohol swabs and simple non-sterile instruments), while Class B covers
+                  low-moderate risk items with limited invasiveness (such as thermometers, needles, and suction cannulas).
+                </p>
+              </div>
+              <Link
+                to="/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5"
+                className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-            <div className="rounded-md border border-slate-200 bg-surface p-6 space-y-2">
-              <h3 className="text-base font-extrabold text-navy">Class C and D Medical Devices</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Moderate-high risk (Class C) and high-risk (Class D) devices such as orthopaedic implants, dialysis
-                catheters, and heart valves. Applications to manufacture Class C and Class D medical devices must be
-                filed directly with the Central Licensing Authority (CDSCO).
-              </p>
+            <div className="rounded-md border border-slate-200 bg-surface p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-2">
+                <h3 className="text-base font-extrabold text-navy">Class C and D Medical Devices</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Moderate-high risk (Class C) and high-risk (Class D) devices such as orthopaedic implants, dialysis
+                  catheters, and heart valves. Applications to manufacture Class C and Class D medical devices must be
+                  filed directly with the Central Licensing Authority (CDSCO).
+                </p>
+              </div>
+              <Link
+                to="/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9"
+                className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-            <div className="rounded-md border border-slate-200 bg-surface p-6 space-y-2">
-              <h3 className="text-base font-extrabold text-navy">New Medical Devices</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Instruments, apparatus, implants, software, or accessories intended for diagnosis, prevention, monitoring,
-                treatment, or alleviation of disease or injury on humans or animals without an existing approved Indian
-                predicate require dedicated Central Licensing Authority review.
-              </p>
+            <div className="rounded-md border border-slate-200 bg-surface p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-2">
+                <h3 className="text-base font-extrabold text-navy">New Medical Devices</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Instruments, apparatus, implants, software, or accessories intended for diagnosis, prevention, monitoring,
+                  treatment, or alleviation of disease or injury on humans or animals without an existing approved Indian
+                  predicate require dedicated Central Licensing Authority review.
+                </p>
+              </div>
+              <Link
+                to="/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27"
+                className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </div>
@@ -998,7 +1025,7 @@ function MedicalDeviceForManufacturerPage() {
               Complete Manufacturing Service Breakdown
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy">
-              Regulatory Body Requirements &amp; Step-by-Step Application Procedures
+              Related Services
             </h2>
             <p className="text-sm text-slate-600">
               Select any manufacturing pathway below to review statutory requirements and the exact application workflow.
@@ -1066,9 +1093,9 @@ function MedicalDeviceForManufacturerPage() {
                 </Link>
                 <Link
                   to={currentService.to as "/"}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b3a96] hover:underline"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
                 >
-                  <span>View Related Guide</span>
+                  <span>Read More</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

@@ -108,7 +108,7 @@ const relatedModules = [
     role: "Importer | Regulatory Body: CDSCO",
     category: "Medical Device",
     desc: "Medical device importers seeking registration or an import licence complete their electronic onboarding and filings through the CDSCO SUGAM portal, the statutory platform used to submit licence applications, Free Sale Certificates (FSC), and device registration numbers.",
-    to: "/services/cdsco-medical-device-registration-india",
+    to: "/services/india/sugam-registration-for-medical-devices-and-ivd",
   },
   {
     title: "Authorized Agent",
@@ -129,14 +129,14 @@ const relatedModules = [
     role: "Importer | Regulatory Body: CDSCO",
     category: "Medical Device",
     desc: "CDSCO grants approval to import first-in-India medical devices lacking an approved predicate through Form MD-26 and Form MD-27. Manufacturers and importers submit applications to the Central Licensing Authority via an eligible Authorized Agent holding the applicable manufacturing or wholesale licence for medical device sale or distribution.",
-    to: "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+    to: "/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27",
   },
   {
     title: "Clarification Letter / No Objection Certificate for Medical Device",
     role: "Importer / Manufacturer | Regulatory Body: CDSCO",
     category: "Medical Device",
     desc: "The Central Drugs Standard Control Organisation (CDSCO) is India's national regulatory authority overseeing the safety, efficacy, and performance of medical devices. CDSCO also issues formal Clarification Letters and No Objection Certificates (NOCs) to help importers and manufacturers establish clear product regulatory status.",
-    to: "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+    to: "/services/india/clarification-letter-noc-for-medical-devices-and-ivd",
   },
   {
     title: "Test License to Import Medical Devices in India - MD 16 & MD 17",
@@ -157,7 +157,7 @@ const relatedModules = [
     role: "Importer / Manufacturer | Quality Standard: ISO 13485",
     category: "Medical Device & IVD",
     desc: "End-to-end advisory to achieve ISO 13485 Quality Management System certification in India. Recognized as an essential compliance standard across the supply chain, ISO 13485 applies to manufacturers, designers, suppliers, distributors, and service providers of medical devices and in-vitro diagnostics (IVDs).",
-    to: "/services/iso-13485-implementation-certification-consulting",
+    to: "/services/india/iso-13485-certification-assistance",
   },
 ] as const;
 
@@ -714,6 +714,30 @@ function MedicalDeviceForImporterPage() {
                 Lower branch applies to Class A (Sterile / Measuring) and all Class B, Class C, and Class D predicate devices
               </text>
             </svg>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                to="/services/india/class-a-import-registration-as-per-gsr-777e"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Class A G.S.R. 777(E): Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/services/india/authorized-agent-in-india"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Authorized Agent in India: Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Import Licence MD-14/15: Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
           {/* Flowchart 2: New Medical Device 3-Layer + Commercial Converging Pathway */}
@@ -844,6 +868,30 @@ function MedicalDeviceForImporterPage() {
                 Note: Once Form MD-27 establishes predicate status in India, subsequent eligible applicants can route directly via Form MD-14 &rarr; MD-15.
               </text>
             </svg>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                to="/services/india/clinical-investigation-license-india-forms-md-22-md-23"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Clinical Investigation MD-22/23: Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/services/india/test-license-for-ivd-devices-forms-md-16-md-17"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>Import Test Licence MD-16/17: Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+              >
+                <span>New Medical Device MD-26/27: Read More</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -1016,12 +1064,19 @@ function MedicalDeviceForImporterPage() {
                     </h4>
                     <p className="mt-2 text-xs sm:text-sm text-white/80 leading-relaxed">{mod.desc}</p>
                   </div>
-                  <div className="mt-4 pt-2 flex items-center justify-between gap-3">
+                  <div className="mt-4 pt-2 flex flex-wrap items-center justify-between gap-3">
                     <Link
                       to="/contact"
                       className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#dca85b] hover:bg-[#c9954a] px-4 py-2 text-xs font-bold text-navy-deep transition"
                     >
                       <span>Enquire Now</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to={mod.to as "/"}
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white hover:text-navy px-4 py-2 text-xs font-bold text-white transition"
+                    >
+                      <span>Read More</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>

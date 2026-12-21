@@ -1,6 +1,32 @@
-﻿import heroImg from "@/assets/cdsco-india-hero.optimized.webp";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, Factory, ClipboardList, ShieldAlert, FileText, ArrowRight, ShieldCheck, FileCheck2, ClipboardCheck, Globe } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { IndiaServiceDetailView } from "@/components/site/IndiaServiceDetailView";
+
+const PAGE_URL = "https://www.nkbregovanta.com/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10";
+const PAGE_DESC =
+  "Obtain CDSCO MD-8 & MD-10 loan manufacturing licenses for Class C & D medical devices in India. End-to-end CLA application and facility audit support.";
+
+const faqs = [
+  {
+    question: "What is CDSCO's schedule for inspecting Class C and D loan manufacturing premises?",
+    answer:
+      "Where an inspection is required for a Class C or Class D application, CDSCO schedules site verification within 60 days from Form MD-8 submission.",
+  },
+  {
+    question: "Is a fresh site inspection mandatory if the host facility already manufactures the device?",
+    answer:
+      "No. Re-inspection of the loan manufacturing plant is generally not necessary if the primary host site is already authorized under an active MDR licence to manufacture that specific medical device or compatible category.",
+  },
+  {
+    question: "Who comprises the statutory inspection team under MDR 2017?",
+    answer:
+      "Any required inspection is carried out by a team of at least two Medical Device Officers, potentially including a senior officer, domain expert, or accredited Notified Body.",
+  },
+  {
+    question: "What are the statutory fees and validity terms for Form MD-8 / Form MD-10?",
+    answer:
+      "CDSCO charges INR 50,000 per site plus INR 1,000 per distinct Class C or D device/IVD. Granted Form MD-10 licences carry lifelong validity provided 5-year retention fees are paid timely.",
+  },
+] as const;
 
 export const Route = createFileRoute("/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10")({
   component: LoanClassCDPage,
@@ -19,26 +45,43 @@ export const Route = createFileRoute("/services/india/loan-licenses-for-class-c-
       { name: "twitter:description", content: "Obtain CDSCO MD-8 & MD-10 loan manufacturing licenses for Class C & D medical devices in India. End-to-end CLA application and facility audit support." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [
-      { rel: "canonical", href: "https://www.nkbregovanta.com/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10" },
-    ],
+    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Service",
-          name: "CDSCO Loan License for Class C & D Devices (MD-8 & MD-10)",
-          description: "Obtain CDSCO MD-8 and MD-10 loan manufacturing licenses for high-risk Class C and D medical devices in India.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "India",
-          },
+          "@graph": [
+            {
+              "@type": "Service",
+              name: "CDSCO Loan License for Class C & D Devices (MD-8 & MD-10)",
+              description: PAGE_DESC,
+              url: PAGE_URL,
+              provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+              areaServed: { "@type": "Country", name: "India" },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com/" },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "India CDSCO",
+                  item: "https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india",
+                },
+                { "@type": "ListItem", position: 3, name: "Class C & D Loan (MD-8/10)", item: PAGE_URL },
+              ],
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ],
         }),
       },
     ],
@@ -47,229 +90,109 @@ export const Route = createFileRoute("/services/india/loan-licenses-for-class-c-
 
 function LoanClassCDPage() {
   return (
-    <div className="bg-white">
-            {/* HERO SECTION */}
-      <h1 className="sr-only">
-              <span className="text-[#0b3a96]">Loan</span> Licenses for Class C & D{" "}<br/>(Forms MD-8 & MD-10)
-            </h1>
-      <section className="bg-[#f7f9fc]">
-        {/* Desktop: text overlaid on the artwork, sized in container units so it scales with it */}
-        <div className="@container relative hidden md:block">
-          <img width={1942} height={745} src={heroImg} alt="Loan Licenses for Class C & D  (Forms MD-8 & MD-10)" className="block w-full" />
-
-          <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
-              <ArrowLeft className="mr-[0.4cqw] h-[1cqw] w-[1cqw]" />
-              Back to India CDSCO Services
-            </Link>
-            <p aria-hidden="true" className="font-display text-[2.8cqw] font-bold leading-[1.2] text-[#0f2340]">
-              <span className="text-[#0b3a96]">Loan</span> Licenses for Class C & D <br/> (Forms MD-8 & MD-10)
-            </p>
-            <div className="mt-[1.8cqw] flex items-center gap-[0.4cqw]">
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#ff6b1a]" />
-              <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#c9d3e0]" />
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#0f9d3a]" />
-            </div>
-            <p className="mt-[1.8cqw] max-w-[34cqw] text-[1.15cqw] leading-[1.7] text-[#465569]">
-              Scale your production of high-risk medical devices efficiently by utilizing existing, fully-compliant licensed manufacturing facilities in India.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-[2.2cqw] inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-white shadow-lg shadow-[#0a3d96]/20 transition-opacity hover:opacity-90"
-            >
-              Consult Our CDSCO Experts
-              <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
-            </Link>
-          </div>
-
-          {heroBadges.map(({ icon: Icon, lines, x, y, side }) => (
-            <div
-              key={lines.join(" ")}
-              className="absolute flex h-[5cqw] w-[5cqw] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_4px_16px_rgba(15,35,64,0.10)] ring-1 ring-[#e4ecf7]"
-              style={{ left: `${x}%`, top: `${y}%` }}
-            >
-              <Icon className="h-[2.5cqw] w-[2.5cqw] text-[#12306f]" strokeWidth={1.6} />
-              <p
-                className={
-                  side === "right"
-                    ? "absolute left-full top-1/2 ml-[0.9cqw] -translate-y-1/2 whitespace-nowrap text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                    : "absolute left-1/2 top-full mt-[0.7cqw] -translate-x-1/2 whitespace-nowrap text-center text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                }
-              >
-                {lines[0]}
-                <br />
-                {lines[1]}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: stacked */}
-        <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
-          <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to India CDSCO Services
-          </Link>
-          <p aria-hidden="true" className="font-display text-3xl font-bold leading-tight text-[#0f2340] sm:text-4xl">
-            <span className="text-[#0b3a96]">Loan</span> Licenses for Class C & D <br/> (Forms MD-8 & MD-10)
-          </p>
-          <div className="mt-5 flex items-center gap-1.5">
-            <span className="h-[3px] w-12 rounded-full bg-[#ff6b1a]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c9d3e0]" />
-            <span className="h-[3px] w-12 rounded-full bg-[#0f9d3a]" />
-          </div>
-          <p className="mt-5 text-base leading-relaxed text-[#465569]">
-            Scale your production of high-risk medical devices efficiently by utilizing existing, fully-compliant licensed manufacturing facilities in India.
-          </p>
-          <Link
-            to="/contact"
-            className="mt-7 inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-6 py-3.5 text-sm font-bold text-white"
-          >
-            Consult Our CDSCO Experts
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <img loading="lazy" decoding="async" width={1942} height={745} src={heroImg} alt="Loan Licenses for Class C & D  (Forms MD-8 & MD-10)" className="mt-8 w-full" />
-        </div>
-      </section>
-
-      {/* MAIN CONTENT */}
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-
-            {/* Left Content Column */}
-            <div className="lg:col-span-2 space-y-12">
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <ShieldAlert className="h-7 w-7 text-blue-600" />
-                  What Are Forms MD-8 & MD-10?
-                </h2>
-                <p className="text-gray-700 leading-relaxed mb-6">
-                  For start-ups or companies lacking their own specialized manufacturing infrastructure, producing high-risk (Class D) or moderate-high risk (Class C) devices presents a massive capital barrier. A Loan License allows you to utilize an existing manufacturer's facility to produce your devices.
-                </p>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                    <h3 className="font-bold text-navy mb-3 text-lg">Form MD-8: Application</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      Submitted electronically to the Central Licensing Authority (CLA), this form details your request to manufacture Class C or D devices at a loan facility.
-                    </p>
-                  </div>
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                    <h3 className="font-bold text-navy mb-3 text-lg">Form MD-10: License</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      The official Loan License granted by the CLA. It authorizes the legal manufacturing of your high-risk devices at the approved loaned premises.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <hr className="border-gray-100" />
-
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <Factory className="h-7 w-7 text-blue-600" />
-                  Strategic Advantages of MD-10
-                </h2>
-
-                <div className="space-y-4">
-                  <div className="flex gap-4 p-4 rounded-lg bg-blue-50/50 border border-blue-100 items-start">
-                    <CheckCircle2 className="h-6 w-6 text-blue-600 shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-bold text-navy">Drastically Reduced Costs</h4>
-                      <p className="text-sm text-gray-700 mt-1">Avoids the massive capital expenditure (CAPEX) required to construct a new, stringent Class C/D compliant manufacturing unit.</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4 p-4 rounded-lg bg-blue-50/50 border border-blue-100 items-start">
-                    <CheckCircle2 className="h-6 w-6 text-blue-600 shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-bold text-navy">Faster Time to Market</h4>
-                      <p className="text-sm text-gray-700 mt-1">By leveraging a facility that already meets complex regulatory demands, you bypass facility construction and initial compliance hurdles.</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4 p-4 rounded-lg bg-blue-50/50 border border-blue-100 items-start">
-                    <CheckCircle2 className="h-6 w-6 text-blue-600 shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-bold text-navy">Unmatched Scalability & Flexibility</h4>
-                      <p className="text-sm text-gray-700 mt-1">Easily adjust production volumes based on market demand, or contract facilities for temporary production boosts without long-term overhead.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-navy mb-6">The MD-8 Application Workflow</h3>
-                <div className="space-y-6">
-                  {[
-                    { title: "Documentation Compilation | NKB Regovanta", desc: "Gather agreements between loanee and licensor, QMS certificates, valid CDSCO Test Licenses, Plant Master Files, and Device Master Files." },
-                    { title: "Online Submission | NKB Regovanta", desc: "Submit MD-8 and pay the requisite government base and device-specific fees." },
-                    { title: "Notified Body Audit | NKB Regovanta", desc: "The CLA appoints an approved Notified Body to rigorously audit the actual manufacturing premises." },
-                    { title: "CLA Scrutiny & Approval | NKB Regovanta", desc: "Following a rigorous review of the dossier and the Notified Body's audit report, the CLA issues the MD-10 license." },
-                  ].map((step, i) => (
-                    <div key={i} className="flex gap-4">
-                      <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
-                        <span className="font-bold text-blue-700">{i + 1}</span>
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-navy">{step.title}</h4>
-                        <p className="text-gray-600 mt-1 text-sm">{step.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="bg-navy rounded-2xl p-8 border border-gray-100 sticky top-24 text-white">
-                <h3 className="text-xl font-bold mb-6">Streamline Your MD-8 Application</h3>
-                <p className="text-sm text-white/80 mb-6 leading-relaxed">
-                  The scrutiny for Class C and D loan licenses is intense. Missing documentation or poorly drafted loanee-licensor agreements can cause months of delays.
-                </p>
-                <ul className="space-y-4 mb-8">
-                  <li className="flex gap-3 text-sm text-white/90 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Preparation of robust legal agreements</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>MDR 2017 compliant Plant & Device Master Files</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Notified Body audit preparation</span>
-                  </li>
-                </ul>
-                <Link to="/contact" className="w-full inline-flex justify-center items-center px-6 py-3 rounded-lg text-sm font-bold text-navy bg-gold hover:bg-white transition-colors">
-                  Consult Our Experts
-                </Link>
-
-                <div className="mt-8 pt-8 border-t border-white/20">
-                  <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wide">Related Services</h4>
-                  <ul className="space-y-3">
-                    <li>
-                      <Link to="/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9" className="text-sm text-gold hover:underline flex items-start gap-2">
-                        <FileText className="h-4 w-4 shrink-0 mt-0.5" />
-                        Standard Mfg License (Class C & D)
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </div>
+    <IndiaServiceDetailView
+      eyebrow="High-Risk Contract Manufacturing (CLA)"
+      backLink={{ label: "Back to MD Manufacturers Guide", to: "/india-regulatory-services/medical-device-for-manufacturer" }}
+      breadcrumbLabel="Class C & D Loan (MD-8/10)"
+      title="Loan Licence to Manufacture Class C & D Medical Devices & IVDs (Form MD-8 & MD-10)"
+      subtitle="Expand production of moderate-high and high-risk Class C and D medical devices or diagnostic kits using an approved third-party CDSCO-licensed plant under Form MD-8 and Form MD-10."
+      timeline="4 to 5 Months"
+      validity="Perpetual (5-Year Retention)"
+      govtFeeSummary="INR 50,000 Site + INR 1,000/Device"
+      authoritySummary="Central Licensing Authority (CDSCO)"
+      overviewTitle="Form MD-8 & Form MD-10 Loan Licence Overview"
+      overviewParagraphs={[
+        "Manufacturing moderate-high (Class C) or high-risk (Class D) medical devices and critical In-Vitro Diagnostics demands specialized cleanrooms, validated sterilization lines, and Fifth Schedule QMS systems. Through a Loan Licence under MDR 2017, eligible firms can contract an existing CDSCO-licensed Indian facility to produce their devices legally.",
+        "Applications are submitted electronically via Form MD-8 on CDSCO's online SUGAM portal to the Central Licensing Authority (CLA). Following technical evaluation and facility inspection verification, CDSCO issues the Loan Manufacturing Licence in Form MD-10 within approximately 4 to 5 months.",
+      ]}
+      whoCanApply="Indian medical device or diagnostic firms holding contractual consent from a host manufacturing plant already licensed by CDSCO for equivalent or higher-class Class C or Class D manufacturing."
+      comparisonCards={[
+        {
+          title: "Form MD-8: Loan Application",
+          description:
+            "Online filing with the Central Licensing Authority detailing product master files, host plant consent, quality agreements, and test batch validation data.",
+        },
+        {
+          title: "Form MD-10: Loan Licence",
+          description:
+            "CDSCO grant authorizing commercial manufacturing, labelling, and release of your Class C or Class D products from the host premises.",
+        },
+      ]}
+      flowchartTitle="Form MD-8 to Form MD-10 Loan Licence Flowchart"
+      flowchartAriaLabel="Five-stage Form MD-8 to Form MD-10 Class C and D loan manufacturing flowchart from SUGAM registration and MD-8 drafting through dossier upload, INR 50,000 fee submission, and CDSCO Form MD-10 grant"
+      flowchartSteps={[
+        { step: "STEP 01", title: "SUGAM & Host Audit", subtitle: "Verify Host MD-9 & Sign Up" },
+        { step: "STEP 02", title: "Draft Form MD-8", subtitle: "Loanee-Licensor Agreement" },
+        { step: "STEP 03", title: "Upload Checklist", subtitle: "PMF, DMF, ISO & MD-13 QC Data" },
+        { step: "STEP 04", title: "Fee & Portal Submit", subtitle: "INR 50,000 + INR 1,000/Device" },
+        { step: "STEP 05", title: "Form MD-10 Granted", subtitle: "CLA Review & Audit (4-5 Mos)", highlight: true },
+      ]}
+      applySteps={[
+        {
+          title: "Step 1: Complete SUGAM Portal Registration",
+          description:
+            "Establish verified organizational SUGAM credentials and confirm the host plant holds an active Class C/D CDSCO licence.",
+        },
+        {
+          title: "Step 2: Draft Form MD-8 in Prescribed Proforma",
+          description:
+            "Prepare Form MD-8 alongside notarized loanee-licensor consent agreements covering quality roles, batch release, and complaint handling.",
+        },
+        {
+          title: "Step 3: Upload Mandatory Technical & Checklist Files",
+          description:
+            "Submit Plant Master File (PMF), Device Master File (DMF), ISO 13485 QMS files, Form MD-13 Test Licence validation reports, and specimen labels.",
+        },
+        {
+          title: "Step 4: Remit Government Fees & Submit Online",
+          description:
+            "Pay INR 50,000 site fee plus INR 1,000 per distinct device/IVD and submit Form MD-8 electronically on SUGAM.",
+        },
+        {
+          title: "Step 5: CLA Appraisal, Inspection Verification & Form MD-10 Grant",
+          description:
+            "Address CDSCO scrutiny and support any facility verification until issuance of Form MD-10.",
+        },
+      ]}
+      feeBreakdown={[
+        "Single Manufacturing Site Fee (Class C or Class D Loan): INR 50,000",
+        "Each Distinct Class C or Class D Device / IVD Kit: INR 1,000",
+      ]}
+      validityNote="A granted Form MD-10 Loan Licence carries lifelong validity provided Second Schedule retention fees are paid before completion of every 5 years from issue date, unless suspended or cancelled by CDSCO."
+      importantDocuments={[
+        "Signed Loanee-Licensor Consent & Quality Pact",
+        "Host Manufacturer's Valid Form MD-9 Copy",
+        "Plant Master File (PMF) - Host Premises",
+        "Device Master File (DMF) per Product",
+        "Fifth Schedule QMS & ISO 13485 Records",
+        "Valid Test Licence (MD-13) & QC Reports",
+        "IVD Clinical Performance Report (if IVD)",
+        "Constitution, Site Ownership & Label Files",
+      ]}
+      essentialTips={[
+        "Ensure the host plant's QMS fully complies with the Fifth Schedule of MDR 2017 across cleanroom, sterilization, and batch testing controls.",
+        "Align Device Master Files and Plant Master File formatting strictly to MDR 2017 appendices to prevent multi-month scrutiny stalls.",
+        "Confirm all quality control data submitted with Form MD-8 was generated under a valid Test Licence (Form MD-13).",
+      ]}
+      expertAdvice={[
+        "Define crystal-clear batch release, post-market surveillance (PMS), and field safety corrective action responsibilities in the host quality agreement.",
+        "Check Rule 44 MDR 2017 label requirements so both legal manufacturer (loanee) and actual manufacturing address appear cleanly.",
+      ]}
+      faqs={faqs}
+      sidebarTitle="Streamline Class C & D Loan Filings"
+      sidebarIntro="Scrutiny for Class C and D loan licences is strict. Missing quality agreements or unaligned DMF files delay approval by months. NKB Regovanta manages agreements, technical files, and CLA coordination."
+      sidebarBullets={[
+        "Host plant Form MD-9 capacity & QMS gap verification",
+        "Loanee-Licensor Technical & Quality Agreements",
+        "MDR 2017 Plant & Device Master File preparation",
+        "End-to-end SUGAM Form MD-8 submission & follow-up",
+      ]}
+      relatedServices={[
+        { label: "SUGAM Portal Registration", to: "/services/india/sugam-registration-for-medical-devices-and-ivd" },
+        { label: "Standard Mfg Licence (MD-7 / MD-9)", to: "/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9" },
+        { label: "Loan Licence Class A & B (MD-4 / MD-6)", to: "/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6" },
+        { label: "Test Licence to Manufacture (MD-12 / MD-13)", to: "/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13" },
+      ]}
+    />
   );
 }
-
-
-
-const heroBadges = [
-  { icon: ShieldCheck, lines: ["Regulatory", "Approvals"], x: 56.4, y: 22.8, side: "bottom" },
-  { icon: FileCheck2, lines: ["MDR 2017", "Compliance"], x: 81.5, y: 7.5, side: "right" },
-  { icon: ClipboardCheck, lines: ["CDSCO", "Licenses"], x: 52.9, y: 59.6, side: "bottom" },
-  { icon: Globe, lines: ["Global Standards", "Local Access"], x: 90.2, y: 42.6, side: "bottom" },
-] as const;

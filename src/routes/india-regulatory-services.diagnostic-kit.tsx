@@ -79,7 +79,7 @@ const relatedIvdServices = [
     title: "Clarification Letter / No Objection Certificate for In-Vitro Diagnostic Kit",
     role: "Importer | Regulatory Body: CDSCO",
     desc: "The Central Drugs Standard Control Organisation (CDSCO) regulates diagnostic kit safety, quality, and performance while providing importers and manufacturers official regulatory status clarity through Clarification Letters and NOCs.",
-    to: "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+    to: "/services/india/clarification-letter-noc-for-medical-devices-and-ivd",
   },
   {
     title: "Test License to Import In-vitro Diagnostics in India",
@@ -91,13 +91,13 @@ const relatedIvdServices = [
     title: "In-Vitro Diagnostic Kits Label Compliance",
     role: "Importer | Regulatory Body: CDSCO",
     desc: "Diagnostic kit registrations, label alignment, Free Sale Certificate submissions, and regulatory filings are coordinated centrally through CDSCO's online SUGAM portal.",
-    to: "/services/cdsco-medical-device-registration-india",
+    to: "/services/india/sugam-registration-for-medical-devices-and-ivd",
   },
   {
     title: "Permission For Test License To Manufacture In-Vitro Diagnostic Kits (IVD) - (Form MD 12, MD 13)",
     role: "Manufacturer | Regulatory Body: CDSCO",
     desc: "Diagnostic kits across Class A, Class B, Class C, and Class D may be manufactured domestically in small quantities for clinical performance evaluation, testing, validation, examination, demonstration, or training under Form MD-12 / MD-13.",
-    to: "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+    to: "/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13",
   },
   {
     title: "Permission to Manufacture Class C & D In-Vitro Diagnostics in India",
@@ -109,7 +109,7 @@ const relatedIvdServices = [
     title: "Post Approval Changes For In-Vitro Diagnostic Kits",
     role: "Importer | Regulatory Body: CDSCO",
     desc: "Dedicated Authorized Agent coordination for managing post-approval regulatory amendments and updates affecting already approved IVD products and manufacturing sites.",
-    to: "/services/india/authorized-agent-in-india",
+    to: "/services/india/post-approval-changes-medical-devices-and-ivd",
   },
   {
     title: "Permission for Loan License to Manufacture Class A & B In-Vitro Diagnostics in India",
@@ -127,7 +127,7 @@ const relatedIvdServices = [
     title: "Assistance in ISO 13485 Certification in India",
     role: "Importer | Regulatory Body: CDSCO",
     desc: "Advisory support to complete ISO 13485 Quality Management System certification in India, a core compliance benchmark for manufacturers, designers, suppliers, distributors, and service providers of medical devices and IVDs.",
-    to: "/services/iso-13485-implementation-certification-consulting",
+    to: "/services/india/iso-13485-certification-assistance",
   },
   {
     title: "Permission to Manufacture Class A & B In Vitro Diagnostics in India",
@@ -971,6 +971,13 @@ function IVDRegulatoryServicesIndiaPage() {
                     to coordinate documentation, maintain licence governance, and enter the Indian market without setting
                     up a local subsidiary or tying regulatory ownership to a single distributor.
                   </p>
+                  <Link
+                    to="/services/india/authorized-agent-in-india"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               )}
 
@@ -989,6 +996,13 @@ function IVDRegulatoryServicesIndiaPage() {
                     NKB Regovanta manages the technical Plant Master File (PMF), Device Master File (DMF), ISO 13485,
                     and SUGAM deficiency responses cleanly through to Form MD-15 grant.
                   </p>
+                  <Link
+                    to="/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               )}
 
@@ -1006,6 +1020,13 @@ function IVDRegulatoryServicesIndiaPage() {
                     NKB Regovanta supports complete application preparation, sample justification, and regulatory
                     follow-through so evaluation consignments clear smoothly.
                   </p>
+                  <Link
+                    to="/services/india/test-license-for-ivd-devices-forms-md-16-md-17"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               )}
             </div>
@@ -1155,7 +1176,7 @@ function IVDRegulatoryServicesIndiaPage() {
               </div>
 
               {activeMfgTab === "ab" && (
-                <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
                   <h4 className="text-base font-extrabold text-navy">
                     Permission to Manufacture or Loan Licence for Class A &amp; B Diagnostic Kits (Form MD-5 &amp; Form
                     MD-6)
@@ -1167,11 +1188,27 @@ function IVDRegulatoryServicesIndiaPage() {
                     Authority via Form MD-4 to Form MD-6. NKB Regovanta prepares your facility master documentation and
                     guides the filing end to end.
                   </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      to="/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                    >
+                      <span>Mfg Licence (MD-5): Read More</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to="/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                    >
+                      <span>Loan Licence (MD-6): Read More</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
               )}
 
               {activeMfgTab === "cd" && (
-                <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
                   <h4 className="text-base font-extrabold text-navy">
                     Permission to Manufacture or Loan Licence for Class C &amp; D Diagnostic Kits (Form MD-9 &amp; Form
                     MD-10)
@@ -1182,11 +1219,27 @@ function IVDRegulatoryServicesIndiaPage() {
                     is applied for in Form MD-7 and granted in Form MD-9, while contract Loan Licences are granted in
                     Form MD-10 via Form MD-8.
                   </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      to="/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                    >
+                      <span>Mfg Licence (MD-9): Read More</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to="/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                    >
+                      <span>Loan Licence (MD-10): Read More</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
               )}
 
               {activeMfgTab === "test" && (
-                <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
                   <h4 className="text-base font-extrabold text-navy">
                     Permission for Test Licence to Manufacture Diagnostic Kits (Form MD-12 &amp; Form MD-13)
                   </h4>
@@ -1195,6 +1248,13 @@ function IVDRegulatoryServicesIndiaPage() {
                     investigation, stability studies, demonstration, or training across Class A to D. Applications are
                     submitted to CDSCO in Form MD-12 and manufacturing permission is issued in Form MD-13.
                   </p>
+                  <Link
+                    to="/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               )}
             </div>
@@ -1330,7 +1390,7 @@ function IVDRegulatoryServicesIndiaPage() {
               </div>
 
               {activeNewTab === "performance" && (
-                <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
                   <h4 className="text-base font-extrabold text-navy">
                     Permission to Conduct Clinical Performance Evaluation for New In-Vitro Diagnostic (Form MD-24 / Form
                     MD-25)
@@ -1341,11 +1401,18 @@ function IVDRegulatoryServicesIndiaPage() {
                     (and granted in Form MD-25). NKB Regovanta prepares compliant protocols and structures your
                     Clinical Performance Report to meet CDSCO scrutiny efficiently.
                   </p>
+                  <Link
+                    to="/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               )}
 
               {activeNewTab === "permission" && (
-                <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
                   <h4 className="text-base font-extrabold text-navy">
                     Permission to Import / Manufacture New In-Vitro Diagnostic Without a Predicate Kit (Form MD-28 /
                     Form MD-29)
@@ -1356,6 +1423,13 @@ function IVDRegulatoryServicesIndiaPage() {
                     MD-29. Our specialists ensure both technical quality documentation and scientific rationale align with
                     MDR 2017 expectations.
                   </p>
+                  <Link
+                    to="/services/india/import-authorization-for-novel-ivds-md-26-and-md-27"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               )}
             </div>
@@ -1390,12 +1464,19 @@ function IVDRegulatoryServicesIndiaPage() {
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{svc.desc}</p>
                 </div>
-                <div className="mt-5 pt-2">
+                <div className="mt-5 pt-2 flex flex-wrap items-center justify-between gap-3">
                   <Link
                     to="/contact"
                     className="inline-flex items-center gap-1.5 rounded-[2px] bg-navy hover:bg-navy-deep px-4 py-2 text-xs font-bold text-white transition"
                   >
                     <span>Enquire Now</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    to={svc.to as "/"}
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
+                  >
+                    <span>Read More</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>

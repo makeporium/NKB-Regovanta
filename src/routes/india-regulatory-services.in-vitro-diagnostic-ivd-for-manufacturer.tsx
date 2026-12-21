@@ -143,7 +143,7 @@ const ivdMfgServices = [
       "Step 5: Complete internal pre-assessment audit and gap closure.",
       "Step 6: Pass the external Accredited Notified Body audit (2 to 10 days based on organization size).",
     ],
-    to: "/services/iso-13485-implementation-certification-consulting",
+    to: "/services/india/iso-13485-certification-assistance",
   },
   {
     id: "ivd-cpe",
@@ -211,7 +211,7 @@ const ivdMfgServices = [
       "Step 2: Upload self-attested undertaking records containing legal entity name and official address.",
       "Step 3: Upload Authorized Person identity proof, Certificate of Incorporation, and manufacturing/wholesale licence records.",
     ],
-    to: "/services/cdsco-medical-device-registration-india",
+    to: "/services/india/sugam-registration-for-medical-devices-and-ivd",
   },
   {
     id: "ivd-test",
@@ -227,7 +227,7 @@ const ivdMfgServices = [
       "File Form MD-12 specifying exact R&D, testing, validation, or training batch quantities.",
       "Follow CDSCO quality and technical documentation standards throughout evaluation testing.",
     ],
-    to: "/services/india/medical-device-licensing-and-regulatory-approvals-in-india",
+    to: "/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13",
   },
 ] as const;
 
@@ -970,7 +970,7 @@ function IVDForManufacturerPage() {
               Complete IVD Manufacturing Service Guide
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy">
-              Regulatory Body Requirements &amp; Step-by-Step Application Procedures
+              Related Services
             </h2>
             <p className="text-sm text-slate-600">
               Select any IVD manufacturing or evaluation pathway below to inspect statutory authority requirements and
@@ -1039,9 +1039,9 @@ function IVDForManufacturerPage() {
                 </Link>
                 <Link
                   to={currentService.to as "/"}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b3a96] hover:underline"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#0b3a96] bg-white px-4 py-2 text-xs font-bold text-[#0b3a96] hover:bg-[#0b3a96] hover:text-white transition"
                 >
-                  <span>View Related Guide</span>
+                  <span>Read More</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

@@ -232,24 +232,31 @@ import { Route as ServicesEuNotifiedBodyRouteImport } from './routes/services.eu
 import { Route as ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRouteImport } from './routes/services.eu.post-market-clinical-follow-up-pmcf-strategy-and-execution'
 import { Route as ServicesEuTechnicalDocumentationRouteImport } from './routes/services.eu.technical-documentation'
 import { Route as ServicesIndiaAuthorizedAgentInIndiaRouteImport } from './routes/services.india.authorized-agent-in-india'
+import { Route as ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRouteImport } from './routes/services.india.clarification-letter-noc-for-medical-devices-and-ivd'
 import { Route as ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5RouteImport } from './routes/services.india.class-a-and-b-manufacturing-forms-md-3-and-md-5'
 import { Route as ServicesIndiaClassAImportRegistrationAsPerGsr777eRouteImport } from './routes/services.india.class-a-import-registration-as-per-gsr-777e'
 import { Route as ServicesIndiaClassAManufacturingRegistrationGsr777eRouteImport } from './routes/services.india.class-a-manufacturing-registration-gsr-777e'
 import { Route as ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9RouteImport } from './routes/services.india.class-c-and-d-manufacturing-forms-md-7-and-md-9'
+import { Route as ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23RouteImport } from './routes/services.india.clinical-investigation-license-india-forms-md-22-md-23'
 import { Route as ServicesIndiaFreeSaleCertificateFscRouteImport } from './routes/services.india.free-sale-certificate-fsc'
 import { Route as ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27RouteImport } from './routes/services.india.import-authorization-for-novel-ivds-md-26-and-md-27'
 import { Route as ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15RouteImport } from './routes/services.india.import-license-for-predicate-medical-devices-forms-md-14-md-15'
 import { Route as ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19RouteImport } from './routes/services.india.investigational-devices-in-govt-hospitals-forms-md-18-md-19'
+import { Route as ServicesIndiaIso13485CertificationAssistanceRouteImport } from './routes/services.india.iso-13485-certification-assistance'
 import { Route as ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25RouteImport } from './routes/services.india.ivd-clinical-performance-evaluations-forms-md-24-md-25'
 import { Route as ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6RouteImport } from './routes/services.india.loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
 import { Route as ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10RouteImport } from './routes/services.india.loan-licenses-for-class-c-and-d-forms-md-8-and-md-10'
+import { Route as ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27RouteImport } from './routes/services.india.manufacture-or-import-new-medical-device-forms-md-26-and-md-27'
 import { Route as ServicesIndiaMarketStandingCertificateMscRouteImport } from './routes/services.india.market-standing-certificate-msc'
 import { Route as ServicesIndiaMd42MedicalDeviceRegistrationCertificateRouteImport } from './routes/services.india.md-42-medical-device-registration-certificate'
 import { Route as ServicesIndiaMedicalDeviceLicensingAndRegulatoryApprovalsInIndiaRouteImport } from './routes/services.india.medical-device-licensing-and-regulatory-approvals-in-india'
 import { Route as ServicesIndiaNeutralCodeCertificateSpecialCodeRouteImport } from './routes/services.india.neutral-code-certificate-special-code'
 import { Route as ServicesIndiaNonConvictionCertificateNccRouteImport } from './routes/services.india.non-conviction-certificate-ncc'
 import { Route as ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21RouteImport } from './routes/services.india.patient-personal-use-device-import-forms-md-20-md-21'
+import { Route as ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRouteImport } from './routes/services.india.post-approval-changes-medical-devices-and-ivd'
+import { Route as ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRouteImport } from './routes/services.india.sugam-registration-for-medical-devices-and-ivd'
 import { Route as ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17RouteImport } from './routes/services.india.test-license-for-ivd-devices-forms-md-16-md-17'
+import { Route as ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13RouteImport } from './routes/services.india.test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13'
 import { Route as ServicesMdsapAuditDocumentationRouteImport } from './routes/services.mdsap.audit-documentation'
 import { Route as ServicesMdsapCapaRemediationRouteImport } from './routes/services.mdsap.capa-remediation'
 import { Route as ServicesMdsapComplaintVigilanceRouteImport } from './routes/services.mdsap.complaint-vigilance'
@@ -1672,6 +1679,12 @@ const ServicesIndiaAuthorizedAgentInIndiaRoute =
     path: '/authorized-agent-in-india',
     getParentRoute: () => ServicesIndiaRoute,
   } as any)
+const ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute =
+  ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRouteImport.update({
+    id: '/clarification-letter-noc-for-medical-devices-and-ivd',
+    path: '/clarification-letter-noc-for-medical-devices-and-ivd',
+    getParentRoute: () => ServicesIndiaRoute,
+  } as any)
 const ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route =
   ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5RouteImport.update({
     id: '/class-a-and-b-manufacturing-forms-md-3-and-md-5',
@@ -1696,6 +1709,14 @@ const ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route =
     path: '/class-c-and-d-manufacturing-forms-md-7-and-md-9',
     getParentRoute: () => ServicesIndiaRoute,
   } as any)
+const ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route =
+  ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23RouteImport.update(
+    {
+      id: '/clinical-investigation-license-india-forms-md-22-md-23',
+      path: '/clinical-investigation-license-india-forms-md-22-md-23',
+      getParentRoute: () => ServicesIndiaRoute,
+    } as any,
+  )
 const ServicesIndiaFreeSaleCertificateFscRoute =
   ServicesIndiaFreeSaleCertificateFscRouteImport.update({
     id: '/free-sale-certificate-fsc',
@@ -1724,6 +1745,12 @@ const ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route =
       getParentRoute: () => ServicesIndiaRoute,
     } as any,
   )
+const ServicesIndiaIso13485CertificationAssistanceRoute =
+  ServicesIndiaIso13485CertificationAssistanceRouteImport.update({
+    id: '/iso-13485-certification-assistance',
+    path: '/iso-13485-certification-assistance',
+    getParentRoute: () => ServicesIndiaRoute,
+  } as any)
 const ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route =
   ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25RouteImport.update(
     {
@@ -1744,6 +1771,14 @@ const ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route =
     path: '/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10',
     getParentRoute: () => ServicesIndiaRoute,
   } as any)
+const ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route =
+  ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27RouteImport.update(
+    {
+      id: '/manufacture-or-import-new-medical-device-forms-md-26-and-md-27',
+      path: '/manufacture-or-import-new-medical-device-forms-md-26-and-md-27',
+      getParentRoute: () => ServicesIndiaRoute,
+    } as any,
+  )
 const ServicesIndiaMarketStandingCertificateMscRoute =
   ServicesIndiaMarketStandingCertificateMscRouteImport.update({
     id: '/market-standing-certificate-msc',
@@ -1782,12 +1817,32 @@ const ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route =
     path: '/patient-personal-use-device-import-forms-md-20-md-21',
     getParentRoute: () => ServicesIndiaRoute,
   } as any)
+const ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute =
+  ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRouteImport.update({
+    id: '/post-approval-changes-medical-devices-and-ivd',
+    path: '/post-approval-changes-medical-devices-and-ivd',
+    getParentRoute: () => ServicesIndiaRoute,
+  } as any)
+const ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute =
+  ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRouteImport.update({
+    id: '/sugam-registration-for-medical-devices-and-ivd',
+    path: '/sugam-registration-for-medical-devices-and-ivd',
+    getParentRoute: () => ServicesIndiaRoute,
+  } as any)
 const ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route =
   ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17RouteImport.update({
     id: '/test-license-for-ivd-devices-forms-md-16-md-17',
     path: '/test-license-for-ivd-devices-forms-md-16-md-17',
     getParentRoute: () => ServicesIndiaRoute,
   } as any)
+const ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route =
+  ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13RouteImport.update(
+    {
+      id: '/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13',
+      path: '/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13',
+      getParentRoute: () => ServicesIndiaRoute,
+    } as any,
+  )
 const ServicesMdsapAuditDocumentationRoute =
   ServicesMdsapAuditDocumentationRouteImport.update({
     id: '/audit-documentation',
@@ -2575,24 +2630,31 @@ export interface FileRoutesByFullPath {
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
   '/services/eu/technical-documentation': typeof ServicesEuTechnicalDocumentationRoute
   '/services/india/authorized-agent-in-india': typeof ServicesIndiaAuthorizedAgentInIndiaRoute
+  '/services/india/clarification-letter-noc-for-medical-devices-and-ivd': typeof ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute
   '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   '/services/india/class-a-import-registration-as-per-gsr-777e': typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   '/services/india/class-a-manufacturing-registration-gsr-777e': typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
   '/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9': typeof ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route
+  '/services/india/clinical-investigation-license-india-forms-md-22-md-23': typeof ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route
   '/services/india/free-sale-certificate-fsc': typeof ServicesIndiaFreeSaleCertificateFscRoute
   '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27': typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15': typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
   '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19': typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
+  '/services/india/iso-13485-certification-assistance': typeof ServicesIndiaIso13485CertificationAssistanceRoute
   '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25': typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6': typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
   '/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10': typeof ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route
+  '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27': typeof ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route
   '/services/india/market-standing-certificate-msc': typeof ServicesIndiaMarketStandingCertificateMscRoute
   '/services/india/md-42-medical-device-registration-certificate': typeof ServicesIndiaMd42MedicalDeviceRegistrationCertificateRoute
   '/services/india/medical-device-licensing-and-regulatory-approvals-in-india': typeof ServicesIndiaMedicalDeviceLicensingAndRegulatoryApprovalsInIndiaRoute
   '/services/india/neutral-code-certificate-special-code': typeof ServicesIndiaNeutralCodeCertificateSpecialCodeRoute
   '/services/india/non-conviction-certificate-ncc': typeof ServicesIndiaNonConvictionCertificateNccRoute
   '/services/india/patient-personal-use-device-import-forms-md-20-md-21': typeof ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route
+  '/services/india/post-approval-changes-medical-devices-and-ivd': typeof ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute
+  '/services/india/sugam-registration-for-medical-devices-and-ivd': typeof ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute
   '/services/india/test-license-for-ivd-devices-forms-md-16-md-17': typeof ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route
+  '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13': typeof ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route
   '/services/mdsap/audit-documentation': typeof ServicesMdsapAuditDocumentationRoute
   '/services/mdsap/capa-remediation': typeof ServicesMdsapCapaRemediationRoute
   '/services/mdsap/complaint-vigilance': typeof ServicesMdsapComplaintVigilanceRoute
@@ -2900,24 +2962,31 @@ export interface FileRoutesByTo {
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
   '/services/eu/technical-documentation': typeof ServicesEuTechnicalDocumentationRoute
   '/services/india/authorized-agent-in-india': typeof ServicesIndiaAuthorizedAgentInIndiaRoute
+  '/services/india/clarification-letter-noc-for-medical-devices-and-ivd': typeof ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute
   '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   '/services/india/class-a-import-registration-as-per-gsr-777e': typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   '/services/india/class-a-manufacturing-registration-gsr-777e': typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
   '/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9': typeof ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route
+  '/services/india/clinical-investigation-license-india-forms-md-22-md-23': typeof ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route
   '/services/india/free-sale-certificate-fsc': typeof ServicesIndiaFreeSaleCertificateFscRoute
   '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27': typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15': typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
   '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19': typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
+  '/services/india/iso-13485-certification-assistance': typeof ServicesIndiaIso13485CertificationAssistanceRoute
   '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25': typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6': typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
   '/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10': typeof ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route
+  '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27': typeof ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route
   '/services/india/market-standing-certificate-msc': typeof ServicesIndiaMarketStandingCertificateMscRoute
   '/services/india/md-42-medical-device-registration-certificate': typeof ServicesIndiaMd42MedicalDeviceRegistrationCertificateRoute
   '/services/india/medical-device-licensing-and-regulatory-approvals-in-india': typeof ServicesIndiaMedicalDeviceLicensingAndRegulatoryApprovalsInIndiaRoute
   '/services/india/neutral-code-certificate-special-code': typeof ServicesIndiaNeutralCodeCertificateSpecialCodeRoute
   '/services/india/non-conviction-certificate-ncc': typeof ServicesIndiaNonConvictionCertificateNccRoute
   '/services/india/patient-personal-use-device-import-forms-md-20-md-21': typeof ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route
+  '/services/india/post-approval-changes-medical-devices-and-ivd': typeof ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute
+  '/services/india/sugam-registration-for-medical-devices-and-ivd': typeof ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute
   '/services/india/test-license-for-ivd-devices-forms-md-16-md-17': typeof ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route
+  '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13': typeof ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route
   '/services/mdsap/audit-documentation': typeof ServicesMdsapAuditDocumentationRoute
   '/services/mdsap/capa-remediation': typeof ServicesMdsapCapaRemediationRoute
   '/services/mdsap/complaint-vigilance': typeof ServicesMdsapComplaintVigilanceRoute
@@ -3228,24 +3297,31 @@ export interface FileRoutesById {
   '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution': typeof ServicesEuPostMarketClinicalFollowUpPmcfStrategyAndExecutionRoute
   '/services/eu/technical-documentation': typeof ServicesEuTechnicalDocumentationRoute
   '/services/india/authorized-agent-in-india': typeof ServicesIndiaAuthorizedAgentInIndiaRoute
+  '/services/india/clarification-letter-noc-for-medical-devices-and-ivd': typeof ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute
   '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   '/services/india/class-a-import-registration-as-per-gsr-777e': typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   '/services/india/class-a-manufacturing-registration-gsr-777e': typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
   '/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9': typeof ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route
+  '/services/india/clinical-investigation-license-india-forms-md-22-md-23': typeof ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route
   '/services/india/free-sale-certificate-fsc': typeof ServicesIndiaFreeSaleCertificateFscRoute
   '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27': typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15': typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
   '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19': typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
+  '/services/india/iso-13485-certification-assistance': typeof ServicesIndiaIso13485CertificationAssistanceRoute
   '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25': typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6': typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
   '/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10': typeof ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route
+  '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27': typeof ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route
   '/services/india/market-standing-certificate-msc': typeof ServicesIndiaMarketStandingCertificateMscRoute
   '/services/india/md-42-medical-device-registration-certificate': typeof ServicesIndiaMd42MedicalDeviceRegistrationCertificateRoute
   '/services/india/medical-device-licensing-and-regulatory-approvals-in-india': typeof ServicesIndiaMedicalDeviceLicensingAndRegulatoryApprovalsInIndiaRoute
   '/services/india/neutral-code-certificate-special-code': typeof ServicesIndiaNeutralCodeCertificateSpecialCodeRoute
   '/services/india/non-conviction-certificate-ncc': typeof ServicesIndiaNonConvictionCertificateNccRoute
   '/services/india/patient-personal-use-device-import-forms-md-20-md-21': typeof ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route
+  '/services/india/post-approval-changes-medical-devices-and-ivd': typeof ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute
+  '/services/india/sugam-registration-for-medical-devices-and-ivd': typeof ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute
   '/services/india/test-license-for-ivd-devices-forms-md-16-md-17': typeof ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route
+  '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13': typeof ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route
   '/services/mdsap/audit-documentation': typeof ServicesMdsapAuditDocumentationRoute
   '/services/mdsap/capa-remediation': typeof ServicesMdsapCapaRemediationRoute
   '/services/mdsap/complaint-vigilance': typeof ServicesMdsapComplaintVigilanceRoute
@@ -3557,24 +3633,31 @@ export interface FileRouteTypes {
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
     | '/services/eu/technical-documentation'
     | '/services/india/authorized-agent-in-india'
+    | '/services/india/clarification-letter-noc-for-medical-devices-and-ivd'
     | '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
     | '/services/india/class-a-import-registration-as-per-gsr-777e'
     | '/services/india/class-a-manufacturing-registration-gsr-777e'
     | '/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9'
+    | '/services/india/clinical-investigation-license-india-forms-md-22-md-23'
     | '/services/india/free-sale-certificate-fsc'
     | '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27'
     | '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15'
     | '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
+    | '/services/india/iso-13485-certification-assistance'
     | '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25'
     | '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
     | '/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10'
+    | '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27'
     | '/services/india/market-standing-certificate-msc'
     | '/services/india/md-42-medical-device-registration-certificate'
     | '/services/india/medical-device-licensing-and-regulatory-approvals-in-india'
     | '/services/india/neutral-code-certificate-special-code'
     | '/services/india/non-conviction-certificate-ncc'
     | '/services/india/patient-personal-use-device-import-forms-md-20-md-21'
+    | '/services/india/post-approval-changes-medical-devices-and-ivd'
+    | '/services/india/sugam-registration-for-medical-devices-and-ivd'
     | '/services/india/test-license-for-ivd-devices-forms-md-16-md-17'
+    | '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13'
     | '/services/mdsap/audit-documentation'
     | '/services/mdsap/capa-remediation'
     | '/services/mdsap/complaint-vigilance'
@@ -3882,24 +3965,31 @@ export interface FileRouteTypes {
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
     | '/services/eu/technical-documentation'
     | '/services/india/authorized-agent-in-india'
+    | '/services/india/clarification-letter-noc-for-medical-devices-and-ivd'
     | '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
     | '/services/india/class-a-import-registration-as-per-gsr-777e'
     | '/services/india/class-a-manufacturing-registration-gsr-777e'
     | '/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9'
+    | '/services/india/clinical-investigation-license-india-forms-md-22-md-23'
     | '/services/india/free-sale-certificate-fsc'
     | '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27'
     | '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15'
     | '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
+    | '/services/india/iso-13485-certification-assistance'
     | '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25'
     | '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
     | '/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10'
+    | '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27'
     | '/services/india/market-standing-certificate-msc'
     | '/services/india/md-42-medical-device-registration-certificate'
     | '/services/india/medical-device-licensing-and-regulatory-approvals-in-india'
     | '/services/india/neutral-code-certificate-special-code'
     | '/services/india/non-conviction-certificate-ncc'
     | '/services/india/patient-personal-use-device-import-forms-md-20-md-21'
+    | '/services/india/post-approval-changes-medical-devices-and-ivd'
+    | '/services/india/sugam-registration-for-medical-devices-and-ivd'
     | '/services/india/test-license-for-ivd-devices-forms-md-16-md-17'
+    | '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13'
     | '/services/mdsap/audit-documentation'
     | '/services/mdsap/capa-remediation'
     | '/services/mdsap/complaint-vigilance'
@@ -4209,24 +4299,31 @@ export interface FileRouteTypes {
     | '/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution'
     | '/services/eu/technical-documentation'
     | '/services/india/authorized-agent-in-india'
+    | '/services/india/clarification-letter-noc-for-medical-devices-and-ivd'
     | '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
     | '/services/india/class-a-import-registration-as-per-gsr-777e'
     | '/services/india/class-a-manufacturing-registration-gsr-777e'
     | '/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9'
+    | '/services/india/clinical-investigation-license-india-forms-md-22-md-23'
     | '/services/india/free-sale-certificate-fsc'
     | '/services/india/import-authorization-for-novel-ivds-md-26-and-md-27'
     | '/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15'
     | '/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19'
+    | '/services/india/iso-13485-certification-assistance'
     | '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25'
     | '/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6'
     | '/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10'
+    | '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27'
     | '/services/india/market-standing-certificate-msc'
     | '/services/india/md-42-medical-device-registration-certificate'
     | '/services/india/medical-device-licensing-and-regulatory-approvals-in-india'
     | '/services/india/neutral-code-certificate-special-code'
     | '/services/india/non-conviction-certificate-ncc'
     | '/services/india/patient-personal-use-device-import-forms-md-20-md-21'
+    | '/services/india/post-approval-changes-medical-devices-and-ivd'
+    | '/services/india/sugam-registration-for-medical-devices-and-ivd'
     | '/services/india/test-license-for-ivd-devices-forms-md-16-md-17'
+    | '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13'
     | '/services/mdsap/audit-documentation'
     | '/services/mdsap/capa-remediation'
     | '/services/mdsap/complaint-vigilance'
@@ -6000,6 +6097,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndiaAuthorizedAgentInIndiaRouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
+    '/services/india/clarification-letter-noc-for-medical-devices-and-ivd': {
+      id: '/services/india/clarification-letter-noc-for-medical-devices-and-ivd'
+      path: '/clarification-letter-noc-for-medical-devices-and-ivd'
+      fullPath: '/services/india/clarification-letter-noc-for-medical-devices-and-ivd'
+      preLoaderRoute: typeof ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
     '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5': {
       id: '/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5'
       path: '/class-a-and-b-manufacturing-forms-md-3-and-md-5'
@@ -6026,6 +6130,13 @@ declare module '@tanstack/react-router' {
       path: '/class-c-and-d-manufacturing-forms-md-7-and-md-9'
       fullPath: '/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9'
       preLoaderRoute: typeof ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9RouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
+    '/services/india/clinical-investigation-license-india-forms-md-22-md-23': {
+      id: '/services/india/clinical-investigation-license-india-forms-md-22-md-23'
+      path: '/clinical-investigation-license-india-forms-md-22-md-23'
+      fullPath: '/services/india/clinical-investigation-license-india-forms-md-22-md-23'
+      preLoaderRoute: typeof ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23RouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
     '/services/india/free-sale-certificate-fsc': {
@@ -6056,6 +6167,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19RouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
+    '/services/india/iso-13485-certification-assistance': {
+      id: '/services/india/iso-13485-certification-assistance'
+      path: '/iso-13485-certification-assistance'
+      fullPath: '/services/india/iso-13485-certification-assistance'
+      preLoaderRoute: typeof ServicesIndiaIso13485CertificationAssistanceRouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
     '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25': {
       id: '/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25'
       path: '/ivd-clinical-performance-evaluations-forms-md-24-md-25'
@@ -6075,6 +6193,13 @@ declare module '@tanstack/react-router' {
       path: '/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10'
       fullPath: '/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10'
       preLoaderRoute: typeof ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10RouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
+    '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27': {
+      id: '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27'
+      path: '/manufacture-or-import-new-medical-device-forms-md-26-and-md-27'
+      fullPath: '/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27'
+      preLoaderRoute: typeof ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27RouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
     '/services/india/market-standing-certificate-msc': {
@@ -6119,11 +6244,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21RouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
+    '/services/india/post-approval-changes-medical-devices-and-ivd': {
+      id: '/services/india/post-approval-changes-medical-devices-and-ivd'
+      path: '/post-approval-changes-medical-devices-and-ivd'
+      fullPath: '/services/india/post-approval-changes-medical-devices-and-ivd'
+      preLoaderRoute: typeof ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
+    '/services/india/sugam-registration-for-medical-devices-and-ivd': {
+      id: '/services/india/sugam-registration-for-medical-devices-and-ivd'
+      path: '/sugam-registration-for-medical-devices-and-ivd'
+      fullPath: '/services/india/sugam-registration-for-medical-devices-and-ivd'
+      preLoaderRoute: typeof ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
     '/services/india/test-license-for-ivd-devices-forms-md-16-md-17': {
       id: '/services/india/test-license-for-ivd-devices-forms-md-16-md-17'
       path: '/test-license-for-ivd-devices-forms-md-16-md-17'
       fullPath: '/services/india/test-license-for-ivd-devices-forms-md-16-md-17'
       preLoaderRoute: typeof ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17RouteImport
+      parentRoute: typeof ServicesIndiaRoute
+    }
+    '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13': {
+      id: '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13'
+      path: '/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13'
+      fullPath: '/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13'
+      preLoaderRoute: typeof ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13RouteImport
       parentRoute: typeof ServicesIndiaRoute
     }
     '/services/mdsap/audit-documentation': {
@@ -7053,29 +7199,38 @@ const ServicesEuRouteWithChildren = ServicesEuRoute._addFileChildren(
 
 interface ServicesIndiaRouteChildren {
   ServicesIndiaAuthorizedAgentInIndiaRoute: typeof ServicesIndiaAuthorizedAgentInIndiaRoute
+  ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute: typeof ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute
   ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route: typeof ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route
   ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute: typeof ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute
   ServicesIndiaClassAManufacturingRegistrationGsr777eRoute: typeof ServicesIndiaClassAManufacturingRegistrationGsr777eRoute
   ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route: typeof ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route
+  ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route: typeof ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route
   ServicesIndiaFreeSaleCertificateFscRoute: typeof ServicesIndiaFreeSaleCertificateFscRoute
   ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route: typeof ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route
   ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route: typeof ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route
   ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route: typeof ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route
+  ServicesIndiaIso13485CertificationAssistanceRoute: typeof ServicesIndiaIso13485CertificationAssistanceRoute
   ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route: typeof ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route
   ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route: typeof ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route
   ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route: typeof ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route
+  ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route: typeof ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route
   ServicesIndiaMarketStandingCertificateMscRoute: typeof ServicesIndiaMarketStandingCertificateMscRoute
   ServicesIndiaMd42MedicalDeviceRegistrationCertificateRoute: typeof ServicesIndiaMd42MedicalDeviceRegistrationCertificateRoute
   ServicesIndiaMedicalDeviceLicensingAndRegulatoryApprovalsInIndiaRoute: typeof ServicesIndiaMedicalDeviceLicensingAndRegulatoryApprovalsInIndiaRoute
   ServicesIndiaNeutralCodeCertificateSpecialCodeRoute: typeof ServicesIndiaNeutralCodeCertificateSpecialCodeRoute
   ServicesIndiaNonConvictionCertificateNccRoute: typeof ServicesIndiaNonConvictionCertificateNccRoute
   ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route: typeof ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route
+  ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute: typeof ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute
+  ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute: typeof ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute
   ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route: typeof ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route
+  ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route: typeof ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route
 }
 
 const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
   ServicesIndiaAuthorizedAgentInIndiaRoute:
     ServicesIndiaAuthorizedAgentInIndiaRoute,
+  ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute:
+    ServicesIndiaClarificationLetterNocForMedicalDevicesAndIvdRoute,
   ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route:
     ServicesIndiaClassAAndBManufacturingFormsMd3AndMd5Route,
   ServicesIndiaClassAImportRegistrationAsPerGsr777eRoute:
@@ -7084,6 +7239,8 @@ const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
     ServicesIndiaClassAManufacturingRegistrationGsr777eRoute,
   ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route:
     ServicesIndiaClassCAndDManufacturingFormsMd7AndMd9Route,
+  ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route:
+    ServicesIndiaClinicalInvestigationLicenseIndiaFormsMd22Md23Route,
   ServicesIndiaFreeSaleCertificateFscRoute:
     ServicesIndiaFreeSaleCertificateFscRoute,
   ServicesIndiaImportAuthorizationForNovelIvdsMd26AndMd27Route:
@@ -7092,12 +7249,16 @@ const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
     ServicesIndiaImportLicenseForPredicateMedicalDevicesFormsMd14Md15Route,
   ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route:
     ServicesIndiaInvestigationalDevicesInGovtHospitalsFormsMd18Md19Route,
+  ServicesIndiaIso13485CertificationAssistanceRoute:
+    ServicesIndiaIso13485CertificationAssistanceRoute,
   ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route:
     ServicesIndiaIvdClinicalPerformanceEvaluationsFormsMd24Md25Route,
   ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route:
     ServicesIndiaLoanLicensesForClassAAndBFormsMd4AndMd6Route,
   ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route:
     ServicesIndiaLoanLicensesForClassCAndDFormsMd8AndMd10Route,
+  ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route:
+    ServicesIndiaManufactureOrImportNewMedicalDeviceFormsMd26AndMd27Route,
   ServicesIndiaMarketStandingCertificateMscRoute:
     ServicesIndiaMarketStandingCertificateMscRoute,
   ServicesIndiaMd42MedicalDeviceRegistrationCertificateRoute:
@@ -7110,8 +7271,14 @@ const ServicesIndiaRouteChildren: ServicesIndiaRouteChildren = {
     ServicesIndiaNonConvictionCertificateNccRoute,
   ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route:
     ServicesIndiaPatientPersonalUseDeviceImportFormsMd20Md21Route,
+  ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute:
+    ServicesIndiaPostApprovalChangesMedicalDevicesAndIvdRoute,
+  ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute:
+    ServicesIndiaSugamRegistrationForMedicalDevicesAndIvdRoute,
   ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route:
     ServicesIndiaTestLicenseForIvdDevicesFormsMd16Md17Route,
+  ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route:
+    ServicesIndiaTestLicenseToManufactureMedicalDevicesIvdFormsMd12Md13Route,
 }
 
 const ServicesIndiaRouteWithChildren = ServicesIndiaRoute._addFileChildren(

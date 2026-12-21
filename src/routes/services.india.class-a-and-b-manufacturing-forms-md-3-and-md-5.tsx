@@ -1,6 +1,37 @@
-﻿import heroImg from "@/assets/cdsco-india-hero.optimized.webp";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, Factory, ClipboardList, ShieldCheck, FileText, ArrowRight, FileCheck2, ClipboardCheck, Globe } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { IndiaServiceDetailView } from "@/components/site/IndiaServiceDetailView";
+
+const PAGE_URL = "https://www.nkbregovanta.com/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5";
+const PAGE_DESC =
+  "Obtain CDSCO MD-3 and MD-5 manufacturing licenses for Class A & B medical devices in India. State Licensing Authority audit & document support.";
+
+const faqs = [
+  {
+    question: "Can a manufacturer choose the Notified Body for Class A or Class B site audits?",
+    answer:
+      "No. Under Rule 13 of MDR 2017, a registered Notified Body accredited under sub-rule (1) is assigned as advised by the State Licensing Authority to audit Class B manufacturing facilities for Quality Management System conformance.",
+  },
+  {
+    question: "If a facility follows ISO or IEC standards, must it still follow BIS standards?",
+    answer:
+      "Yes. Medical devices must first conform to Bureau of Indian Standards (BIS) benchmarks notified by the Central Government. Where no relevant BIS standard exists, devices follow ISO, IEC, or pharmacopoeial standards, or validated manufacturer standards if neither exists.",
+  },
+  {
+    question: "Is a signed Fifth Schedule compliance undertaking mandatory for Form MD-3?",
+    answer:
+      "Yes. Under the Fourth Schedule of MDR 2017, manufacturers must submit a signed undertaking confirming that the manufacturing premises comply with all Fifth Schedule Quality Management System provisions when manufacturing Class B, C, or D devices.",
+  },
+  {
+    question: "How does the regulatory transition apply to non-notified devices brought under MDR 2017?",
+    answer:
+      "Once a product category enters the notified MDR framework, commercial business continuity requires obtaining a valid manufacturing licence in Form MD-5 (or G.S.R. 777(E) registration for eligible non-sterile Class A devices).",
+  },
+  {
+    question: "Is local clinical evaluation waived for existing marketed devices notified later?",
+    answer:
+      "Each product is reviewed on a case-by-case basis according to its intended clinical use and supporting safety and effectiveness data, with the Subject Expert Committee (SEC) consulted where required.",
+  },
+] as const;
 
 export const Route = createFileRoute("/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5")({
   component: MfgClassABPage,
@@ -19,26 +50,43 @@ export const Route = createFileRoute("/services/india/class-a-and-b-manufacturin
       { name: "twitter:description", content: "Obtain CDSCO MD-3 and MD-5 manufacturing licenses for Class A & B medical devices in India. State Licensing Authority audit & document support." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [
-      { rel: "canonical", href: "https://www.nkbregovanta.com/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5" },
-    ],
+    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Class A & B Medical Device Manufacturing License (MD-3 & MD-5)",
-          description: "Obtain CDSCO MD-3 and MD-5 manufacturing licenses for Class A and B medical devices in India.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "India",
-          },
+          "@graph": [
+            {
+              "@type": "Service",
+              name: "Class A & B Medical Device Manufacturing License (MD-3 & MD-5)",
+              description: PAGE_DESC,
+              url: PAGE_URL,
+              provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+              areaServed: { "@type": "Country", name: "India" },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com/" },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "India CDSCO",
+                  item: "https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india",
+                },
+                { "@type": "ListItem", position: 3, name: "Class A & B Mfg (MD-3/5)", item: PAGE_URL },
+              ],
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ],
         }),
       },
     ],
@@ -47,223 +95,117 @@ export const Route = createFileRoute("/services/india/class-a-and-b-manufacturin
 
 function MfgClassABPage() {
   return (
-    <div className="bg-white">
-            {/* HERO SECTION */}
-      <h1 className="sr-only">
-              <span className="text-[#0b3a96]">Class</span> A & B Manufacturing{" "}<br/>(Forms MD-3 & MD-5)
-            </h1>
-      <section className="bg-[#f7f9fc]">
-        {/* Desktop: text overlaid on the artwork, sized in container units so it scales with it */}
-        <div className="@container relative hidden md:block">
-          <img width={1942} height={745} src={heroImg} alt="Class A & B Manufacturing  (Forms MD-3 & MD-5)" className="block w-full" />
-
-          <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
-              <ArrowLeft className="mr-[0.4cqw] h-[1cqw] w-[1cqw]" />
-              Back to India CDSCO Services
-            </Link>
-            <p aria-hidden="true" className="font-display text-[2.8cqw] font-bold leading-[1.2] text-[#0f2340]">
-              <span className="text-[#0b3a96]">Class</span> A & B Manufacturing <br/> (Forms MD-3 & MD-5)
-            </p>
-            <div className="mt-[1.8cqw] flex items-center gap-[0.4cqw]">
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#ff6b1a]" />
-              <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#c9d3e0]" />
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#0f9d3a]" />
-            </div>
-            <p className="mt-[1.8cqw] max-w-[34cqw] text-[1.15cqw] leading-[1.7] text-[#465569]">
-              Obtain the essential MD-5 manufacturing license from the State Licensing Authority (SLA) for low-to-moderate risk medical devices.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-[2.2cqw] inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-white shadow-lg shadow-[#0a3d96]/20 transition-opacity hover:opacity-90"
-            >
-              Consult Our CDSCO Experts
-              <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
-            </Link>
-          </div>
-
-          {heroBadges.map(({ icon: Icon, lines, x, y, side }) => (
-            <div
-              key={lines.join(" ")}
-              className="absolute flex h-[5cqw] w-[5cqw] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_4px_16px_rgba(15,35,64,0.10)] ring-1 ring-[#e4ecf7]"
-              style={{ left: `${x}%`, top: `${y}%` }}
-            >
-              <Icon className="h-[2.5cqw] w-[2.5cqw] text-[#12306f]" strokeWidth={1.6} />
-              <p
-                className={
-                  side === "right"
-                    ? "absolute left-full top-1/2 ml-[0.9cqw] -translate-y-1/2 whitespace-nowrap text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                    : "absolute left-1/2 top-full mt-[0.7cqw] -translate-x-1/2 whitespace-nowrap text-center text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                }
-              >
-                {lines[0]}
-                <br />
-                {lines[1]}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: stacked */}
-        <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
-          <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to India CDSCO Services
-          </Link>
-          <p aria-hidden="true" className="font-display text-3xl font-bold leading-tight text-[#0f2340] sm:text-4xl">
-            <span className="text-[#0b3a96]">Class</span> A & B Manufacturing <br/> (Forms MD-3 & MD-5)
-          </p>
-          <div className="mt-5 flex items-center gap-1.5">
-            <span className="h-[3px] w-12 rounded-full bg-[#ff6b1a]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c9d3e0]" />
-            <span className="h-[3px] w-12 rounded-full bg-[#0f9d3a]" />
-          </div>
-          <p className="mt-5 text-base leading-relaxed text-[#465569]">
-            Obtain the essential MD-5 manufacturing license from the State Licensing Authority (SLA) for low-to-moderate risk medical devices.
-          </p>
-          <Link
-            to="/contact"
-            className="mt-7 inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-6 py-3.5 text-sm font-bold text-white"
-          >
-            Consult Our CDSCO Experts
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <img loading="lazy" decoding="async" width={1942} height={745} src={heroImg} alt="Class A & B Manufacturing  (Forms MD-3 & MD-5)" className="mt-8 w-full" />
-        </div>
-      </section>
-
-      {/* MAIN CONTENT */}
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-
-            {/* Left Content Column */}
-            <div className="lg:col-span-2 space-y-12">
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <ShieldCheck className="h-7 w-7 text-blue-600" />
-                  Low & Low-Moderate Risk Devices
-                </h2>
-                <p className="text-gray-700 leading-relaxed mb-6">
-                  Companies established in India intending to manufacture and sell Class A or Class B medical devices (including IVDs) require a manufacturing license from the State Licensing Authority (SLA) under CDSCO's jurisdiction.
-                </p>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                    <h3 className="font-bold text-navy mb-3 text-lg">Class A: Low Risk</h3>
-                    <p className="text-sm text-gray-600 mb-4">Devices with minimal potential for harm.</p>
-                    <ul className="space-y-2">
-                      {["Bandages", "Tongue depressors", "Surgical drapes"].map((item, i) => (
-                        <li key={i} className="flex gap-2 text-sm text-gray-700 items-center">
-                          <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                    <h3 className="font-bold text-navy mb-3 text-lg">Class B: Low-Moderate Risk</h3>
-                    <p className="text-sm text-gray-600 mb-4">Devices requiring standard regulatory controls.</p>
-                    <ul className="space-y-2">
-                      {["Stethoscopes", "Syringes", "Standard surgical instruments"].map((item, i) => (
-                        <li key={i} className="flex gap-2 text-sm text-gray-700 items-center">
-                          <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <hr className="border-gray-100" />
-
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <ClipboardList className="h-7 w-7 text-blue-600" />
-                  The Licensing Process (MD-3 to MD-5)
-                </h2>
-                <p className="text-gray-700 leading-relaxed mb-8">
-                  Form MD-3 is the application submitted electronically, and Form MD-5 is the resulting manufacturing license issued by the SLA upon successful review.
-                </p>
-
-                <div className="space-y-6">
-                  {[
-                    { title: "Online Application (Form MD-3) | NKB Regovanta", desc: "Submit details about the company, facility, responsible personnel, and the proposed medical devices via the CDSCO portal." },
-                    { title: "Documentation Submission | NKB Regovanta", desc: "Upload facility layouts, design dossiers, labeling information, and QMS documentation. ISO 13485 certification is highly recommended to demonstrate QMS compliance." },
-                    { title: "SLA Inspection | NKB Regovanta", desc: "The State Licensing Authority may conduct an on-site inspection of the manufacturing facility to verify adherence to the Medical Device Rules, 2017." },
-                    { title: "MD-5 Grant & Validity | NKB Regovanta", desc: "Upon approval, the MD-5 license is granted. It is permanently valid, provided the mandatory license retention fees are paid every 5 years." },
-                  ].map((step, i) => (
-                    <div key={i} className="flex gap-4">
-                      <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
-                        <span className="font-bold text-blue-700">{i + 1}</span>
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-navy">{step.title}</h4>
-                        <p className="text-gray-600 mt-1 text-sm">{step.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="bg-gray-50 rounded-2xl p-8 border border-gray-100 sticky top-24">
-                <h3 className="text-xl font-bold text-navy mb-6">Simplify Your Application</h3>
-                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
-                  While Class A & B devices carry lower risk, the regulatory documentation must still be flawless. Our team ensures your MD-3 application is complete and accurate.
-                </p>
-                <ul className="space-y-4 mb-8">
-                  <li className="flex gap-3 text-sm text-gray-700">
-                    <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" />
-                    <span>Technical dossier preparation</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-gray-700">
-                    <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" />
-                    <span>QMS (ISO 13485) implementation</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-gray-700">
-                    <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" />
-                    <span>SLA communication & audit support</span>
-                  </li>
-                </ul>
-                <Link to="/contact" className="w-full inline-flex justify-center items-center px-6 py-3 border border-transparent rounded-lg shadow-sm text-sm font-medium text-navy bg-gold hover:bg-gold/90 transition-colors">
-                  Get Regulatory Support
-                </Link>
-
-                <div className="mt-8 pt-8 border-t border-gray-200">
-                  <h4 className="font-bold text-navy mb-4 text-sm uppercase tracking-wide">Related Services</h4>
-                  <ul className="space-y-3">
-                    <li>
-                      <Link to="/services/india/class-a-manufacturing-registration-gsr-777e" className="text-sm text-blue-600 hover:underline flex items-start gap-2">
-                        <FileText className="h-4 w-4 shrink-0 mt-0.5" />
-                        GSR 777(E) Registration
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6" className="text-sm text-blue-600 hover:underline flex items-start gap-2">
-                        <FileText className="h-4 w-4 shrink-0 mt-0.5" />
-                        Loan License for Class A & B
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </div>
+    <IndiaServiceDetailView
+      eyebrow="State Licensing Authority (MDR 2017)"
+      backLink={{ label: "Back to MD Manufacturers Guide", to: "/india-regulatory-services/medical-device-for-manufacturer" }}
+      breadcrumbLabel="Class A & B Mfg (MD-3/5)"
+      title="Permission to Manufacture Class A & B Medical Devices & IVDs (Form MD-3 & MD-5)"
+      subtitle="Navigate State Licensing Authority (SLA) manufacturing approvals under MDR 2017 through compliant SUGAM Form MD-3 filings, Fifth Schedule Plant Master Files, Notified Body audits, and Form MD-5 licence issuance."
+      timeline="4 to 5 Months"
+      validity="Perpetual (5-Year Retention)"
+      govtFeeSummary="INR 5,000 Site + INR 500/Device"
+      authoritySummary="State Licensing Authority (SLA)"
+      overviewTitle="Class A & B Manufacturing Licence Overview (MD-3 & MD-5)"
+      overviewParagraphs={[
+        "Any domestic company established in India intending to manufacture Class A or Class B medical devices or In-Vitro Diagnostics (IVDs) for commercial sale or distribution must secure a manufacturing licence from its concerned State Licensing Authority (SLA) under the Medical Devices Rules, 2017.",
+        "Applications are filed online via Form MD-3 on the Ministry of Health and Family Welfare's SUGAM portal. Following document verification and Notified Body site inspection (mandatory for Class B devices and IVDs), the SLA grants the manufacturing licence in Form MD-5.",
+      ]}
+      whoCanApply="Any proprietor, partnership firm, LLP, or company owning or leasing an eligible manufacturing facility in India with qualified technical staff seeking to manufacture Class A or Class B medical devices or IVD diagnostic kits."
+      comparisonCards={[
+        {
+          title: "Class A: Low Risk Devices & IVDs",
+          description: "Devices and laboratory reagents posing minimal potential hazard to patients or operators.",
+          bullets: [
+            "Medical Devices: Bandages, tongue depressors, surgical drapes, simple non-invasive items",
+            "IVDs: Specimen receptacles, general laboratory reagents, washing buffers",
+            "Note: Class A non-sterile / non-measuring medical devices follow G.S.R. 777(E) registration",
+          ],
+        },
+        {
+          title: "Class B: Low-Moderate Risk Devices & IVDs",
+          description: "Products requiring formal Fifth Schedule QMS controls and Notified Body site audit prior to MD-5.",
+          bullets: [
+            "Medical Devices: Stethoscopes, clinical thermometers, hypodermic needles, suction cannulas",
+            "IVDs: Pregnancy test kits, blood glucose strips, cholesterol & fertility assays",
+            "Subject to Notified Body audit & IVD Performance Evaluation Report where applicable",
+          ],
+        },
+      ]}
+      flowchartTitle="Form MD-3 to Form MD-5 Manufacturing Flowchart"
+      flowchartAriaLabel="Five-stage Form MD-3 to Form MD-5 manufacturing approval flowchart covering document collection, SUGAM submission, SLA scrutiny, Class B Notified Body site audit, and Form MD-5 grant"
+      flowchartSteps={[
+        { step: "STEP 01", title: "Compile Dossier", subtitle: "PMF, DMF, QMS & MD-13 Data" },
+        { step: "STEP 02", title: "Submit Form MD-3", subtitle: "SUGAM Online Filing & Fees" },
+        { step: "STEP 03", title: "SLA Document Review", subtitle: "Technical & Legal Verification" },
+        { step: "STEP 04", title: "Site Audit (Class B)", subtitle: "CDSCO Notified Body Inspection" },
+        { step: "STEP 05", title: "Form MD-5 Granted", subtitle: "SLA Issues Licence (4-5 Mos)", highlight: true },
+      ]}
+      applySteps={[
+        {
+          title: "Step 1: Assemble Facility, Ownership, Test Licence & QC Documents",
+          description:
+            "Gather Cover Letter, firm constitution records, site ownership/tenancy agreement, valid Test Licence (Form MD-13), validated QC testing data, and IVD Performance Evaluation Reports (for IVD kits).",
+        },
+        {
+          title: "Step 2: File Form MD-3 on the CDSCO SUGAM Online Portal",
+          description:
+            "Submit Form MD-3 electronically to your State Licensing Authority along with Plant Master File (PMF), Device Master File (DMF), ISO 13485 / Fifth Schedule QMS files, and INR 5,000 + INR 500/device fees.",
+        },
+        {
+          title: "Step 3: SLA Application Scrutiny & Query Resolution",
+          description:
+            "The State Licensing Authority reviews completeness of technical specifications, qualified personnel credentials, and legal undertakings.",
+        },
+        {
+          title: "Step 4: Undergo Notified Body Inspection (Class B)",
+          description:
+            "Allow the SLA-designated Notified Body to audit your manufacturing unit and verify adherence to Fifth Schedule Quality Management System standards.",
+        },
+        {
+          title: "Step 5: Issuance of Manufacturing Licence in Form MD-5",
+          description:
+            "Following satisfactory document and audit clearance, the State Licensing Authority grants Form MD-5 within 4 to 5 months.",
+        },
+      ]}
+      feeBreakdown={[
+        "Single Manufacturing Site Fee (Class A or Class B): INR 5,000",
+        "Each Distinct Medical Device or In-Vitro Diagnostic Kit: INR 500",
+      ]}
+      validityNote="A granted Form MD-5 licence remains valid perpetually, provided the statutory retention fee under the Second Schedule is deposited before completion of every 5 years from the issue date, unless suspended or cancelled by the SLA."
+      importantDocuments={[
+        "Plant Master File (PMF) - MDR 2017 Format",
+        "Device Master File (DMF) per Product",
+        "Quality Management System (ISO 13485 / Fifth Schedule)",
+        "Valid Test Licence (Form MD-13) & QC Reports",
+        "IVD Performance Evaluation Report (for IVDs)",
+        "Cover Letter & Firm Constitution Records",
+        "Establishment Ownership / Tenancy Agreement",
+        "Signed Fifth Schedule Compliance Undertaking",
+      ]}
+      essentialTips={[
+        "Ensure manufacturing premises for Class B devices satisfy every QMS clause laid down in the Fifth Schedule of MDR 2017 before triggering audit.",
+        "Format your Device Master File (DMF) and Plant/Site Master File (PMF) strictly according to the Fourth Schedule appendices of MDR 2017.",
+        "Confirm all technical product standards and labels conform to MDR 2017 Chapter VI provisions to prevent multi-round SLA queries.",
+      ]}
+      expertAdvice={[
+        "Generate all quality control validation data strictly from batches produced under a valid Form MD-13 Test Licence before applying for Form MD-3.",
+        "Track your 5-year retention deadline proactively on SUGAM so permanent MD-5 validity never lapses inadvertently.",
+      ]}
+      faqs={faqs}
+      sidebarTitle="Simplify Your MD-3 Application"
+      sidebarIntro="While Class A and B devices carry lower clinical risk, incomplete Plant Master Files or unaligned QMS records stall State FDA approvals for months. NKB Regovanta handles end-to-end MD-3 dossier assembly and inspection readiness."
+      sidebarBullets={[
+        "MDR 2017 Plant Master File (40+ documents) & DMF preparation",
+        "ISO 13485 & Fifth Schedule QMS mock audit",
+        "Test Licence (MD-12/13) & QC data alignment",
+        "SLA communication & Notified Body audit support",
+      ]}
+      relatedServices={[
+        { label: "SUGAM Portal Registration", to: "/services/india/sugam-registration-for-medical-devices-and-ivd" },
+        { label: "Loan Licence Class A & B (MD-4 / MD-6)", to: "/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6" },
+        { label: "Test Licence to Manufacture (MD-12 / MD-13)", to: "/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13" },
+        { label: "Class A Registration G.S.R. 777(E)", to: "/services/india/class-a-manufacturing-registration-gsr-777e" },
+      ]}
+    />
   );
 }
-
-
-
-const heroBadges = [
-  { icon: ShieldCheck, lines: ["Regulatory", "Approvals"], x: 56.4, y: 22.8, side: "bottom" },
-  { icon: FileCheck2, lines: ["MDR 2017", "Compliance"], x: 81.5, y: 7.5, side: "right" },
-  { icon: ClipboardCheck, lines: ["CDSCO", "Licenses"], x: 52.9, y: 59.6, side: "bottom" },
-  { icon: Globe, lines: ["Global Standards", "Local Access"], x: 90.2, y: 42.6, side: "bottom" },
-] as const;

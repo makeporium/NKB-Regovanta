@@ -1,6 +1,28 @@
-﻿import heroImg from "@/assets/cdsco-india-hero.optimized.webp";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, FlaskConical, ClipboardList, PackageSearch, ShieldCheck, ArrowRight, FileCheck2, ClipboardCheck, Globe } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { IndiaServiceDetailView } from "@/components/site/IndiaServiceDetailView";
+
+const faqs = [
+  {
+    question: "What distinguishes a Novel or New IVD under MDR 2017?",
+    answer:
+      "Any In-Vitro Diagnostic kit or analyzer without an approved similar predicate already registered in India (including kits introducing new biomarkers, detection chemistry, or modified intended clinical purpose) is treated as a New IVD requiring dedicated Central Licensing Authority authorization before commercial sale.",
+  },
+  {
+    question: "What is the relationship between Form MD-24/25, Form MD-26/27, and Form MD-28/29 for New IVDs?",
+    answer:
+      "Under MDR 2017, new IVDs first establish diagnostic accuracy through Clinical Performance Evaluation (applied in Form MD-24, granted in Form MD-25) using sample batches (MD-16/17 or MD-12/13). Applicants then file the compiled evaluation report and Fourth Schedule Part IV evidence with CDSCO (Form MD-28/MD-29 for New IVDs / MD-26/MD-27 pathway) prior to commercial Form MD-15 / MD-9 licensing.",
+  },
+  {
+    question: "Is Clinical Performance Evaluation in India waived if a New IVD holds CE marking or US FDA approval?",
+    answer:
+      "No. For Class B, C, and D New In-Vitro Diagnostic kits, foreign regulatory approvals (US FDA, EU IVDR, UK, Canada, Japan, Australia) do not waive Indian Clinical Performance Evaluation requirements.",
+  },
+  {
+    question: "What substantial-equivalence parameters are reviewed in novel IVD submissions?",
+    answer:
+      "Whenever partial predicate comparison is presented alongside new claims, CDSCO evaluates intended use, assay design, target analytes, specimen matrix, cut-off sensitivity/specificity, chemical formulation, software logic, manufacturing controls, and labelling compliance.",
+  },
+] as const;
 
 export const Route = createFileRoute("/services/india/import-authorization-for-novel-ivds-md-26-and-md-27")({
   component: NovelIVDsPage,
@@ -8,37 +30,80 @@ export const Route = createFileRoute("/services/india/import-authorization-for-n
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "CDSCO Novel IVD Import Authorization | NKB Regovanta" },
-      { name: "description", content: "Obtain CDSCO MD-26 & MD-27 import authorization for novel IVD diagnostics in India. Expert Committee liaison, clinical protocol review, and SUGAM support." },
+      {
+        name: "description",
+        content:
+          "Obtain CDSCO MD-26 & MD-27 import authorization for novel IVD diagnostics in India. Expert Committee liaison, clinical protocol review, and SUGAM support.",
+      },
       { property: "og:title", content: "CDSCO Novel IVD Import Authorization | NKB Regovanta" },
-      { property: "og:description", content: "Obtain CDSCO MD-26 & MD-27 import authorization for novel IVD diagnostics in India. Expert Committee liaison, clinical protocol review, and SUGAM support." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/india/import-authorization-for-novel-ivds-md-26-and-md-27" },
+      {
+        property: "og:description",
+        content:
+          "Obtain CDSCO MD-26 & MD-27 import authorization for novel IVD diagnostics in India. Expert Committee liaison, clinical protocol review, and SUGAM support.",
+      },
+      {
+        property: "og:url",
+        content: "https://www.nkbregovanta.com/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "CDSCO Novel IVD Import Authorization | NKB Regovanta" },
-      { name: "twitter:description", content: "Obtain CDSCO MD-26 & MD-27 import authorization for novel IVD diagnostics in India. Expert Committee liaison, clinical protocol review, and SUGAM support." },
+      {
+        name: "twitter:description",
+        content:
+          "Obtain CDSCO MD-26 & MD-27 import authorization for novel IVD diagnostics in India. Expert Committee liaison, clinical protocol review, and SUGAM support.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.nkbregovanta.com/services/india/import-authorization-for-novel-ivds-md-26-and-md-27" },
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+      },
     ],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Service",
-          name: "CDSCO Novel IVD Import Authorization (MD-26 & MD-27)",
-          description: "CDSCO import authorization under Forms MD-26 and MD-27 for novel and breakthrough IVD diagnostics in India.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "India",
-          },
+          "@graph": [
+            {
+              "@type": "Service",
+              name: "CDSCO Novel IVD Import Authorization (MD-26 & MD-27)",
+              description:
+                "CDSCO import authorization under Forms MD-26, MD-27, MD-28 and MD-29 for novel and first-in-India IVD diagnostics.",
+              url: "https://www.nkbregovanta.com/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+              provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+              areaServed: { "@type": "Country", name: "India" },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com/" },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "India CDSCO",
+                  item: "https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: "Novel IVD Authorization",
+                  item: "https://www.nkbregovanta.com/services/india/import-authorization-for-novel-ivds-md-26-and-md-27",
+                },
+              ],
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ],
         }),
       },
     ],
@@ -47,199 +112,105 @@ export const Route = createFileRoute("/services/india/import-authorization-for-n
 
 function NovelIVDsPage() {
   return (
-    <div className="bg-white">
-            {/* HERO SECTION */}
-      <h1 className="sr-only">
-              <span className="text-[#0b3a96]">Import</span> Authorization for{" "}<br/>Novel IVDs (MD-26 & MD-27)
-            </h1>
-      <section className="bg-[#f7f9fc]">
-        {/* Desktop: text overlaid on the artwork, sized in container units so it scales with it */}
-        <div className="@container relative hidden md:block">
-          <img width={1942} height={745} src={heroImg} alt="Import Authorization for  Novel IVDs (MD-26 & MD-27)" className="block w-full" />
-
-          <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
-              <ArrowLeft className="mr-[0.4cqw] h-[1cqw] w-[1cqw]" />
-              Back to India CDSCO Services
-            </Link>
-            <p aria-hidden="true" className="font-display text-[2.8cqw] font-bold leading-[1.2] text-[#0f2340]">
-              <span className="text-[#0b3a96]">Import</span> Authorization for <br/> Novel IVDs (MD-26 & MD-27)
-            </p>
-            <div className="mt-[1.8cqw] flex items-center gap-[0.4cqw]">
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#ff6b1a]" />
-              <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#c9d3e0]" />
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#0f9d3a]" />
-            </div>
-            <p className="mt-[1.8cqw] max-w-[34cqw] text-[1.15cqw] leading-[1.7] text-[#465569]">
-              Navigate the complex regulatory pathway for introducing new, innovative In Vitro Diagnostic (IVD) devices to the Indian healthcare market.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-[2.2cqw] inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-white shadow-lg shadow-[#0a3d96]/20 transition-opacity hover:opacity-90"
-            >
-              Consult Our CDSCO Experts
-              <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
-            </Link>
-          </div>
-
-          {heroBadges.map(({ icon: Icon, lines, x, y, side }) => (
-            <div
-              key={lines.join(" ")}
-              className="absolute flex h-[5cqw] w-[5cqw] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_4px_16px_rgba(15,35,64,0.10)] ring-1 ring-[#e4ecf7]"
-              style={{ left: `${x}%`, top: `${y}%` }}
-            >
-              <Icon className="h-[2.5cqw] w-[2.5cqw] text-[#12306f]" strokeWidth={1.6} />
-              <p
-                className={
-                  side === "right"
-                    ? "absolute left-full top-1/2 ml-[0.9cqw] -translate-y-1/2 whitespace-nowrap text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                    : "absolute left-1/2 top-full mt-[0.7cqw] -translate-x-1/2 whitespace-nowrap text-center text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                }
-              >
-                {lines[0]}
-                <br />
-                {lines[1]}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: stacked */}
-        <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
-          <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to India CDSCO Services
-          </Link>
-          <p aria-hidden="true" className="font-display text-3xl font-bold leading-tight text-[#0f2340] sm:text-4xl">
-            <span className="text-[#0b3a96]">Import</span> Authorization for <br/> Novel IVDs (MD-26 & MD-27)
-          </p>
-          <div className="mt-5 flex items-center gap-1.5">
-            <span className="h-[3px] w-12 rounded-full bg-[#ff6b1a]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c9d3e0]" />
-            <span className="h-[3px] w-12 rounded-full bg-[#0f9d3a]" />
-          </div>
-          <p className="mt-5 text-base leading-relaxed text-[#465569]">
-            Navigate the complex regulatory pathway for introducing new, innovative In Vitro Diagnostic (IVD) devices to the Indian healthcare market.
-          </p>
-          <Link
-            to="/contact"
-            className="mt-7 inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-6 py-3.5 text-sm font-bold text-white"
-          >
-            Consult Our CDSCO Experts
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <img loading="lazy" decoding="async" width={1942} height={745} src={heroImg} alt="Import Authorization for  Novel IVDs (MD-26 & MD-27)" className="mt-8 w-full" />
-        </div>
-      </section>
-
-      {/* MAIN CONTENT */}
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-
-            {/* Left Content Column */}
-            <div className="lg:col-span-2 space-y-12">
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <FlaskConical className="h-7 w-7 text-blue-600" />
-                  What is a "New" IVD Device?
-                </h2>
-                <p className="text-gray-700 leading-relaxed mb-6">
-                  Bringing a novel In Vitro Diagnostic (IVD) medical device to India requires precise regulatory approval. Under the Medical Devices Rules, 2017, a "new IVD medical device" generally refers to a diagnostic product that has not been previously approved in India, or an existing device that has undergone significant modifications.
-                </p>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                    <h3 className="font-bold text-navy mb-3 text-lg">Form MD-26</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      The detailed application submitted to the Central Licensing Authority (CLA). It requires comprehensive data proving the device's safety, quality, and performance—particularly crucial when no "predicate device" exists.
-                    </p>
-                  </div>
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                    <h3 className="font-bold text-navy mb-3 text-lg">Form MD-27</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      The official license granted by the Drug Controller General of India upon successful review of MD-26. It legally permits the import or manufacture of the new IVD in India.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <hr className="border-gray-100" />
-
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <ClipboardList className="h-7 w-7 text-blue-600" />
-                  The Detailed MD-26 Submission Process
-                </h2>
-                <p className="text-gray-700 leading-relaxed mb-8">
-                  Introducing a novel IVD device demands a highly structured and data-rich application via the CDSCO's Sugam portal. Key steps include:
-                </p>
-
-                <div className="space-y-6">
-                  {[
-                    { title: "Classification & Scope | NKB Regovanta", desc: "Accurately classify the new IVD to determine the specific regulatory pathway. Clearly define its intended use to avoid any ambiguity." },
-                    { title: "Technical Documentation (Device Master File) | NKB Regovanta", desc: "Prepare a comprehensive dossier detailing design and development records, manufacturing processes, QC procedures, and complete product specifications." },
-                    { title: "Performance Data | NKB Regovanta", desc: "Submit robust analytical performance data (sensitivity, specificity, accuracy, precision) and clinical performance evaluation data proving real-world effectiveness." },
-                    { title: "Risk Management | NKB Regovanta", desc: "Develop an ISO 14971-compliant risk management plan and report, outlining robust mitigation strategies." },
-                    { title: "QMS Documentation | NKB Regovanta", desc: "Provide evidence of a rigorous Quality Management System, such as ISO 13485 certification." },
-                    { title: "CDSCO Expert Review | NKB Regovanta", desc: "The CLA and subject matter experts thoroughly review the dossier, potentially requesting clarifications or facility audits." },
-                  ].map((step, i) => (
-                    <div key={i} className="flex gap-4">
-                      <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
-                        <span className="font-bold text-blue-700">{i + 1}</span>
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-navy">{step.title}</h4>
-                        <p className="text-gray-600 mt-1 text-sm">{step.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="bg-navy rounded-2xl p-8 border border-gray-100 sticky top-24 text-white">
-                <h3 className="text-xl font-bold mb-6">Why Partner With Us?</h3>
-                <p className="text-sm text-white/80 mb-6 leading-relaxed">
-                  Obtaining approvals for novel IVDs is notoriously complex. Our specialized team increases your chances of a successful, timely approval.
-                </p>
-                <ul className="space-y-4 mb-8">
-                  <li className="flex gap-3 text-sm text-white/90 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Strategic pre-submission pathway planning</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Expert technical dossier compilation</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Optimization of analytical & clinical data presentation</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Direct CDSCO liaison & query management</span>
-                  </li>
-                </ul>
-                <Link to="/contact" className="w-full inline-flex justify-center items-center px-6 py-3 rounded-lg text-sm font-bold text-navy bg-gold hover:bg-white transition-colors">
-                  Consult Our IVD Experts
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </div>
+    <IndiaServiceDetailView
+      eyebrow="First-Time-in-India Diagnostic Kits"
+      backLink={{ label: "Back to Diagnostic Kits Guide", to: "/india-regulatory-services/diagnostic-kit" }}
+      breadcrumbLabel="Novel IVD Authorization"
+      title="Import & Approval Authorization for Novel In-Vitro Diagnostics in India (MD-26/27 & MD-28/29)"
+      subtitle="Navigate Central Licensing Authority clearance for first-in-India diagnostic assays lacking an approved Indian predicate through Clinical Performance Evaluation (MD-24/25), Fourth Schedule analytical dossiers, and SEC review."
+      timeline="3 to 6 Months (Post-CPE)"
+      validity="Gateway to MD-15 / MD-9 Licence"
+      govtFeeSummary="Second Schedule Statutory Fee"
+      authoritySummary="Central Licensing Authority (CDSCO)"
+      overviewTitle="Novel / First-Time-in-India IVD Authorization Overview"
+      overviewParagraphs={[
+        "Under India's Medical Devices Rules, 2017, any novel In-Vitro Diagnostic (IVD) reagent, rapid test kit, or molecular analyzer that lacks a registered substantial-equivalence predicate in India cannot be cleared directly via standard commercial import or manufacturing forms.",
+        "Overseas manufacturers (via an Indian Authorized Agent) and domestic innovators first validate human specimen accuracy under Form MD-24 / Form MD-25 Clinical Performance Evaluation and sample Test Licences (Form MD-16/17 or MD-12/13), then submit Part IV Fourth Schedule technical evidence, risk management files, and CPE reports to CDSCO (Form MD-28 / MD-29 & MD-26 / MD-27) before proceeding to Form MD-15 or MD-9 commercial licensing.",
+      ]}
+      whoCanApply="Overseas IVD manufacturers represented by a qualified Indian Authorized Agent holding Form 20B/21B Wholesale Licences (or MD-42), as well as Indian diagnostic innovators introducing new biomarkers or assay platforms."
+      comparisonCards={[
+        {
+          title: "Importers of Novel IVDs",
+          description:
+            "Appoint an Indian Authorized Agent, import trial kits under Form MD-16/17, complete Indian Clinical Performance Evaluation (MD-24/25), and secure CLA clearance prior to Form MD-15.",
+        },
+        {
+          title: "Domestic Innovators of Novel IVDs",
+          description:
+            "Produce validation lots under Form MD-12/13, run Indian CPE studies under Form MD-24/25, and compile Fourth Schedule Part IV files prior to Form MD-9 commercial licensing.",
+        },
+      ]}
+      flowchartTitle="Novel IVD Regulatory Clearance Flowchart"
+      flowchartAriaLabel="Six-stage novel IVD approval flowchart covering predicate gap assessment, MD-16/17 test import, MD-24/25 Clinical Performance Evaluation, Fourth Schedule dossier submission, CDSCO SEC evaluation, and novel IVD authorization leading to Form MD-15"
+      flowchartSteps={[
+        { step: "STEP 01", title: "Predicate & Class Check", subtitle: "Verify First-in-India Status" },
+        { step: "STEP 02", title: "Import Test Kits", subtitle: "Apply MD-16 -> Grant MD-17" },
+        { step: "STEP 03", title: "Indian CPE Study", subtitle: "MD-24/25 Specimen Validation" },
+        { step: "STEP 04", title: "Part IV Technical File", subtitle: "Analytical, ISO 14971 & CPE" },
+        { step: "STEP 05", title: "CDSCO & SEC Appraisal", subtitle: "Novel IVD Clearance Issued" },
+        { step: "STEP 06", title: "Commercial Licence", subtitle: "Proceed to Form MD-15 / MD-9", highlight: true },
+      ]}
+      applySteps={[
+        {
+          title: "Step 1: Confirm Predicate Absence & Diagnostic Risk Classification",
+          description:
+            "Assess intended analyte, technology, and MDR 2017 Second/First Schedule classification to confirm whether a registered predicate kit exists in India.",
+        },
+        {
+          title: "Step 2: Secure Clinical Performance Evaluation & Test Batch Permits",
+          description:
+            "Obtain Form MD-17 (imports) or Form MD-13 (manufacturers) for sample kits and complete human specimen Clinical Performance Evaluation under Form MD-24 / Form MD-25.",
+        },
+        {
+          title: "Step 3: Compile Fourth Schedule Part IV Analytical & Clinical Dossier",
+          description:
+            "Assemble sensitivity, specificity, repeatability, reproducibility, linearity, cross-reactivity, ISO 14971 risk management, ISO 13485 QMS, and Free Sale Certificate proofs.",
+        },
+        {
+          title: "Step 4: Submit Novel IVD Application & Coordinate SEC Queries",
+          description:
+            "File electronically via SUGAM through an Authorized Agent (for imports), present technical data before Subject Expert Committees where scheduled, and obtain novel authorization ahead of commercial MD-15 / MD-9 licensing.",
+        },
+      ]}
+      feeBreakdown={[
+        "Clinical Performance Evaluation Permission (Form MD-24): INR 25,000",
+        "Sample Import Test Licence (Form MD-16): USD 100 per distinct IVD kit",
+        "Applicable Second Schedule Novel IVD / Commercial MD-14 Fees upon submission",
+      ]}
+      validityNote="Novel IVD clearance establishes official predicate recognition in India so commercial import (Form MD-15) or manufacturing (Form MD-9) licences can be issued and maintained indefinitely on 5-year retention cycles."
+      importantDocuments={[
+        "Predicate Gap & Substantial Equivalence Justification",
+        "Clinical Performance Evaluation Report (MD-25)",
+        "Analytical Sensitivity, Specificity & Stability Data",
+        "Device Master File & ISO 14971 Risk Management File",
+        "ISO 13485 Certificate & Overseas FSC (Imports)",
+        "Approved Indian Labels & Instructions for Use (IFU)",
+      ]}
+      essentialTips={[
+        "Plan Indian Clinical Performance Evaluation timelines early, as foreign CE or FDA clearances do not exempt Class B, C, or D New IVDs from local CPE.",
+        "Ensure analytical sensitivity, specificity, linearity, and stability claims in your DMF match your CPE study report and product insert verbatim.",
+        "Appoint an independent Indian Authorized Agent holding Form 20B/21B Wholesale Licences before submitting import-route novel IVD applications.",
+      ]}
+      expertAdvice={[
+        "Structure Fourth Schedule Part IV comparative tables clearly when only incremental assay improvements differentiate your kit from existing diagnostics.",
+        "Synchronize Form MD-17 test-sample schedules with Ethics Committee and listed-lab specimen timelines to shorten overall launch duration.",
+      ]}
+      faqs={faqs}
+      sidebarTitle="Launch Breakthrough IVDs in India"
+      sidebarIntro="Novel diagnostics face rigorous scientific scrutiny across both analytical bench validation and Indian Clinical Performance Evaluation. NKB Regovanta coordinates the full multi-stage clearance cleanly."
+      sidebarBullets={[
+        "Predicate-gap & MDR IVD classification strategy",
+        "Form MD-16/17 sample import & Form MD-24/25 CPE oversight",
+        "Analytical sensitivity/specificity & ISO 14971 gap audits",
+        "SEC presentation support through commercial MD-15 launch",
+      ]}
+      relatedServices={[
+        { label: "Diagnostic Kits (IVD) Hub", to: "/india-regulatory-services/diagnostic-kit" },
+        { label: "IVD Clinical Performance Eval (MD-24/25)", to: "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25" },
+        { label: "Test Licence to Import (MD-16 / MD-17)", to: "/services/india/test-license-for-ivd-devices-forms-md-16-md-17" },
+        { label: "Authorized Agent in India", to: "/services/india/authorized-agent-in-india" },
+        { label: "Import Licence MD-14 & MD-15", to: "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15" },
+      ]}
+    />
   );
 }
-
-
-
-const heroBadges = [
-  { icon: ShieldCheck, lines: ["Regulatory", "Approvals"], x: 56.4, y: 22.8, side: "bottom" },
-  { icon: FileCheck2, lines: ["MDR 2017", "Compliance"], x: 81.5, y: 7.5, side: "right" },
-  { icon: ClipboardCheck, lines: ["CDSCO", "Licenses"], x: 52.9, y: 59.6, side: "bottom" },
-  { icon: Globe, lines: ["Global Standards", "Local Access"], x: 90.2, y: 42.6, side: "bottom" },
-] as const;

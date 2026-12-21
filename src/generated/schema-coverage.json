@@ -514,14 +514,19 @@
     "breadcrumb": true,
     "form": false
   },
+  "/services/india/clarification-letter-noc-for-medical-devices-and-ivd": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
   "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/class-a-import-registration-as-per-gsr-777e": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/class-a-manufacturing-registration-gsr-777e": {
@@ -531,22 +536,27 @@
   },
   "/services/india/class-c-and-d-manufacturing-forms-md-7-and-md-9": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/india/clinical-investigation-license-india-forms-md-22-md-23": {
+    "service": true,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/free-sale-certificate-fsc": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/import-authorization-for-novel-ivds-md-26-and-md-27": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/investigational-devices-in-govt-hospitals-forms-md-18-md-19": {
@@ -554,19 +564,29 @@
     "breadcrumb": false,
     "form": false
   },
+  "/services/india/iso-13485-certification-assistance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
   "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/loan-licenses-for-class-a-and-b-forms-md-4-and-md-6": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/loan-licenses-for-class-c-and-d-forms-md-8-and-md-10": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27": {
+    "service": true,
+    "breadcrumb": true,
     "form": false
   },
   "/services/india/market-standing-certificate-msc": {
@@ -599,9 +619,24 @@
     "breadcrumb": false,
     "form": false
   },
+  "/services/india/post-approval-changes-medical-devices-and-ivd": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/india/sugam-registration-for-medical-devices-and-ivd": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
   "/services/india/test-license-for-ivd-devices-forms-md-16-md-17": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13": {
+    "service": true,
+    "breadcrumb": true,
     "form": false
   },
   "/services/iso-13485-implementation-certification-consulting": {

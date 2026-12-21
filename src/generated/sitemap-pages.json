@@ -920,6 +920,11 @@
     "legacyRoutes": []
   },
   {
+    "route": "/services/india/clarification-letter-noc-for-medical-devices-and-ivd",
+    "canonical": "https://www.nkbregovanta.com/services/india/clarification-letter-noc-for-medical-devices-and-ivd",
+    "legacyRoutes": []
+  },
+  {
     "route": "/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
     "canonical": "https://www.nkbregovanta.com/services/india/class-a-and-b-manufacturing-forms-md-3-and-md-5",
     "legacyRoutes": [
@@ -946,6 +951,11 @@
     "legacyRoutes": [
       "/services/india/mfg-class-c-d"
     ]
+  },
+  {
+    "route": "/services/india/clinical-investigation-license-india-forms-md-22-md-23",
+    "canonical": "https://www.nkbregovanta.com/services/india/clinical-investigation-license-india-forms-md-22-md-23",
+    "legacyRoutes": []
   },
   {
     "route": "/services/india/free-sale-certificate-fsc",
@@ -976,6 +986,11 @@
     ]
   },
   {
+    "route": "/services/india/iso-13485-certification-assistance",
+    "canonical": "https://www.nkbregovanta.com/services/india/iso-13485-certification-assistance",
+    "legacyRoutes": []
+  },
+  {
     "route": "/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25",
     "canonical": "https://www.nkbregovanta.com/services/india/ivd-clinical-performance-evaluations-forms-md-24-md-25",
     "legacyRoutes": [
@@ -995,6 +1010,11 @@
     "legacyRoutes": [
       "/services/india/loan-class-c-d"
     ]
+  },
+  {
+    "route": "/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27",
+    "canonical": "https://www.nkbregovanta.com/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27",
+    "legacyRoutes": []
   },
   {
     "route": "/services/india/market-standing-certificate-msc",
@@ -1039,11 +1059,26 @@
     ]
   },
   {
+    "route": "/services/india/post-approval-changes-medical-devices-and-ivd",
+    "canonical": "https://www.nkbregovanta.com/services/india/post-approval-changes-medical-devices-and-ivd",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/services/india/sugam-registration-for-medical-devices-and-ivd",
+    "canonical": "https://www.nkbregovanta.com/services/india/sugam-registration-for-medical-devices-and-ivd",
+    "legacyRoutes": []
+  },
+  {
     "route": "/services/india/test-license-for-ivd-devices-forms-md-16-md-17",
     "canonical": "https://www.nkbregovanta.com/services/india/test-license-for-ivd-devices-forms-md-16-md-17",
     "legacyRoutes": [
       "/services/india/ivd-testing"
     ]
+  },
+  {
+    "route": "/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13",
+    "canonical": "https://www.nkbregovanta.com/services/india/test-license-to-manufacture-medical-devices-ivd-forms-md-12-md-13",
+    "legacyRoutes": []
   },
   {
     "route": "/services/iso-13485-implementation-certification-consulting",

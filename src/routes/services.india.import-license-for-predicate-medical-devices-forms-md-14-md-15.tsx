@@ -1,6 +1,33 @@
-﻿import heroImg from "@/assets/cdsco-india-hero.optimized.webp";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, FileText, ClipboardList, PackageSearch, Activity, ArrowRight, ShieldCheck, FileCheck2, ClipboardCheck, Globe } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { IndiaServiceDetailView } from "@/components/site/IndiaServiceDetailView";
+
+const faqs = [
+  {
+    question: "Can multiple Indian importers hold separate Form MD-15 import licences for the same medical device or IVD?",
+    answer:
+      "Yes. Under MDR 2017, more than one eligible Authorized Agent or importer may register and import the same overseas medical device or IVD kit, provided each applicant holds manufacturer authorization and submits its own complete Form MD-14 dossier with statutory fees.",
+  },
+  {
+    question: "What documents are needed when a second importer applies for an already approved product?",
+    answer:
+      "The new Authorized Agent must upload Form MD-14, a newly executed apostilled Power of Attorney, government fees, Wholesale Licence (Form 20B/21B or MD-42), specimen labels and IFU, copy of the existing MD-15 licence, and a manufacturer undertaking confirming no change in DMF/PMF along with the previous agent's registration reference.",
+  },
+  {
+    question: "How are site fees charged when one overseas plant manufactures devices across Class A, B, C, and D?",
+    answer:
+      "Under the Second Schedule of MDR 2017, when one overseas manufacturing site produces devices spanning multiple risk classes inside the same application, the single site fee is assessed at the highest risk class applied alongside individual per-device fees.",
+  },
+  {
+    question: "Does changing the Indian Authorized Agent require a fresh Form MD-14 / MD-15 import licence?",
+    answer:
+      "Yes. Because an Indian Import Licence (Form MD-15) is tied to the specific Authorized Agent entity on record, switching to a new Authorized Agent requires a fresh Form MD-14 import application.",
+  },
+  {
+    question: "What is the 5-year retention fee structure for Class A, B, C, and D medical devices?",
+    answer:
+      "To maintain perpetual Form MD-15 validity every 5 years under the Second Schedule (excluding IVDs unless specified), overseas site + per-device retention fees match grant rates: Class A ($1,000 site + $50/device), Class B ($2,000 site + $1,000/device), and Class C/D ($3,000 site + $1,500/device).",
+  },
+] as const;
 
 export const Route = createFileRoute("/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15")({
   component: PredicateDevicesPage,
@@ -8,37 +35,80 @@ export const Route = createFileRoute("/services/india/import-license-for-predica
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "Predicate Device Import License (MD-15) | NKB Regovanta" },
-      { name: "description", content: "CDSCO MD-14 & MD-15 import license consulting for Class A-D predicate medical devices in India. Indian Authorized Agent, SUGAM filing, and dossier support." },
+      {
+        name: "description",
+        content:
+          "CDSCO MD-14 & MD-15 import license consulting for Class A-D predicate medical devices in India. Indian Authorized Agent, SUGAM filing, and dossier support.",
+      },
       { property: "og:title", content: "Predicate Device Import License (MD-15) | NKB Regovanta" },
-      { property: "og:description", content: "CDSCO MD-14 & MD-15 import license consulting for Class A-D predicate medical devices in India. Indian Authorized Agent, SUGAM filing, and dossier support." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15" },
+      {
+        property: "og:description",
+        content:
+          "CDSCO MD-14 & MD-15 import license consulting for Class A-D predicate medical devices in India. Indian Authorized Agent, SUGAM filing, and dossier support.",
+      },
+      {
+        property: "og:url",
+        content: "https://www.nkbregovanta.com/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Predicate Device Import License (MD-15) | NKB Regovanta" },
-      { name: "twitter:description", content: "CDSCO MD-14 & MD-15 import license consulting for Class A-D predicate medical devices in India. Indian Authorized Agent, SUGAM filing, and dossier support." },
+      {
+        name: "twitter:description",
+        content:
+          "CDSCO MD-14 & MD-15 import license consulting for Class A-D predicate medical devices in India. Indian Authorized Agent, SUGAM filing, and dossier support.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.nkbregovanta.com/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15" },
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
+      },
     ],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Service",
-          name: "CDSCO Predicate Medical Device Import License (MD-14 & MD-15)",
-          description: "CDSCO consulting for MD-14 import license applications and MD-15 import license grant for predicate medical devices in India.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "India",
-          },
+          "@graph": [
+            {
+              "@type": "Service",
+              name: "CDSCO Predicate Medical Device Import License (MD-14 & MD-15)",
+              description:
+                "CDSCO consulting for MD-14 import license applications and MD-15 import license grant for predicate medical devices in India.",
+              url: "https://www.nkbregovanta.com/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
+              provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+              areaServed: { "@type": "Country", name: "India" },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com/" },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "India CDSCO",
+                  item: "https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: "Import Licence MD-14 & MD-15",
+                  item: "https://www.nkbregovanta.com/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
+                },
+              ],
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ],
         }),
       },
     ],
@@ -47,201 +117,108 @@ export const Route = createFileRoute("/services/india/import-license-for-predica
 
 function PredicateDevicesPage() {
   return (
-    <div className="bg-white">
-      {/* HERO SECTION */}
-      <h1 className="sr-only">
-              <span className="text-[#0b3a96]">Import</span> License for Predicate Medical Devices{" "}<br/>(Forms MD-14, MD-15)
-            </h1>
-      <section className="bg-[#f7f9fc]">
-        {/* Desktop: text overlaid on the artwork, sized in container units so it scales with it */}
-        <div className="@container relative hidden md:block">
-          <img width={1942} height={745} src={heroImg} alt="Import License for Predicate Medical Devices  (Forms MD-14, MD-15)" className="block w-full" />
-
-          <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-[1cqw] font-semibold text-[0.9cqw]">
-              <ArrowLeft className="mr-[0.4cqw] h-[1cqw] w-[1cqw]" />
-              Back to India CDSCO Services
-            </Link>
-            <p aria-hidden="true" className="font-display text-[2.8cqw] font-bold leading-[1.2] text-[#0f2340]">
-              <span className="text-[#0b3a96]">Import</span> License for Predicate Medical Devices <br/> (Forms MD-14, MD-15)
-            </p>
-            <div className="mt-[1.8cqw] flex items-center gap-[0.4cqw]">
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#ff6b1a]" />
-              <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#c9d3e0]" />
-              <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#0f9d3a]" />
-            </div>
-            <p className="mt-[1.8cqw] max-w-[34cqw] text-[1.15cqw] leading-[1.7] text-[#465569]">
-              Secure the mandatory MD-15 import license to legally distribute and sell your medical devices across the Indian healthcare market.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-[2.2cqw] inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-white shadow-lg shadow-[#0a3d96]/20 transition-opacity hover:opacity-90"
-            >
-              Consult Our CDSCO Experts
-              <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
-            </Link>
-          </div>
-
-          {heroBadges.map(({ icon: Icon, lines, x, y, side }) => (
-            <div
-              key={lines.join(" ")}
-              className="absolute flex h-[5cqw] w-[5cqw] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_4px_16px_rgba(15,35,64,0.10)] ring-1 ring-[#e4ecf7]"
-              style={{ left: `${x}%`, top: `${y}%` }}
-            >
-              <Icon className="h-[2.5cqw] w-[2.5cqw] text-[#12306f]" strokeWidth={1.6} />
-              <p
-                className={
-                  side === "right"
-                    ? "absolute left-full top-1/2 ml-[0.9cqw] -translate-y-1/2 whitespace-nowrap text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                    : "absolute left-1/2 top-full mt-[0.7cqw] -translate-x-1/2 whitespace-nowrap text-center text-[0.85cqw] font-bold leading-[1.35] text-[#12306f]"
-                }
-              >
-                {lines[0]}
-                <br />
-                {lines[1]}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: stacked */}
-        <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
-          <Link to="/services/cdsco-medical-device-registration-india" className="inline-flex items-center text-[#465569] hover:text-[#0b3a96] transition-colors mb-4 font-semibold text-sm">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to India CDSCO Services
-          </Link>
-          <p aria-hidden="true" className="font-display text-3xl font-bold leading-tight text-[#0f2340] sm:text-4xl">
-            <span className="text-[#0b3a96]">Import</span> License for Predicate Medical Devices <br/> (Forms MD-14, MD-15)
-          </p>
-          <div className="mt-5 flex items-center gap-1.5">
-            <span className="h-[3px] w-12 rounded-full bg-[#ff6b1a]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c9d3e0]" />
-            <span className="h-[3px] w-12 rounded-full bg-[#0f9d3a]" />
-          </div>
-          <p className="mt-5 text-base leading-relaxed text-[#465569]">
-            Secure the mandatory MD-15 import license to legally distribute and sell your medical devices across the Indian healthcare market.
-          </p>
-          <Link
-            to="/contact"
-            className="mt-7 inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-6 py-3.5 text-sm font-bold text-white"
-          >
-            Consult Our CDSCO Experts
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <img loading="lazy" decoding="async" width={1942} height={745} src={heroImg} alt="Import License for Predicate Medical Devices  (Forms MD-14, MD-15)" className="mt-8 w-full" />
-        </div>
-      </section>
-
-      {/* MAIN CONTENT */}
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-
-            {/* Left Content Column */}
-            <div className="lg:col-span-2 space-y-12">
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <Activity className="h-7 w-7 text-blue-600" />
-                  What is an MD-15 License?
-                </h2>
-                <p className="text-gray-700 leading-relaxed mb-4">
-                  The MD-15 license is the official import license granted by the Central Drugs Standard Control Organization (CDSCO). It authorizes the importation of medical devices—spanning Classes A, B, C, and D—into India, enabling their legal commercialization and distribution.
-                </p>
-                <p className="text-gray-700 leading-relaxed">
-                  To obtain this license, applicants must submit Form MD-14. The CDSCO has actively worked to simplify the importation system, creating a more streamlined pathway for compliant medical devices of all risk classes to enter the market.
-                </p>
-              </div>
-
-              <div className="bg-gray-50 rounded-2xl p-8 border border-gray-100">
-                <h3 className="text-xl font-bold text-navy mb-6">Who Needs It?</h3>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="font-bold text-navy flex items-center gap-2 mb-2">
-                      <CheckCircle2 className="h-4 w-4 text-green-500" />
-                      Indian Importers
-                    </h4>
-                    <p className="text-sm text-gray-600">Companies based in India whose core operation is importing medical devices require this license.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-navy flex items-center gap-2 mb-2">
-                      <CheckCircle2 className="h-4 w-4 text-green-500" />
-                      Authorized Indian Agents
-                    </h4>
-                    <p className="text-sm text-gray-600">Foreign manufacturers must appoint a local Authorized Agent to act as their liaison with CDSCO and hold the MD-15 license on their behalf.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-3">
-                  <ClipboardList className="h-7 w-7 text-blue-600" />
-                  The MD-14 Application Process
-                </h2>
-                <div className="space-y-6">
-                  {[
-                    { title: "Application via Form MD-14 | NKB Regovanta", desc: "The Authorized Agent submits the online MD-14 application on the CDSCO portal, detailing the device's generic name, intended use, risk class, and materials." },
-                    { title: "Document Upload | NKB Regovanta", desc: "A comprehensive Device Master File is required, including product specifications, biocompatibility data, clinical evidence, QMS certificates, and Free Sale Certificates (FSC)." },
-                    { title: "Fee Payment | NKB Regovanta", desc: "Payment of the requisite government fees as stipulated in the Second Schedule of the Medical Device Rules, 2017." },
-                    { title: "CDSCO Review & Approval | NKB Regovanta", desc: "The licensing authority rigorously reviews the technical dossier. Upon satisfaction, they issue the MD-15 import license." },
-                  ].map((step, i) => (
-                    <div key={i} className="flex gap-4">
-                      <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
-                        <span className="font-bold text-blue-700">{i + 1}</span>
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-navy">{step.title}</h4>
-                        <p className="text-gray-600 mt-1">{step.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                  <p className="text-sm text-amber-800 font-medium">
-                    <strong>Validity Note:</strong> The MD-15 license remains valid for 5 years from its date of issue, provided the mandatory retention fees are paid periodically to maintain its active status.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="bg-navy rounded-2xl p-8 border border-gray-100 sticky top-24 text-white">
-                <h3 className="text-xl font-bold mb-6">How We Can Help</h3>
-                <ul className="space-y-4 mb-8">
-                  <li className="flex gap-3 text-sm text-white/90">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>In-depth gap analysis of your Device Master File</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Seamless preparation and submission of Form MD-14</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Active liaison with CDSCO to expedite the review process</span>
-                  </li>
-                  <li className="flex gap-3 text-sm text-white/90">
-                    <CheckCircle2 className="h-5 w-5 text-gold shrink-0" />
-                    <span>Acting as your Authorized Indian Agent</span>
-                  </li>
-                </ul>
-                <Link to="/contact" className="w-full inline-flex justify-center items-center px-6 py-3 rounded-lg text-sm font-bold text-navy bg-gold hover:bg-white transition-colors">
-                  Consult an Expert
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </div>
+    <IndiaServiceDetailView
+      eyebrow="Central Licensing Authority (CDSCO)"
+      backLink={{ label: "Back to MD Importers Guide", to: "/india-regulatory-services/medical-device-for-importer" }}
+      breadcrumbLabel="Import Licence (MD-14/15)"
+      title="Import Licence for Medical Devices & IVDs in India (Form MD-14 & Form MD-15)"
+      subtitle="Obtain commercial CDSCO Form MD-15 Import Licences across Class A, B, C, and D predicate medical devices and diagnostic kits through compliant Indian Authorized Agent appointment, Fourth Schedule DMF/PMF dossiers, and SUGAM Form MD-14 filings."
+      timeline="6 to 9 Months"
+      validity="Perpetual (5-Year Retention)"
+      govtFeeSummary="USD 1,000-3,000 Site + Per Device"
+      authoritySummary="Central Licensing Authority (CDSCO)"
+      overviewTitle="Form MD-14 & Form MD-15 Import Licence Overview"
+      overviewParagraphs={[
+        "Under the Medical Devices Rules, 2017, any overseas medical device or In-Vitro Diagnostic (IVD) kit imported for commercial sale or clinical distribution in India requires a valid site and product Import Licence in Form MD-15 issued by CDSCO.",
+        "Because foreign manufacturers cannot file directly with CDSCO, an eligible Indian Authorized Agent holding valid Wholesale Licences (Form 20B and Form 21B or Form MD-42) or domestic manufacturing licences submits Form MD-14 via the online SUGAM portal accompanied by Fourth Schedule technical files, Free Sale Certificates, and apostilled Power of Attorney.",
+      ]}
+      whoCanApply="Indian importers or CDSCO-eligible Authorized Agents appointed via apostilled Power of Attorney by overseas medical device or IVD manufacturers, holding active Form 20B/21B Wholesale Licences (or Form MD-42 / Manufacturing Licence)."
+      comparisonCards={[
+        {
+          title: "Indian Importers (Wholesale Holders)",
+          description:
+            "Indian distribution companies importing foreign devices directly register on SUGAM and submit Form MD-14 under their Form 20B/21B or MD-42 wholesale licence.",
+        },
+        {
+          title: "Independent Authorized Indian Agents",
+          description:
+            "Overseas manufacturers appoint an independent regulatory agent (such as NKB Regovanta) to hold Form MD-15 cleanly while working flexibly with multiple Indian distributors.",
+        },
+      ]}
+      flowchartTitle="Form MD-14 to Form MD-15 Import Approval Flowchart"
+      flowchartAriaLabel="Six-stage Form MD-14 to Form MD-15 import licensing flowchart covering MDR risk classification, Authorized Agent PoA, SUGAM Fourth Schedule dossier compilation, Form MD-14 filing, CDSCO query resolution, and Form MD-15 commercial grant"
+      flowchartSteps={[
+        { step: "STEP 01", title: "MDR & Class Audit", subtitle: "Verify Predicate & Class A-D" },
+        { step: "STEP 02", title: "Appoint Indian AIR", subtitle: "Apostilled PoA & Form 20B/21B" },
+        { step: "STEP 03", title: "Fourth Schedule Dossier", subtitle: "PMF, DMF, ISO 13485 & FSC" },
+        { step: "STEP 04", title: "Submit Form MD-14", subtitle: "SUGAM Filing & USD Fees" },
+        { step: "STEP 05", title: "CDSCO Query Closure", subtitle: "Technical Scrutiny Response" },
+        { step: "STEP 06", title: "Form MD-15 Granted", subtitle: "Perpetual (5-Yr Retention)", highlight: true },
+      ]}
+      applySteps={[
+        {
+          title: "Step 1: Confirm MDR Applicability, Predicate & Risk Class (A-D)",
+          description:
+            "Verify whether the device or diagnostic kit requires registration under MDR 2017 and classify it across Class A, B, C, or D (note: novel devices without an Indian predicate require prior MD-27/MD-29 approval).",
+        },
+        {
+          title: "Step 2: Appoint Authorized Agent & Assemble Form MD-14 Checklist",
+          description:
+            "Execute and apostille the Power of Attorney in prescribed MDR format alongside Plant Master File (PMF), Device Master File (DMF), ISO 13485 certificate, Free Sale Certificate from GHTF countries, and IFU/Labels.",
+        },
+        {
+          title: "Step 3: Draft Form MD-14 & Apply CDSCO Grouping Guidelines",
+          description:
+            "Structure families, systems, and accessories cleanly under CDSCO's Medical Device Grouping Guidelines to optimize statutory fee calculations and avoid unnecessary filings.",
+        },
+        {
+          title: "Step 4: Remit Schedule II Fees, Submit & Close Technical Queries",
+          description:
+            "Verify draft entries, pay site + per-device statutory fees online on SUGAM, and track technical scrutiny queries through to Form MD-15 grant (typically 6 to 9 months).",
+        },
+      ]}
+      feeBreakdown={[
+        "Class A Medical Devices (Non-IVD): USD 1,000 per site + USD 50 per distinct device",
+        "Class B Medical Devices (Non-IVD): USD 2,000 per site + USD 1,000 per distinct device",
+        "Class C or Class D Medical Devices (Non-IVD): USD 3,000 per site + USD 1,500 per distinct device",
+        "In-Vitro Diagnostics (Class A-D): USD 1,000 per overseas manufacturing site + USD 10 per distinct IVD kit",
+      ]}
+      validityNote="A granted Form MD-15 Import Licence remains valid in perpetuity, provided Second Schedule retention fees for both the manufacturing site and each listed medical device are paid before completion of every 5 years from issue date."
+      importantDocuments={[
+        "Apostilled Power of Attorney (MDR 2017 Format)",
+        "Authorized Agent Wholesale Licence (20B/21B or MD-42)",
+        "Free Sale Certificate (GHTF / Country of Origin)",
+        "Plant Master File (PMF) - Fourth Schedule",
+        "Device Master File (DMF) & Risk Analysis",
+        "Valid ISO 13485 Quality System Certificate",
+        "Biocompatibility & Clinical Evidence Summaries",
+        "Indian Specimen Labels & Instructions for Use (IFU)",
+      ]}
+      essentialTips={[
+        "Prepare the Power of Attorney strictly in the wording and format prescribed under MDR 2017 and follow mandatory apostillation/notarization rules.",
+        "Format Device Master Files and Site/Plant Master Files according to MDR 2017 Fourth Schedule templates before portal upload.",
+        "If no approved Indian predicate device exists, obtain prior permission in Form MD-27 (Medical Devices) or Form MD-29 (IVDs) before Form MD-15 can be granted.",
+      ]}
+      expertAdvice={[
+        "Reconcile every model number, catalog code, and legal manufacturer name across the PoA, FSC, DMF, Labels, and IFU - single-character mismatches stall reviews.",
+        "Apply official CDSCO Device Grouping Guidelines strategically across families, systems, and IVD reagent kits to avoid paying inflated per-device fees.",
+      ]}
+      faqs={faqs}
+      sidebarTitle="Streamline Your MD-15 Import Licence"
+      sidebarIntro="Incomplete apostilled Powers of Attorney, inconsistent model numbers across FSC and DMF files, or misgrouped SKUs routinely add months to CDSCO scrutiny. NKB Regovanta acts as your Authorized Agent and technical dossier partner."
+      sidebarBullets={[
+        "Indian Authorized Agent representation (Form 20B/21B)",
+        "Fourth Schedule DMF, PMF & PoA verification",
+        "CDSCO Device Grouping optimization to reduce fees",
+        "Proactive SUGAM filing & deficiency query resolution",
+      ]}
+      relatedServices={[
+        { label: "Authorized Agent Support in India", to: "/services/india/authorized-agent-in-india" },
+        { label: "SUGAM Portal Registration", to: "/services/india/sugam-registration-for-medical-devices-and-ivd" },
+        { label: "Clarification Letter / NOC for MD & IVD", to: "/services/india/clarification-letter-noc-for-medical-devices-and-ivd" },
+        { label: "Test Licence to Import (MD-16 / MD-17)", to: "/services/india/test-license-for-ivd-devices-forms-md-16-md-17" },
+        { label: "New Medical Device Permit (MD-26 / MD-27)", to: "/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27" },
+      ]}
+    />
   );
 }
-
-const heroBadges = [
-  { icon: ShieldCheck, lines: ["Regulatory", "Approvals"], x: 56.4, y: 22.8, side: "bottom" },
-  { icon: FileCheck2, lines: ["MDR 2017", "Compliance"], x: 81.5, y: 7.5, side: "right" },
-  { icon: ClipboardCheck, lines: ["CDSCO", "Licenses"], x: 52.9, y: 59.6, side: "bottom" },
-  { icon: Globe, lines: ["Global Standards", "Local Access"], x: 90.2, y: 42.6, side: "bottom" },
-] as const;
