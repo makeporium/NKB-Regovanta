@@ -36,4 +36,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+#other
 docs/
+temp files, DONT DELETE YET/
