@@ -18,7 +18,9 @@ import {
   Search,
   Globe,
   Compass,
+  MessageCircle,
 } from "lucide-react";
+import type { WhatsAppLeadSyncRow } from "@/lib/whatsappLeadSync";
 
 export const Route = createFileRoute("/admin/dashboard")({
   component: MainDashboardPage,
@@ -35,6 +37,7 @@ interface DashboardMetrics {
   totalImages: number;
   imagesNeedingOptimisation: number;
   seoIssuesCount: number;
+  whatsappQueriesCount: number;
 }
 
 function MainDashboardPage() {
@@ -49,7 +52,9 @@ function MainDashboardPage() {
     totalImages: 0,
     imagesNeedingOptimisation: 0,
     seoIssuesCount: 0,
+    whatsappQueriesCount: 0,
   });
+  const [recentQueries, setRecentQueries] = useState<WhatsAppLeadSyncRow[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -85,6 +90,15 @@ function MainDashboardPage() {
 
         const totalIssues = (brokenCount || 0) + needOpt;
 
+        // 5. WhatsApp & website popup queries
+        const { data: waQueries, count: waCount } = await supabase
+          .from("whatsapp_lead_syncs")
+          .select("*", { count: "exact" })
+          .order("created_at", { ascending: false })
+          .limit(8);
+
+        setRecentQueries((waQueries as WhatsAppLeadSyncRow[] | null) ?? []);
+
         setMetrics({
           totalPages: totalP,
           indexedPages: indexedP,
@@ -96,6 +110,7 @@ function MainDashboardPage() {
           totalImages: totalImg,
           imagesNeedingOptimisation: needOpt,
           seoIssuesCount: totalIssues,
+          whatsappQueriesCount: waCount ?? (waQueries?.length || 0),
         });
       } catch (err) {
         console.error("Failed to load dashboard metrics:", err);
@@ -209,6 +224,16 @@ function MainDashboardPage() {
       bg: "bg-rose-50",
       border: "border-slate-200",
     },
+    {
+      title: "WhatsApp & Popup Queries",
+      value: metrics.whatsappQueriesCount,
+      description: "Widget chats & form opt-ins",
+      icon: MessageCircle,
+      path: "/admin/whatsapp",
+      color: "text-emerald-700",
+      bg: "bg-emerald-50",
+      border: "border-slate-200",
+    },
   ];
 
   return (
@@ -308,6 +333,70 @@ function MainDashboardPage() {
             </Link>
           );
         })}
+      </div>
+
+      {/* Recent WhatsApp & Website Popup Queries */}
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="flex items-center gap-2.5">
+            <div className="rounded-lg bg-emerald-50 p-2 text-emerald-700">
+              <MessageCircle className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-slate-900">Recent WhatsApp &amp; Website Queries</h3>
+              <p className="text-xs text-slate-500">Latest enquiries captured from the WhatsApp widget, popup, and contact forms</p>
+            </div>
+          </div>
+          <Link
+            to="/admin/whatsapp"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0b3a96] hover:underline"
+          >
+            <span>Open WhatsApp Workspace</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        {recentQueries.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-slate-200 py-6 text-center text-xs text-slate-500">
+            No WhatsApp or popup queries recorded yet. New submissions appear here automatically.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs min-w-[680px]">
+              <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <tr>
+                  <th className="px-3 py-2 font-semibold">Visitor</th>
+                  <th className="px-3 py-2 font-semibold">Phone / Channel</th>
+                  <th className="px-3 py-2 font-semibold">Topic &amp; Query</th>
+                  <th className="px-3 py-2 font-semibold">Source</th>
+                  <th className="px-3 py-2 font-semibold">Received</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {recentQueries.map((q) => (
+                  <tr key={q.id} className="hover:bg-slate-50/70">
+                    <td className="px-3 py-2">
+                      <div className="font-semibold text-slate-900">{q.name || "Visitor"}</div>
+                      <div className="text-[11px] text-slate-500">{q.email || q.company || ""}</div>
+                    </td>
+                    <td className="px-3 py-2 font-mono text-slate-800">{q.phone_e164}</td>
+                    <td className="px-3 py-2 text-slate-700 max-w-[260px] truncate" title={q.product_interest || undefined}>
+                      {q.product_interest || q.consent_text || "—"}
+                    </td>
+                    <td className="px-3 py-2">
+                      <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
+                        {q.source}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2 text-[11px] text-slate-500">
+                      {new Date(q.created_at).toLocaleString()}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* Quick Launch & Workflows Section */}

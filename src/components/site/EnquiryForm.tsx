@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { FormConsent } from "@/components/site/FormConsent";
 import { trackEvent } from "@/lib/analytics";
+import { syncWhatsAppLeadFromFormData } from "@/lib/whatsappLeadSync";
 
 // Same Web3Forms key the contact form already uses.
 const WEB3FORMS_ACCESS_KEY = "52b40877-c175-4aca-852e-bb2a7e62a86a";
@@ -51,13 +52,15 @@ export function EnquiryForm({
     setIsSubmitting(true);
     setErrorMessage(null);
     try {
+      const formData = new FormData(e.currentTarget);
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: new FormData(e.currentTarget),
+        body: formData,
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.success !== false) {
         trackEvent("form_submit", { form_name: formName });
+        syncWhatsAppLeadFromFormData(formData, { source: formName });
         navigate({ to: "/thank-you" });
       } else {
         setErrorMessage(

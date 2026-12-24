@@ -22,6 +22,11 @@ export interface SiteSettings {
   org_address_country: string;
   org_linkedin: string;
   robots_txt: string;
+  whatsapp_engine_url: string;
+  whatsapp_widget_enabled: string;
+  whatsapp_number: string;
+  whatsapp_greeting: string;
+  whatsapp_auto_sync_enabled: string;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -47,6 +52,11 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   org_address_country: "IN",
   org_linkedin: "https://www.linkedin.com/company/nkb-regovanta-solutions-private-limited/",
   robots_txt: "User-agent: *\nAllow: /\nSitemap: https://www.nkbregovanta.com/sitemap.xml",
+  whatsapp_engine_url: "",
+  whatsapp_widget_enabled: "true",
+  whatsapp_number: "+919180351425",
+  whatsapp_greeting: "Hello! Need help with CDSCO, US FDA, EU MDR/IVDR, or ISO 13485?",
+  whatsapp_auto_sync_enabled: "true",
 };
 
 // In-memory cache for the public site layout. Every page render and every client-side navigation used to wait

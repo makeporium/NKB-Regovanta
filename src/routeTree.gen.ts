@@ -33,6 +33,7 @@ import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminWhatsappRouteImport } from './routes/admin.whatsapp'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -150,6 +151,9 @@ import { Route as AdminSettingsSearchConsoleRouteImport } from './routes/admin.s
 import { Route as AdminSettingsSitemapRouteImport } from './routes/admin.settings.sitemap'
 import { Route as AdminSettingsUsersRouteImport } from './routes/admin.settings.users'
 import { Route as ApiAdminLinkScanRouteImport } from './routes/api.admin.link-scan'
+import { Route as ApiWhatsappEngineRouteImport } from './routes/api.whatsapp.engine'
+import { Route as ApiWhatsappSyncLeadRouteImport } from './routes/api.whatsapp.sync-lead'
+import { Route as ApiWhatsappWebhookRouteImport } from './routes/api.whatsapp.webhook'
 import { Route as IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.eu-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.india-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.uk-cosmetics-regulatory-compliance'
@@ -460,6 +464,11 @@ const AdminDashboardRoute = AdminDashboardRouteImport.update({
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
+  id: '/whatsapp',
+  path: '/whatsapp',
   getParentRoute: () => AdminRoute,
 } as any)
 const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
@@ -1136,6 +1145,21 @@ const AdminSettingsUsersRoute = AdminSettingsUsersRouteImport.update({
 const ApiAdminLinkScanRoute = ApiAdminLinkScanRouteImport.update({
   id: '/api/admin/link-scan',
   path: '/api/admin/link-scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWhatsappEngineRoute = ApiWhatsappEngineRouteImport.update({
+  id: '/api/whatsapp/engine',
+  path: '/api/whatsapp/engine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWhatsappSyncLeadRoute = ApiWhatsappSyncLeadRouteImport.update({
+  id: '/api/whatsapp/sync-lead',
+  path: '/api/whatsapp/sync-lead',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWhatsappWebhookRoute = ApiWhatsappWebhookRouteImport.update({
+  id: '/api/whatsapp/webhook',
+  path: '/api/whatsapp/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute =
@@ -2430,6 +2454,7 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/australia-tga-artg-inclusion-case-study': typeof CaseStudiesAustraliaTgaArtgInclusionCaseStudyRoute
@@ -2548,6 +2573,9 @@ export interface FileRoutesByFullPath {
   '/admin/settings/sitemap': typeof AdminSettingsSitemapRoute
   '/admin/settings/users': typeof AdminSettingsUsersRoute
   '/api/admin/link-scan': typeof ApiAdminLinkScanRoute
+  '/api/whatsapp/engine': typeof ApiWhatsappEngineRoute
+  '/api/whatsapp/sync-lead': typeof ApiWhatsappSyncLeadRoute
+  '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
@@ -2762,6 +2790,7 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/australia-tga-artg-inclusion-case-study': typeof CaseStudiesAustraliaTgaArtgInclusionCaseStudyRoute
@@ -2880,6 +2909,9 @@ export interface FileRoutesByTo {
   '/admin/settings/sitemap': typeof AdminSettingsSitemapRoute
   '/admin/settings/users': typeof AdminSettingsUsersRoute
   '/api/admin/link-scan': typeof ApiAdminLinkScanRoute
+  '/api/whatsapp/engine': typeof ApiWhatsappEngineRoute
+  '/api/whatsapp/sync-lead': typeof ApiWhatsappSyncLeadRoute
+  '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
@@ -3097,6 +3129,7 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/australia-tga-artg-inclusion-case-study': typeof CaseStudiesAustraliaTgaArtgInclusionCaseStudyRoute
@@ -3215,6 +3248,9 @@ export interface FileRoutesById {
   '/admin/settings/sitemap': typeof AdminSettingsSitemapRoute
   '/admin/settings/users': typeof AdminSettingsUsersRoute
   '/api/admin/link-scan': typeof ApiAdminLinkScanRoute
+  '/api/whatsapp/engine': typeof ApiWhatsappEngineRoute
+  '/api/whatsapp/sync-lead': typeof ApiWhatsappSyncLeadRoute
+  '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
   '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
@@ -3433,6 +3469,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/admin/dashboard'
     | '/admin/login'
+    | '/admin/whatsapp'
     | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/australia-tga-artg-inclusion-case-study'
@@ -3551,6 +3588,9 @@ export interface FileRouteTypes {
     | '/admin/settings/sitemap'
     | '/admin/settings/users'
     | '/api/admin/link-scan'
+    | '/api/whatsapp/engine'
+    | '/api/whatsapp/sync-lead'
+    | '/api/whatsapp/webhook'
     | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
@@ -3765,6 +3805,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/admin/dashboard'
     | '/admin/login'
+    | '/admin/whatsapp'
     | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/australia-tga-artg-inclusion-case-study'
@@ -3883,6 +3924,9 @@ export interface FileRouteTypes {
     | '/admin/settings/sitemap'
     | '/admin/settings/users'
     | '/api/admin/link-scan'
+    | '/api/whatsapp/engine'
+    | '/api/whatsapp/sync-lead'
+    | '/api/whatsapp/webhook'
     | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
@@ -4099,6 +4143,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/admin/dashboard'
     | '/admin/login'
+    | '/admin/whatsapp'
     | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/australia-tga-artg-inclusion-case-study'
@@ -4217,6 +4262,9 @@ export interface FileRouteTypes {
     | '/admin/settings/sitemap'
     | '/admin/settings/users'
     | '/api/admin/link-scan'
+    | '/api/whatsapp/engine'
+    | '/api/whatsapp/sync-lead'
+    | '/api/whatsapp/webhook'
     | '/industries/cosmetics_/eu-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/india-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/uk-cosmetics-regulatory-compliance'
@@ -4521,6 +4569,9 @@ export interface RootRouteChildren {
   MarketsIndexRoute: typeof MarketsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiAdminLinkScanRoute: typeof ApiAdminLinkScanRoute
+  ApiWhatsappEngineRoute: typeof ApiWhatsappEngineRoute
+  ApiWhatsappSyncLeadRoute: typeof ApiWhatsappSyncLeadRoute
+  ApiWhatsappWebhookRoute: typeof ApiWhatsappWebhookRoute
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
@@ -4702,6 +4753,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/whatsapp': {
+      id: '/admin/whatsapp'
+      path: '/whatsapp'
+      fullPath: '/admin/whatsapp'
+      preLoaderRoute: typeof AdminWhatsappRouteImport
       parentRoute: typeof AdminRoute
     }
     '/authors/$slug': {
@@ -5521,6 +5579,27 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/link-scan'
       fullPath: '/api/admin/link-scan'
       preLoaderRoute: typeof ApiAdminLinkScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/whatsapp/engine': {
+      id: '/api/whatsapp/engine'
+      path: '/api/whatsapp/engine'
+      fullPath: '/api/whatsapp/engine'
+      preLoaderRoute: typeof ApiWhatsappEngineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/whatsapp/sync-lead': {
+      id: '/api/whatsapp/sync-lead'
+      path: '/api/whatsapp/sync-lead'
+      fullPath: '/api/whatsapp/sync-lead'
+      preLoaderRoute: typeof ApiWhatsappSyncLeadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/whatsapp/webhook': {
+      id: '/api/whatsapp/webhook'
+      path: '/api/whatsapp/webhook'
+      fullPath: '/api/whatsapp/webhook'
+      preLoaderRoute: typeof ApiWhatsappWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': {
@@ -6866,6 +6945,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminWhatsappRoute: typeof AdminWhatsappRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminBlogCategoriesRoute: typeof AdminBlogCategoriesRoute
   AdminBlogNewRoute: typeof AdminBlogNewRoute
@@ -6893,6 +6973,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminDashboardRoute: AdminDashboardRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AdminWhatsappRoute: AdminWhatsappRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminBlogCategoriesRoute: AdminBlogCategoriesRoute,
   AdminBlogNewRoute: AdminBlogNewRoute,
@@ -7746,6 +7827,9 @@ const rootRouteChildren: RootRouteChildren = {
   MarketsIndexRoute: MarketsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiAdminLinkScanRoute: ApiAdminLinkScanRoute,
+  ApiWhatsappEngineRoute: ApiWhatsappEngineRoute,
+  ApiWhatsappSyncLeadRoute: ApiWhatsappSyncLeadRoute,
+  ApiWhatsappWebhookRoute: ApiWhatsappWebhookRoute,
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute:

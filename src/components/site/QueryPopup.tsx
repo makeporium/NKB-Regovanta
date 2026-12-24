@@ -1,13 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MessageSquare, X, CheckCircle2 } from "lucide-react";
 import { CountryCodeSelect } from "@/components/site/CountryCodeSelect";
 import { FormConsent } from "@/components/site/FormConsent";
 import { trackEvent } from "@/lib/analytics";
+import { syncWhatsAppLeadFromFormData } from "@/lib/whatsappLeadSync";
 
 export const QueryPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+
+  useEffect(() => {
+    const onOtherWidgetOpen = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail !== "query") setIsOpen(false);
+    };
+    window.addEventListener("nkb:floating-widget-open", onOtherWidgetOpen);
+    return () => window.removeEventListener("nkb:floating-widget-open", onOtherWidgetOpen);
+  }, []);
+
+  function handleOpen() {
+    window.dispatchEvent(new CustomEvent("nkb:floating-widget-open", { detail: "query" }));
+    setIsOpen(true);
+  }
 
   function handleClose() {
     setIsOpen(false);
@@ -18,13 +33,15 @@ export const QueryPopup = () => {
     setIsSubmitting(true);
 
     try {
+      const formData = new FormData(e.currentTarget);
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: new FormData(e.currentTarget)
+        body: formData
       });
 
       if (response.ok) {
         trackEvent("form_submit", { form_name: "query_popup" });
+        syncWhatsAppLeadFromFormData(formData, { source: "query_popup" });
         setIsSuccess(true);
 
         // Show confirmation briefly before closing.
@@ -108,7 +125,7 @@ export const QueryPopup = () => {
 
       {!isOpen && (
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={handleOpen}
           className="h-14 w-14 rounded-full bg-accent text-white shadow-xl flex items-center justify-center hover:bg-accent/90 transition-transform hover:scale-105 active:scale-95 animate-in fade-in zoom-in duration-300"
           aria-label="Open Query Form"
         >

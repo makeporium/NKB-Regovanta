@@ -6,6 +6,7 @@ import { CountryCodeSelect } from "@/components/site/CountryCodeSelect";
 import { FormConsent } from "@/components/site/FormConsent";
 import { PRODUCT_TYPE_OPTIONS, SERVICE_OPTIONS, TARGET_MARKET_OPTIONS, whatsappUrl } from "@/lib/enquiryOptions";
 import { trackEvent } from "@/lib/analytics";
+import { syncWhatsAppLeadFromFormData } from "@/lib/whatsappLeadSync";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -59,6 +60,7 @@ function Contact() {
 
       if (res.ok && data?.success !== false) {
         trackEvent("form_submit", { form_name: "contact", service: String(formData.get("service") || ""), target_market: String(formData.get("target_market") || "") });
+        syncWhatsAppLeadFromFormData(formData, { source: "contact_page" });
         navigate({ to: "/thank-you" });
       } else {
         setErrorMessage(

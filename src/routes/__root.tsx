@@ -17,6 +17,7 @@ import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { QueryPopup } from "../components/site/QueryPopup";
 import { CookieConsent } from "../components/site/CookieConsent";
+import { WhatsAppWidget } from "../components/site/WhatsAppWidget";
 import { renamedTo } from "../lib/slugRenames";
 import { AnalyticsEvents } from "../components/site/AnalyticsEvents";
 import { ServiceBreadcrumbs, ServiceRelatedAndForm, isServicePath } from "../components/site/ServicePageExtras";
@@ -777,6 +778,11 @@ function RootComponent() {
           <MainContentWrapper key={cleanPath} cleanPath={cleanPath} />
         </main>
         <Footer />
+        <WhatsAppWidget
+          enabled={settings.whatsapp_widget_enabled !== "false"}
+          phoneNumber={settings.whatsapp_number}
+          greeting={settings.whatsapp_greeting}
+        />
         <QueryPopup />
       </div>
       <CookieConsent ga4Id={ga4Id} gtmId={gtmId} />

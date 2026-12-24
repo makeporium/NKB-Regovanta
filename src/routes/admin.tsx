@@ -32,6 +32,7 @@ import {
   Menu,
   X,
   Globe,
+  MessageCircle,
 } from "lucide-react";
 import { authService, type AdminUser } from "@/lib/auth/authService";
 import { toast } from "sonner";
@@ -178,6 +179,12 @@ function AdminRootLayout() {
         { name: "Add New Post", path: "/admin/blog/new", icon: PenTool },
         { name: "Categories", path: "/admin/blog/categories", icon: FolderTree },
         { name: "Tags", path: "/admin/blog/tags", icon: Tag },
+      ],
+    },
+    {
+      group: "MARKETING",
+      items: [
+        { name: "WhatsApp Marketing", path: "/admin/whatsapp", icon: MessageCircle },
       ],
     },
     {
