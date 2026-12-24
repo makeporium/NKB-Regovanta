@@ -1009,27 +1009,27 @@ export function RichBlogEditor({ value, onChange, placeholder, articleMeta }: Ri
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left border-collapse border border-slate-200 text-sm">
           <thead>
-            <tr class="bg-slate-100/80 text-slate-900 font-bold">
-              <th class="border border-slate-200 p-3">Device Parameter</th>
-              <th class="border border-slate-200 p-3">Regulatory Requirement</th>
-              <th class="border border-slate-200 p-3">Review Authority / Timeline</th>
+            <tr class="bg-[#0b2545] text-white font-semibold">
+              <th class="border border-[#0b2545] px-4 py-3 text-white">Device Parameter</th>
+              <th class="border border-[#0b2545] px-4 py-3 text-white">Regulatory Requirement</th>
+              <th class="border border-[#0b2545] px-4 py-3 text-white">Review Authority / Timeline</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="border border-slate-200 p-3 font-semibold">Classification</td>
-              <td class="border border-slate-200 p-3">Class A / B / C / D Risk Rules</td>
-              <td class="border border-slate-200 p-3">CDSCO / State Licensing Authority</td>
+              <td class="border border-slate-200 px-4 py-3 font-semibold">Classification</td>
+              <td class="border border-slate-200 px-4 py-3">Class A / B / C / D Risk Rules</td>
+              <td class="border border-slate-200 px-4 py-3">CDSCO / State Licensing Authority</td>
             </tr>
             <tr>
-              <td class="border border-slate-200 p-3 font-semibold">Quality System</td>
-              <td class="border border-slate-200 p-3">ISO 13485:2016 / Schedule M-III</td>
-              <td class="border border-slate-200 p-3">Notified Body Audit / Inspection</td>
+              <td class="border border-slate-200 px-4 py-3 font-semibold">Quality System</td>
+              <td class="border border-slate-200 px-4 py-3">ISO 13485:2016 / Schedule M-III</td>
+              <td class="border border-slate-200 px-4 py-3">Notified Body Audit / Inspection</td>
             </tr>
             <tr>
-              <td class="border border-slate-200 p-3 font-semibold">Technical Dossier</td>
-              <td class="border border-slate-200 p-3">Device Master File (DMF) & Plant Master File (PMF)</td>
-              <td class="border border-slate-200 p-3">Subject Expert Committee (SEC)</td>
+              <td class="border border-slate-200 px-4 py-3 font-semibold">Technical Dossier</td>
+              <td class="border border-slate-200 px-4 py-3">Device Master File (DMF) & Plant Master File (PMF)</td>
+              <td class="border border-slate-200 px-4 py-3">Subject Expert Committee (SEC)</td>
             </tr>
           </tbody>
         </table>

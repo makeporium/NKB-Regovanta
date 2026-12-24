@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Cookie } from "lucide-react";
 import { hasSeenNotice, loadAnalytics, markNoticeSeen } from "@/lib/consent";
@@ -14,16 +14,42 @@ interface CookieNoticeProps {
  */
 export function CookieConsent({ ga4Id, gtmId }: CookieNoticeProps) {
   const [showNotice, setShowNotice] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     loadAnalytics(ga4Id, gtmId);
     setShowNotice(!hasSeenNotice());
   }, [ga4Id, gtmId]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!showNotice) {
+      root.style.setProperty("--cookie-banner-height", "0px");
+      return;
+    }
+
+    const syncHeight = () => {
+      const h = bannerRef.current?.offsetHeight ?? 0;
+      root.style.setProperty("--cookie-banner-height", `${h}px`);
+    };
+
+    syncHeight();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncHeight) : null;
+    if (observer && bannerRef.current) observer.observe(bannerRef.current);
+    window.addEventListener("resize", syncHeight);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", syncHeight);
+      root.style.setProperty("--cookie-banner-height", "0px");
+    };
+  }, [showNotice]);
+
   if (!showNotice) return null;
 
   return (
     <div
+      ref={bannerRef}
       className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-white p-4 shadow-[0_-4px_24px_rgba(0,0,0,0.12)] sm:p-5"
       role="region"
       aria-label="Cookie notice"

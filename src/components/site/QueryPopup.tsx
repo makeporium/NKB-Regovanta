@@ -41,9 +41,12 @@ export const QueryPopup = () => {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div
+      className="fixed right-4 sm:right-6 z-[70] flex flex-col items-end transition-[bottom] duration-200"
+      style={{ bottom: "calc(1.5rem + var(--cookie-banner-height, 0px))" }}
+    >
       {isOpen && (
-        <div className="bg-white rounded-lg shadow-2xl border border-border overflow-hidden w-[320px] sm:w-[360px] mb-4 animate-in slide-in-from-bottom-5 fade-in duration-300">
+        <div className="bg-white rounded-lg shadow-2xl border border-border overflow-y-auto max-h-[calc(100dvh-6rem-var(--cookie-banner-height,0px))] w-[calc(100vw-2rem)] sm:w-[360px] max-w-[360px] mb-4 animate-in slide-in-from-bottom-5 fade-in duration-300">
           <div className="bg-navy p-4 flex justify-between items-center text-white">
             <div>
               <h3 className="font-bold text-lg leading-none">Have a Query?</h3>

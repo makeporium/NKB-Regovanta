@@ -108,3 +108,41 @@ test("all reviewed article hashes match both Windows and Linux checkouts", () =>
     assert.equal(articleHash(Buffer.from(content.replace(/\n/g, '\r\n'))), row.contentSha256, row.slug + ' CRLF');
   }
 });
+
+test("articleFormatter preserves tables, nested lists, and blockquotes without @@MASK leaks", () => {
+  const vm = require("node:vm");
+  const ts = require("typescript");
+  const formatterPath = path.join(__dirname, "../src/lib/articleFormatter.ts");
+  const source = fs.readFileSync(formatterPath, "utf8");
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const mod = { exports: {} };
+  vm.runInNewContext(compiled, { exports: mod.exports, module: mod, require });
+
+  const sample = [
+    "<h2>Introduction</h2>",
+    "<p><strong>Key Expectations</strong></p>",
+    "<table><thead><tr><th>Section</th><th>Requirement</th></tr></thead><tbody><tr><td>CEP</td><td>Measurable endpoints</td></tr></tbody></table>",
+    "<ul><li>Primary check<ul><li>Nested sub-item</li></ul></li><li>Secondary check</li></ul>",
+    "<blockquote><p>Keep unfavourable data documented alongside favourable data.</p></blockquote>",
+    "<table><thead><tr><th>Form</th><th>Scope</th></tr></thead><tbody><tr><td>MD-14</td><td>Import application</td></tr></tbody></table>",
+  ].join("\n");
+
+  const formatted = mod.exports.autoFormatArticleHtml(sample);
+  assert.doesNotMatch(formatted.cleaned, /@@MASK/i);
+  assert.match(formatted.cleaned, /<h3>Key Expectations<\/h3>/);
+  assert.match(formatted.cleaned, /<td>Measurable endpoints<\/td>/);
+  assert.match(formatted.cleaned, /<td>Import application<\/td>/);
+  assert.match(formatted.cleaned, /<li>Nested sub-item<\/li>/);
+  assert.match(formatted.cleaned, /Keep unfavourable data documented/);
+
+  const cleaned = mod.exports.cleanArticleHtml(sample);
+  assert.doesNotMatch(cleaned, /@@MASK/i);
+  assert.match(cleaned, /<table[\s\S]*MD-14[\s\S]*<\/table>/);
+
+  const sanitized = mod.exports.sanitizeArticleContent(sample);
+  assert.doesNotMatch(sanitized, /@@MASK/i);
+  assert.match(sanitized, /<table[\s\S]*MD-14[\s\S]*<\/table>/);
+  assert.match(sanitized, /<li>Nested sub-item<\/li>/);
+});

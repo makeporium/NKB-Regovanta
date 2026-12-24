@@ -182,10 +182,18 @@ function promoteSectionHeadings(html: string): { html: string; edits: number } {
   let edits = 0;
   const masked: string[] = [];
   const MASK = "@@MASK";
-  let work = html.replace(/<(table|ul|ol|blockquote)\b[\s\S]*?<\/\1>/gi, (block) => {
-    masked.push(block);
-    return `${MASK}${masked.length - 1}@@`;
-  });
+  // Mask innermost blocks iteratively so nested lists/tables/blockquotes are preserved completely.
+  let work = html;
+  const innerBlockRe = /<(table|ul|ol|blockquote)\b(?:(?!<\1\b)[\s\S])*?<\/\1>/gi;
+  for (let pass = 0; pass < 20; pass++) {
+    let changed = false;
+    work = work.replace(innerBlockRe, (block) => {
+      changed = true;
+      masked.push(block);
+      return `${MASK}${masked.length - 1}@@`;
+    });
+    if (!changed) break;
+  }
 
   const boldOnly = /<p[^>]*>\s*<(strong|b)>\s*([^<]{3,110}?)\s*<\/\1>\s*<\/p>/gi;
   const isHeadingText = (text: string) => !/[.:,;!]$/.test(text.trim());
@@ -209,7 +217,13 @@ function promoteSectionHeadings(html: string): { html: string; edits: number } {
     return `<${level}>${text}</${level}>`;
   });
 
-  work = work.replace(new RegExp(`${MASK}(\d+)@@`, "g"), (_m, i) => masked[Number(i)] ?? "");
+  // Restore outermost masks first in a bounded loop until all nested placeholders are expanded.
+  const maskTokenRe = /@@MASK(\d+)@@/g;
+  for (let pass = 0; pass <= masked.length; pass++) {
+    if (!maskTokenRe.test(work)) break;
+    maskTokenRe.lastIndex = 0;
+    work = work.replace(maskTokenRe, (_m, i) => masked[Number(i)] ?? "");
+  }
   return { html: work, edits };
 }
 

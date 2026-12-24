@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ChevronDown, ChevronRight, ArrowRight, Mail, Phone, Linkedin, Twitter } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, ArrowRight, Mail, Phone, Linkedin } from "lucide-react";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import navSubpages from "@/generated/nav-subpages.json";
@@ -463,9 +463,6 @@ export function Header() {
             <div className="flex items-center gap-3">
               <a href="https://www.linkedin.com/company/nkb-regovanta-solutions-private-limited/?viewAsMember=true" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-white/80 transition-colors">
                 <Linkedin className="h-3.5 w-3.5 fill-current" />
-              </a>
-              <a href="#" aria-label="Twitter" className="hover:text-white/80 transition-colors">
-                <Twitter className="h-3.5 w-3.5 fill-current" />
               </a>
             </div>
           </div>

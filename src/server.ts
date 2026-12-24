@@ -36,36 +36,121 @@ function serverSupabase() {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-async function applyRedirectOrLog404(request: Request, response: Response): Promise<Response> {
+type ActiveRedirectRule = {
+  id: string;
+  old_path: string;
+  new_path: string;
+  status_code: number | null;
+  hits: number | null;
+};
+
+const REDIRECT_CACHE_TTL_MS = 10_000;
+let activeRedirectsCache: { expiresAt: number; map: Map<string, ActiveRedirectRule> } | null = null;
+let inflightRedirectLoad: Promise<Map<string, ActiveRedirectRule>> | null = null;
+
+function normalizePath(pathname: string): string {
+  return pathname.replace(/\/$/, "") || "/";
+}
+
+function shouldCheckDynamicRedirect(pathname: string): boolean {
+  if (
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/assets") ||
+    pathname.startsWith("/_") ||
+    pathname.startsWith("/sitemap") ||
+    pathname === "/robots.txt" ||
+    pathname === "/favicon.ico"
+  ) {
+    return false;
+  }
+  return !/\.(?:js|css|mjs|cjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|map|xml|txt|json)$/i.test(
+    pathname,
+  );
+}
+
+async function getActiveRedirectsMap(): Promise<Map<string, ActiveRedirectRule>> {
+  const now = Date.now();
+  if (activeRedirectsCache && activeRedirectsCache.expiresAt > now) {
+    return activeRedirectsCache.map;
+  }
+  if (inflightRedirectLoad) {
+    return inflightRedirectLoad;
+  }
+
+  inflightRedirectLoad = (async () => {
+    try {
+      const supabase = serverSupabase();
+      const { data, error } = await supabase
+        .from("redirects")
+        .select("id, old_path, new_path, status_code, hits")
+        .eq("is_active", true);
+      if (error) throw error;
+
+      const map = new Map<string, ActiveRedirectRule>();
+      for (const row of data ?? []) {
+        const key = normalizePath(String(row.old_path || "").trim());
+        if (key && row.new_path) {
+          map.set(key, row as ActiveRedirectRule);
+        }
+      }
+      activeRedirectsCache = {
+        expiresAt: Date.now() + REDIRECT_CACHE_TTL_MS,
+        map,
+      };
+      return map;
+    } catch {
+      return activeRedirectsCache?.map ?? new Map<string, ActiveRedirectRule>();
+    } finally {
+      inflightRedirectLoad = null;
+    }
+  })();
+
+  return inflightRedirectLoad;
+}
+
+async function matchActiveRedirect(request: Request): Promise<Response | null> {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+
+  const requestUrl = new URL(request.url);
+  if (!shouldCheckDynamicRedirect(requestUrl.pathname)) return null;
+
+  const path = normalizePath(requestUrl.pathname);
+  const redirectsMap = await getActiveRedirectsMap();
+  const rule = redirectsMap.get(path);
+  if (!rule?.new_path) return null;
+
+  const targetUrl = new URL(rule.new_path, requestUrl.origin);
+  if (targetUrl.origin === requestUrl.origin && normalizePath(targetUrl.pathname) === path) {
+    return null;
+  }
+
+  const supabase = serverSupabase();
+  const nextHits = Number(rule.hits || 0) + 1;
+  rule.hits = nextHits;
+  void supabase
+    .from("redirects")
+    .update({
+      hits: nextHits,
+      last_hit_at: new Date().toISOString(),
+    })
+    .eq("id", rule.id);
+
+  return new Response(null, {
+    status: rule.status_code === 302 ? 302 : 301,
+    headers: {
+      Location: targetUrl.toString(),
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+async function log404IfNeeded(request: Request, response: Response): Promise<Response> {
   if (request.method !== "GET" || response.status !== 404) return response;
 
   const requestUrl = new URL(request.url);
-  const path = requestUrl.pathname.replace(/\/$/, "") || "/";
+  const path = normalizePath(requestUrl.pathname);
   const supabase = serverSupabase();
-  const { data: rule } = await supabase
-    .from("redirects")
-    .select("id, new_path, status_code, hits")
-    .eq("old_path", path)
-    .eq("is_active", true)
-    .maybeSingle();
-
-  if (rule?.new_path) {
-    void supabase
-      .from("redirects")
-      .update({
-        hits: Number(rule.hits || 0) + 1,
-        last_hit_at: new Date().toISOString(),
-      })
-      .eq("id", rule.id);
-    return new Response(null, {
-      status: rule.status_code === 302 ? 302 : 301,
-      headers: {
-        Location: new URL(rule.new_path, requestUrl.origin).toString(),
-        "Cache-Control": "no-store",
-      },
-    });
-  }
-
   const { data: existing } = await supabase
     .from("not_found_log")
     .select("id, hits")
@@ -119,10 +204,13 @@ function isUnhandledServerError(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const dbRedirect = await matchActiveRedirect(request);
+      if (dbRedirect) return dbRedirect;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      const redirected = await applyRedirectOrLog404(request, response);
-      return await normalizeCatastrophicSsrResponse(redirected);
+      const logged = await log404IfNeeded(request, response);
+      return await normalizeCatastrophicSsrResponse(logged);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

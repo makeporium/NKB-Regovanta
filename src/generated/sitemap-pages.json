@@ -79,7 +79,9 @@
   {
     "route": "/disclaimer",
     "canonical": "https://www.nkbregovanta.com/disclaimer",
-    "legacyRoutes": []
+    "legacyRoutes": [
+      "/regulatory-disclaimer"
+    ]
   },
   {
     "route": "/faq",

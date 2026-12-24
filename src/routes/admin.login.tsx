@@ -98,7 +98,7 @@ function AdminLoginPage() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   className="w-full rounded-xl border border-slate-700 bg-slate-950/80 py-2.5 pl-10 pr-3 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                  placeholder="admin@nkbregovanta.com"
+                  placeholder="Enter email or username"
                 />
               </div>
             </div>
@@ -163,7 +163,7 @@ function AdminLoginPage() {
 
           <div className="mt-6 border-t border-slate-800/80 pt-4 text-center">
             <p className="text-xs text-slate-400">
-              Default admin: <span className="text-slate-300 font-mono">admin@nkbregovanta.com</span>
+              Sign in with your administrator email or username.
             </p>
           </div>
         </div>
@@ -198,7 +198,7 @@ function AdminLoginPage() {
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
                     className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
-                    placeholder="admin@nkbregovanta.com"
+                    placeholder="Enter your registered email"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">

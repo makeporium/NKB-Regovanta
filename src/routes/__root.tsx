@@ -770,9 +770,9 @@ function RootComponent() {
       <NetworkStatusMonitor />
       <ClientSeoManager />
       <AnalyticsEvents />
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col overflow-x-clip">
         <Header />
-        <main className="flex-1">
+        <main className="flex-1 min-w-0">
           {/* Renders dynamic content override if active; otherwise renders original React route */}
           <MainContentWrapper key={cleanPath} cleanPath={cleanPath} />
         </main>

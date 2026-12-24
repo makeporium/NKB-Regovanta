@@ -99,7 +99,7 @@ function AdminRootLayout() {
     };
   }, [pathname, isLoginPage, router]);
 
-  if (isAuthChecking) {
+  if (isAuthChecking || (!currentUser && !isLoginPage)) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-400">
         <div className="flex flex-col items-center gap-3">
@@ -328,7 +328,7 @@ function AdminRootLayout() {
               {isUserMenuOpen && (
                 <div className="absolute right-0 top-full mt-1.5 w-48 rounded-lg border border-slate-200 bg-white p-1.5 shadow-xl z-50">
                   <div className="px-2.5 py-1.5 border-b border-slate-100 text-[11px] text-slate-500">
-                    Signed in as <strong className="text-slate-800">{currentUser?.email || "admin@nkbregovanta.com"}</strong>
+                    Signed in as <strong className="text-slate-800">{currentUser?.email || currentUser?.username || "Administrator"}</strong>
                   </div>
                   <button
                     onClick={() => {

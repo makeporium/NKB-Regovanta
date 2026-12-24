@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/regulatory-disclaimer",
+      "destination": "/disclaimer",
+      "permanent": true
+    },
+    {
       "source": "/ai_news",
       "destination": "/ai-news",
       "permanent": true
