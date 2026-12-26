@@ -190,43 +190,20 @@ function IndiaCDSCOPage() {
         <div className="@container relative hidden md:block">
           <img width={1942} height={745} src={heroImg} alt="CDSCO medical device registration and licensing in India - NKB Regovanta" loading="eager" fetchPriority="high" decoding="async" className="block w-full" />
 
-          <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-center pl-[6.6cqw]">
-            <p aria-hidden="true" className="font-display text-[3.1cqw] font-bold leading-[1.2] text-[#0f2340]">
+          <div className="absolute inset-y-0 left-0 flex w-[48cqw] flex-col justify-start pt-[3.2cqw] pl-[6.6cqw]">
+            <p aria-hidden="true" className="font-display text-[3.1cqw] font-bold leading-[1.18] text-[#0f2340]">
               <span className="text-[#0b3a96]">CDSCO</span> Medical Device
               <br />
               Registration in India
             </p>
-            <div className="mt-[2.4cqw] flex items-center gap-[0.4cqw]">
+            <div className="mt-[1.6cqw] flex items-center gap-[0.4cqw]">
               <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#ff6b1a]" />
               <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#c9d3e0]" />
               <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#0f9d3a]" />
             </div>
-            <p className="mt-[2.2cqw] max-w-[34cqw] text-[1.25cqw] leading-[1.7] text-[#465569]">
+            <p className="mt-[1.5cqw] max-w-[36cqw] text-[1.22cqw] leading-[1.65] text-[#465569]">
               Expert CDSCO consultancy services for medical device import licenses, manufacturing licenses, MDR 2017 compliance, and seamless regulatory approvals in India.
             </p>
-            <div className="mt-[2.6cqw] flex flex-wrap items-center gap-[1cqw]">
-              <Link
-                to="/contact"
-                className="inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-white shadow-lg shadow-[#0a3d96]/20 transition-opacity hover:opacity-90"
-              >
-                Consult Our CDSCO Experts
-                <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
-              </Link>
-              <Link
-                to="/services/india/medical-device-licensing-and-regulatory-approvals-in-india"
-                className="inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-white border border-[#0a3d96]/30 px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-[#0a3d96] shadow-md hover:bg-blue-50 transition-colors"
-              >
-                Medical Device Regulatory Services
-                <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
-              </Link>
-              <Link
-                to="/india-regulatory-services/diagnostic-kit"
-                className="inline-flex w-fit items-center gap-[1.2cqw] rounded-[0.45cqw] bg-white border border-[#0a3d96]/30 px-[1.9cqw] py-[0.95cqw] text-[1.05cqw] font-bold text-[#0a3d96] shadow-md hover:bg-blue-50 transition-colors"
-              >
-                IVD Regulatory Services
-                <ArrowRight className="h-[1.3cqw] w-[1.3cqw]" />
-              </Link>
-            </div>
           </div>
 
           {heroBadges.map(({ icon: Icon, lines, x, y, side }) => (
@@ -252,42 +229,211 @@ function IndiaCDSCOPage() {
         </div>
 
         {/* Mobile: stacked */}
-        <div className="md:hidden px-4 pt-12 pb-8 sm:px-6">
+        <div className="md:hidden px-4 pt-6 pb-4 sm:px-6">
           <p aria-hidden="true" className="font-display text-3xl font-bold leading-tight text-[#0f2340] sm:text-4xl">
             <span className="text-[#0b3a96]">CDSCO</span> Medical Device Registration in India
           </p>
-          <div className="mt-5 flex items-center gap-1.5">
+          <div className="mt-4 flex items-center gap-1.5">
             <span className="h-[3px] w-12 rounded-full bg-[#ff6b1a]" />
             <span className="h-1.5 w-1.5 rounded-full bg-[#c9d3e0]" />
             <span className="h-[3px] w-12 rounded-full bg-[#0f9d3a]" />
           </div>
-          <p className="mt-5 text-base leading-relaxed text-[#465569]">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#465569]">
             Expert CDSCO consultancy services for medical device import licenses, manufacturing licenses, MDR 2017 compliance, and seamless regulatory approvals in India.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <img width={1942} height={745} src={heroImg} alt="CDSCO medical device registration and licensing in India - NKB Regovanta" loading="eager" fetchPriority="high" decoding="async" className="mt-5 w-full rounded-xl" />
+        </div>
+
+        {/* 3 Big Hero Pathway Options FIRST & Elevated (For Importer | For Manufacturer | Authorized Agent in India) */}
+        <div className="relative z-20 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-2 md:-mt-12 lg:-mt-20 xl:-mt-24 pb-8 lg:pb-10">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            {/* 1. For Importer */}
+            <div className="flex flex-col justify-between rounded-2xl border-2 border-[#0e2448]/18 border-t-[5px] border-t-[#c29b57] bg-white p-5 sm:p-6 shadow-[0_14px_36px_rgba(14,36,72,0.11)] ring-1 ring-[#c29b57]/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e2448] hover:border-t-[#c29b57] hover:shadow-[0_20px_46px_rgba(14,36,72,0.18)]">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0e2448] to-[#163a72] text-[#e5c27b] shadow-sm">
+                    <Download className="h-5 w-5" />
+                  </span>
+                  <span className="rounded-full border border-[#c29b57]/45 bg-[#fdf7ea] px-3 py-1 text-right text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8f6a27]">
+                    Medical Devices &amp; IVD Imports
+                  </span>
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448]">
+                  For Importer
+                </h2>
+                <p className="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-[#3e516b]">
+                  MD-14/15 import licences, GSR 777(E) Class A registration, test licences (MD-16/17), clinical performance evaluations (MD-24/25) and novel IVD import clearances.
+                </p>
+              </div>
+              <div className="mt-4 pt-4 border-t border-[#d8e2f0] space-y-2.5">
+                <Link
+                  to="/india-regulatory-services/medical-device-for-importer"
+                  className="group/link flex items-center justify-between gap-3 rounded-xl border border-[#c5d2e6] bg-[#f2f6fc] px-3.5 py-2.5 text-[#0e2448] transition-all duration-200 hover:border-[#0e2448] hover:bg-[#0e2448] hover:text-white hover:shadow-md"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-[13.5px] font-extrabold leading-snug">
+                      Medical Device Regulatory Services
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[#475b75] group-hover/link:text-white/85">
+                      MD-14/15, GSR 777(E) &amp; Import Clearances
+                    </div>
+                  </div>
+                  <span className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-md bg-[#0e2448] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition-colors group-hover/link:bg-[#c29b57] group-hover/link:text-[#0a192f]">
+                    Read More <ArrowRight className="h-3 w-3" />
+                  </span>
+                </Link>
+                <Link
+                  to="/india-regulatory-services/diagnostic-kit"
+                  className="group/link flex items-center justify-between gap-3 rounded-xl border border-[#c5d2e6] bg-[#f2f6fc] px-3.5 py-2.5 text-[#0e2448] transition-all duration-200 hover:border-[#0e2448] hover:bg-[#0e2448] hover:text-white hover:shadow-md"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-[13.5px] font-extrabold leading-snug">
+                      In-Vitro Diagnostic Regulatory Services
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[#475b75] group-hover/link:text-white/85">
+                      MD-14/15, MD-16/17, MD-24/25 &amp; MD-26/27
+                    </div>
+                  </div>
+                  <span className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-md bg-[#0e2448] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition-colors group-hover/link:bg-[#c29b57] group-hover/link:text-[#0a192f]">
+                    Read More <ArrowRight className="h-3 w-3" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            {/* 2. For Manufacturer */}
+            <div className="flex flex-col justify-between rounded-2xl border-2 border-[#0e2448]/18 border-t-[5px] border-t-[#c29b57] bg-white p-5 sm:p-6 shadow-[0_14px_36px_rgba(14,36,72,0.11)] ring-1 ring-[#c29b57]/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e2448] hover:border-t-[#c29b57] hover:shadow-[0_20px_46px_rgba(14,36,72,0.18)]">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0e2448] to-[#163a72] text-[#e5c27b] shadow-sm">
+                    <Factory className="h-5 w-5" />
+                  </span>
+                  <span className="rounded-full border border-[#c29b57]/45 bg-[#fdf7ea] px-3 py-1 text-right text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8f6a27]">
+                    Medical Devices &amp; IVD Mfg
+                  </span>
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448]">
+                  For Manufacturer
+                </h2>
+                <p className="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-[#3e516b]">
+                  MD-3/5 &amp; MD-7/9 manufacturing licences, loan licences (MD-4/6, MD-8/10), Class A GSR 777(E) manufacturing registration and export certificates (FSC, MSC, Neutral Code, NCC).
+                </p>
+              </div>
+              <div className="mt-4 pt-4 border-t border-[#d8e2f0] space-y-2.5">
+                <Link
+                  to="/india-regulatory-services/medical-device-for-manufacturer"
+                  className="group/link flex items-center justify-between gap-3 rounded-xl border border-[#c5d2e6] bg-[#f2f6fc] px-3.5 py-2.5 text-[#0e2448] transition-all duration-200 hover:border-[#0e2448] hover:bg-[#0e2448] hover:text-white hover:shadow-md"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-[13.5px] font-extrabold leading-snug">
+                      Medical Device Regulatory Services
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[#475b75] group-hover/link:text-white/85">
+                      MD-3/5/7/9, Loan Licences &amp; Certificates
+                    </div>
+                  </div>
+                  <span className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-md bg-[#0e2448] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition-colors group-hover/link:bg-[#c29b57] group-hover/link:text-[#0a192f]">
+                    Read More <ArrowRight className="h-3 w-3" />
+                  </span>
+                </Link>
+                <Link
+                  to="/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer"
+                  className="group/link flex items-center justify-between gap-3 rounded-xl border border-[#c5d2e6] bg-[#f2f6fc] px-3.5 py-2.5 text-[#0e2448] transition-all duration-200 hover:border-[#0e2448] hover:bg-[#0e2448] hover:text-white hover:shadow-md"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-[13.5px] font-extrabold leading-snug">
+                      In-Vitro Diagnostic Regulatory Services
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[#475b75] group-hover/link:text-white/85">
+                      IVD Mfg MD-5/9, Loan MD-6/10 &amp; MD-24/25
+                    </div>
+                  </div>
+                  <span className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-md bg-[#0e2448] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition-colors group-hover/link:bg-[#c29b57] group-hover/link:text-[#0a192f]">
+                    Read More <ArrowRight className="h-3 w-3" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            {/* 3. Authorized Agent in India */}
+            <div className="flex flex-col justify-between rounded-2xl border-2 border-[#0e2448]/18 border-t-[5px] border-t-[#c29b57] bg-white p-5 sm:p-6 shadow-[0_14px_36px_rgba(14,36,72,0.11)] ring-1 ring-[#c29b57]/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e2448] hover:border-t-[#c29b57] hover:shadow-[0_20px_46px_rgba(14,36,72,0.18)]">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0e2448] to-[#163a72] text-[#e5c27b] shadow-sm">
+                    <ShieldCheck className="h-5 w-5" />
+                  </span>
+                  <span className="rounded-full border border-[#c29b57]/45 bg-[#fdf7ea] px-3 py-1 text-right text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8f6a27]">
+                    AIR, SUGAM &amp; Approvals
+                  </span>
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448]">
+                  Authorized Agent in India
+                </h2>
+                <p className="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-[#3e516b]">
+                  Independent Authorised Indian Representative holding compliant MD-41/42 licences to coordinate CDSCO SUGAM applications, retain licence ownership independently from distributors, and manage post-market duties.
+                </p>
+              </div>
+              <div className="mt-4 pt-4 border-t border-[#d8e2f0] space-y-2.5">
+                <Link
+                  to="/services/india/authorized-agent-in-india"
+                  className="group/link flex items-center justify-between gap-3 rounded-xl border border-[#c5d2e6] bg-[#f2f6fc] px-3.5 py-2.5 text-[#0e2448] transition-all duration-200 hover:border-[#0e2448] hover:bg-[#0e2448] hover:text-white hover:shadow-md"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-[13.5px] font-extrabold leading-snug">
+                      Authorized Agent Representation Overview
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[#475b75] group-hover/link:text-white/85">
+                      Power of Attorney, Licence Holding &amp; SUGAM
+                    </div>
+                  </div>
+                  <span className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-md bg-[#0e2448] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition-colors group-hover/link:bg-[#c29b57] group-hover/link:text-[#0a192f]">
+                    Read More <ArrowRight className="h-3 w-3" />
+                  </span>
+                </Link>
+                <Link
+                  to="/services/india/medical-device-licensing-and-regulatory-approvals-in-india"
+                  className="group/link flex items-center justify-between gap-3 rounded-xl border border-[#c5d2e6] bg-[#f2f6fc] px-3.5 py-2.5 text-[#0e2448] transition-all duration-200 hover:border-[#0e2448] hover:bg-[#0e2448] hover:text-white hover:shadow-md"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-[13.5px] font-extrabold leading-snug">
+                      CDSCO Licensing &amp; AIR Services
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[#475b75] group-hover/link:text-white/85">
+                      MD-14/15 Import Approvals &amp; MD-42 Wholesale
+                    </div>
+                  </div>
+                  <span className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-md bg-[#0e2448] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-xs transition-colors group-hover/link:bg-[#c29b57] group-hover/link:text-[#0a192f]">
+                    Read More <ArrowRight className="h-3 w-3" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Primary Action Strip after the 3 Big Pathway Cards */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#0a3d96] to-[#1055b5] px-6 py-3.5 text-sm font-bold text-white shadow-md"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0e2448] to-[#1055b5] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-opacity hover:opacity-95"
             >
-              Consult Our CDSCO Experts
-              <ArrowRight className="h-4 w-4" />
+              <span>Consult Our CDSCO Experts</span>
+              <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
             </Link>
             <Link
               to="/services/india/medical-device-licensing-and-regulatory-approvals-in-india"
-              className="inline-flex items-center gap-3 rounded-lg bg-white border border-[#0a3d96]/30 px-6 py-3.5 text-sm font-bold text-[#0a3d96] shadow-sm hover:bg-blue-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#0e2448]/25 bg-white px-5 py-3 text-xs sm:text-sm font-bold text-[#0e2448] shadow-xs transition-colors hover:border-[#0e2448] hover:bg-blue-50/50"
             >
-              Medical Device Services
-              <ArrowRight className="h-4 w-4" />
+              <span>Medical Device Regulatory Services</span>
+              <ArrowRight className="h-4 w-4 text-[#c29b57]" />
             </Link>
             <Link
               to="/india-regulatory-services/diagnostic-kit"
-              className="inline-flex items-center gap-3 rounded-lg bg-white border border-[#0a3d96]/30 px-6 py-3.5 text-sm font-bold text-[#0a3d96] shadow-sm hover:bg-blue-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#0e2448]/25 bg-white px-5 py-3 text-xs sm:text-sm font-bold text-[#0e2448] shadow-xs transition-colors hover:border-[#0e2448] hover:bg-blue-50/50"
             >
-              IVD Regulatory Services
-              <ArrowRight className="h-4 w-4" />
+              <span>IVD Regulatory Services</span>
+              <ArrowRight className="h-4 w-4 text-[#c29b57]" />
             </Link>
           </div>
-          <img width={1942} height={745} src={heroImg} alt="CDSCO medical device registration and licensing in India - NKB Regovanta" loading="eager" fetchPriority="high" decoding="async" className="mt-8 w-full" />
         </div>
       </section>
 
@@ -303,7 +449,7 @@ function IndiaCDSCOPage() {
                 The <strong>Central Drugs Standard Control Organization (CDSCO)</strong> stands as the vigilant gatekeeper of India's booming medical device market. Governed by the stringent Drugs and Cosmetics Act, 1940, and the Medical Devices Rules, 2017, CDSCO’s mandate is clear: ensure every medical device entering or manufactured in India meets the highest global benchmarks for safety, quality, and efficacy.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                For global and domestic innovators, navigating CDSCO’s intricate regulations—from precise device classification and exhaustive documentation to mastering the <strong>CDSCO Sugam portal</strong> and adapting to evolving guidelines—can be the most significant barrier to market entry and growth.
+                For global and domestic innovators, navigating CDSCO’s intricate regulations - from precise device classification and exhaustive documentation to mastering the <strong>CDSCO Sugam portal</strong> and adapting to evolving guidelines - can be the most significant barrier to market entry and growth.
               </p>
               <div className="bg-blue-50/50 p-6 rounded-xl border border-blue-100 mt-8">
                 <h3 className="font-bold text-navy mb-3">Redefining the Journey</h3>

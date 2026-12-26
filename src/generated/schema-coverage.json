@@ -496,8 +496,8 @@
   },
   "/services/global-medical-device-ivd-regulatory-affairs-consulting": {
     "service": true,
-    "breadcrumb": false,
-    "form": false
+    "breadcrumb": true,
+    "form": true
   },
   "/services/health-canada-medical-device-licensing-consulting": {
     "service": true,

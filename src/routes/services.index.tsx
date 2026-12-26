@@ -49,6 +49,13 @@ import imgAllied from "@/assets/services/allied-india.optimized.webp";
 import imgDigital from "@/assets/services/digital-samd.optimized.webp";
 import imgAdvisory from "@/assets/services/strategic-advisory.optimized.webp";
 import imgWhyPartner from "@/assets/services/why-partner.optimized.webp";
+import imgIndustryPharma from "@/assets/industry-pharma.optimized.webp";
+import imgMarkets from "@/assets/markets.optimized.webp";
+import imgMfgEquipment from "@/assets/mfg-pharma-equipment.optimized.webp";
+import imgMdsap from "@/assets/mdsap.optimized.webp";
+import imgDocInspect from "@/assets/Document Inspection Icon Banner.optimized.webp";
+import imgEuMdrDevice from "@/assets/eu-mdr-device.optimized.webp";
+import imgIndiaWorld from "@/assets/India on World Map Accesing.optimized.webp";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -301,105 +308,6 @@ const emergingTechHighlights = [
   { label: "Novel & Innovative Devices", icon: FileCheck2 },
 ];
 
-const overviewCards = [
-  {
-    id: "cdsco-india",
-    title: "CDSCO regulatory consulting services in India",
-    summary:
-      "Import & manufacturing licences, test licences, new medical devices & IVDs, clinical investigation, authorised agent and query resolution.",
-    image: imgCdsco,
-    alt: "CDSCO regulatory consulting services in India",
-  },
-  {
-    id: "international-approvals",
-    title: "International medical device regulatory approvals",
-    summary:
-      "US FDA regulatory consulting, EU MDR and IVDR compliance, UK MHRA and international markets.",
-    image: imgGlobal,
-    alt: "International medical device regulatory approvals",
-  },
-  {
-    id: "cosmetics",
-    title: "Cosmetics and personal care regulatory services",
-    summary:
-      "India cosmetics registration and manufacturing, EU and UK cosmetics compliance, US MoCRA and product safety.",
-    image: imgCosmetics,
-    alt: "Cosmetics and personal care regulatory services",
-  },
-  {
-    id: "aesthetic-devices",
-    title: "Cosmetic and aesthetic medical device regulatory services",
-    summary:
-      "Dermal fillers, microneedling, lasers, IPL, RF, HIFU, implants and borderline cosmetic versus device pathways.",
-    image: imgAesthetic,
-    alt: "Cosmetic and aesthetic medical device regulatory services",
-  },
-  {
-    id: "food-nutraceuticals",
-    title: "Food, nutraceuticals and dietary supplement regulatory services",
-    summary:
-      "FSSAI registration and licensing, ingredient assessment, nutraceuticals, labelling, claims and food testing support.",
-    image: imgFood,
-    alt: "Food, nutraceuticals and dietary supplement regulatory services",
-  },
-  {
-    id: "scientific-toxicology",
-    title: "Scientific, toxicological and product safety services",
-    summary:
-      "ISO 10993 BEP/BER, chemical characterisation, toxicological risk assessment, E&L evaluation and SED/MoS/NOAEL.",
-    image: imgScience,
-    alt: "Scientific, toxicological and product safety services",
-  },
-  {
-    id: "testing",
-    title: "Medical device and cosmetics testing coordination",
-    summary:
-      "Biocompatibility, electrical safety and EMC, stability and shelf life, sterilisation, software and cosmetics testing coordination.",
-    image: imgTesting,
-    alt: "Medical device and cosmetics testing coordination",
-  },
-  {
-    id: "allied-india",
-    title: "Allied regulatory approvals across India",
-    summary:
-      "AERB approvals, PCPNDT registration, BIS certification, WPC / ETA approval, EPR registration and Legal Metrology.",
-    image: imgAllied,
-    alt: "Allied regulatory approvals across India",
-  },
-  {
-    id: "digital-health",
-    title: "Digital health, AI and SaMD",
-    summary:
-      "Intended use and classification, AI/ML evidence planning, IEC 62304 lifecycle, clinical validation and cybersecurity.",
-    image: imgDigital,
-    alt: "Specialised expertise for digital health, AI and SaMD",
-  },
-  {
-    id: "qms",
-    title: "Quality management systems and audit readiness",
-    summary:
-      "ISO 13485 implementation, FDA QMSR, MDSAP readiness, ISO 22716 cosmetic GMP, audits, CAPA and SOP development.",
-    image: imgIso,
-    alt: "Quality management systems and audit readiness",
-  },
-  {
-    id: "technical-writing",
-    title: "Technical documentation and regulatory writing",
-    summary:
-      "DMF, PMF, CER, PER, GSPR, risk management files, BEP/BER, PMS/PMCF/PMPF, CPSR, PIF and scientific responses.",
-    image: imgDocs,
-    alt: "Technical documentation and regulatory writing",
-  },
-  {
-    id: "strategic-advisory",
-    title: "Strategic regulatory advisory and outsourcing",
-    summary:
-      "Regulatory due diligence, market entry planning, portfolio gap assessment, regulatory intelligence and lifecycle management.",
-    image: imgAdvisory,
-    alt: "Strategic regulatory advisory and outsourcing",
-  },
-];
-
 const cdscoSubServices = [
   {
     title: "Medical device import licence (MD-14 / MD-15)",
@@ -430,12 +338,6 @@ const cdscoSubServices = [
     title: "Indian authorised agent and post-approval compliance",
     text: "We support overseas manufacturers with authorised agent arrangements, licence retention, changes to products or manufacturing sites, labelling changes, and applicable post-market obligations. We also assist with MD-41/MD-42 wholesale registration.",
     to: "/services/india/authorized-agent-in-india",
-  },
-  {
-    title: "Cosmetic and aesthetic medical device pathways (CDSCO)",
-    text: "Aesthetic device versus cosmetic boundary classification, CDSCO import and manufacturing pathways, predicate assessment and query resolution for aesthetic technologies regulated under Medical Devices Rules, 2017.",
-    to: null,
-    href: "#aesthetic-devices",
   },
   {
     title: "CDSCO query resolution and regulatory liaison",
@@ -575,6 +477,131 @@ const alliedServices = [
   },
 ];
 
+const navbarServiceColumns: {
+  category: string;
+  items: {
+    title: string;
+    desc: string;
+    to: string;
+    image: string;
+    alt: string;
+    fit?: "cover" | "contain";
+  }[];
+}[] = [
+  {
+    category: "Regulatory & Market Access",
+    items: [
+      {
+        title: "Global Medical Device & IVD Registration",
+        desc: "Regulatory strategy, multi-country registration and submission support across CDSCO India, US FDA, EU MDR/IVDR, UK MHRA, Health Canada and TGA.",
+        to: "/services/global-medical-device-ivd-regulatory-affairs-consulting",
+        image: imgGlobal,
+        alt: "Global medical device and IVD registration across major healthcare markets",
+      },
+      {
+        title: "Cosmetics Regulatory & Market Access",
+        desc: "India COS-1/COS-2 registration, US FDA MoCRA compliance, EU and UK Responsible Person, CPSR Part A/B and PIF documentation.",
+        to: "/industries/cosmetics-regulatory-compliance-support",
+        image: imgCosmetics,
+        alt: "Cosmetics and personal care global regulatory compliance",
+      },
+      {
+        title: "Drug-Device Combination Product Consulting",
+        desc: "Global regulatory pathways, US FDA 21 CFR Part 4, EU MDR Article 117 Notified Body Opinions, DHF and ISO 14971 compliance.",
+        to: "/services/drug-device-combination-product-consulting",
+        image: imgIndustryPharma,
+        alt: "Drug-device combination product regulatory and testing laboratory support",
+      },
+      {
+        title: "Regulatory Due Diligence for Devices & IVDs",
+        desc: "Decision-grade regulatory audits for M&A, QMS maturity, technical file gap reviews and valuation risk evaluation.",
+        to: "/services/medical-device-ivd-regulatory-due-diligence",
+        image: imgAdvisory,
+        alt: "Strategic regulatory due diligence for medical devices and IVDs",
+      },
+      {
+        title: "Drug Licenses for Importers (Form 41/10)",
+        desc: "CDSCO Registration Certificate (Form 41), Import Licence (Form 10/10-A), Form 40, Plant Master Files and Drug Master Files.",
+        to: "/services/drug-licenses-importers-india-form-10-form-41",
+        image: imgCdsco,
+        alt: "CDSCO pharmaceutical import licences Form 41 and Form 10 in India",
+      },
+      {
+        title: "Market Access Strategy",
+        desc: "Global market entry planning, multi-market submission sequencing and country-specific pathway strategy across target regions.",
+        to: "/services/global-market-access-consulting-medical-devices",
+        image: imgMarkets,
+        alt: "Global medical device market access strategy map",
+        fit: "contain",
+      },
+      {
+        title: "Manufacturing & Facilities",
+        desc: "cGMP-compliant pharmaceutical machinery, SS 304/316 cleanroom furniture, blenders, conveyors and healthcare manufacturing systems.",
+        to: "/services/pharmaceutical-cleanroom-manufacturing-equipment",
+        image: imgMfgEquipment,
+        alt: "Pharmaceutical cleanroom manufacturing machinery and stainless equipment",
+      },
+    ],
+  },
+  {
+    category: "Quality, Technical & Special Approvals",
+    items: [
+      {
+        title: "ISO 13485 & QMS",
+        desc: "ISO 13485 implementation, US FDA QMSR alignment, quality manuals, SOP development, internal audits and certification readiness.",
+        to: "/services/iso-13485-implementation-certification-consulting",
+        image: imgIso,
+        alt: "ISO 13485 quality management system certification consulting",
+      },
+      {
+        title: "MDSAP Audit Readiness",
+        desc: "Preparing Quality Management Systems for single-audit MDSAP conformity across the US, Canada, Brazil, Australia and Japan.",
+        to: "/services/mdsap-audit-readiness-consulting",
+        image: imgMdsap,
+        alt: "MDSAP single audit readiness across five regulatory authorities",
+        fit: "contain",
+      },
+      {
+        title: "Technical Documentation & DHF",
+        desc: "End-to-end technical documentation (DMF, PMF, STED, eSTAR, GSPR, CER, PER, BEP/BER) and ISO 14971 risk management files.",
+        to: "/services/medical-device-technical-documentation-consulting",
+        image: imgDocs,
+        alt: "Medical device technical documentation and design history file writing",
+      },
+      {
+        title: "Audit & Compliance Support",
+        desc: "Pre-audit gap assessments, mock audits, CAPA remediation and inspection readiness across MDSAP, ISO 13485, FDA QMSR and EU MDR.",
+        to: "/services/medical-device-audit-compliance-support",
+        image: imgDocInspect,
+        alt: "Regulatory audit inspection and compliance readiness support",
+        fit: "contain",
+      },
+      {
+        title: "WPC Wireless Device Approval",
+        desc: "Equipment Type Approval (ETA), Dealer Possession Licences and RF test compliance for wireless and connected medical devices in India.",
+        to: "/services/wpc-approval-wireless-medical-devices-india",
+        image: imgAllied,
+        alt: "WPC ETA wireless medical device approval in India",
+      },
+      {
+        title: "PC-PNDT Certificate",
+        desc: "Statutory Form A and Form B registration under the PC-PNDT Act, 1994 for ultrasound, imaging machines and diagnostic facilities.",
+        to: "/services/pc-pndt-registration-consultant-certificate-india",
+        image: imgEuMdrDevice,
+        alt: "Diagnostic ultrasound imaging system for PC-PNDT registration",
+        fit: "contain",
+      },
+      {
+        title: "IEC & AD Code Registration",
+        desc: "DGFT Import Export Code (IEC) and ICEGATE Authorised Dealer (AD) Code customs registration across Indian ports.",
+        to: "/services/iec-ad-code-registration-india",
+        image: imgIndiaWorld,
+        alt: "India global trade customs IEC and AD Code port registration",
+      },
+    ],
+  },
+];
+
 const whyPartnerItems = [
   { title: "Senior regulatory expertise including prior CDSCO experience", icon: Users },
   { title: "Integrated scientific and technical capabilities", icon: FlaskConical },
@@ -683,6 +710,15 @@ function ServicesOverview() {
   const heroTilesRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    // Strip any incoming #hash from the URL cleanly so Back returns to /services without hash fragments
+    if (window.location.hash) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+      }
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     if (reduced) return;
 
@@ -708,6 +744,17 @@ function ServicesOverview() {
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
+
+  function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    if (!href.startsWith("#")) return;
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
 
   async function handleAssessmentSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -839,6 +886,7 @@ function ServicesOverview() {
               <div className="flex flex-wrap items-center gap-3 pt-1 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-200">
                 <a
                   href="#preliminary-assessment"
+                  onClick={(e) => scrollToSection(e, "#preliminary-assessment")}
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                 >
@@ -865,6 +913,7 @@ function ServicesOverview() {
                     <a
                       key={pillar.label}
                       href={pillar.href}
+                      onClick={(e) => scrollToSection(e, pillar.href)}
                       style={{ animationDelay: `${idx * 180}ms` }}
                       className={`group animate-hero-float flex flex-col items-center justify-center rounded-xl border border-white/25 bg-[#0e2448]/70 px-2.5 py-3.5 text-center text-white backdrop-blur-md shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#c29b57]/80 hover:bg-[#0e2448]/90 hover:shadow-xl ${
                         idx === 4 ? "col-span-2 sm:col-span-1" : ""
@@ -907,50 +956,69 @@ function ServicesOverview() {
         </div>
       </section>
 
-      {/* Compact Service Navigation Grid (12 cards across 4x3 layout) */}
-      <section className="py-10 lg:py-12 bg-[#f6f8fc] border-b border-[#e2e8f2]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-3xl text-center mb-10">
+      {/* Regulatory Services Overview (Reference Photo-Card Grid with the 14 Navbar Services) */}
+      <section className="py-10 lg:py-14 bg-[#f6f8fc] border-b border-[#e2e8f2]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <Reveal className="mx-auto max-w-3xl text-center space-y-2">
             <div className="flex items-center justify-center gap-4">
-              <span className="hidden h-px flex-1 max-w-[120px] bg-[#c29b57]/75 sm:block" />
+              <span className="hidden h-px flex-1 max-w-[130px] bg-[#c29b57]/80 sm:block" />
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] tracking-tight">
                 Regulatory Services Overview
               </h2>
-              <span className="hidden h-px flex-1 max-w-[120px] bg-[#c29b57]/75 sm:block" />
+              <span className="hidden h-px flex-1 max-w-[130px] bg-[#c29b57]/80 sm:block" />
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {overviewCards.map((card, idx) => (
-              <Reveal key={card.id} delay={(idx % 4) * 70} className="h-full">
-                <a
-                  href={`#${card.id}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#dce4f0] bg-white shadow-2xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e2448]/40 hover:shadow-lg"
-                >
-                  <div className="h-28 w-full overflow-hidden bg-[#edf2f9]">
-                    <img
-                      src={card.image}
-                      alt={card.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="h-0.5 w-full origin-left scale-x-0 bg-gradient-to-r from-[#0e2448] to-[#c29b57] transition-transform duration-300 group-hover:scale-x-100" />
-                  <div className="flex flex-1 flex-col p-4">
-                    <h3 className="text-sm font-extrabold leading-snug text-[#0e2448] transition-colors group-hover:text-[#153a72]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 flex-1 text-xs leading-relaxed text-[#4f617a]">
-                      {card.summary}
-                    </p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0e2448]">
-                      <span>Explore section</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </a>
-              </Reveal>
+          <div className="space-y-9">
+            {navbarServiceColumns.map((col) => (
+              <div key={col.category} className="space-y-4">
+                <div className="flex items-center gap-3 border-b border-[#dce4f0] pb-2.5">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#c29b57]" />
+                  <h3 className="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#0e2448]">
+                    {col.category}
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                  {col.items.map((svc, idx) => (
+                    <Reveal key={svc.to} delay={(idx % 4) * 55} className="h-full">
+                      <Link
+                        to={svc.to}
+                        className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#dce4f0] bg-white shadow-[0_2px_10px_rgba(14,36,72,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e2448]/45 hover:shadow-[0_12px_28px_rgba(14,36,72,0.12)]"
+                      >
+                        <div className="h-28 w-full overflow-hidden border-b border-[#ebf0f7] bg-[#f8fafd]">
+                          <img
+                            src={svc.image}
+                            alt={svc.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-105 ${
+                              svc.fit === "contain"
+                                ? "object-contain p-1.5"
+                                : "object-cover"
+                            }`}
+                          />
+                        </div>
+                        <div className="h-0.5 w-full origin-left scale-x-0 bg-gradient-to-r from-[#0e2448] to-[#c29b57] transition-transform duration-300 group-hover:scale-x-100" />
+                        <div className="flex flex-1 flex-col p-4">
+                          <h4 className="text-[14.5px] font-extrabold leading-snug text-[#0e2448] transition-colors group-hover:text-[#163a70]">
+                            {svc.title}
+                          </h4>
+                          <p className="mt-2 flex-1 text-xs leading-relaxed text-[#4f617a]">
+                            {svc.desc}
+                          </p>
+                          <div className="mt-4 pt-2.5 border-t border-[#ebf0f7]">
+                            <span className="inline-flex whitespace-nowrap items-center gap-1.5 text-xs font-bold text-[#0e2448] transition-colors group-hover:text-[#b48c46]">
+                              <span>Learn More</span>
+                              <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -991,38 +1059,22 @@ function ServicesOverview() {
                 <div className="group flex h-full flex-col justify-between rounded-xl border border-[#e0e6f0] bg-[#f8fafd] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#c29b57]/70 hover:bg-white hover:shadow-md">
                   <div>
                     <h3 className="text-base font-bold text-[#0e2448]">
-                      {item.to ? (
-                        <Link to={item.to} className="hover:text-[#163a70] hover:underline">
-                          {item.title}
-                        </Link>
-                      ) : (
-                        <a href={item.href} className="hover:text-[#163a70] hover:underline">
-                          {item.title}
-                        </a>
-                      )}
+                      <Link to={item.to} className="hover:text-[#163a70] hover:underline">
+                        {item.title}
+                      </Link>
                     </h3>
                     <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#4f617a]">
                       {item.text}
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#e5ebf3]">
-                    {item.to ? (
-                      <Link
-                        to={item.to}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e2448] hover:text-[#b48c46]"
-                      >
-                        <span>Learn more</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
-                      </Link>
-                    ) : (
-                      <a
-                        href={item.href}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e2448] hover:text-[#b48c46]"
-                      >
-                        <span>See aesthetic medical devices</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
-                      </a>
-                    )}
+                    <Link
+                      to={item.to}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e2448] hover:text-[#b48c46]"
+                    >
+                      <span>Read More</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
                   </div>
                 </div>
               </Reveal>
@@ -1049,7 +1101,7 @@ function ServicesOverview() {
               </p>
               <div className="pt-2">
                 <Link
-                  to="/services/global-market-access-consulting-medical-devices"
+                  to="/services/global-medical-device-ivd-regulatory-affairs-consulting"
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                 >
@@ -1079,7 +1131,7 @@ function ServicesOverview() {
                       to={item.to}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e2448] hover:text-[#b48c46]"
                     >
-                      <span>Learn more</span>
+                      <span>Read More</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -1138,7 +1190,7 @@ function ServicesOverview() {
                       to={item.to}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e2448] hover:text-[#b48c46]"
                     >
-                      <span>Learn more</span>
+                      <span>Read More</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -1168,6 +1220,7 @@ function ServicesOverview() {
               <div className="pt-2">
                 <a
                   href="#preliminary-assessment"
+                  onClick={(e) => scrollToSection(e, "#preliminary-assessment")}
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                 >
@@ -1213,6 +1266,7 @@ function ServicesOverview() {
               <div className="pt-2">
                 <a
                   href="#preliminary-assessment"
+                  onClick={(e) => scrollToSection(e, "#preliminary-assessment")}
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                 >
@@ -1277,6 +1331,7 @@ function ServicesOverview() {
               <div className="pt-1">
                 <a
                   href="#preliminary-assessment"
+                  onClick={(e) => scrollToSection(e, "#preliminary-assessment")}
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                 >
@@ -1303,6 +1358,7 @@ function ServicesOverview() {
               <div className="pt-2">
                 <a
                   href="#preliminary-assessment"
+                  onClick={(e) => scrollToSection(e, "#preliminary-assessment")}
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                 >
@@ -1354,6 +1410,7 @@ function ServicesOverview() {
               <div className="pt-2">
                 <a
                   href="#preliminary-assessment"
+                  onClick={(e) => scrollToSection(e, "#preliminary-assessment")}
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                 >
@@ -1375,7 +1432,11 @@ function ServicesOverview() {
                           {item.title}
                         </Link>
                       ) : item.href ? (
-                        <a href={item.href} className="hover:text-[#163a70] hover:underline">
+                        <a
+                          href={item.href}
+                          onClick={(e) => scrollToSection(e, item.href!)}
+                          className="hover:text-[#163a70] hover:underline"
+                        >
                           {item.title}
                         </a>
                       ) : (
@@ -1390,12 +1451,13 @@ function ServicesOverview() {
                         to={item.to}
                         className="inline-flex items-center gap-1 text-xs font-bold text-[#0e2448] hover:text-[#b48c46]"
                       >
-                        <span>Learn more</span>
+                        <span>Read More</span>
                         <ArrowRight className="h-3.5 w-3.5 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1" />
                       </Link>
                     ) : (
                       <a
                         href={item.href || "#preliminary-assessment"}
+                        onClick={(e) => scrollToSection(e, item.href || "#preliminary-assessment")}
                         className="inline-flex items-center gap-1 text-xs font-bold text-[#0e2448] hover:text-[#b48c46]"
                       >
                         <span>{item.href ? "Go to section" : "Discuss requirement"}</span>
@@ -1554,6 +1616,7 @@ function ServicesOverview() {
                       <a
                         key={item.label}
                         href="#digital-health"
+                        onClick={(e) => scrollToSection(e, "#digital-health")}
                         className="group flex flex-col items-center justify-center px-3 py-3 text-center transition-colors hover:bg-white/5"
                       >
                         <Icon
