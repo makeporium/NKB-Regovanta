@@ -91,8 +91,8 @@
   },
   "/services": {
     "service": true,
-    "breadcrumb": false,
-    "form": false
+    "breadcrumb": true,
+    "form": true
   },
   "/services/australia-tga-medical-device-registration-consulting": {
     "service": true,

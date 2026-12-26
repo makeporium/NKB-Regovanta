@@ -428,7 +428,7 @@ function ClientSeoManager() {
           // which made some page headlines shrink: carry the size over when a rewrite is really needed.
           const norm = (t: string) => t.replace(/\s+/g, " ").trim();
           const cleanH1 = norm(decodeHtmlEntities(pageRow.h1));
-          if (h1El && norm(h1El.textContent || "") !== cleanH1) {
+          if (h1El && !h1El.hasAttribute("data-lock-h1") && norm(h1El.textContent || "") !== cleanH1) {
             const sized = h1El.querySelector("span") as HTMLElement | null;
             const fontSize = sized ? sized.style.fontSize || getComputedStyle(sized).fontSize : "";
             h1El.textContent = cleanH1;

@@ -17,7 +17,7 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-border bg-surface">
-      <div className={`mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 ${compact ? "py-6 lg:py-8" : "gap-10 py-16 lg:py-20"}`}>
+      <div className={`mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 ${compact ? "pt-4 pb-6 lg:pt-5 lg:pb-7" : "gap-8 pt-6 pb-10 lg:pt-8 lg:pb-12"}`}>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-5xl">

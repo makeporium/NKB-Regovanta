@@ -516,3 +516,91 @@ article li a:hover,
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes heroFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes servicesFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes servicesSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes servicesSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloatSlow 5.5s ease-in-out infinite;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal-hidden-left {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+
+.reveal-hidden-right {
+  opacity: 0;
+  transform: translateX(28px);
+}
+
+.reveal-visible {
+  animation: servicesFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-visible-left {
+  animation: servicesSlideLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-visible-right {
+  animation: servicesSlideRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-float,
+  .reveal-visible,
+  .reveal-visible-left,
+  .reveal-visible-right {
+    animation: none !important;
+  }
+  .reveal-hidden,
+  .reveal-hidden-left,
+  .reveal-hidden-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
