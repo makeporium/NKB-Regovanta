@@ -49,7 +49,7 @@ function MfgClassAGsrPage() {
   return (
     <div className="bg-white">
             {/* HERO SECTION */}
-      <h1 className="sr-only">
+      <h1 data-lock-h1 className="sr-only">
               <span className="text-[#0b3a96]">Class</span> A Manufacturing{" "}<br/>Registration (GSR 777(E))
             </h1>
       <section className="bg-[#f7f9fc]">

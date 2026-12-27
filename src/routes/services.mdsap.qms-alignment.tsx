@@ -22,15 +22,15 @@ export const Route = createFileRoute("/services/mdsap/qms-alignment")({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "ISO 13485 to MDSAP QMS Alignment | NKB Regovanta" },
-      { name: "description", content: "Align your ISO 13485 QMS to MDSAP requirements with embedded country-specific decision trees and regulatory triggers — one unified system, five jurisdictions." },
+      { name: "description", content: "Align your ISO 13485 QMS to MDSAP requirements with embedded country-specific decision trees and regulatory triggers - one unified system, five jurisdictions." },
       { property: "og:title", content: "ISO 13485 to MDSAP QMS Alignment | NKB Regovanta" },
-      { property: "og:description", content: "Align your ISO 13485 QMS to MDSAP requirements with embedded country-specific decision trees and regulatory triggers — one unified system, five jurisdictions." },
+      { property: "og:description", content: "Align your ISO 13485 QMS to MDSAP requirements with embedded country-specific decision trees and regulatory triggers - one unified system, five jurisdictions." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/mdsap/qms-alignment" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "ISO 13485 to MDSAP QMS Alignment | NKB Regovanta" },
-      { name: "twitter:description", content: "Align your ISO 13485 QMS to MDSAP requirements with embedded country-specific decision trees and regulatory triggers — one unified system, five jurisdictions." },
+      { name: "twitter:description", content: "Align your ISO 13485 QMS to MDSAP requirements with embedded country-specific decision trees and regulatory triggers - one unified system, five jurisdictions." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [
@@ -106,7 +106,7 @@ function QmsAlignmentPage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#0b3a96]/10 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-[#0b3a96]/20">
               MDSAP CONSULTING SERVICE #4
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[42px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[42px]">
               ISO 13485 to MDSAP QMS Alignment
             </h1>
             <p className="text-lg text-[#0b3a96] font-bold mb-4">

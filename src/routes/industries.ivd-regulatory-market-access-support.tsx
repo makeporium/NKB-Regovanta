@@ -139,7 +139,7 @@ function IVD() {
             <div className="bg-white rounded-xl p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-border/50">
               <div className="flex items-center gap-4 mb-6">
                 <FileText className="h-8 w-8 text-navy" strokeWidth={1.25} />
-                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">REGULATORY<br/>STRATEGY</h3>
+                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">REGULATORY <br />STRATEGY</h3>
               </div>
               <ul className="space-y-4">
                 {["Regulatory pathway strategy", "Product classification", "EU IVDR strategy", "US FDA pathway assessment"].map(item => (
@@ -155,7 +155,7 @@ function IVD() {
             <div className="bg-white rounded-xl p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-border/50">
               <div className="flex items-center gap-4 mb-6">
                 <BarChart3 className="h-8 w-8 text-navy" strokeWidth={1.25} />
-                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">PERFORMANCE &<br/>EVIDENCE</h3>
+                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">PERFORMANCE & <br />EVIDENCE</h3>
               </div>
               <ul className="space-y-4">
                 {["Performance evaluation strategy", "Scientific validity", "Analytical performance", "Clinical performance"].map(item => (
@@ -171,7 +171,7 @@ function IVD() {
             <div className="bg-white rounded-xl p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-border/50">
               <div className="flex items-center gap-4 mb-6">
                 <ShieldCheck className="h-8 w-8 text-navy" strokeWidth={1.25} />
-                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">QUALITY &<br/>TECHNICAL</h3>
+                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">QUALITY & <br />TECHNICAL</h3>
               </div>
               <ul className="space-y-4">
                 {["Technical documentation", "ISO 13485 QMS support", "Risk management", "Labeling & intended purpose"].map(item => (
@@ -187,7 +187,7 @@ function IVD() {
             <div className="bg-white rounded-xl p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-border/50">
               <div className="flex items-center gap-4 mb-6">
                 <Globe2 className="h-8 w-8 text-navy" strokeWidth={1.25} />
-                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">MARKET &<br/>LIFECYCLE</h3>
+                <h3 className="text-[13px] font-extrabold text-navy uppercase leading-tight">MARKET & <br />LIFECYCLE</h3>
               </div>
               <ul className="space-y-4">
                 {["Notified Body readiness", "EUDAMED & UDI", "Post-Market Performance Follow-up", "Vigilance & lifecycle compliance"].map(item => (

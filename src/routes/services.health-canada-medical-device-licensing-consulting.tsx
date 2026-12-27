@@ -58,7 +58,7 @@ export const Route = createFileRoute("/services/health-canada-medical-device-lic
       {
         name: "description",
         content:
-          "Expert Health Canada medical device consulting: MDL device licences (Class II–IV), MDEL establishment licences, MDSAP, and bilingual labelling.",
+          "Expert Health Canada medical device consulting: MDL device licences (Class II - IV), MDEL establishment licences, MDSAP, and bilingual labelling.",
       },
       {
         property: "og:title",
@@ -67,13 +67,13 @@ export const Route = createFileRoute("/services/health-canada-medical-device-lic
       {
         property: "og:description",
         content:
-          "Expert Health Canada medical device consulting: MDL device licences (Class II–IV), MDEL establishment licences, MDSAP, and bilingual labelling.",
+          "Expert Health Canada medical device consulting: MDL device licences (Class II - IV), MDEL establishment licences, MDSAP, and bilingual labelling.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/health-canada-medical-device-licensing-consulting" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Health Canada Medical Device Consultant | NKB Regovanta" },
-      { name: "twitter:description", content: "Expert Health Canada medical device consulting: MDL device licences (Class II–IV), MDEL establishment licences, MDSAP, and bilingual labelling." },
+      { name: "twitter:description", content: "Expert Health Canada medical device consulting: MDL device licences (Class II - IV), MDEL establishment licences, MDSAP, and bilingual labelling." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/health-canada-medical-device-licensing-consulting" }],
@@ -285,7 +285,7 @@ const whyChooseBullets = [
   "Regulatory & quality experts with deep Health Canada experience",
   "Proven track record for MDL, MDEL & MDSAP Canada",
   "Strong relationships with accredited test labs & MDSAP CABs",
-  "Integrated approach – regulatory, quality, testing & compliance",
+  "Integrated approach - regulatory, quality, testing & compliance",
   "Local Canadian support with global regulatory perspective",
   "Practical, risk-based & business-focused solutions",
 ];
@@ -371,19 +371,11 @@ function CanadaMarketCompletePage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="relative bg-white pt-8 pb-12 border-b border-gray-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[11px] text-gray-500 font-semibold mb-4">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <span className="text-navy font-bold">Canada</span>
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Col */}
             <div className="lg:col-span-7">
-              <h1 className="font-display font-extrabold text-[#051833] text-2xl sm:text-3xl lg:text-[36px] leading-[1.12] mb-2 tracking-tight">
+              <h1 data-lock-h1 className="font-display font-extrabold text-[#051833] text-2xl sm:text-3xl lg:text-[36px] leading-[1.12] mb-2 tracking-tight">
                 Health Canada MDL &amp; MDEL Registration Consultant
               </h1>
               <p className="text-[14.5px] sm:text-[16px] font-bold text-[#e03131] mb-2">
@@ -654,7 +646,7 @@ function CanadaMarketCompletePage() {
           {/* 5-Column Info Bar (Matching Picture) */}
           <div className="p-4 rounded-2xl bg-[#f8fafc] border border-gray-200/80 shadow-2xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div>
-              <p className="text-[10.5px] font-extrabold text-navy mb-1">MDSAP – Single Audit Program</p>
+              <p className="text-[10.5px] font-extrabold text-navy mb-1">MDSAP - Single Audit Program</p>
               <p className="text-[9.5px] text-gray-600 leading-tight font-medium mb-1.5">
                 Canada is a participating country in MDSAP. A single MDSAP audit can satisfy the QMS requirements for Canada along with other MDSAP countries.
               </p>

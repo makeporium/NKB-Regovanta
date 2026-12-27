@@ -977,7 +977,7 @@ function ManufacturingPage() {
                   cGMP &amp; ISO 13485 Compliant Manufacturing
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy tracking-tight leading-tight">
+              <h1 data-lock-h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy tracking-tight leading-tight">
                 Pharmaceutical &amp; Cleanroom Manufacturing Equipment
               </h1>
               <p className="mt-4 text-base sm:text-lg text-gray-700 font-medium leading-relaxed">

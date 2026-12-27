@@ -424,12 +424,24 @@ function ClientSeoManager() {
 
         if (pageRow?.h1) {
           const h1El = document.querySelector("h1");
-          // Database H1s often contain line breaks / indentation from the original <br> layout, so compare
-          // whitespace-normalised text. Rewriting the heading drops its styled <span>s (and their font size),
-          // which made some page headlines shrink: carry the size over when a rewrite is really needed.
+          // Repair collapsed spaces from old scraped <br> layouts in DB rows (e.g. "745Regulatory", "Consultingfor", "&510(k)")
+          const repairH1Spaces = (t: string) =>
+            t
+              .replace(/(\d)([A-Z][a-z]{2,})/g, "$1 $2")
+              .replace(/(&)(\d|\()/g, "$1 $2")
+              .replace(/\b(Consulting|Marking|Support|Services|License|Approval|Submission)(for|in|and|with|to|of)\b/g, "$1 $2")
+              .replace(/\s+/g, " ")
+              .trim();
           const norm = (t: string) => t.replace(/\s+/g, " ").trim();
-          const cleanH1 = norm(decodeHtmlEntities(pageRow.h1));
-          if (h1El && !h1El.hasAttribute("data-lock-h1") && norm(h1El.textContent || "") !== cleanH1) {
+          const cleanH1 = repairH1Spaces(decodeHtmlEntities(pageRow.h1));
+          // Only override if the page does not lock its H1 and the DB value is explicitly non-corrupted
+          const hasCollapsedChars = /(\d[A-Z][a-z]{2,}|&\d|Consultingfor|Markingfor)/.test(decodeHtmlEntities(pageRow.h1));
+          if (
+            h1El &&
+            !h1El.hasAttribute("data-lock-h1") &&
+            !hasCollapsedChars &&
+            norm(h1El.textContent || "") !== cleanH1
+          ) {
             const sized = h1El.querySelector("span") as HTMLElement | null;
             const fontSize = sized ? sized.style.fontSize || getComputedStyle(sized).fontSize : "";
             h1El.textContent = cleanH1;

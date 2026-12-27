@@ -49,7 +49,7 @@ function PersonalUsePage() {
   return (
     <div className="bg-white">
             {/* HERO SECTION */}
-      <h1 className="sr-only">
+      <h1 data-lock-h1 className="sr-only">
               <span className="text-[#0b3a96]">Patient Personal-Use</span> Device Import{" "}<br/>(Forms MD-20, MD-21)
             </h1>
       <section className="bg-[#f7f9fc]">

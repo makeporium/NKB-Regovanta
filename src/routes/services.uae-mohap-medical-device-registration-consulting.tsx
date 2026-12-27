@@ -372,19 +372,11 @@ function UAEHubPage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="relative bg-white pt-8 pb-12 border-b border-gray-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[11px] text-gray-500 font-semibold mb-4">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <span className="text-navy font-bold">United Arab Emirates</span>
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7">
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
+              <h1 data-lock-h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
                 UAE MOHAP Medical Device Registration &amp; Market Access
               </h1>
               <p className="text-[14.5px] sm:text-[16px] font-bold text-[#0b7261] mb-3">
@@ -708,7 +700,7 @@ function UAEHubPage() {
               1. Regulatory Strategy &amp; Product Classification
             </h3>
             <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              Classification Should Establish the Entire UAE Regulatory Route. The UAE pathway should begin with product qualification, intended purpose and the regulatory status of the product — not with a registration form. MOHAP's classification service can determine whether a product requires MOHAP registration and provides a formal classification outcome based on the information submitted.
+              Classification Should Establish the Entire UAE Regulatory Route. The UAE pathway should begin with product qualification, intended purpose and the regulatory status of the product - not with a registration form. MOHAP's classification service can determine whether a product requires MOHAP registration and provides a formal classification outcome based on the information submitted.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">

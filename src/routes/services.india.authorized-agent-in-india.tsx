@@ -517,7 +517,7 @@ function AuthorizedAgentIndiaPage() {
                 NKB Regovanta: Global Compliance &amp; Regulatory Expertise
               </p>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.12] tracking-tight text-white">
+              <h1 data-lock-h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.12] tracking-tight text-white">
                 Indian Authorized Agent for Foreign Medical Device and IVD Manufacturers
               </h1>
 

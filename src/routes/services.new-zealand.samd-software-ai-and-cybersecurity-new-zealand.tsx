@@ -53,16 +53,16 @@ export const Route = createFileRoute("/services/new-zealand/samd-software-ai-and
       {
         name: "description",
         content:
-          "SaMD and AI/ML regulation in New Zealand — IEC 62304 lifecycles, cybersecurity risk, SBOM, algorithmic validation, and WAND notification support.",
+          "SaMD and AI/ML regulation in New Zealand - IEC 62304 lifecycles, cybersecurity risk, SBOM, algorithmic validation, and WAND notification support.",
       },
       { property: "og:title", content: "NZ SaMD, AI & Cybersecurity Consulting | NKB Regovanta" },
-      { property: "og:description", content: "SaMD and AI/ML regulation in New Zealand — IEC 62304 lifecycles, cybersecurity risk, SBOM, algorithmic validation, and WAND notification support." },
+      { property: "og:description", content: "SaMD and AI/ML regulation in New Zealand - IEC 62304 lifecycles, cybersecurity risk, SBOM, algorithmic validation, and WAND notification support." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NZ SaMD, AI & Cybersecurity Consulting | NKB Regovanta" },
-      { name: "twitter:description", content: "SaMD and AI/ML regulation in New Zealand — IEC 62304 lifecycles, cybersecurity risk, SBOM, algorithmic validation, and WAND notification support." },
+      { name: "twitter:description", content: "SaMD and AI/ML regulation in New Zealand - IEC 62304 lifecycles, cybersecurity risk, SBOM, algorithmic validation, and WAND notification support." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/samd-software-ai-and-cybersecurity-new-zealand" }],
@@ -119,15 +119,6 @@ function NZSoftwarePage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/new-zealand-medsafe-medical-device-registration-consulting" className="hover:text-navy transition-colors">New Zealand</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Software &amp; SaMD</span>
-          </div>
 
           <Link
             to="/services/new-zealand-medsafe-medical-device-registration-consulting"
@@ -140,7 +131,7 @@ function NZSoftwarePage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
               IEC 62304 &amp; Digital Health
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               SaMD, Software, AI &amp; Cybersecurity (New Zealand)
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">

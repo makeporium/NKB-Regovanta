@@ -53,16 +53,16 @@ export const Route = createFileRoute("/services/new-zealand/new-zealand-sponsor-
       {
         name: "description",
         content:
-          "NZ Sponsor services for medical device manufacturers — legal representation, Medsafe liaison, distribution records, and recall readiness in New Zealand.",
+          "NZ Sponsor services for medical device manufacturers - legal representation, Medsafe liaison, distribution records, and recall readiness in New Zealand.",
       },
       { property: "og:title", content: "NZ Sponsor Services & Representation | NKB Regovanta" },
-      { property: "og:description", content: "NZ Sponsor services for medical device manufacturers — legal representation, Medsafe liaison, distribution records, and recall readiness in New Zealand." },
+      { property: "og:description", content: "NZ Sponsor services for medical device manufacturers - legal representation, Medsafe liaison, distribution records, and recall readiness in New Zealand." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/new-zealand-sponsor-services-medsafe" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NZ Sponsor Services & Representation | NKB Regovanta" },
-      { name: "twitter:description", content: "NZ Sponsor services for medical device manufacturers — legal representation, Medsafe liaison, distribution records, and recall readiness in New Zealand." },
+      { name: "twitter:description", content: "NZ Sponsor services for medical device manufacturers - legal representation, Medsafe liaison, distribution records, and recall readiness in New Zealand." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/new-zealand-sponsor-services-medsafe" }],
@@ -73,7 +73,7 @@ export const Route = createFileRoute("/services/new-zealand/new-zealand-sponsor-
           "@context": "https://schema.org",
           "@type": "Service",
           name: "New Zealand Medical Device Sponsor Services & In-Country Representation",
-          description: "Authorized NZ Sponsor representation for foreign medical device manufacturers — WAND management, Medsafe liaison, and post-market compliance obligations.",
+          description: "Authorized NZ Sponsor representation for foreign medical device manufacturers - WAND management, Medsafe liaison, and post-market compliance obligations.",
           provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
           areaServed: { "@type": "Country", name: "New Zealand" },
         }),
@@ -117,15 +117,6 @@ function NZSponsorPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/new-zealand-medsafe-medical-device-registration-consulting" className="hover:text-navy transition-colors">New Zealand</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Sponsor Services</span>
-          </div>
 
           <Link
             to="/services/new-zealand-medsafe-medical-device-registration-consulting"
@@ -138,11 +129,11 @@ function NZSponsorPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
               Legally Responsible Local Entity
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               New Zealand Sponsor Services &amp; Regulatory Governance
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              The Sponsor Is the Legally Responsible Local Entity. New Zealand law places legal responsibility on the Sponsor — generally a New Zealand importer, exporter or local manufacturer arranging supply of the device. Sponsor obligations extend well beyond WAND notification and include device safety, record keeping, recall readiness and communication with Medsafe.
+              The Sponsor Is the Legally Responsible Local Entity. New Zealand law places legal responsibility on the Sponsor - generally a New Zealand importer, exporter or local manufacturer arranging supply of the device. Sponsor obligations extend well beyond WAND notification and include device safety, record keeping, recall readiness and communication with Medsafe.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

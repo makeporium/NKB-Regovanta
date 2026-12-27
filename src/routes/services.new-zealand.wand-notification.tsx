@@ -53,16 +53,16 @@ export const Route = createFileRoute("/services/new-zealand/wand-notification")(
       {
         name: "description",
         content:
-          "WAND database filing with Medsafe in NZ — 30-day statutory notifications, GMDN descriptors, and product identifier entry for medical devices.",
+          "WAND database filing with Medsafe in NZ - 30-day statutory notifications, GMDN descriptors, and product identifier entry for medical devices.",
       },
       { property: "og:title", content: "NZ WAND Notification & Medsafe Database | NKB Regovanta" },
-      { property: "og:description", content: "WAND database filing with Medsafe in NZ — 30-day statutory notifications, GMDN descriptors, and product identifier entry for medical devices." },
+      { property: "og:description", content: "WAND database filing with Medsafe in NZ - 30-day statutory notifications, GMDN descriptors, and product identifier entry for medical devices." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/wand-notification" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NZ WAND Notification & Medsafe Database | NKB Regovanta" },
-      { name: "twitter:description", content: "WAND database filing with Medsafe in NZ — 30-day statutory notifications, GMDN descriptors, and product identifier entry for medical devices." },
+      { name: "twitter:description", content: "WAND database filing with Medsafe in NZ - 30-day statutory notifications, GMDN descriptors, and product identifier entry for medical devices." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/wand-notification" }],
@@ -116,15 +116,6 @@ function NZWandNotificationPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/new-zealand-medsafe-medical-device-registration-consulting" className="hover:text-navy transition-colors">New Zealand</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">WAND Notification</span>
-          </div>
 
           <Link
             to="/services/new-zealand-medsafe-medical-device-registration-consulting"
@@ -137,11 +128,11 @@ function NZWandNotificationPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
               Medsafe WAND Database
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               WAND Notification &amp; Sponsor Readiness (Medsafe)
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              WAND Notification Is a Legal Notification — Not a Product Approval. For most medical devices, the New Zealand Sponsor must notify prescribed information to the Web Assisted Notification of Devices (WAND) database within 30 calendar days of becoming the sponsor. The sponsor is also responsible for ensuring that notified information remains accurate and is corrected when it changes.
+              WAND Notification Is a Legal Notification - Not a Product Approval. For most medical devices, the New Zealand Sponsor must notify prescribed information to the Web Assisted Notification of Devices (WAND) database within 30 calendar days of becoming the sponsor. The sponsor is also responsible for ensuring that notified information remains accurate and is corrected when it changes.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

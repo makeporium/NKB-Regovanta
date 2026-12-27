@@ -76,7 +76,7 @@ function EUIVDRClinicalPerformancePage() {
               name: "IVDR Clinical Performance Studies & Clinical Evidence Strategy",
               url: "https://www.nkbregovanta.com/services/eu/ivdr-clinical-performance",
               description:
-                "Protocol design, clinical performance evaluation, and regulatory study planning under Annex XIII and Articles 57–77 of EU IVDR 2017/746.",
+                "Protocol design, clinical performance evaluation, and regulatory study planning under Annex XIII and Articles 57 - 77 of EU IVDR 2017/746.",
               provider: {
                 "@type": "ProfessionalService",
                 name: "NKB Regovanta Solutions Pvt. Ltd.",
@@ -101,17 +101,6 @@ function EUIVDRClinicalPerformancePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-emerald-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="hover:text-navy transition-colors">European Union</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu/eu-ivdr-2017-746-regulatory-consulting" className="hover:text-navy transition-colors">EU IVDR</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Clinical Performance</span>
-          </div>
 
           <Link
             to="/services/eu/eu-ivdr-2017-746-regulatory-consulting"
@@ -124,7 +113,7 @@ function EUIVDRClinicalPerformancePage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
               <Activity className="h-3.5 w-3.5" /> ISO 20916 &amp; Annex XIII Section 1.3
             </div>
-            <h1
+            <h1 data-lock-h1
               className="font-display font-extrabold text-navy leading-[1.08] mb-4"
               style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
             >
@@ -173,7 +162,7 @@ function EUIVDRClinicalPerformancePage() {
                 <div className="flex items-center gap-2.5">
                   <ClipboardList className="h-5 w-5 text-emerald-700" />
                   <h3 className="text-lg font-extrabold text-navy">
-                    Performance Study Regulatory Planning (Articles 57–77)
+                    Performance Study Regulatory Planning (Articles 57 - 77)
                   </h3>
                 </div>
                 <div className="grid grid-cols-1 gap-2.5 pt-1">

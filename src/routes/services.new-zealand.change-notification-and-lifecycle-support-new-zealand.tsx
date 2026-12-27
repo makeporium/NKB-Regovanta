@@ -53,16 +53,16 @@ export const Route = createFileRoute("/services/new-zealand/change-notification-
       {
         name: "description",
         content:
-          "Medical device change management for New Zealand — WAND updates, sponsor variations, engineering revisions, and lifecycle governance under Medsafe.",
+          "Medical device change management for New Zealand - WAND updates, sponsor variations, engineering revisions, and lifecycle governance under Medsafe.",
       },
       { property: "og:title", content: "Medsafe WAND Change Management | NKB Regovanta" },
-      { property: "og:description", content: "Medical device change management for New Zealand — WAND updates, sponsor variations, engineering revisions, and lifecycle governance under Medsafe." },
+      { property: "og:description", content: "Medical device change management for New Zealand - WAND updates, sponsor variations, engineering revisions, and lifecycle governance under Medsafe." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/change-notification-and-lifecycle-support-new-zealand" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Medsafe WAND Change Management | NKB Regovanta" },
-      { name: "twitter:description", content: "Medical device change management for New Zealand — WAND updates, sponsor variations, engineering revisions, and lifecycle governance under Medsafe." },
+      { name: "twitter:description", content: "Medical device change management for New Zealand - WAND updates, sponsor variations, engineering revisions, and lifecycle governance under Medsafe." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/change-notification-and-lifecycle-support-new-zealand" }],
@@ -117,15 +117,6 @@ function NZChangeManagementPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/new-zealand-medsafe-medical-device-registration-consulting" className="hover:text-navy transition-colors">New Zealand</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Change Management</span>
-          </div>
 
           <Link
             to="/services/new-zealand-medsafe-medical-device-registration-consulting"
@@ -138,7 +129,7 @@ function NZChangeManagementPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
               WAND Updates &amp; Lifecycle
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               Change, Notification &amp; Lifecycle Support (New Zealand)
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">

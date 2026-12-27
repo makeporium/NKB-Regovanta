@@ -144,7 +144,7 @@ function UKRPServicePage() {
               <span>UK MDR 2002 (as amended by UK MDR 2019) & MHRA Compliance</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 data-lock-h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               UK Responsible Person (UKRP) Services
             </h1>
 

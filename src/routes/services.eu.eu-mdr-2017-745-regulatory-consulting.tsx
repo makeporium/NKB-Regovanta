@@ -223,7 +223,7 @@ const mdrProcessSteps = [
 ];
 
 const whyChooseMdr = [
-  "Regulatory strategy drives everything we do — no template filling",
+  "Regulatory strategy drives everything we do - no template filling",
   "Deep expertise across all MDR device risk classes (I, IIa, IIb, III)",
   "Testing strategy aligned directly with GSPR and clinical claims",
   "Clinical evidence that stands up to aggressive Notified Body scrutiny",
@@ -280,16 +280,6 @@ function EUMDRPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_-10%,rgba(37,99,235,0.25),rgba(255,255,255,0))]" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[11px] text-blue-200/60 font-semibold mb-5">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-white transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="hover:text-white transition-colors">European Union</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-[#f5c754] font-bold text-[10px] uppercase tracking-wider">EU MDR 2017/745</span>
-          </div>
 
           <Link
             to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
@@ -303,7 +293,7 @@ function EUMDRPage() {
               <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#f5c754] block mb-2">
                 Regulation (EU) 2017/745
               </span>
-              <h1
+              <h1 data-lock-h1
                 className="font-display font-extrabold text-white leading-[1.2] tracking-tight mb-4"
                 style={{ fontSize: "clamp(26px, 3.3vw, 42px)" }}
               >

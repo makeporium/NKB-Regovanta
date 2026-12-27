@@ -435,7 +435,7 @@ function RegulatoryDueDiligencePage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#0b3a96]/10 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-[#0b3a96]/20">
               NKB REGOVANTA | STRATEGIC M&amp;A &amp; TRANSACTION ADVISORY
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[44px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[44px]">
               Regulatory Due Diligence for Medical Devices &amp; IVDs
             </h1>
             <p className="text-[16px] leading-relaxed text-navy/80 font-medium mb-8 max-w-3xl">

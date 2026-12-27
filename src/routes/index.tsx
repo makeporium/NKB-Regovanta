@@ -682,42 +682,42 @@ function Index() {
                             <CalendarDays className="h-8 w-8 stroke-[1.5] text-blue-300 mb-4" />
                             <p className="text-[26px] font-bold leading-none mb-2">2018</p>
                             <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold mb-1">Experience Since</p>
-                            <p className="text-[12px] opacity-80 leading-snug">Regulatory &amp; Quality<br/>Experience</p>
+                            <p className="text-[12px] opacity-80 leading-snug">Regulatory &amp; Quality <br />Experience</p>
                         </div>
                         {/* Projects Completed */}
                         <div className="flex flex-col items-center text-center p-6 xl:p-8">
                             <CheckCircle className="h-8 w-8 stroke-[1.5] text-blue-300 mb-4" />
                             <p className="text-[26px] font-bold leading-none mb-2">350+</p>
                             <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold mb-1">Completed</p>
-                            <p className="text-[12px] opacity-80 leading-snug">Regulatory &amp; Quality<br/>Projects</p>
+                            <p className="text-[12px] opacity-80 leading-snug">Regulatory &amp; Quality <br />Projects</p>
                         </div>
                         {/* Clients Supported */}
                         <div className="flex flex-col items-center text-center p-6 xl:p-8">
                             <Users className="h-8 w-8 stroke-[1.5] text-blue-300 mb-4" />
                             <p className="text-[26px] font-bold leading-none mb-2">21+</p>
                             <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold mb-1">Supported</p>
-                            <p className="text-[12px] opacity-80 leading-snug">Global<br/>Clients</p>
+                            <p className="text-[12px] opacity-80 leading-snug">Global <br />Clients</p>
                         </div>
                         {/* Countries Supported */}
                         <div className="flex flex-col items-center text-center p-6 xl:p-8">
                             <Globe2 className="h-8 w-8 stroke-[1.5] text-blue-300 mb-4" />
                             <p className="text-[26px] font-bold leading-none mb-2">15+</p>
                             <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold mb-1">Supported</p>
-                            <p className="text-[12px] opacity-80 leading-snug">International<br/>Countries</p>
+                            <p className="text-[12px] opacity-80 leading-snug">International <br />Countries</p>
                         </div>
                         {/* Core Industries */}
                         <div className="flex flex-col items-center text-center p-6 xl:p-8">
                             <Layers className="h-8 w-8 stroke-[1.5] text-blue-300 mb-4" />
                             <p className="text-[26px] font-bold leading-none mb-2">4</p>
                             <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold mb-1">Focus Areas</p>
-                            <p className="text-[12px] opacity-80 leading-snug">Core<br/>Industries</p>
+                            <p className="text-[12px] opacity-80 leading-snug">Core <br />Industries</p>
                         </div>
                         {/* India Based · Globally Connected */}
                         <div className="flex flex-col items-center text-center p-6 xl:p-8">
                             <Network className="h-8 w-8 stroke-[1.5] text-blue-300 mb-4" />
                             <p className="text-[26px] font-bold leading-none mb-2">Global</p>
                             <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold mb-1">India Based</p>
-                            <p className="text-[12px] opacity-80 leading-snug">Connected Network<br/>of Experts</p>
+                            <p className="text-[12px] opacity-80 leading-snug">Connected Network <br />of Experts</p>
                         </div>
                     </div>
                 </div>

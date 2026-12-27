@@ -392,19 +392,11 @@ function NZHubPage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="relative bg-white pt-8 pb-12 border-b border-gray-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[11px] text-gray-500 font-semibold mb-4">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <span className="text-navy font-bold">New Zealand</span>
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7">
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
+              <h1 data-lock-h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
                 New Zealand WAND Notification &amp; Medsafe Compliance
               </h1>
               <p className="text-[14.5px] sm:text-[16px] font-bold text-[#0b7261] mb-3">
@@ -501,7 +493,7 @@ function NZHubPage() {
                     Mandatory database notification for most medical devices and Software as Medical Devices (SaMD) supplied in New Zealand.
                   </p>
                   <p className="text-[10.5px] font-bold text-[#f5c754] mt-1">
-                    Not an approval – a legal requirement for supply in NZ.
+                    Not an approval - a legal requirement for supply in NZ.
                   </p>
                 </div>
               </div>
@@ -608,7 +600,7 @@ function NZHubPage() {
               Our End-to-End WAND Notification Process
             </h3>
             <p className="text-[11px] text-gray-500 italic mt-1">
-              Typical timeline: 5–10 working days (subject to completeness of information)
+              Typical timeline: 5 - 10 working days (subject to completeness of information)
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
@@ -750,7 +742,7 @@ function NZHubPage() {
               2. WAND Notification &amp; Sponsor Readiness
             </h3>
             <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              WAND Notification Is a Legal Notification — Not a Product Approval. For most medical devices, the New Zealand Sponsor must notify prescribed information to the Web Assisted Notification of Devices (WAND) database within 30 calendar days of becoming the sponsor. The sponsor is also responsible for ensuring that notified information remains accurate and is corrected when it changes.
+              WAND Notification Is a Legal Notification - Not a Product Approval. For most medical devices, the New Zealand Sponsor must notify prescribed information to the Web Assisted Notification of Devices (WAND) database within 30 calendar days of becoming the sponsor. The sponsor is also responsible for ensuring that notified information remains accurate and is corrected when it changes.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">

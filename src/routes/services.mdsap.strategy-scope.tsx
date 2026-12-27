@@ -104,7 +104,7 @@ function StrategyScopePage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#0b3a96]/10 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-[#0b3a96]/20">
               MDSAP CONSULTING SERVICE #1
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[42px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[42px]">
               MDSAP Regulatory Strategy &amp; Scope Assessment
             </h1>
             <p className="text-lg text-[#0b3a96] font-bold mb-4">

@@ -48,7 +48,7 @@ function MD42Page() {
   return (
     <div className="bg-white">
             {/* HERO SECTION */}
-      <h1 className="sr-only">
+      <h1 data-lock-h1 className="sr-only">
               <span className="text-[#0b3a96]">MD-42</span> Medical Device{" "}<br/>Registration Certificate
             </h1>
       <section className="bg-[#f7f9fc]">
@@ -144,7 +144,7 @@ function MD42Page() {
                   What is the MD-42 License?
                 </h2>
                 <p className="text-gray-700 leading-relaxed mb-6">
-                  For any business—whether a retailer, wholesaler, or stockist—involved in the sale, stocking, exhibition, or distribution of medical devices (including in-vitro diagnostics) in India, the <strong>MD-42 license</strong> is a mandatory legal requirement. Officially known as the Medical Device Registration Certificate, it ensures full compliance with the Medical Devices Rules, 2017.
+                  For any business - whether a retailer, wholesaler, or stockist - involved in the sale, stocking, exhibition, or distribution of medical devices (including in-vitro diagnostics) in India, the <strong>MD-42 license</strong> is a mandatory legal requirement. Officially known as the Medical Device Registration Certificate, it ensures full compliance with the Medical Devices Rules, 2017.
                 </p>
                 <div className="bg-gray-50 p-6 rounded-xl border border-gray-100">
                   <h3 className="font-bold text-navy mb-3 text-lg">Key Aspects:</h3>

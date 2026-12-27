@@ -18,18 +18,18 @@ export const Route = createFileRoute("/services/eu/ivdr-classification")({
       { title: "EU IVDR Classification Consultant | NKB Regovanta" },
       {
         name: "description",
-        content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1–7, CDx, and conformity assessment pathways.",
+        content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1 - 7, CDx, and conformity assessment pathways.",
       },
       { property: "og:title", content: "EU IVDR Classification Consultant | NKB Regovanta" },
       {
         property: "og:description",
-        content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1–7, CDx, and conformity assessment pathways.",
+        content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1 - 7, CDx, and conformity assessment pathways.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/ivdr-classification" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "EU IVDR Classification Consultant | NKB Regovanta" },
-      { name: "twitter:description", content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1–7, CDx, and conformity assessment pathways." },
+      { name: "twitter:description", content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1 - 7, CDx, and conformity assessment pathways." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/ivdr-classification" }],
@@ -41,7 +41,7 @@ function EUIVDRClassificationPage() {
   const classificationItems = [
     "Intended purpose, target analyte / biological marker and specimen type review",
     "Target clinical population, user environment and medical decision context",
-    "Application of IVDR Annex VIII Rules 1–7 across all assay components",
+    "Application of IVDR Annex VIII Rules 1 - 7 across all assay components",
     "Application of the strictest rule where multiple intended purposes or rules apply",
     "Companion diagnostic (CDx) classification and medicinal product co-development strategy",
     "Near-patient testing (NPT) and self-testing regulatory scrutiny and usability impacts",
@@ -63,7 +63,7 @@ function EUIVDRClassificationPage() {
               name: "IVDR Classification & Conformity Assessment Consulting",
               url: "https://www.nkbregovanta.com/services/eu/ivdr-classification",
               description:
-                "Expert qualification, risk-based classification under Rules 1–7, and conformity assessment planning under Regulation (EU) 2017/746.",
+                "Expert qualification, risk-based classification under Rules 1 - 7, and conformity assessment planning under Regulation (EU) 2017/746.",
               provider: {
                 "@type": "ProfessionalService",
                 name: "NKB Regovanta Solutions Pvt. Ltd.",
@@ -87,17 +87,6 @@ function EUIVDRClassificationPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-emerald-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="hover:text-navy transition-colors">European Union</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu/eu-ivdr-2017-746-regulatory-consulting" className="hover:text-navy transition-colors">EU IVDR</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">IVDR Classification</span>
-          </div>
 
           <Link
             to="/services/eu/eu-ivdr-2017-746-regulatory-consulting"
@@ -108,9 +97,9 @@ function EUIVDRClassificationPage() {
 
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
-              <FlaskConical className="h-3.5 w-3.5" /> Annex VIII Rules 1–7
+              <FlaskConical className="h-3.5 w-3.5" /> Annex VIII Rules 1 - 7
             </div>
-            <h1
+            <h1 data-lock-h1
               className="font-display font-extrabold text-navy leading-[1.08] mb-4"
               style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
             >

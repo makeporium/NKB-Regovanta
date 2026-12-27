@@ -49,7 +49,7 @@ function InvestigationalDevicesPage() {
   return (
     <div className="bg-white">
             {/* HERO SECTION */}
-      <h1 className="sr-only">
+      <h1 data-lock-h1 className="sr-only">
               <span className="text-[#0b3a96]">Investigational</span> Devices in Govt. Hospitals{" "}<br/>(Forms MD-18, MD-19)
             </h1>
       <section className="bg-[#f7f9fc]">

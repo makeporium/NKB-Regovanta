@@ -98,15 +98,6 @@ function EUNotifiedBodyPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="hover:text-navy transition-colors">European Union</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Notified Body Strategy</span>
-          </div>
 
           <Link
             to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
@@ -119,14 +110,14 @@ function EUNotifiedBodyPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
               <Building2 className="h-3.5 w-3.5" /> Technical File Defense
             </div>
-            <h1
+            <h1 data-lock-h1
               className="font-display font-extrabold text-navy leading-[1.08] mb-4"
               style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
             >
               EU Notified Body Strategy &amp; Audit Readiness
             </h1>
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              We prepare manufacturers to defend their files and quality systems — not just submit paperwork. We review evidence rationale, conduct mock audits, and draft root-cause deficiency responses.
+              We prepare manufacturers to defend their files and quality systems - not just submit paperwork. We review evidence rationale, conduct mock audits, and draft root-cause deficiency responses.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

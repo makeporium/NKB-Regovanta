@@ -117,15 +117,6 @@ function UKMHRARegistrationPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/uk-mhra-medical-device-registration-ukca" className="hover:text-navy transition-colors">United Kingdom</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">MHRA Registration</span>
-          </div>
 
           <Link
             to="/services/uk-mhra-medical-device-registration-ukca"
@@ -138,14 +129,14 @@ function UKMHRARegistrationPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
               <Database className="h-3.5 w-3.5" /> MHRA DORS Portal Registration
             </div>
-            <h1
+            <h1 data-lock-h1
               className="font-display font-extrabold text-navy leading-[1.08] mb-4"
               style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
             >
               MHRA Medical Device Registration &amp; DORS Readiness
             </h1>
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              MHRA registration is required before applicable medical devices and IVDs are placed on the Great Britain market. Registration should be the final expression of an already-established regulatory pathway—not the point at which classification, certification or manufacturer data issues are discovered.
+              MHRA registration is required before applicable medical devices and IVDs are placed on the Great Britain market. Registration should be the final expression of an already-established regulatory pathway - not the point at which classification, certification or manufacturer data issues are discovered.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -205,7 +196,7 @@ function UKMHRARegistrationPage() {
               {/* MHRA Registration Readiness */}
               <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
                 <h3 className="text-lg font-extrabold text-navy">
-                  MHRA Registration Readiness — Established Before Filing
+                  MHRA Registration Readiness - Established Before Filing
                 </h3>
                 <p className="text-[13px] text-navy/75 font-medium leading-relaxed">
                   Before the device is entered into DORS, the manufacturer should demonstrate a coherent regulatory basis. The registration dataset must be traceable to the product's certification, legal manufacturer records and labeling.

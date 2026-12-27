@@ -351,19 +351,11 @@ function BrazilHubPage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="relative bg-white pt-8 pb-12 border-b border-gray-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[11px] text-gray-500 font-semibold mb-4">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <span className="text-navy font-bold">Brazil</span>
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7">
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
+              <h1 data-lock-h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
                 ANVISA Brazil Medical Device Registration &amp; BGMP Services
               </h1>
               <p className="text-[14.5px] sm:text-[16px] font-bold text-[#0b7261] mb-3">

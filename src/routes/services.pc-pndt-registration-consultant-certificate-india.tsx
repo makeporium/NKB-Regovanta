@@ -255,7 +255,7 @@ function PcPndtCertificatePage() {
                 PC-PNDT Act, 1994 Statutory Compliance
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
+              <h1 data-lock-h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
                 PC-PNDT Registration Consultant & Certificate{" "}
 <span className="block text-[#F5C754] mt-2">
                   For Ultrasound & Imaging Medical Devices (Form A & B)

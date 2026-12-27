@@ -55,7 +55,7 @@ function NeutralCodePage() {
     return (
         <div className="bg-white">
             {/* HERO SECTION */}
-            <h1 className="sr-only">
+            <h1 data-lock-h1 className="sr-only">
                             <span className="text-[#0b3a96]">Neutral Code</span> Certificate{" "}<br />
                             (Special Code)
                         </h1>

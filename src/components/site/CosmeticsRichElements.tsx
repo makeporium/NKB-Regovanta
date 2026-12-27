@@ -447,15 +447,6 @@ export function InteractiveComplianceFlowchart({
                   {st.shortDesc}
                 </p>
               </div>
-              <div
-                className={`mt-3.5 pt-2.5 border-t text-[11px] font-bold uppercase tracking-wider ${
-                  isActive
-                    ? "border-white/20 text-[#d4b06a]"
-                    : "border-[#e5ebf3] text-[#8f6a27]"
-                }`}
-              >
-                {st.typicalTiming}
-              </div>
             </button>
           );
         })}
@@ -482,9 +473,6 @@ export function InteractiveComplianceFlowchart({
                   </p>
                 </div>
               </div>
-              <span className="rounded-md border border-[#d4b06a]/50 bg-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-[#f3dca6]">
-                Indicative Window: {st.typicalTiming}
-              </span>
             </div>
 
             <p className="text-sm sm:text-base leading-relaxed text-slate-200 max-w-4xl">

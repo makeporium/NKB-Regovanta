@@ -9,9 +9,13 @@ import {
   CheckCircle2,
   ChevronDown,
   ClipboardList,
+  Database,
+  FileCheck2,
   FileText,
   FlaskConical,
+  GitBranch,
   Globe2,
+  Languages,
   Layers,
   LayoutList,
   MessageSquare,
@@ -24,6 +28,7 @@ import {
   Tag,
   Target,
   TrendingUp,
+  UserCheck,
   Users,
   Wrench,
 } from "lucide-react";
@@ -91,34 +96,40 @@ export const Route = createFileRoute(
 /* -- Static Data (1:1 Structured with Reference, Rewritten for NKB Regovanta) -- */
 
 const overviewFacts = [
-  { label: "Regulatory Authority", value: "Food and Drug Administration (FDA)" },
+  { icon: Building2, label: "Regulatory Authority", value: "Food and Drug Administration (FDA)" },
   {
+    icon: Scale,
     label: "Regulation",
     value: "Title 21 Code of Federal Regulations (21 CFR) Parts 800-1299",
   },
   {
+    icon: GitBranch,
     label: "Regulatory Pathway",
     value: "Pre-Market Notification, Pre-Market Approval, or De-Novo Classification",
   },
   {
+    icon: UserCheck,
     label: "Authorized Representative",
     value: "U.S. Agent (Required for manufacturers outside the USA)",
   },
   {
+    icon: ShieldCheck,
     label: "QMS Requirement",
     value: "Quality Management System Regulation (QMSR) - 21 CFR Part 820",
   },
   {
+    icon: Database,
     label: "Assessment of Technical Data",
     value: "Center for Devices and Radiological Health (CDRH)",
   },
-  { label: "Validity of License", value: "No fixed expiry (annual registration renewal)" },
-  { label: "Labeling Requirements", value: "21 CFR Part 801 (and Part 809 for IVDs)" },
+  { icon: FileCheck2, label: "Validity of License", value: "No fixed expiry (annual registration renewal)" },
+  { icon: Tag, label: "Labeling Requirements", value: "21 CFR Part 801 (and Part 809 for IVDs)" },
   {
+    icon: ClipboardList,
     label: "Submission Format",
     value: "Electronic submission (eSTAR or eCopy) through CDRH Portal",
   },
-  { label: "Language", value: "English" },
+  { icon: Languages, label: "Language", value: "English" },
 ];
 
 const quickJumpLinks = [
@@ -207,7 +218,7 @@ const classTabs = [
       "Highest level of FDA scientific and regulatory scrutiny",
       "Detailed clinical study data demonstrating safety and effectiveness",
       "Mandatory pre-approval QMSR quality system inspection",
-      "180-day statutory FDA review clock for PMA applications",
+      "Comprehensive premarket review of safety and clinical data",
     ],
     ctaLabel: "Explore Premarket Approval (PMA)",
     ctaTo: "/services/usa/us-fda-premarket-approval-pma-support",
@@ -654,84 +665,81 @@ function USAMarket() {
         <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#3b82f6]/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#c29b57]/15 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-10 lg:pb-16">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-200/90 mb-6">
-            <Link to="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <span className="text-white/40">/</span>
-            <Link to="/services" className="hover:text-white transition-colors">
-              Services
-            </Link>
-            <span className="text-white/40">/</span>
-            <span className="text-[#e7c985]">
-              United States | US FDA Medical Device Registration
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#d4b06a]/45 bg-white/10 px-4 py-1.5 backdrop-blur-xs">
-                <span className="h-2 w-2 rounded-full bg-[#d4b06a]" />
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#f3dca6]">
-                  21 CFR Parts 800-1299 · CDRH &amp; US Agent
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <CosmeticReveal direction="left" className="lg:col-span-6 space-y-6">
+              <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#e7c985]">
+                  US FDA Regulatory Affairs
                 </span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.95rem] leading-[1.08] tracking-tight text-white">
+              <h1 data-lock-h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.06] tracking-tight text-white">
                 US FDA Medical Device Registration &amp; US Agent Services
               </h1>
 
-              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
+              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-xl">
                 End-to-end US FDA market access for domestic and foreign medical device manufacturers - covering device classification, 510(k) clearance, De-Novo requests, PMA approvals, eSTAR dossiers, Q-Submission meetings, QMSR (21 CFR 820) compliance, UDI/GUDID, BIMO audits, and dedicated US Agent representation.
               </p>
 
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3 text-sm font-extrabold text-[#061326] shadow-md transition-colors hover:bg-[#e1c07d]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#061326] shadow-md transition-all hover:bg-[#e1c07d] hover:-translate-y-0.5"
                 >
                   <Send className="h-4 w-4" /> Book a Meeting With Experts
                 </Link>
                 <a
                   href="#overview"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15 hover:-translate-y-0.5"
                 >
                   Explore Regulatory Overview <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
                 </a>
               </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15">
-                <div className="rounded-lg bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
-                  <p className="font-display text-lg font-black text-[#e7c985]">90 Days</p>
-                  <p className="text-[11px] text-blue-100/80">510(k) Review Goal</p>
-                </div>
-                <div className="rounded-lg bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
-                  <p className="font-display text-lg font-black text-white">150 Days</p>
-                  <p className="text-[11px] text-blue-100/80">De-Novo Review</p>
-                </div>
-                <div className="rounded-lg bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
-                  <p className="font-display text-lg font-black text-[#e7c985]">180 Days</p>
-                  <p className="text-[11px] text-blue-100/80">PMA Statutory Clock</p>
-                </div>
-                <div className="rounded-lg bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
-                  <p className="font-display text-lg font-black text-white">eSTAR</p>
-                  <p className="text-[11px] text-blue-100/80">CDRH CCP Portal</p>
-                </div>
-              </div>
             </CosmeticReveal>
 
-            <CosmeticReveal direction="right" className="lg:col-span-5">
-              <div className="relative mx-auto max-w-[520px] rounded-2xl border border-[#d4b06a]/35 bg-white p-2 shadow-2xl">
+            <CosmeticReveal direction="right" className="lg:col-span-6">
+              <div className="relative overflow-hidden rounded-2xl border border-[#d4b06a]/30 shadow-2xl">
                 <img
                   width={1015}
                   height={781}
                   src={usaHeroImg}
                   alt="US FDA Medical Device Registration, 510(k) Clearance, Establishment Listing & QMSR Compliance"
-                  className="w-full h-auto rounded-xl object-contain"
+                  className="w-full h-[320px] sm:h-[390px] lg:h-[440px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061326]/60 via-transparent to-transparent" />
               </div>
             </CosmeticReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 1B. HIGH-IMPACT US FDA CAPABILITY BAND */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#0a1d3d] via-[#102e5e] to-[#0a1d3d] border-y border-[#c29b57]/40 py-8 sm:py-10">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,176,106,0.16),transparent_60%)]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {[
+              { value: "Class I-III", label: "All Risk Classes", sub: "510(k), De-Novo & PMA" },
+              { value: "21 CFR 820", label: "QMSR Compliance", sub: "ISO 13485 Aligned" },
+              { value: "US Agent", label: "Local Liaison", sub: "For Foreign Establishments" },
+              { value: "eSTAR", label: "CDRH CCP Portal", sub: "100% Electronic Filing" },
+            ].map((item, idx) => (
+              <div
+                key={item.value}
+                style={{ animationDelay: `${idx * 120}ms` }}
+                className="group relative overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white/[0.08] px-5 py-6 text-center backdrop-blur-xs shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e7c985] hover:bg-white/[0.14]"
+              >
+                <div className="cosmetic-beam-track absolute inset-x-0 top-0 h-1 bg-[#d4b06a]/60" />
+                <p className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight leading-none text-[#f3dca6] group-hover:scale-105 transition-transform duration-300">
+                  {item.value}
+                </p>
+                <p className="mt-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
+                  {item.label}
+                </p>
+                <p className="mt-1 text-xs text-blue-100/80">{item.sub}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -756,65 +764,51 @@ function USAMarket() {
         </div>
       </nav>
 
-      {/* 3. US FDA MEDICAL DEVICE REGISTRATION OVERVIEW (1:1 Table + Narrative) */}
+      {/* 3. US FDA MEDICAL DEVICE REGISTRATION OVERVIEW (Icon Card Grid matching reference) */}
       <section id="overview" className="py-14 lg:py-16 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <CosmeticReveal direction="left" className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#a67c2e]">
-                Regulatory Overview
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] leading-tight">
-                US FDA Medical Device Registration Overview
-              </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-[#3e516b]">
-                The United States of America (USA) is recognized as one of the world&apos;s most rigorously regulated markets for medical devices, with clearly defined registration pathways and statutory requirements. Initial federal medical device regulations date back to 1976 and have evolved continuously to address modern technologies and patient safety.
-              </p>
-              <p className="text-sm sm:text-base leading-relaxed text-[#3e516b]">
-                Medical devices are regulated by the Center for Devices and Radiological Health (CDRH) under the US Food and Drug Administration (FDA). NKB Regovanta partners with domestic and international manufacturers to navigate every step of the US FDA medical device registration process cleanly and predictably.
-              </p>
-              <div className="pt-2">
-                <a
-                  href="https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#cbd6e6] bg-[#f7faff] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0b3a96] hover:border-[#0b3a96] transition-colors"
-                >
-                  <span>Official FDA QMSR Reference (Effective 2 Feb 2026)</span>
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            </CosmeticReveal>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <CosmeticReveal direction="up" className="max-w-4xl mx-auto text-center space-y-4">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+              Regulatory Overview
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] leading-tight">
+              US FDA Medical Device Registration Overview
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[#3e516b]">
+              The United States of America (USA) is recognized as one of the world&apos;s most rigorously regulated markets for medical devices, with clearly defined registration pathways and statutory requirements. Initial federal medical device regulations date back to 1976 and are overseen by the Center for Devices and Radiological Health (CDRH) under the US Food and Drug Administration (FDA).
+            </p>
+            <div className="pt-1">
+              <a
+                href="https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#cbd6e6] bg-[#f7faff] px-4 py-2 text-xs sm:text-sm font-bold text-[#0b3a96] hover:border-[#0b3a96] transition-colors"
+              >
+                <span>Official FDA QMSR Reference (Effective 2 Feb 2026)</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </CosmeticReveal>
 
-            <CosmeticReveal direction="right" className="lg:col-span-7">
-              <div className="overflow-hidden rounded-2xl border border-[#cbd6e6] bg-white shadow-sm">
-                <div className="bg-[#0e2448] px-6 py-4 flex items-center justify-between">
-                  <h3 className="font-display text-base sm:text-lg font-extrabold text-white">
-                    Key Regulatory Parameters at a Glance
-                  </h3>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#d4b06a]">
-                    CDRH / 21 CFR
-                  </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {overviewFacts.map((fact, idx) => (
+              <CosmeticReveal
+                key={fact.label}
+                direction={idx % 2 === 0 ? "left" : "right"}
+                delay={(idx % 3) * 70}
+                className={idx === overviewFacts.length - 1 ? "sm:col-span-2 lg:col-span-1 lg:col-start-2" : ""}
+              >
+                <div className="group h-full flex flex-col items-center text-center rounded-2xl border border-[#d6e0ee] bg-white px-6 py-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#c29b57] hover:shadow-lg">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#eef4fc] to-[#e2ecfa] border border-[#cddaf0] text-[#0b3a96] transition-all duration-300 group-hover:bg-[#0e2448] group-hover:from-[#0e2448] group-hover:to-[#13386f] group-hover:text-[#e7c985] group-hover:border-[#0e2448]">
+                    <fact.icon className="h-7 w-7" strokeWidth={1.75} />
+                  </div>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#2b3f5c]">
+                    <span className="font-extrabold text-[#0e2448]">{fact.label}:</span>{" "}
+                    <span className="font-medium">{fact.value}</span>
+                  </p>
                 </div>
-                <div className="divide-y divide-[#e6edf6]">
-                  {overviewFacts.map((fact, idx) => (
-                    <div
-                      key={fact.label}
-                      className={`grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 px-6 py-3.5 text-sm ${
-                        idx % 2 === 1 ? "bg-[#f8fafd]" : "bg-white"
-                      }`}
-                    >
-                      <span className="sm:col-span-5 font-extrabold text-[#0e2448]">
-                        {fact.label}
-                      </span>
-                      <span className="sm:col-span-7 text-[#3b4f69] font-medium">
-                        {fact.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </CosmeticReveal>
+              </CosmeticReveal>
+            ))}
           </div>
         </div>
       </section>
@@ -1121,7 +1115,7 @@ function USAMarket() {
           <InteractiveComplianceFlowchart
             eyebrow="End-to-End Submission Blueprint"
             heading="7-Stage US FDA Submission & Lifecycle Workflow"
-            subheading="Click any milestone to inspect responsibilities, deliverables, indicative turnaround windows, and direct links to dedicated service guides."
+            subheading="Click any milestone to inspect responsibilities, deliverables, and direct links to dedicated service guides."
             stages={workflowStages}
           />
         </div>
@@ -1135,13 +1129,13 @@ function USAMarket() {
               Quick Comparison
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-1">
-              US FDA Regulatory Pathway &amp; Timeline Summary
+              US FDA Regulatory Pathway Summary
             </h2>
           </CosmeticReveal>
 
           <CosmeticReveal direction="right">
             <div className="overflow-x-auto rounded-2xl border border-[#cbd6e6] bg-white shadow-sm">
-              <table className="w-full min-w-[740px] text-left border-collapse">
+              <table className="w-full min-w-[640px] text-left border-collapse">
                 <thead>
                   <tr className="bg-[#0e2448] text-white">
                     <th className="px-5 py-4 text-xs font-extrabold uppercase tracking-wider">Risk</th>
@@ -1156,9 +1150,6 @@ function USAMarket() {
                     </th>
                     <th className="px-5 py-4 text-xs font-extrabold uppercase tracking-wider">
                       Regulatory Pathway
-                    </th>
-                    <th className="px-5 py-4 text-xs font-extrabold uppercase tracking-wider">
-                      US FDA Review Timeline
                     </th>
                   </tr>
                 </thead>
@@ -1183,11 +1174,6 @@ function USAMarket() {
                         >
                           {row.pathway}
                         </Link>
-                      </td>
-                      <td className="px-5 py-4">
-                        <span className="inline-flex rounded-md bg-[#0e2448] px-3 py-1 text-xs font-extrabold text-[#e7c985]">
-                          {row.timeline}
-                        </span>
                       </td>
                     </tr>
                   ))}

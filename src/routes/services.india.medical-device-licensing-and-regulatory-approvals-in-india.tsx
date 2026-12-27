@@ -152,12 +152,12 @@ function MedicalDevicesIndiaPage() {
               <span>MDR 2017 & CDSCO Comprehensive Regulatory Services</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 data-lock-h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               Medical Device <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-blue-100 to-amber-200">Licensing & Regulatory Approvals</span> in India
             </h1>
 
             <p className="mt-6 text-base sm:text-lg lg:text-xl text-blue-100/80 leading-relaxed max-w-3xl">
-              As a premier medical device consultant and regulatory consultancy, NKB Regovanta delivers end-to-end CDSCO market access—from risk-based Class A–D classification and SUGAM online portal filings to Authorized Indian Representative (AIR) representation, Central & State FDA manufacturing licenses, and clinical investigation permissions across India.
+              As a premier medical device consultant and regulatory consultancy, NKB Regovanta delivers end-to-end CDSCO market access - from risk-based Class A - D classification and SUGAM online portal filings to Authorized Indian Representative (AIR) representation, Central & State FDA manufacturing licenses, and clinical investigation permissions across India.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -183,7 +183,7 @@ function MedicalDevicesIndiaPage() {
                 <div className="text-xs font-semibold text-blue-100/85 mt-2">CDSCO Statutory Compliance</div>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
-                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">Class A–D</div>
+                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">Class A - D</div>
                 <div className="text-xs font-semibold text-blue-100/85 mt-2">Full Scope Spectrum Coverage</div>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
@@ -220,7 +220,7 @@ function MedicalDevicesIndiaPage() {
               <div className="p-5 rounded-2xl bg-[#f0f6ff] border border-blue-100 space-y-2">
                 <h3 className="text-sm font-bold text-[#0b3a96] flex items-center gap-2">
                   <Cpu className="h-4 w-4" />
-                  What is a "New Device – First Time in India"?
+                  What is a "New Device - First Time in India"?
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                   As per CDSCO MDR 2017 rules, a medical device is designated as a <em>"New Device"</em> if neither the device itself nor a substantially equivalent predicate device is currently approved and registered in India. Additionally, approved devices introducing new therapeutic indications, altered raw materials, modified energy mechanisms, or novel software algorithms are also classified as new devices requiring specialized technical evaluation and clinical investigation.

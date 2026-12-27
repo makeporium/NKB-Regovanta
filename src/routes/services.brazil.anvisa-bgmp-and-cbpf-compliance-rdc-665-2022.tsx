@@ -132,15 +132,6 @@ function BrazilBGMPPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/brazil-anvisa-medical-device-registration-consulting" className="hover:text-navy transition-colors">Brazil</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">BGMP &amp; CBPF</span>
-          </div>
 
           <Link
             to="/services/brazil-anvisa-medical-device-registration-consulting"
@@ -153,7 +144,7 @@ function BrazilBGMPPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
               RDC 665/2022 &amp; RDC 687/2022
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               ANVISA BGMP &amp; CBPF Compliance (RDC 665/2022)
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
@@ -226,7 +217,7 @@ function BrazilBGMPPage() {
             <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
               <p className="text-xs font-bold text-navy">Audit Methodology:</p>
               <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We test implementation, not document titles. For each system, we follow objective evidence through the process — procedure, record, decision, risk impact, CAPA and effectiveness — in the same way an experienced ANVISA inspector would.
+                We test implementation, not document titles. For each system, we follow objective evidence through the process - procedure, record, decision, risk impact, CAPA and effectiveness - in the same way an experienced ANVISA inspector would.
               </p>
             </div>
           </div>

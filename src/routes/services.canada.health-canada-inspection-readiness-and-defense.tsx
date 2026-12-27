@@ -117,15 +117,6 @@ function CanadaInspectionPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/health-canada-medical-device-licensing-consulting" className="hover:text-navy transition-colors">Canada</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Inspection Readiness</span>
-          </div>
 
           <Link
             to="/services/health-canada-medical-device-licensing-consulting"
@@ -138,7 +129,7 @@ function CanadaInspectionPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
               Audit &amp; Inspection Defense
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               Health Canada Inspection Readiness &amp; Defense
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">

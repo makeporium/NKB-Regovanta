@@ -48,7 +48,7 @@ function NonConvictionPage() {
   return (
     <div className="bg-white">
             {/* HERO SECTION */}
-      <h1 className="sr-only">
+      <h1 data-lock-h1 className="sr-only">
               <span className="text-[#0b3a96]">Non-Conviction</span> Certificate{" "}<br/>(NCC)
             </h1>
       <section className="bg-[#f7f9fc]">
@@ -144,7 +144,7 @@ function NonConvictionPage() {
                   What is the NCC?
                 </h2>
                 <p className="text-gray-700 leading-relaxed mb-6">
-                  The Non-Conviction Certificate (NCC) is a vital official document issued by the Central Drugs Standard Control Organization (CDSCO) or the respective State Licensing Authority. It confirms that a medical device company—whether a manufacturer or importer—has a clean legal record with no history of convictions for serious regulatory offenses.
+                  The Non-Conviction Certificate (NCC) is a vital official document issued by the Central Drugs Standard Control Organization (CDSCO) or the respective State Licensing Authority. It confirms that a medical device company - whether a manufacturer or importer - has a clean legal record with no history of convictions for serious regulatory offenses.
                 </p>
                 <div className="bg-blue-50/50 p-6 rounded-xl border border-blue-100">
                   <h3 className="font-bold text-navy mb-4">The NCC verifies the absence of incidents such as:</h3>

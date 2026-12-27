@@ -194,7 +194,7 @@ const faqs = [
   },
   {
     q: "How does ETA through Self-Declaration differ from regular RLO approval?",
-    a: "ETA through Self-Declaration is available on the Saral Sanchar portal for products that operate exclusively in designated de-licensed frequency bands (e.g., 2.4 GHz, 5.15–5.85 GHz) and are exempted from import licensing under the DGFT EXIM policy. Products outside de-licensed bands or requiring specialized parameters must follow the traditional Regional Licensing Office (RLO) review route.",
+    a: "ETA through Self-Declaration is available on the Saral Sanchar portal for products that operate exclusively in designated de-licensed frequency bands (e.g., 2.4 GHz, 5.15 - 5.85 GHz) and are exempted from import licensing under the DGFT EXIM policy. Products outside de-licensed bands or requiring specialized parameters must follow the traditional Regional Licensing Office (RLO) review route.",
   },
   {
     q: "Can a foreign medical device manufacturer apply for WPC approval directly?",
@@ -289,7 +289,7 @@ function WpcWirelessMedicalDevicesPage() {
                 Department of Telecommunications (DoT) Framework
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
+              <h1 data-lock-h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
                 WPC Approval & Regulatory Compliance{" "}
 <span className="block text-[#F5C754] mt-2">
                   For Wireless Medical Devices in India
@@ -510,10 +510,10 @@ function WpcWirelessMedicalDevicesPage() {
                 </h3>
                 <div className="space-y-3">
                   {[
-                    { title: "Bluetooth & Bluetooth Low Energy (BLE)", freq: "2.4000 – 2.4835 GHz" },
-                    { title: "Wi-Fi (802.11 a/b/g/n/ac/ax)", freq: "2.4 GHz & 5.150 – 5.875 GHz" },
-                    { title: "Radio Frequency Identification (RFID)", freq: "865 – 867 MHz / 13.56 MHz" },
-                    { title: "Near Field Communication (NFC)", freq: "13.553 – 13.567 MHz" },
+                    { title: "Bluetooth & Bluetooth Low Energy (BLE)", freq: "2.4000 - 2.4835 GHz" },
+                    { title: "Wi-Fi (802.11 a/b/g/n/ac/ax)", freq: "2.4 GHz & 5.150 - 5.875 GHz" },
+                    { title: "Radio Frequency Identification (RFID)", freq: "865 - 867 MHz / 13.56 MHz" },
+                    { title: "Near Field Communication (NFC)", freq: "13.553 - 13.567 MHz" },
                     { title: "Cellular & NB-IoT Telemetry", freq: "Licensed Telecom Bands" },
                     { title: "Medical Device Radiocommunications (MedRadio)", freq: "Specific Medical Bands" },
                   ].map((tech, idx) => (

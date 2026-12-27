@@ -88,7 +88,7 @@ function TechnicalDocumentationService() {
             <ChevronRight className="h-3 w-3" />
             <span className="text-navy">Technical Documentation</span>
           </div>
-          <h1 className="font-display font-extrabold leading-[1.05] text-navy" style={{ fontSize: "clamp(32px, 4vw, 52px)" }}>
+          <h1 data-lock-h1 className="font-display font-extrabold leading-[1.05] text-navy" style={{ fontSize: "clamp(32px, 4vw, 52px)" }}>
             Medical Device Technical Documentation
           </h1>
           <p className="mt-4 text-[15px] leading-relaxed text-navy/70 font-medium max-w-3xl">

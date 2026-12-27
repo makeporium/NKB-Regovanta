@@ -346,11 +346,11 @@ function DrugDeviceCombinationPage() {
   const faqs = [
     {
       q: "What is a drug-device combination product?",
-      a: "A drug-device combination product is a therapeutic health product composed of two or more regulated components—such as a drug and a medical device, a biologic and a device, or a drug and a biologic—that are physically combined as a single entity, co-packaged together, or cross-labeled for combined use. Common examples include prefilled syringes, auto-injectors, insulin delivery pens, drug-eluting cardiovascular stents, transdermal therapeutic patches, metered-dose inhalers (MDIs), and wound dressings infused with antimicrobial agents.",
+      a: "A drug-device combination product is a therapeutic health product composed of two or more regulated components - such as a drug and a medical device, a biologic and a device, or a drug and a biologic - that are physically combined as a single entity, co-packaged together, or cross-labeled for combined use. Common examples include prefilled syringes, auto-injectors, insulin delivery pens, drug-eluting cardiovascular stents, transdermal therapeutic patches, metered-dose inhalers (MDIs), and wound dressings infused with antimicrobial agents.",
     },
     {
       q: "How are combination products regulated by the US FDA?",
-      a: "In the United States, the FDA regulates combination products under 21 CFR Part 3 and 21 CFR Part 4 based on the product's Primary Mode of Action (PMOA). The Office of Combination Products (OCP) assigns the lead review jurisdiction to the appropriate center—CDER (Center for Drug Evaluation and Research) for drug PMOA, CDRH (Center for Devices and Radiological Health) for device PMOA, or CBER (Center for Biologics Evaluation and Research) for biologic PMOA. Even when CDER leads the review of an NDA/BLA, the device constituent must demonstrate compliance with applicable 21 CFR Part 820 design controls.",
+      a: "In the United States, the FDA regulates combination products under 21 CFR Part 3 and 21 CFR Part 4 based on the product's Primary Mode of Action (PMOA). The Office of Combination Products (OCP) assigns the lead review jurisdiction to the appropriate center - CDER (Center for Drug Evaluation and Research) for drug PMOA, CDRH (Center for Devices and Radiological Health) for device PMOA, or CBER (Center for Biologics Evaluation and Research) for biologic PMOA. Even when CDER leads the review of an NDA/BLA, the device constituent must demonstrate compliance with applicable 21 CFR Part 820 design controls.",
     },
     {
       q: "What is Article 117 under EU MDR 2017/745?",
@@ -414,7 +414,7 @@ function DrugDeviceCombinationPage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#0b3a96]/10 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-[#0b3a96]/20">
               NKB REGOVANTA | DRUG-DEVICE COMBINATION PRODUCTS CONSULTING
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[44px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[44px]">
               Drug-Device Combination Product Consulting for Global Regulatory Compliance
             </h1>
             <p className="text-[16px] leading-relaxed text-navy/80 font-medium mb-8 max-w-3xl">

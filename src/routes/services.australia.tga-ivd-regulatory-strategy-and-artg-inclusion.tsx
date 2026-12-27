@@ -53,13 +53,13 @@ export const Route = createFileRoute("/services/australia/tga-ivd-regulatory-str
       {
         name: "description",
         content:
-          "TGA IVD regulatory strategy: Class 1–4 classification, analytical and clinical performance evidence (PER), and ARTG inclusion for in vitro diagnostics.",
+          "TGA IVD regulatory strategy: Class 1 - 4 classification, analytical and clinical performance evidence (PER), and ARTG inclusion for in vitro diagnostics.",
       },
       { property: "og:title", content: "Australia TGA IVD Consultant | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "TGA IVD regulatory strategy: Class 1–4 classification, analytical and clinical performance evidence (PER), and ARTG inclusion for in vitro diagnostics.",
+          "TGA IVD regulatory strategy: Class 1 - 4 classification, analytical and clinical performance evidence (PER), and ARTG inclusion for in vitro diagnostics.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/australia/tga-ivd-regulatory-strategy-and-artg-inclusion" },
       { property: "og:type", content: "website" },
@@ -69,7 +69,7 @@ export const Route = createFileRoute("/services/australia/tga-ivd-regulatory-str
       {
         name: "twitter:description",
         content:
-          "TGA IVD regulatory strategy: Class 1–4 classification, analytical and clinical performance evidence (PER), and ARTG inclusion for in vitro diagnostics.",
+          "TGA IVD regulatory strategy: Class 1 - 4 classification, analytical and clinical performance evidence (PER), and ARTG inclusion for in vitro diagnostics.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
@@ -138,15 +138,6 @@ function AustraliaIVDPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/australia-tga-medical-device-registration-consulting" className="hover:text-navy transition-colors">Australia</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">IVD Registration</span>
-          </div>
 
           <Link
             to="/services/australia-tga-medical-device-registration-consulting"
@@ -157,9 +148,9 @@ function AustraliaIVDPage() {
 
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              In Vitro Diagnostics (Class 1–4)
+              In Vitro Diagnostics (Class 1 - 4)
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               TGA IVD Regulatory Strategy &amp; ARTG Inclusion
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
@@ -222,7 +213,7 @@ function AustraliaIVDPage() {
             <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
               <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
               <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                If the IVD gives an incorrect result, what is the individual and public-health consequence — and does the classification and evidence package reflect that risk?
+                If the IVD gives an incorrect result, what is the individual and public-health consequence - and does the classification and evidence package reflect that risk?
               </p>
             </div>
           </div>

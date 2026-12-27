@@ -215,24 +215,14 @@ function FdaBimoAuditPage() {
       {/* Hero: Executive Midnight Navy */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#15396e] text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-200 mb-5">
-            <Link to="/" className="hover:text-white">Home</Link>
-            <span>/</span>
-            <Link to="/services" className="hover:text-white">Services</Link>
-            <span>/</span>
-            <Link to="/services/us-fda-medical-device-regulatory-consulting" className="hover:text-white">
-              US FDA
-            </Link>
-            <span>/</span>
-            <span className="text-[#e7c985]">BIMO Audit Readiness</span>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <CosmeticReveal direction="left" className="lg:col-span-8 space-y-4">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#d4b06a]/40 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#f0d394]">
-                <ClipboardCheck className="h-3.5 w-3.5" /> US FDA Bioresearch Monitoring Program
-              </p>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+              <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#e7c985]">
+                  US FDA Bioresearch Monitoring Program
+                </span>
+              </div>
+              <h1 data-lock-h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
                 US FDA BIMO Audit &amp; Clinical Inspection Readiness
               </h1>
               <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-3xl">

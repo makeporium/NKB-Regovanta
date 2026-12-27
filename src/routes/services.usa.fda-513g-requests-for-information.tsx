@@ -118,7 +118,7 @@ function Fda513gPage() {
               <span className="inline-flex items-center gap-2 rounded-full border border-[#d4b06a]/45 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#f3dca6]">
                 <FileSearch className="h-3.5 w-3.5" /> FD&amp;C Act Section 513(g)
               </span>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+              <h1 data-lock-h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
                 FDA 513(g) Request for Information &amp; Submission
               </h1>
               <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
@@ -131,9 +131,6 @@ function Fda513gPage() {
                 >
                   Discuss Your 513(g) Request <ArrowRight className="h-4 w-4" />
                 </Link>
-                <div className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/5 px-4 py-3 text-xs sm:text-sm font-bold text-[#e7c985]">
-                  <Clock className="h-4 w-4" /> FDA Review Window: 60 Days
-                </div>
               </div>
             </CosmeticReveal>
 

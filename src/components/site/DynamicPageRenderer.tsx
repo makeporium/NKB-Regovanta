@@ -25,7 +25,13 @@ function decodeEntities(str: string | undefined): string {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, " ");
+    .replace(/&nbsp;/g, " ")
+    // Guard against collapsed spaces from stripped <br/> tags in saved CMS snapshots
+    .replace(/(\d)([A-Z][a-z]{2,})/g, "$1 $2")
+    .replace(/(&)(\d|\()/g, "$1 $2")
+    .replace(/\b(Consulting)(for)\b/g, "$1 $2")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 export function DynamicPageRenderer({ content, className = "", isPreview = false }: DynamicPageRendererProps) {

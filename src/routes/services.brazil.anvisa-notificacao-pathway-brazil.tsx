@@ -7,15 +7,15 @@ export const Route = createFileRoute('/services/brazil/anvisa-notificacao-pathwa
     meta: [
       { name: "robots", content: "noindex, follow" },
       { title: 'ANVISA Notificação Pathway (Brazil) | NKB Regovanta' },
-      { name: 'description', content: 'ANVISA Notificação consulting for Class I/II devices in Brazil — pathway selection, filing strategy, documentation, and BGMP compliance support.' },
+      { name: 'description', content: 'ANVISA Notificação consulting for Class I/II devices in Brazil - pathway selection, filing strategy, documentation, and BGMP compliance support.' },
       { property: "og:title", content: "ANVISA Notificação Pathway (Brazil) | NKB Regovanta" },
-      { property: "og:description", content: "ANVISA Notificação consulting for Class I/II devices in Brazil — pathway selection, filing strategy, documentation, and BGMP compliance support." },
+      { property: "og:description", content: "ANVISA Notificação consulting for Class I/II devices in Brazil - pathway selection, filing strategy, documentation, and BGMP compliance support." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/brazil/anvisa-notificacao-pathway-brazil" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "ANVISA Notificação Pathway (Brazil) | NKB Regovanta" },
-      { name: "twitter:description", content: "ANVISA Notificação consulting for Class I/II devices in Brazil — pathway selection, filing strategy, documentation, and BGMP compliance support." },
+      { name: "twitter:description", content: "ANVISA Notificação consulting for Class I/II devices in Brazil - pathway selection, filing strategy, documentation, and BGMP compliance support." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/brazil/anvisa-notificacao-pathway-brazil" }],
@@ -47,7 +47,7 @@ function ServicePage() {
             <ArrowLeft className="h-4 w-4" /> Back to Brazil Services
           </Link>
           <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">ANVISA Notificação Pathway (Brazil)</h1>
+            <h1 data-lock-h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">ANVISA Notificação Pathway (Brazil)</h1>
             <p className="text-lg text-white/80 leading-relaxed">
               Navigate the complexities of the Brazil regulatory landscape with our comprehensive Notificação Pathway support.
             </p>

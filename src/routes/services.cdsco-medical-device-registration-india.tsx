@@ -181,7 +181,7 @@ function IndiaCDSCOPage() {
         dangerouslySetInnerHTML={{ __html: `[{"@context":"https://schema.org","@type":"Service","name":"CDSCO Medical Device Regulatory Consulting India","url":"https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india","description":"Expert CDSCO medical device import and manufacturing licence consulting in India. MD-14, MD-15, GSR 777(E), Class A-D device registration, IVD licensing, and post-market compliance.","provider":{"@type":"ProfessionalService","name":"NKB Regovanta Solutions Pvt. Ltd.","url":"https://www.nkbregovanta.com"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.nkbregovanta.com"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.nkbregovanta.com/services"},{"@type":"ListItem","position":3,"name":"India CDSCO","item":"https://www.nkbregovanta.com/services/cdsco-medical-device-registration-india"}]}]` }}
       />
       {/* HERO SECTION */}
-      <h1 className="sr-only">
+      <h1 data-lock-h1 className="sr-only">
               <span className="text-[#0b3a96]">CDSCO</span> Medical Device{" "}<br />
               Registration in India
             </h1>

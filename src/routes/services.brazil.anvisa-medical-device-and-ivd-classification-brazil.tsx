@@ -128,15 +128,6 @@ function BrazilClassificationPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/brazil-anvisa-medical-device-registration-consulting" className="hover:text-navy transition-colors">Brazil</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Product Classification</span>
-          </div>
 
           <Link
             to="/services/brazil-anvisa-medical-device-registration-consulting"
@@ -149,7 +140,7 @@ function BrazilClassificationPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
               RDC 751/2022 &amp; RDC 830/2023
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               ANVISA Medical Device &amp; IVD Classification (Brazil)
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">

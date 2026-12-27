@@ -138,7 +138,7 @@ function USAgentServicePage() {
               <span>21 CFR 807.40 Official U.S. Agent &amp; Regulatory Representation</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 data-lock-h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               US Agent Services for Foreign Establishments
             </h1>
 

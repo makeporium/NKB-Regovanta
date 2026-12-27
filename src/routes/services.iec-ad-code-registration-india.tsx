@@ -191,7 +191,7 @@ function IecAdCodePage() {
                 DGFT & Customs Trade Enablement
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
+              <h1 data-lock-h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white">
                 Import Export Code (IEC) &{" "}
 <span className="block text-[#F5C754] mt-2">
                   AD Code Registration Services

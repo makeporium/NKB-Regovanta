@@ -304,7 +304,7 @@ const faqs = [
   },
   {
     q: "Which devices require annual reports after ARTG inclusion?",
-    a: "Certain higher-risk devices — including implantable Class IIb devices, Class III devices and Class 4 IVDs — have annual-reporting obligations for the first three years of inclusion, subject to the applicable regulatory conditions.",
+    a: "Certain higher-risk devices - including implantable Class IIb devices, Class III devices and Class 4 IVDs - have annual-reporting obligations for the first three years of inclusion, subject to the applicable regulatory conditions.",
   },
   {
     q: "Can NKB Regovanta coordinate testing laboratories?",
@@ -350,19 +350,11 @@ function AustraliaHubPage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="relative bg-white pt-8 pb-12 border-b border-gray-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[11px] text-gray-500 font-semibold mb-4">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3 text-gray-400" />
-            <span className="text-navy font-bold">Australia</span>
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7">
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
+              <h1 data-lock-h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
                 Australia TGA ARTG Inclusion &amp; Australian Sponsor Services
               </h1>
               <p className="text-[14.5px] sm:text-[16px] font-bold text-[#0b7261] mb-3">
@@ -554,7 +546,7 @@ function AustraliaHubPage() {
 
               <div className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs">
                 <span className="text-[10px] font-extrabold text-[#0b7261] uppercase tracking-wider block mb-1">
-                  IVD Class 1–4
+                  IVD Class 1 - 4
                 </span>
                 <p className="text-xs font-bold text-navy mb-2">(Risk-Based IVD Rules)</p>
                 <ul className="text-[10.5px] text-gray-600 space-y-1">
@@ -787,7 +779,7 @@ function AustraliaHubPage() {
               <div>
                 <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
                 <p className="text-xs text-navy/80 font-medium">
-                  If the intended purpose changes, does the classification still hold — and does the existing conformity evidence still cover the Australian kind of device?
+                  If the intended purpose changes, does the classification still hold - and does the existing conformity evidence still cover the Australian kind of device?
                 </p>
               </div>
               <Link
@@ -927,7 +919,7 @@ function AustraliaHubPage() {
                 <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Our Support Includes</h4>
                 <ul className="space-y-1.5 text-xs text-gray-600">
                   <li>• Pre-market Sponsor readiness and ARTG coordination</li>
-                  <li>• Manufacturer–Sponsor regulatory responsibilities</li>
+                  <li>• Manufacturer - Sponsor regulatory responsibilities</li>
                   <li>• Access to technical, clinical, performance and safety information</li>
                   <li>• Conditions of inclusion monitoring</li>
                   <li>• TGA information / sample request coordination</li>

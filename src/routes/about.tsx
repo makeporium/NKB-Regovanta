@@ -257,7 +257,7 @@ function About() {
                 <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="max-w-xl">
                         <h2 className="text-3xl font-extrabold text-navy leading-tight mb-4 uppercase">
-                            FROM LOCAL EXPERTISE<br />TO GLOBAL MARKET ACCESS
+                            FROM LOCAL EXPERTISE <br />TO GLOBAL MARKET ACCESS
                         </h2>
                         <h3 className="text-[16px] font-bold text-navy mb-4">
                             Healthcare innovation is global.<br />

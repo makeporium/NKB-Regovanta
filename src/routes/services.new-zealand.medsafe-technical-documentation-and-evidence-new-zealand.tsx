@@ -54,16 +54,16 @@ export const Route = createFileRoute("/services/new-zealand/medsafe-technical-do
       {
         name: "description",
         content:
-          "Technical file substantiation and safety evidence for medical devices in New Zealand — ISO 14971 risk, clinical evaluation, and Medsafe audit readiness.",
+          "Technical file substantiation and safety evidence for medical devices in New Zealand - ISO 14971 risk, clinical evaluation, and Medsafe audit readiness.",
       },
       { property: "og:title", content: "NZ Technical Documentation & Safety | NKB Regovanta" },
-      { property: "og:description", content: "Technical file substantiation and safety evidence for medical devices in New Zealand — ISO 14971 risk, clinical evaluation, and Medsafe audit readiness." },
+      { property: "og:description", content: "Technical file substantiation and safety evidence for medical devices in New Zealand - ISO 14971 risk, clinical evaluation, and Medsafe audit readiness." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NZ Technical Documentation & Safety | NKB Regovanta" },
-      { name: "twitter:description", content: "Technical file substantiation and safety evidence for medical devices in New Zealand — ISO 14971 risk, clinical evaluation, and Medsafe audit readiness." },
+      { name: "twitter:description", content: "Technical file substantiation and safety evidence for medical devices in New Zealand - ISO 14971 risk, clinical evaluation, and Medsafe audit readiness." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand" }],
@@ -122,15 +122,6 @@ function NZTechnicalDocPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/new-zealand-medsafe-medical-device-registration-consulting" className="hover:text-navy transition-colors">New Zealand</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Technical Documentation</span>
-          </div>
 
           <Link
             to="/services/new-zealand-medsafe-medical-device-registration-consulting"
@@ -143,7 +134,7 @@ function NZTechnicalDocPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
               Evidence Substantiation
             </div>
-            <h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               Medsafe Technical Documentation &amp; Evidence (New Zealand)
             </h1>
             <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">

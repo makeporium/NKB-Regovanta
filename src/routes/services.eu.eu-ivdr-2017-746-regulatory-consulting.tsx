@@ -70,7 +70,7 @@ export const Route = createFileRoute("/services/eu/eu-ivdr-2017-746-regulatory-c
 /* ── Static Data ── */
 
 const ivdrQuickStats = [
-  { icon: FlaskConical, title: "IVDR Specialists", desc: "Expertise across Class A to D under Rules 1–7" },
+  { icon: FlaskConical, title: "IVDR Specialists", desc: "Expertise across Class A to D under Rules 1 - 7" },
   { icon: Activity, title: "Performance Evaluation", desc: "Excellence in PEP, PER & PMPF evidence design" },
   { icon: Beaker, title: "Lab Coordination", desc: "Analytical protocol review & study strategy" },
   { icon: Building2, title: "Notified Body Readiness", desc: "Pre-assessment & deficiency resolution" },
@@ -82,7 +82,7 @@ const ivdrCards = [
     icon: Search,
     title: "IVDR Classification\n(Class A, B, C & D)",
     bullets: [
-      "Classification under IVDR Rules 1–7",
+      "Classification under IVDR Rules 1 - 7",
       "Intended purpose assessment & analyte review",
       "Risk & public health impact evaluation",
       "Conformity assessment route planning",
@@ -258,7 +258,7 @@ const ivdrCards = [
 
 const ivdrProcessSteps = [
   { num: "01", label: "Strategy & Intended Purpose" },
-  { num: "02", label: "Classification (Rules 1–7)" },
+  { num: "02", label: "Classification (Rules 1 - 7)" },
   { num: "03", label: "Scientific Validity" },
   { num: "04", label: "Analytical Performance" },
   { num: "05", label: "Clinical Performance (PER)" },
@@ -322,16 +322,6 @@ function EUIVDRPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_-10%,rgba(16,185,129,0.2),rgba(255,255,255,0))]" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-[11px] text-emerald-200/60 font-semibold mb-5">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-white transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" className="hover:text-white transition-colors">European Union</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-[#f5c754] font-bold text-[10px] uppercase tracking-wider">EU IVDR 2017/746</span>
-          </div>
 
           <Link
             to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
@@ -345,7 +335,7 @@ function EUIVDRPage() {
               <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#f5c754] block mb-2">
                 Regulation (EU) 2017/746
               </span>
-              <h1
+              <h1 data-lock-h1
                 className="font-display font-extrabold text-white leading-[1.08] tracking-tight mb-4"
                 style={{ fontSize: "clamp(26px, 3.5vw, 44px)" }}
               >
@@ -380,7 +370,7 @@ function EUIVDRPage() {
                 <div className="p-3 rounded-xl bg-white/10 border border-white/15 text-left">
                   <p className="text-[11px] font-bold text-[#f5c754] uppercase tracking-wider">IVDR 2017/746 Evidence Sequence</p>
                   <p className="text-[11.5px] text-emerald-100/90 font-medium mt-1">
-                    Intended Purpose → Rule 1–7 → Scientific Validity → Analytical → Clinical → PER → PMPF
+                    Intended Purpose → Rule 1 - 7 → Scientific Validity → Analytical → Clinical → PER → PMPF
                   </p>
                 </div>
               </div>

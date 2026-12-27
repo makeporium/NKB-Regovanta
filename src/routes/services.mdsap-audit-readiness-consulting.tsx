@@ -248,7 +248,7 @@ function MdsapHubPage() {
     },
     {
       q: "Who conducts the MDSAP audit?",
-      a: "MDSAP audits are conducted exclusively by recognized Auditing Organizations (AOs) — such as BSI, TÜV SÜD, DEKRA, DQS, Intertek, SGS, and UL. Participating Regulatory Authorities recognize and utilize the audit reports and certifications issued by these AOs in accordance with their own national laws and regulatory programs.",
+      a: "MDSAP audits are conducted exclusively by recognized Auditing Organizations (AOs) - such as BSI, TÜV SÜD, DEKRA, DQS, Intertek, SGS, and UL. Participating Regulatory Authorities recognize and utilize the audit reports and certifications issued by these AOs in accordance with their own national laws and regulatory programs.",
     },
     {
       q: "Do we need all five countries in scope for our MDSAP audit?",
@@ -310,7 +310,7 @@ function MdsapHubPage() {
                 </span>
               </div>
               
-              <h1 className="font-display font-black text-navy leading-[1.06] mb-3 text-3xl sm:text-4xl lg:text-[46px] tracking-tight">
+              <h1 data-lock-h1 className="font-display font-black text-navy leading-[1.06] mb-3 text-3xl sm:text-4xl lg:text-[46px] tracking-tight">
                 MDSAP AUDIT READINESS &amp; CONSULTING
               </h1>
 
@@ -426,7 +426,7 @@ function MdsapHubPage() {
                 Prepare Your QMS for One Connected Regulatory System Across Jurisdictions
               </h2>
               <p className="text-sm text-navy/80 leading-relaxed font-medium mb-3">
-                MDSAP readiness is not achieved by adding five country names to an ISO 13485 procedure. A successful audit requires the manufacturer to demonstrate that its quality management system actually operates as one connected regulatory system — from management responsibility and design controls through supplier management, production, complaints, CAPA, adverse-event reporting, product registrations and post-market actions.
+                MDSAP readiness is not achieved by adding five country names to an ISO 13485 procedure. A successful audit requires the manufacturer to demonstrate that its quality management system actually operates as one connected regulatory system - from management responsibility and design controls through supplier management, production, complaints, CAPA, adverse-event reporting, product registrations and post-market actions.
               </p>
               <p className="text-sm text-navy/80 leading-relaxed font-medium">
                 The goal is not to make the QMS look compliant for audit week. The goal is to build a system in which an auditor can select a complaint, CAPA, design change, supplier issue or production record and follow the evidence across functions without finding contradictory decisions, missing regulatory assessments or weak ownership.
