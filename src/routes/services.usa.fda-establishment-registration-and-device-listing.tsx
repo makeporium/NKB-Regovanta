@@ -41,7 +41,7 @@ export const Route = createFileRoute("/services/usa/fda-establishment-registrati
 function EstablishmentRegistrationPage() {
   const whenNeeded = [
     "Before applicable establishments begin commercial distribution in the US",
-    "During annual establishment registration renewal (October 1 – December 31)",
+    "During annual establishment registration renewal (October 1 - December 31)",
     "When new devices are added or existing listings change",
     "When ownership, establishment information or US Agent details change",
     "When manufacturing or corporate changes affect existing registration data",

@@ -216,7 +216,7 @@ function FiveTenKPage() {
                   Evidence-Driven Substantial Equivalence
                 </h3>
                 <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  We build the regulatory and evidence strategy that supports the substantial equivalence decision — not just the submission file.
+                  We build the regulatory and evidence strategy that supports the substantial equivalence decision - not just the submission file.
                 </p>
               </div>
             </div>

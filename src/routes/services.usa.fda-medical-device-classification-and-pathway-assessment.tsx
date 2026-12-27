@@ -154,7 +154,7 @@ function ClassificationServicePage() {
                   FDA classification determines the regulatory framework that applies to a device. It influences whether premarket notification (510(k)), De Novo classification, PMA or another pathway may be required, and it shapes the applicable controls, evidence expectations and submission strategy.
                 </p>
                 <p className="mt-3 text-[14.5px] text-navy/80 leading-relaxed font-medium">
-                  NKB Regovanta approaches classification as the <strong className="text-navy font-bold">first regulatory decision</strong> in the program — not as an administrative database search.
+                  NKB Regovanta approaches classification as the <strong className="text-navy font-bold">first regulatory decision</strong> in the program - not as an administrative database search.
                 </p>
               </div>
 

@@ -367,25 +367,25 @@ export function InteractiveComplianceFlowchart({
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="rounded-xl border border-[#d9e2ef] bg-white p-5 sm:p-7 space-y-6 shadow-xs"
+      className="rounded-2xl border border-[#cbd6e6] bg-[#f1f5fb] p-6 sm:p-8 lg:p-10 space-y-7 shadow-sm"
     >
-      <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between border-b border-[#e8eef6] pb-4">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-[#d4deec] pb-5">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#a67c2e]">
             {eyebrow}
           </p>
-          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448] mt-1">
+          <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-[#0e2448] leading-tight mt-1.5">
             {heading}
           </h3>
           {subheading && (
-            <p className="mt-1 text-xs sm:text-sm text-[#4f617a] max-w-2xl">{subheading}</p>
+            <p className="mt-2 text-sm sm:text-base text-[#3b4f69] max-w-2xl leading-relaxed">{subheading}</p>
           )}
         </div>
         <div className="flex items-center gap-3 self-start md:self-auto">
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#dce4f0] bg-[#fafbfd] px-3 py-1 text-[11px] font-bold text-[#0e2448] hover:border-[#c29b57]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#c8d4e5] bg-white px-4 py-1.5 text-xs font-bold text-[#0e2448] shadow-2xs hover:border-[#c29b57]"
           >
             <span className={`h-2 w-2 rounded-full ${paused ? "bg-[#94a3b8]" : "bg-[#c29b57] animate-pulse"}`} />
             <span>{paused ? "Paused · Click step" : "Live Tour"}</span>
@@ -394,7 +394,7 @@ export function InteractiveComplianceFlowchart({
       </div>
 
       {/* Animated Progress Track */}
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ebf0f7]">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-[#dce4f0]">
         <div
           className="cosmetic-beam-track h-full rounded-full bg-gradient-to-r from-[#0b3a96] via-[#0e2448] to-[#c29b57] transition-all duration-500 ease-out"
           style={{ width: `${progressPct}%` }}
@@ -402,7 +402,7 @@ export function InteractiveComplianceFlowchart({
       </div>
 
       {/* Interactive Connected Flowchart Track */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         {stages.map((st, idx) => {
           const isActive = activeIdx === idx;
           return (
@@ -413,44 +413,44 @@ export function InteractiveComplianceFlowchart({
                 setPaused(true);
                 setActiveIdx(idx);
               }}
-              className={`group relative flex flex-col justify-between rounded-lg border p-3.5 text-left transition-all duration-300 ${
+              className={`group relative flex flex-col justify-between rounded-xl border p-4 text-left transition-all duration-300 ${
                 isActive
-                  ? "border-[#0e2448] bg-[#0e2448] text-white shadow-md -translate-y-0.5"
-                  : "border-[#dce4f0] bg-[#fafbfd] text-[#0e2448] hover:border-[#c29b57]/60 hover:bg-white"
+                  ? "border-[#0e2448] bg-[#0e2448] text-white shadow-lg -translate-y-1 ring-2 ring-[#c29b57]/50"
+                  : "border-[#cbd6e6] bg-white text-[#0e2448] hover:border-[#c29b57] hover:shadow-md"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center justify-between gap-2 mb-3">
                   <span
-                    className={`inline-flex h-6 w-6 items-center justify-center rounded text-[11px] font-extrabold transition-colors ${
+                    className={`inline-flex h-8 w-8 items-center justify-center rounded-md text-xs font-extrabold transition-colors ${
                       isActive
-                        ? "bg-[#c29b57] text-[#0a192f]"
-                        : "bg-white border border-[#dce4f0] text-[#0e2448]"
+                        ? "bg-[#d4b06a] text-[#0a192f]"
+                        : "bg-[#edf2f9] border border-[#d4deec] text-[#0e2448]"
                     }`}
                   >
                     {st.step}
                   </span>
                   {idx < stages.length - 1 && (
                     <ArrowRight
-                      className={`h-3.5 w-3.5 shrink-0 hidden sm:block transition-transform duration-300 ${
-                        isActive ? "text-[#d4b06a] translate-x-0.5" : "text-[#94a3b8]"
+                      className={`h-4 w-4 shrink-0 hidden sm:block transition-transform duration-300 ${
+                        isActive ? "text-[#d4b06a] translate-x-0.5" : "text-[#8fa0b5]"
                       }`}
                     />
                   )}
                 </div>
-                <p className="text-xs font-extrabold leading-snug">{st.title}</p>
+                <p className="text-[13px] sm:text-sm font-extrabold leading-snug">{st.title}</p>
                 <p
-                  className={`mt-1 text-[11px] leading-snug ${
-                    isActive ? "text-white/80" : "text-[#4f617a]"
+                  className={`mt-1.5 text-xs leading-snug ${
+                    isActive ? "text-white/85" : "text-[#4f617a]"
                   }`}
                 >
                   {st.shortDesc}
                 </p>
               </div>
               <div
-                className={`mt-3 pt-2 border-t text-[10px] font-bold uppercase tracking-wider ${
+                className={`mt-3.5 pt-2.5 border-t text-[11px] font-bold uppercase tracking-wider ${
                   isActive
-                    ? "border-white/15 text-[#d4b06a]"
+                    ? "border-white/20 text-[#d4b06a]"
                     : "border-[#e5ebf3] text-[#8f6a27]"
                 }`}
               >
@@ -461,59 +461,63 @@ export function InteractiveComplianceFlowchart({
         })}
       </div>
 
-      {/* All Stages in SSR DOM (animated show transition on switch) */}
-      <div className="rounded-lg border border-[#dce4f0] bg-[#f8fafd] p-5 sm:p-6">
+      {/* Highlighted Deep Navy Detail Panel (animated show transition on switch) */}
+      <div className="rounded-xl border border-[#1d355e] bg-[#0e2448] p-6 sm:p-8 shadow-md">
         {stages.map((st, idx) => (
           <div
             key={`${st.step}-${activeIdx === idx ? "active" : "idle"}`}
-            className={activeIdx === idx ? "cosmetic-panel-enter block space-y-4" : "hidden"}
+            className={activeIdx === idx ? "cosmetic-panel-enter block space-y-5" : "hidden"}
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dce4f0] pb-3">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#0e2448] text-xs font-extrabold text-[#d4b06a]">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
+              <div className="flex items-center gap-4">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#d4b06a] text-base font-extrabold text-[#0a192f] shadow-sm">
                   {st.step}
                 </span>
                 <div>
-                  <h4 className="font-display text-base sm:text-lg font-extrabold text-[#0e2448]">
+                  <h4 className="font-display text-xl sm:text-2xl font-extrabold text-white">
                     {st.title}
                   </h4>
-                  <p className="text-xs font-semibold text-[#b48c46]">Accountability: {st.owner}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-[#d4b06a] mt-0.5">
+                    Accountability: {st.owner}
+                  </p>
                 </div>
               </div>
-              <span className="border-l-2 border-[#c29b57] pl-3 text-xs font-bold text-[#0e2448]">
+              <span className="rounded-md border border-[#d4b06a]/50 bg-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-[#f3dca6]">
                 Indicative Window: {st.typicalTiming}
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm leading-relaxed text-[#3e516b]">{st.detail}</p>
+            <p className="text-sm sm:text-base leading-relaxed text-slate-200 max-w-4xl">
+              {st.detail}
+            </p>
 
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0e2448] mb-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#d4b06a] mb-3">
                 Stage Deliverables &amp; Verification Gates
               </p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {st.deliverables.map((d) => (
                   <div
                     key={d}
-                    className="flex items-start gap-2 rounded border border-[#e0e6f0] bg-white px-3 py-2 text-xs text-[#253a56]"
+                    className="flex items-start gap-2.5 rounded-lg border border-white/15 bg-white/10 px-4 py-3 text-xs sm:text-sm font-medium text-white"
                   >
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b48c46]" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#d4b06a]" />
                     <span>{d}</span>
                   </div>
                 ))}
               </div>
             </div>
             {st.learnMoreTo && (
-              <div className="pt-2 border-t border-[#e2e8f2] flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#4f617a]">
+              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs sm:text-sm font-medium text-slate-300">
                   Need full scope details for this compliance stage?
                 </span>
                 <Link
                   to={st.learnMoreTo}
-                  className="group inline-flex items-center gap-1.5 rounded-md bg-[#0e2448] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0a192f]"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-[#d4b06a] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#0a192f] transition-colors hover:bg-[#e1c07d]"
                 >
                   <span>{st.learnMoreLabel || `Learn more about ${st.title}`}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#d4b06a] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-4 w-4 text-[#0a192f] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
             )}

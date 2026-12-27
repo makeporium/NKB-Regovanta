@@ -20,6 +20,7 @@ import { CookieConsent } from "../components/site/CookieConsent";
 import { WhatsAppWidget } from "../components/site/WhatsAppWidget";
 import { renamedTo } from "../lib/slugRenames";
 import { AnalyticsEvents } from "../components/site/AnalyticsEvents";
+import { GlobalSectionMotion } from "../components/site/GlobalSectionMotion";
 import { ServiceBreadcrumbs, ServiceRelatedAndForm, isServicePath } from "../components/site/ServicePageExtras";
 import { Toaster } from "../components/ui/sonner";
 import { toast } from "sonner";
@@ -771,6 +772,7 @@ function RootComponent() {
       <NetworkStatusMonitor />
       <ClientSeoManager />
       <AnalyticsEvents />
+      <GlobalSectionMotion pathname={cleanPath} />
       <div className="flex min-h-screen flex-col overflow-x-clip">
         <Header />
         <main className="flex-1 min-w-0">

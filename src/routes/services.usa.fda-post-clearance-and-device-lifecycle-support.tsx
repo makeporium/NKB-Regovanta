@@ -136,7 +136,7 @@ function PostClearanceLifecyclePage() {
               FDA Post-Clearance &amp; Device Lifecycle Support
             </h1>
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              We assess the regulatory impact of device changes before implementation — focusing on whether the modification affects intended use, technological characteristics, safety, effectiveness, performance or the basis of the original clearance.
+              We assess the regulatory impact of device changes before implementation - focusing on whether the modification affects intended use, technological characteristics, safety, effectiveness, performance or the basis of the original clearance.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

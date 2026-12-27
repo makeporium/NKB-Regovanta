@@ -363,9 +363,11 @@ import { Route as ServicesUkUkcaLabelingAndArtworkComplianceRouteImport } from '
 import { Route as ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRouteImport } from './routes/services.usa.fda-510k-premarket-notification-and-clearance-consulting'
 import { Route as ServicesUsaFda513gRequestsForInformationRouteImport } from './routes/services.usa.fda-513g-requests-for-information'
 import { Route as ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRouteImport } from './routes/services.usa.fda-additional-information-and-deficiency-response'
+import { Route as ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRouteImport } from './routes/services.usa.fda-bimo-audit-and-clinical-inspection-readiness'
 import { Route as ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRouteImport } from './routes/services.usa.fda-establishment-registration-and-device-listing'
 import { Route as ServicesUsaFdaEstarDossierPreparationAndSubmissionRouteImport } from './routes/services.usa.fda-estar-dossier-preparation-and-submission'
 import { Route as ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRouteImport } from './routes/services.usa.fda-medical-device-classification-and-pathway-assessment'
+import { Route as ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRouteImport } from './routes/services.usa.fda-medical-device-labeling-and-21-cfr-801-compliance'
 import { Route as ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRouteImport } from './routes/services.usa.fda-post-clearance-and-device-lifecycle-support'
 import { Route as ServicesUsaFdaPredicateAndSubstantialEquivalenceStrategyRouteImport } from './routes/services.usa.fda-predicate-and-substantial-equivalence-strategy'
 import { Route as ServicesUsaFdaQSubmissionAndPreSubmissionConsultingRouteImport } from './routes/services.usa.fda-q-submission-and-pre-submission-consulting'
@@ -2570,6 +2572,12 @@ const ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute =
     path: '/fda-additional-information-and-deficiency-response',
     getParentRoute: () => ServicesUsaRoute,
   } as any)
+const ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute =
+  ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRouteImport.update({
+    id: '/fda-bimo-audit-and-clinical-inspection-readiness',
+    path: '/fda-bimo-audit-and-clinical-inspection-readiness',
+    getParentRoute: () => ServicesUsaRoute,
+  } as any)
 const ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute =
   ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRouteImport.update({
     id: '/fda-establishment-registration-and-device-listing',
@@ -2590,6 +2598,12 @@ const ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute =
       getParentRoute: () => ServicesUsaRoute,
     } as any,
   )
+const ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute =
+  ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRouteImport.update({
+    id: '/fda-medical-device-labeling-and-21-cfr-801-compliance',
+    path: '/fda-medical-device-labeling-and-21-cfr-801-compliance',
+    getParentRoute: () => ServicesUsaRoute,
+  } as any)
 const ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute =
   ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRouteImport.update({
     id: '/fda-post-clearance-and-device-lifecycle-support',
@@ -3038,9 +3052,11 @@ export interface FileRoutesByFullPath {
   '/services/usa/fda-510k-premarket-notification-and-clearance-consulting': typeof ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRoute
   '/services/usa/fda-513g-requests-for-information': typeof ServicesUsaFda513gRequestsForInformationRoute
   '/services/usa/fda-additional-information-and-deficiency-response': typeof ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute
+  '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness': typeof ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute
   '/services/usa/fda-establishment-registration-and-device-listing': typeof ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute
   '/services/usa/fda-estar-dossier-preparation-and-submission': typeof ServicesUsaFdaEstarDossierPreparationAndSubmissionRoute
   '/services/usa/fda-medical-device-classification-and-pathway-assessment': typeof ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute
+  '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance': typeof ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute
   '/services/usa/fda-post-clearance-and-device-lifecycle-support': typeof ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute
   '/services/usa/fda-predicate-and-substantial-equivalence-strategy': typeof ServicesUsaFdaPredicateAndSubstantialEquivalenceStrategyRoute
   '/services/usa/fda-q-submission-and-pre-submission-consulting': typeof ServicesUsaFdaQSubmissionAndPreSubmissionConsultingRoute
@@ -3409,9 +3425,11 @@ export interface FileRoutesByTo {
   '/services/usa/fda-510k-premarket-notification-and-clearance-consulting': typeof ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRoute
   '/services/usa/fda-513g-requests-for-information': typeof ServicesUsaFda513gRequestsForInformationRoute
   '/services/usa/fda-additional-information-and-deficiency-response': typeof ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute
+  '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness': typeof ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute
   '/services/usa/fda-establishment-registration-and-device-listing': typeof ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute
   '/services/usa/fda-estar-dossier-preparation-and-submission': typeof ServicesUsaFdaEstarDossierPreparationAndSubmissionRoute
   '/services/usa/fda-medical-device-classification-and-pathway-assessment': typeof ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute
+  '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance': typeof ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute
   '/services/usa/fda-post-clearance-and-device-lifecycle-support': typeof ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute
   '/services/usa/fda-predicate-and-substantial-equivalence-strategy': typeof ServicesUsaFdaPredicateAndSubstantialEquivalenceStrategyRoute
   '/services/usa/fda-q-submission-and-pre-submission-consulting': typeof ServicesUsaFdaQSubmissionAndPreSubmissionConsultingRoute
@@ -3783,9 +3801,11 @@ export interface FileRoutesById {
   '/services/usa/fda-510k-premarket-notification-and-clearance-consulting': typeof ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRoute
   '/services/usa/fda-513g-requests-for-information': typeof ServicesUsaFda513gRequestsForInformationRoute
   '/services/usa/fda-additional-information-and-deficiency-response': typeof ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute
+  '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness': typeof ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute
   '/services/usa/fda-establishment-registration-and-device-listing': typeof ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute
   '/services/usa/fda-estar-dossier-preparation-and-submission': typeof ServicesUsaFdaEstarDossierPreparationAndSubmissionRoute
   '/services/usa/fda-medical-device-classification-and-pathway-assessment': typeof ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute
+  '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance': typeof ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute
   '/services/usa/fda-post-clearance-and-device-lifecycle-support': typeof ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute
   '/services/usa/fda-predicate-and-substantial-equivalence-strategy': typeof ServicesUsaFdaPredicateAndSubstantialEquivalenceStrategyRoute
   '/services/usa/fda-q-submission-and-pre-submission-consulting': typeof ServicesUsaFdaQSubmissionAndPreSubmissionConsultingRoute
@@ -4158,9 +4178,11 @@ export interface FileRouteTypes {
     | '/services/usa/fda-510k-premarket-notification-and-clearance-consulting'
     | '/services/usa/fda-513g-requests-for-information'
     | '/services/usa/fda-additional-information-and-deficiency-response'
+    | '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness'
     | '/services/usa/fda-establishment-registration-and-device-listing'
     | '/services/usa/fda-estar-dossier-preparation-and-submission'
     | '/services/usa/fda-medical-device-classification-and-pathway-assessment'
+    | '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance'
     | '/services/usa/fda-post-clearance-and-device-lifecycle-support'
     | '/services/usa/fda-predicate-and-substantial-equivalence-strategy'
     | '/services/usa/fda-q-submission-and-pre-submission-consulting'
@@ -4529,9 +4551,11 @@ export interface FileRouteTypes {
     | '/services/usa/fda-510k-premarket-notification-and-clearance-consulting'
     | '/services/usa/fda-513g-requests-for-information'
     | '/services/usa/fda-additional-information-and-deficiency-response'
+    | '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness'
     | '/services/usa/fda-establishment-registration-and-device-listing'
     | '/services/usa/fda-estar-dossier-preparation-and-submission'
     | '/services/usa/fda-medical-device-classification-and-pathway-assessment'
+    | '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance'
     | '/services/usa/fda-post-clearance-and-device-lifecycle-support'
     | '/services/usa/fda-predicate-and-substantial-equivalence-strategy'
     | '/services/usa/fda-q-submission-and-pre-submission-consulting'
@@ -4902,9 +4926,11 @@ export interface FileRouteTypes {
     | '/services/usa/fda-510k-premarket-notification-and-clearance-consulting'
     | '/services/usa/fda-513g-requests-for-information'
     | '/services/usa/fda-additional-information-and-deficiency-response'
+    | '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness'
     | '/services/usa/fda-establishment-registration-and-device-listing'
     | '/services/usa/fda-estar-dossier-preparation-and-submission'
     | '/services/usa/fda-medical-device-classification-and-pathway-assessment'
+    | '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance'
     | '/services/usa/fda-post-clearance-and-device-lifecycle-support'
     | '/services/usa/fda-predicate-and-substantial-equivalence-strategy'
     | '/services/usa/fda-q-submission-and-pre-submission-consulting'
@@ -7563,6 +7589,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRouteImport
       parentRoute: typeof ServicesUsaRoute
     }
+    '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness': {
+      id: '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness'
+      path: '/fda-bimo-audit-and-clinical-inspection-readiness'
+      fullPath: '/services/usa/fda-bimo-audit-and-clinical-inspection-readiness'
+      preLoaderRoute: typeof ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRouteImport
+      parentRoute: typeof ServicesUsaRoute
+    }
     '/services/usa/fda-establishment-registration-and-device-listing': {
       id: '/services/usa/fda-establishment-registration-and-device-listing'
       path: '/fda-establishment-registration-and-device-listing'
@@ -7582,6 +7615,13 @@ declare module '@tanstack/react-router' {
       path: '/fda-medical-device-classification-and-pathway-assessment'
       fullPath: '/services/usa/fda-medical-device-classification-and-pathway-assessment'
       preLoaderRoute: typeof ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRouteImport
+      parentRoute: typeof ServicesUsaRoute
+    }
+    '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance': {
+      id: '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance'
+      path: '/fda-medical-device-labeling-and-21-cfr-801-compliance'
+      fullPath: '/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance'
+      preLoaderRoute: typeof ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRouteImport
       parentRoute: typeof ServicesUsaRoute
     }
     '/services/usa/fda-post-clearance-and-device-lifecycle-support': {
@@ -8339,9 +8379,11 @@ interface ServicesUsaRouteChildren {
   ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRoute: typeof ServicesUsaFda510kPremarketNotificationAndClearanceConsultingRoute
   ServicesUsaFda513gRequestsForInformationRoute: typeof ServicesUsaFda513gRequestsForInformationRoute
   ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute: typeof ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute
+  ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute: typeof ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute
   ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute: typeof ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute
   ServicesUsaFdaEstarDossierPreparationAndSubmissionRoute: typeof ServicesUsaFdaEstarDossierPreparationAndSubmissionRoute
   ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute: typeof ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute
+  ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute: typeof ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute
   ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute: typeof ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute
   ServicesUsaFdaPredicateAndSubstantialEquivalenceStrategyRoute: typeof ServicesUsaFdaPredicateAndSubstantialEquivalenceStrategyRoute
   ServicesUsaFdaQSubmissionAndPreSubmissionConsultingRoute: typeof ServicesUsaFdaQSubmissionAndPreSubmissionConsultingRoute
@@ -8362,12 +8404,16 @@ const ServicesUsaRouteChildren: ServicesUsaRouteChildren = {
     ServicesUsaFda513gRequestsForInformationRoute,
   ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute:
     ServicesUsaFdaAdditionalInformationAndDeficiencyResponseRoute,
+  ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute:
+    ServicesUsaFdaBimoAuditAndClinicalInspectionReadinessRoute,
   ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute:
     ServicesUsaFdaEstablishmentRegistrationAndDeviceListingRoute,
   ServicesUsaFdaEstarDossierPreparationAndSubmissionRoute:
     ServicesUsaFdaEstarDossierPreparationAndSubmissionRoute,
   ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute:
     ServicesUsaFdaMedicalDeviceClassificationAndPathwayAssessmentRoute,
+  ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute:
+    ServicesUsaFdaMedicalDeviceLabelingAnd21Cfr801ComplianceRoute,
   ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute:
     ServicesUsaFdaPostClearanceAndDeviceLifecycleSupportRoute,
   ServicesUsaFdaPredicateAndSubstantialEquivalenceStrategyRoute:

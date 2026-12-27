@@ -1632,11 +1632,23 @@
     ]
   },
   {
+    "route": "/services/usa/fda-513g-requests-for-information",
+    "canonical": "https://www.nkbregovanta.com/services/usa/fda-513g-requests-for-information",
+    "legacyRoutes": [
+      "/services/usa/513g"
+    ]
+  },
+  {
     "route": "/services/usa/fda-additional-information-and-deficiency-response",
     "canonical": "https://www.nkbregovanta.com/services/usa/fda-additional-information-and-deficiency-response",
     "legacyRoutes": [
       "/services/usa/deficiency-response"
     ]
+  },
+  {
+    "route": "/services/usa/fda-bimo-audit-and-clinical-inspection-readiness",
+    "canonical": "https://www.nkbregovanta.com/services/usa/fda-bimo-audit-and-clinical-inspection-readiness",
+    "legacyRoutes": []
   },
   {
     "route": "/services/usa/fda-establishment-registration-and-device-listing",
@@ -1658,6 +1670,11 @@
     "legacyRoutes": [
       "/services/usa/classification"
     ]
+  },
+  {
+    "route": "/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance",
+    "canonical": "https://www.nkbregovanta.com/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance",
+    "legacyRoutes": []
   },
   {
     "route": "/services/usa/fda-post-clearance-and-device-lifecycle-support",
@@ -1685,6 +1702,20 @@
     "canonical": "https://www.nkbregovanta.com/services/usa/fda-qmsr-and-inspection-preparation",
     "legacyRoutes": [
       "/services/usa/qmsr-inspection"
+    ]
+  },
+  {
+    "route": "/services/usa/fda-rfd-and-pre-rfd-designations",
+    "canonical": "https://www.nkbregovanta.com/services/usa/fda-rfd-and-pre-rfd-designations",
+    "legacyRoutes": [
+      "/services/usa/rfd-pre-rfd"
+    ]
+  },
+  {
+    "route": "/services/usa/fda-udi-and-gudid-compliance-solutions",
+    "canonical": "https://www.nkbregovanta.com/services/usa/fda-udi-and-gudid-compliance-solutions",
+    "legacyRoutes": [
+      "/services/usa/udi-gudid"
     ]
   },
   {

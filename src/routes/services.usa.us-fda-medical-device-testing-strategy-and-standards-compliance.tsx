@@ -135,7 +135,7 @@ function TestingStrategyPage() {
               US FDA Medical Device Testing Strategy &amp; Standards Compliance
             </h1>
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              We design the testing plan backward from the FDA decision the evidence must support — challenging configuration, worst-case rationale, standards, acceptance criteria and whether the resulting data will actually answer the regulatory question.
+              We design the testing plan backward from the FDA decision the evidence must support - challenging configuration, worst-case rationale, standards, acceptance criteria and whether the resulting data will actually answer the regulatory question.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

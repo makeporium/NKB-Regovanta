@@ -111,6 +111,10 @@
       "label": "FDA 510(k) Clearance Consultant"
     },
     {
+      "to": "/services/usa/fda-513g-requests-for-information",
+      "label": "FDA 513(g) Request for Information"
+    },
+    {
       "to": "/services/usa/fda-additional-information-and-deficiency-response",
       "label": "FDA Deficiency Response Consulting"
     },
@@ -143,8 +147,16 @@
       "label": "FDA QMSR & Inspection Preparation"
     },
     {
+      "to": "/services/usa/fda-rfd-and-pre-rfd-designations",
+      "label": "FDA RFD & Pre-RFD Submissions"
+    },
+    {
       "to": "/services/usa/global-market-access",
       "label": "Global Market Access Strategy"
+    },
+    {
+      "to": "/services/usa/fda-bimo-audit-and-clinical-inspection-readiness",
+      "label": "US FDA BIMO Audit & Inspection Readiness"
     },
     {
       "to": "/services/usa/us-fda-de-novo-classification-pathway",
@@ -153,6 +165,14 @@
     {
       "to": "/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance",
       "label": "US FDA Device Testing Strategy"
+    },
+    {
+      "to": "/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance",
+      "label": "US FDA Medical Device Labeling (21 CFR 801)"
+    },
+    {
+      "to": "/services/usa/fda-udi-and-gudid-compliance-solutions",
+      "label": "US FDA UDI & GUDID Compliance Solutions"
     },
     {
       "to": "/services/usa/us-agent-services-for-foreign-establishments",

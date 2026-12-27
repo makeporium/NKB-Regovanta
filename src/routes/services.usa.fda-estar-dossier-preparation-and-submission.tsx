@@ -126,7 +126,7 @@ function EStarPage() {
               FDA eSTAR Dossier Preparation &amp; Submission
             </h1>
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              We treat eSTAR as the container for the regulatory argument — not as the strategy itself. The dossier is built only after pathway, predicate and evidence requirements are clear, then checked for cross-section consistency.
+              We treat eSTAR as the container for the regulatory argument - not as the strategy itself. The dossier is built only after pathway, predicate and evidence requirements are clear, then checked for cross-section consistency.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -217,7 +217,7 @@ function EStarPage() {
                   Substance Over Simple Template Filling
                 </h3>
                 <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  We develop the regulatory content behind the eSTAR — not merely populate the FDA template.
+                  We develop the regulatory content behind the eSTAR - not merely populate the FDA template.
                 </p>
               </div>
             </div>

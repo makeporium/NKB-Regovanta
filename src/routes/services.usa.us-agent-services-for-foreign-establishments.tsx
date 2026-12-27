@@ -143,7 +143,7 @@ function USAgentServicePage() {
             </h1>
 
             <p className="mt-6 text-base sm:text-xl text-blue-100/90 leading-relaxed max-w-3xl">
-              We provide US Agent representation as part of a broader regulatory interface — supporting FDA communication, registration coordination and escalation when the foreign manufacturer needs a reliable US regulatory contact.
+              We provide US Agent representation as part of a broader regulatory interface - supporting FDA communication, registration coordination and escalation when the foreign manufacturer needs a reliable US regulatory contact.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -405,7 +405,7 @@ function USAgentServicePage() {
               <ul className="space-y-3 text-xs sm:text-sm text-gray-700">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span><strong>Dual Fee Structure:</strong> There are two separate fees — one for the 510(k) premarket review and a separate annual establishment registration & listing fee.</span>
+                  <span><strong>Dual Fee Structure:</strong> There are two separate fees - one for the 510(k) premarket review and a separate annual establishment registration & listing fee.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-[#0b3a96] shrink-0 mt-0.5" />

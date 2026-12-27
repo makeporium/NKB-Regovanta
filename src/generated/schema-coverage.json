@@ -1209,6 +1209,11 @@
     "breadcrumb": true,
     "form": false
   },
+  "/services/usa/fda-bimo-audit-and-clinical-inspection-readiness": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
   "/services/usa/fda-establishment-registration-and-device-listing": {
     "service": true,
     "breadcrumb": true,
@@ -1220,6 +1225,11 @@
     "form": false
   },
   "/services/usa/fda-medical-device-classification-and-pathway-assessment": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/services/usa/fda-medical-device-labeling-and-21-cfr-801-compliance": {
     "service": true,
     "breadcrumb": true,
     "form": false

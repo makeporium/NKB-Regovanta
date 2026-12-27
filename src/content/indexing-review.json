@@ -268,7 +268,7 @@
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
-      "averagePosition": 9.0
+      "averagePosition": 9
     }
   },
   {
@@ -610,7 +610,7 @@
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
-      "averagePosition": 19.0
+      "averagePosition": 19
     }
   },
   {
@@ -662,7 +662,7 @@
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
-      "averagePosition": 21.0
+      "averagePosition": 21
     }
   },
   {
@@ -762,7 +762,7 @@
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
-      "averagePosition": 92.0
+      "averagePosition": 92
     }
   },
   {
@@ -1314,7 +1314,7 @@
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
-      "averagePosition": 89.0
+      "averagePosition": 89
     }
   },
   {
@@ -1890,7 +1890,7 @@
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
-      "averagePosition": 79.0
+      "averagePosition": 79
     }
   },
   {
@@ -2818,7 +2818,7 @@
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
-      "averagePosition": 80.0
+      "averagePosition": 80
     }
   },
   {
@@ -2992,17 +2992,13 @@
   {
     "file": "services.usa.fda-513g-requests-for-information.tsx",
     "route": "/services/usa/fda-513g-requests-for-information",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic template does not explain the 513(g) request, inputs or limitations.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded 1:1 with FD&C Act Section 513(g) scope, required inputs, 60-day review window, explicit exclusions, expertise, and advantages.",
     "relatedPage": "/services/usa/fda-medical-device-classification-and-pathway-assessment",
-    "contentEvidence": [
-      "Navigate the complexities of the US FDA regulatory landscape with our comprehensive 513(g) Requests for Information support.",
-      "The FDA has rigorous expectations when it comes to 513(g) Requests for Information. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the US market.",
-      "Comprehensive regulatory strategy and pathway determination."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -3192,17 +3188,13 @@
   {
     "file": "services.usa.fda-rfd-and-pre-rfd-designations.tsx",
     "route": "/services/usa/fda-rfd-and-pre-rfd-designations",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic template lacks RFD versus Pre-RFD jurisdiction detail.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded 1:1 with 21 CFR Part 3 RFD vs Pre-RFD jurisdiction details, PMOA analysis, 60-day OCP timeline, comparison table, and consulting scope.",
     "relatedPage": "/services/usa/fda-medical-device-classification-and-pathway-assessment",
-    "contentEvidence": [
-      "Navigate the complexities of the US FDA regulatory landscape with our comprehensive RFD & Pre-RFD Designations support.",
-      "The FDA has rigorous expectations when it comes to RFD & Pre-RFD Designations. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the US market.",
-      "Comprehensive regulatory strategy and pathway determination."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -3224,17 +3216,13 @@
   {
     "file": "services.usa.fda-udi-and-gudid-compliance-solutions.tsx",
     "route": "/services/usa/fda-udi-and-gudid-compliance-solutions",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic template lacks UDI applicability, identifiers or GUDID workflow.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded 1:1 with Sept 24, 2013 UDI Rule, UDI-DI vs UDI-PI, GS1/HIBCC/ICCBBA issuing agencies, D-U-N-S, GUDID workflow, competencies, and FAQs.",
     "relatedPage": "/services/us-fda-medical-device-regulatory-consulting",
-    "contentEvidence": [
-      "FDA UDI &amp; GUDID Compliance Solutions",
-      "Navigate the complexities of the US FDA regulatory landscape with our comprehensive UDI & GUDID Solutions support.",
-      "The FDA has rigorous expectations when it comes to UDI & GUDID Solutions. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the US market."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   }
 ]

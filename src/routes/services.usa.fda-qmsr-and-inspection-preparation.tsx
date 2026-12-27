@@ -128,7 +128,7 @@ function QMSRInspectionPage() {
               FDA QMSR &amp; Inspection Preparation
             </h1>
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              We test whether the quality system can produce objective evidence when an FDA investigator follows a real transaction through the organization — not merely whether the required SOPs exist.
+              We test whether the quality system can produce objective evidence when an FDA investigator follows a real transaction through the organization - not merely whether the required SOPs exist.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
