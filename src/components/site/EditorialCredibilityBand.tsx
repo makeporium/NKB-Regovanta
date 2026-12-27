@@ -8,10 +8,12 @@ export interface EditorialStatItem {
 }
 
 export interface ClientSpotlightData {
+  eyebrow?: string;
   quote: string;
   author: string;
   role: string;
   company: string;
+  sourceLine?: string;
   tag?: string;
 }
 
@@ -73,7 +75,7 @@ export function ClientFeedbackSpotlightBand({
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
         <CosmeticReveal direction="up" className="space-y-6">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-blue-100/90">
-            Client Feedback
+            {data.eyebrow ?? "Client Feedback"}
           </p>
 
           <blockquote className="font-display text-xl sm:text-2xl lg:text-[1.85rem] font-medium leading-[1.45] text-white/95 max-w-5xl">
@@ -87,7 +89,7 @@ export function ClientFeedbackSpotlightBand({
               <Quote className="h-4 w-4 fill-current" />
             </span>
             <p className="text-sm sm:text-base italic font-medium text-blue-50">
-              {data.author}, {data.role} at {data.company}
+              {data.sourceLine ?? `${data.author}, ${data.role} at ${data.company}`}
             </p>
             {data.tag && (
               <span className="ml-auto inline-flex items-center rounded-md border border-white/25 bg-white/10 px-3 py-1 text-xs font-bold text-blue-50">

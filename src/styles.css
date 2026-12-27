@@ -705,15 +705,15 @@ main .rounded-2xl.bg-slate-50.border {
 }
 
 /* Global Color Grading & Readability Boost (applies across all pages) */
-main .text-\[\#3e516b\],
-main .text-\[\#42556f\],
-main .text-\[\#4a5d78\],
-main .text-\[\#4f617a\],
-main .text-\[\#3b4f69\],
-main .text-slate-600,
-main .text-slate-500,
-main .text-gray-600,
-main .text-gray-500 {
+main .text-\[\#3e516b\]:not([class*="hover:text-"]:hover),
+main .text-\[\#42556f\]:not([class*="hover:text-"]:hover),
+main .text-\[\#4a5d78\]:not([class*="hover:text-"]:hover),
+main .text-\[\#4f617a\]:not([class*="hover:text-"]:hover),
+main .text-\[\#3b4f69\]:not([class*="hover:text-"]:hover),
+main .text-slate-600:not([class*="hover:text-"]:hover),
+main .text-slate-500:not([class*="hover:text-"]:hover),
+main .text-gray-600:not([class*="hover:text-"]:hover),
+main .text-gray-500:not([class*="hover:text-"]:hover) {
   color: #16263d !important;
 }
 
@@ -744,6 +744,24 @@ main .rounded-xl.bg-white.border {
   main .rounded-xl.bg-white.border:hover {
     border-color: #c29b57;
     box-shadow: 0 14px 30px -14px rgba(14, 36, 72, 0.24);
+  }
+
+  /* Clear static sheen background-image on hover so explicit Tailwind hover:bg-* / group-hover:bg-* fills render underneath hover:text-white */
+  main .rounded-2xl.bg-\[\#f8fafd\][class*="hover:bg-"]:hover,
+  main .rounded-xl.bg-\[\#f8fafd\][class*="hover:bg-"]:hover,
+  main .rounded-xl.bg-\[\#fafbfd\][class*="hover:bg-"]:hover,
+  main .rounded-2xl.bg-slate-50[class*="hover:bg-"]:hover,
+  main .rounded-3xl.bg-slate-50[class*="hover:bg-"]:hover,
+  main .rounded-2xl.bg-white.border[class*="hover:bg-"]:hover,
+  main .rounded-xl.bg-white.border[class*="hover:bg-"]:hover,
+  main .group:hover .rounded-2xl.bg-\[\#f8fafd\][class*="group-hover:bg-"],
+  main .group:hover .rounded-xl.bg-\[\#f8fafd\][class*="group-hover:bg-"],
+  main .group:hover .rounded-xl.bg-\[\#fafbfd\][class*="group-hover:bg-"],
+  main .group:hover .rounded-2xl.bg-slate-50[class*="group-hover:bg-"],
+  main .group:hover .rounded-3xl.bg-slate-50[class*="group-hover:bg-"],
+  main .group:hover .rounded-2xl.bg-white.border[class*="group-hover:bg-"],
+  main .group:hover .rounded-xl.bg-white.border[class*="group-hover:bg-"] {
+    background-image: none;
   }
 }
 

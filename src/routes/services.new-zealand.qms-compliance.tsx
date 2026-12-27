@@ -1,72 +1,43 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  Search,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { NzSubpageLayout, type NzSubpageData } from "@/components/site/NZSubpageLayout";
 
 export const Route = createFileRoute("/services/new-zealand/qms-compliance")({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "NZ QMS & Sponsor Compliance Readiness | NKB Regovanta",
-      },
+      { title: "NZ QMS & Sponsor Compliance Readiness | NKB Regovanta" },
       {
         name: "description",
         content:
           "QMS and compliance readiness for New Zealand Sponsors and importers - ISO 13485 alignment, distribution records, and Medsafe inspection support.",
       },
       { property: "og:title", content: "NZ QMS & Sponsor Compliance Readiness | NKB Regovanta" },
-      { property: "og:description", content: "QMS and compliance readiness for New Zealand Sponsors and importers - ISO 13485 alignment, distribution records, and Medsafe inspection support." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/qms-compliance" },
+      {
+        property: "og:description",
+        content:
+          "QMS and compliance readiness for New Zealand Sponsors and importers - ISO 13485 alignment, distribution records, and Medsafe inspection support.",
+      },
+      {
+        property: "og:url",
+        content: "https://www.nkbregovanta.com/services/new-zealand/qms-compliance",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NZ QMS & Sponsor Compliance Readiness | NKB Regovanta" },
-      { name: "twitter:description", content: "QMS and compliance readiness for New Zealand Sponsors and importers - ISO 13485 alignment, distribution records, and Medsafe inspection support." },
+      {
+        name: "twitter:description",
+        content:
+          "QMS and compliance readiness for New Zealand Sponsors and importers - ISO 13485 alignment, distribution records, and Medsafe inspection support.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/qms-compliance" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/new-zealand/qms-compliance",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -74,8 +45,13 @@ export const Route = createFileRoute("/services/new-zealand/qms-compliance")({
           "@context": "https://schema.org",
           "@type": "Service",
           name: "New Zealand QMS & Sponsor Compliance Readiness (ISO 13485)",
-          description: "ISO 13485-aligned QMS setup, Medsafe inspection readiness, and distribution record-keeping support for New Zealand medical device sponsors and importers.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "ISO 13485-aligned QMS setup, Medsafe inspection readiness, and distribution record-keeping support for New Zealand medical device sponsors and importers.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
           areaServed: { "@type": "Country", name: "New Zealand" },
         }),
       },
@@ -84,15 +60,105 @@ export const Route = createFileRoute("/services/new-zealand/qms-compliance")({
   component: NZQMSCompliancePage,
 });
 
-function NZQMSCompliancePage() {
-  const triggers = [
+const PAGE_DATA: NzSubpageData = {
+  heroVariant: "harbour-pine",
+  eyebrow: "ISO 13485 & Record Controls",
+  h1: "QMS & Compliance Readiness (New Zealand)",
+  heroSummary:
+    "The Sponsor Needs Controls That Work in Practice. New Zealand does not turn WAND notification into a pre-market QMS certification process, but manufacturers and sponsors still need controlled systems capable of supporting safe supply, complaint handling, records, corrective action, changes and recalls.",
+  ctaLabel: "Strengthen Your NZ Compliance System",
+  overviewHeading:
+    "Practical ISO 13485 Alignment & Auditable Sponsor Record Controls",
+  overviewParagraphs: [
+    "Although New Zealand's WAND database does not require uploading an ISO 13485 QMS certificate upfront, sponsors and manufacturers face strict operational expectations under the Medicines Act 1981, Medicines Regulations 1984, and the NZ Recall Code. Controls must work in real life - not merely sit inside unused binders.",
+    "When Medsafe investigates a safety concern or compliance issue, reviewers trace concrete records: incoming receipts, batch distribution logs, customer complaints, manufacturer root-cause analyses, CAPA closures, design-change communications, and mock-recall execution times.",
+    "NKB Regovanta builds lean, practical ISO 13485-aligned quality controls tailored specifically for New Zealand Sponsors, importers, and overseas manufacturers so every record chain stays complete and audit-ready.",
+  ],
+  highlightTitle: "Core NZ QMS Readiness Checks",
+  highlightPoints: [
+    "Live distribution traceability linking batches directly to healthcare sites.",
+    "Structured complaint intake connected to manufacturer investigations & CAPA.",
+    "Change-notification workflows updating WAND before inaccurate data persists.",
+    "Documented mock recalls proving NZ Recall Code execution capability.",
+  ],
+  tableHeading: "New Zealand QMS & Sponsor Control Domains",
+  tableHeaders: ["QMS Control Area", "Applicable Basis", "Auditable Record Output"],
+  tableRows: [
+    {
+      col1: "Document & Record Control",
+      col2: "ISO 13485 Sec. 4.2 / Meds Regs 1984",
+      col3: "Controlled SOP revisions, technical file access & archive retention logs.",
+    },
+    {
+      col1: "Distribution Traceability",
+      col2: "NZ Recall Code / Sponsor Duties",
+      col3: "Batch/serial delivery records pinpointing every affected customer.",
+    },
+    {
+      col1: "Supplier & Interface Controls",
+      col2: "ISO 13485 Sec. 7.4",
+      col3: "Written manufacturer-sponsor agreements & outsourced warehouse checks.",
+    },
+    {
+      col1: "Complaints & Vigilance",
+      col2: "ISO 13485 Sec. 8.2 / Medsafe Guidance",
+      col3: "Complaint logs, severity triage & 10-day serious-event filings.",
+    },
+    {
+      col1: "CAPA & Change Control",
+      col2: "ISO 13485 Sec. 8.5 / 7.3",
+      col3: "Root-cause proof, effectiveness checks & WAND update triggers.",
+    },
+    {
+      col1: "Internal Audits & Reviews",
+      col2: "ISO 13485 Sec. 8.2.4 / 5.6",
+      col3: "Annual audit findings, management review minutes & action closures.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Practical NZ QMS Readiness",
+  pillarsSubheading:
+    "Proving operational control across every step from import receipt through complaint closure.",
+  pillars: [
+    {
+      title: "Sponsor QMS Gap Audit",
+      desc: "Benchmark current SOPs and record practices directly against ISO 13485 and New Zealand legal duties.",
+    },
+    {
+      title: "Traceability Thread Testing",
+      desc: "Trace real product lots end-to-end across receipts, warehouse storage, and hospital deliveries.",
+    },
+    {
+      title: "Manufacturer Interfaces",
+      desc: "Establish clear quality agreements aligning overseas factories, NZ Sponsors, and local distributors.",
+    },
+    {
+      title: "Complaint & CAPA Rigor",
+      desc: "Connect local customer feedback straight to root-cause analysis, risk updates, and verified closure.",
+    },
+    {
+      title: "Mock Recall Drills",
+      desc: "Test Recall Code notification speed, quarantine locks, and customer reconciliation under realistic timing.",
+    },
+    {
+      title: "Medsafe Inquiry Coaching",
+      desc: "Prepare sponsor teams to respond clearly with objective evidence during regulatory reviews.",
+    },
+  ],
+  triggers: [
     "Establishing quality management controls and record retention procedures for a New Zealand Sponsor",
     "Aligning quality procedures with ISO 13485 and the Medicines Regulations 1984",
     "Preparing for a Medsafe safety investigation, compliance review, or importer audit",
     "Remediating compliance gaps in distribution traceability, complaint files, or recall procedures",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Can the sponsor produce complete distribution records showing where every batch was supplied?",
+    "Are customer complaints received in New Zealand systematically investigated and recorded?",
+    "Can the organization demonstrate active, controlled implementation through records rather than SOPs alone?",
+    "Are changes made by the foreign manufacturer immediately communicated to the NZ Sponsor?",
+    "Can personnel comfortably explain recall execution and Medsafe communication procedures during an audit?",
+  ],
+  supportTitle: "Our QMS & Compliance Readiness Scope",
+  supportItems: [
     "Quality-system gap assessment against New Zealand legal requirements and ISO 13485",
     "Document and record-control review (distribution records, complaint logs, technical file access)",
     "Supplier and outsourced-process control interfaces between foreign manufacturer and NZ Sponsor",
@@ -105,106 +171,51 @@ function NZQMSCompliancePage() {
     "Recall procedure readiness and mock recall execution under the NZ Recall Code",
     "Internal audit and executive management review support",
     "Medsafe regulatory inquiry and inspection response planning",
-  ];
+  ],
+  principleTitle: "Practical Audit Readiness:",
+  principleText:
+    "Our readiness question is practical: if Medsafe asks the sponsor to demonstrate what was supplied, where it went, what complaint was received, how the manufacturer investigated it and what corrective action followed, can the records tell a complete and controlled story?",
+  faqs: [
+    {
+      q: "Is ISO 13485 certification mandatory to submit a WAND notification?",
+      a: "No, WAND does not require uploading an ISO 13485 certificate upfront. However, operating ISO 13485-aligned controls is best practice to fulfill safety, traceability, complaint, and recall duties.",
+    },
+    {
+      q: "How long must sponsors retain distribution and safety records?",
+      a: "Record retention must comply with the Medicines Regulations 1984 and applicable quality-system requirements commensurate with device lifetime and risk profile.",
+    },
+    {
+      q: "What is the biggest QMS gap among first-time NZ importers?",
+      a: "Treating distribution strictly as logistics - lacking formal complaint escalation SLAs, mock-recall drills, or batch-level tracking to individual hospital customers.",
+    },
+    {
+      q: "Should a mock recall be run periodically?",
+      a: "Yes. Running periodic mock recalls verifies distribution logs, distributor contacts, and customer notification speed before a real safety event occurs.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "NZ Sponsor Services",
+      to: "/services/new-zealand/new-zealand-sponsor-services-medsafe",
+    },
+    {
+      label: "Post-Market & Recalls",
+      to: "/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand",
+    },
+    {
+      label: "Importer & Supply Chain",
+      to: "/services/new-zealand/importer-distributor-and-supply-chain-compliance-new-zealand",
+    },
+    {
+      label: "Technical Documentation",
+      to: "/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand",
+    },
+  ],
+  bottomCtaTitle: "Establish Auditable QMS & Record Controls for New Zealand",
+  bottomCtaDesc:
+    "Our quality system auditors assess ISO 13485 alignment, establish distribution traceability, and prepare sponsors for Medsafe scrutiny.",
+};
 
-  const challenges = [
-    "Can the sponsor produce complete distribution records showing where every batch was supplied?",
-    "Are customer complaints received in New Zealand systematically investigated and recorded?",
-    "Can the organization demonstrate active, controlled implementation through records rather than SOPs alone?",
-    "Are changes made by the foreign manufacturer immediately communicated to the NZ Sponsor?",
-    "Can personnel comfortably explain recall execution and Medsafe communication procedures during an audit?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/new-zealand-medsafe-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to New Zealand Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              ISO 13485 &amp; Record Controls
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              QMS &amp; Compliance Readiness (New Zealand)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              The Sponsor Needs Controls That Work in Practice. New Zealand does not turn WAND notification into a pre-market QMS certification process, but manufacturers and sponsors still need controlled systems capable of supporting safe supply, complaint handling, records, corrective action, changes and recalls.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Strengthen Your NZ Compliance System <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our QMS &amp; Compliance Readiness Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Practical Audit Readiness:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                Our readiness question is practical: if Medsafe asks the sponsor to demonstrate what was supplied, where it went, what complaint was received, how the manufacturer investigated it and what corrective action followed, can the records tell a complete and controlled story?
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish Auditable QMS & Record Controls for New Zealand"
-        description="Our quality system auditors assess ISO 13485 alignment, establish distribution traceability, and prepare sponsors for Medsafe scrutiny."
-      />
-    </>
-  );
+function NZQMSCompliancePage() {
+  return <NzSubpageLayout data={PAGE_DATA} />;
 }

@@ -1,71 +1,46 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { NzSubpageLayout, type NzSubpageData } from "@/components/site/NZSubpageLayout";
 
-export const Route = createFileRoute("/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand")({
+export const Route = createFileRoute(
+  "/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "NZ Device Testing Strategy & Lab Support | NKB Regovanta",
-      },
+      { title: "NZ Device Testing Strategy & Lab Support | NKB Regovanta" },
       {
         name: "description",
         content:
           "Pre-clinical testing strategy for devices and IVDs in New Zealand - ISO 10993 biocompatibility, IEC 60601 electrical safety, and lab coordination.",
       },
       { property: "og:title", content: "NZ Device Testing Strategy & Lab Support | NKB Regovanta" },
-      { property: "og:description", content: "Pre-clinical testing strategy for devices and IVDs in New Zealand - ISO 10993 biocompatibility, IEC 60601 electrical safety, and lab coordination." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand" },
+      {
+        property: "og:description",
+        content:
+          "Pre-clinical testing strategy for devices and IVDs in New Zealand - ISO 10993 biocompatibility, IEC 60601 electrical safety, and lab coordination.",
+      },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NZ Device Testing Strategy & Lab Support | NKB Regovanta" },
-      { name: "twitter:description", content: "Pre-clinical testing strategy for devices and IVDs in New Zealand - ISO 10993 biocompatibility, IEC 60601 electrical safety, and lab coordination." },
+      {
+        name: "twitter:description",
+        content:
+          "Pre-clinical testing strategy for devices and IVDs in New Zealand - ISO 10993 biocompatibility, IEC 60601 electrical safety, and lab coordination.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/new-zealand/testing-strategy-and-laboratory-coordination-new-zealand",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -73,8 +48,13 @@ export const Route = createFileRoute("/services/new-zealand/testing-strategy-and
           "@context": "https://schema.org",
           "@type": "Service",
           name: "New Zealand Medical Device Testing Strategy & Laboratory Coordination",
-          description: "Pre-clinical testing strategy, accredited laboratory coordination, and test gap analysis for medical devices and IVDs entering the New Zealand market.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "Pre-clinical testing strategy, accredited laboratory coordination, and test gap analysis for medical devices and IVDs entering the New Zealand market.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
           areaServed: { "@type": "Country", name: "New Zealand" },
         }),
       },
@@ -83,16 +63,101 @@ export const Route = createFileRoute("/services/new-zealand/testing-strategy-and
   component: NZTestingStrategyPage,
 });
 
-function NZTestingStrategyPage() {
-  const triggers = [
+const PAGE_DATA: NzSubpageData = {
+  heroVariant: "silver-fern",
+  eyebrow: "Laboratory & Protocol Design",
+  h1: "Testing Strategy & Laboratory Coordination (New Zealand)",
+  heroSummary:
+    "Testing Should Generate Evidence the Sponsor Can Defend. NKB Regovanta helps manufacturers identify testing needed to support device safety, performance and risk controls for the New Zealand product. Where third-party testing is required, we can coordinate with established laboratories and review protocols and reports from the perspective of the final regulatory evidence package.",
+  ctaLabel: "Build Your NZ Testing Strategy",
+  overviewHeading:
+    "Defensible Testing Plans & IANZ / ILAC Accredited Lab Coordination",
+  overviewParagraphs: [
+    "Even though routine WAND notification does not trigger pre-market lab review, a New Zealand Sponsor remains accountable for device safety if Medsafe questions a product or investigates an adverse event. Commissioning studies without first auditing existing global reports, worst-case device selections, and recognized consensus standards wastes budget and leaves blind spots.",
+    "NKB Regovanta maps genuine safety and performance gaps across biocompatibility (ISO 10993), electrical safety and EMC (IEC 60601), sterilization, transit/shelf-life aging (ASTM D4169/ISTA, ISO 11607), software V&V (IEC 62304), cybersecurity, and usability (IEC 62366-1).",
+    "Where new laboratory work is necessary, we coordinate strictly with selected independent IANZ/ILAC-recognized (ISO/IEC 17025) and GLP-compliant external laboratories - reviewing protocols and final reports so data stands up under Medsafe scrutiny.",
+  ],
+  highlightTitle: "Smarter Testing Governance",
+  highlightPoints: [
+    "Leverage valid existing global reports before commissioning new lab studies.",
+    "Document worst-case engineering rationales covering multi-model SKU families.",
+    "Independent IANZ / ILAC / GLP external laboratories (not represented as in-house).",
+    "Verify lot codes, software builds, and pass/fail criteria link to risk controls.",
+  ],
+  tableHeading: "New Zealand Testing Disciplines & International Standards",
+  tableHeaders: ["Testing Discipline", "Primary Consensus Standards", "Sponsor Readiness Check"],
+  tableRows: [
+    {
+      col1: "Biocompatibility",
+      col2: "ISO 10993 series (incl. -17 / -18)",
+      col3: "BEP/BER endpoints, chemical characterization & contact profile.",
+    },
+    {
+      col1: "Electrical Safety & EMC",
+      col2: "IEC 60601-1 / -1-2 & particulars",
+      col3: "NZ mains rating compatibility, alarms & electromagnetic immunity.",
+    },
+    {
+      col1: "Sterilization & Packaging",
+      col2: "ISO 11135 / 11137 / 11607 / ASTM D4169",
+      col3: "Cycle validation, sterile barrier integrity & transit/aging proof.",
+    },
+    {
+      col1: "Software & Cybersecurity",
+      col2: "IEC 62304 / Security Testing",
+      col3: "Build traceability, SOUP risk controls & pen-test summaries.",
+    },
+    {
+      col1: "Usability & Bench",
+      col2: "IEC 62366-1 / Product Standards",
+      col3: "Human factors evaluation, durability & label claim substantiation.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Our NZ Testing Strategy",
+  pillarsSubheading:
+    "Aligning test selection, external labs, and report traceability with sponsor defense obligations.",
+  pillars: [
+    {
+      title: "Global Report Gap Audit",
+      desc: "Check existing EU, TGA, or FDA test packages against NZ configurations and current standard editions.",
+    },
+    {
+      title: "Worst-Case Rationale",
+      desc: "Design the leanest scientifically defensible test matrix spanning full commercial device families.",
+    },
+    {
+      title: "Protocol Verification",
+      desc: "Ensure acceptance criteria, sample sizes, and conditioning align directly with ISO 14971 risk controls.",
+    },
+    {
+      title: "Accredited Lab Placement",
+      desc: "Coordinate scheduling with selected independent IANZ/ILAC-accredited and GLP external laboratories.",
+    },
+    {
+      title: "Configuration Traceability",
+      desc: "Confirm reports lock down exact SKU codes, lot/batch numbers, sterilization states, and software builds.",
+    },
+    {
+      title: "Report Integration Audit",
+      desc: "Resolve deviations and integrate passing reports cleanly inside the sponsor's technical evidence file.",
+    },
+  ],
+  triggers: [
     "Existing global test reports do not fully cover the product configurations supplied to New Zealand",
     "Medsafe requests additional pre-clinical safety, electrical, biological, or chemical test data during an inquiry",
     "A complex product family or modular system requires a scientifically justified worst-case testing rationale",
     "IVD analytical or clinical performance evaluation studies are required to substantiate diagnostic claims",
     "A raw material, manufacturing process, software version, or sterilization method change requires new test evidence",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Does the test protocol evaluate the actual finished commercial device or a scientifically justified worst case?",
+    "Are test acceptance criteria directly tied to design inputs, risk controls, and clinical safety thresholds?",
+    "Does the lab report clearly document exact model numbers, batch/lot identifiers, and software build versions?",
+    "Can the testing data bridge minor engineering variations between international and New Zealand product lines?",
+    "Will the sponsor be able to defend the test data if Medsafe initiates a product safety investigation?",
+  ],
+  supportTitle: "Testing Disciplines We Design & Coordinate",
+  supportItems: [
     "Testing gap assessment against international standards and Medsafe safety expectations",
     "Applicable standard and test method determination (ISO, IEC, ASTM, CLSI, Pharmacopoeia)",
     "Worst-case device and configuration rationale documentation",
@@ -109,106 +174,48 @@ function NZTestingStrategyPage() {
     "Cybersecurity vulnerability assessment and penetration testing evidence",
     "Usability and human factors testing (IEC 62366-1)",
     "Final laboratory test report regulatory review prior to technical file integration",
-  ];
+  ],
+  principleTitle: "Testing Rationale:",
+  principleText:
+    "Before testing starts, we challenge the tested configuration, worst-case rationale, sample selection, applicable standard, acceptance criteria and linkage to the risk or claim the study is intended to support. We do not simply arrange testing; we connect laboratory output to a defensible regulatory evidence strategy.",
+  faqs: [
+    {
+      q: "Does NKB Regovanta run laboratory testing in-house?",
+      a: "No. Testing is performed by selected independent accredited external laboratories (such as IANZ/ILAC ISO 17025 or GLP facilities). We design the strategy, coordinate studies, and review final reports.",
+    },
+    {
+      q: "Can existing EU or TGA test reports be reused for New Zealand?",
+      a: "Yes, provided the reports come from competent accredited labs, reference current standards, and evaluate the exact finished configuration (or justified worst case) supplied in New Zealand.",
+    },
+    {
+      q: "Does electrical equipment need to consider NZ mains voltage ratings?",
+      a: "Yes. Active devices must be verified for safe operation with New Zealand electrical supply parameters and any applicable electrical safety requirements.",
+    },
+    {
+      q: "When is a worst-case selection rationale defensible?",
+      a: "When documented engineering analysis demonstrates the tested model presents the highest material, biological, sterilization, electrical, or mechanical challenge across all variants.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Technical Documentation",
+      to: "/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand",
+    },
+    {
+      label: "IVD Regulatory Support",
+      to: "/services/new-zealand/ivd-regulatory-and-performance-evidence-support-new-zealand",
+    },
+    {
+      label: "Medsafe Inquiries & Response",
+      to: "/services/new-zealand/medsafe-queries-safety-review-and-technical-response",
+    },
+    { label: "WAND Notification", to: "/services/new-zealand/wand-notification" },
+  ],
+  bottomCtaTitle: "Structure Testing That Your NZ Sponsor Can Defend",
+  bottomCtaDesc:
+    "Our testing strategists define study protocols, justify worst-case testing rationale, and coordinate accredited external laboratories.",
+};
 
-  const challenges = [
-    "Does the test protocol evaluate the actual finished commercial device or a scientifically justified worst case?",
-    "Are test acceptance criteria directly tied to design inputs, risk controls, and clinical safety thresholds?",
-    "Does the lab report clearly document exact model numbers, batch/lot identifiers, and software build versions?",
-    "Can the testing data bridge minor engineering variations between international and New Zealand product lines?",
-    "Will the sponsor be able to defend the test data if Medsafe initiates a product safety investigation?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/new-zealand-medsafe-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to New Zealand Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Laboratory &amp; Protocol Design
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Testing Strategy &amp; Laboratory Coordination (New Zealand)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Testing Should Generate Evidence the Sponsor Can Defend. NKB Regovanta helps manufacturers identify testing needed to support device safety, performance and risk controls for the New Zealand product. Where third-party testing is required, we can coordinate with established laboratories and review protocols and reports from the perspective of the final regulatory evidence package.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Build Your NZ Testing Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Testing Disciplines We Design &amp; Coordinate</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Testing Rationale:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                Before testing starts, we challenge the tested configuration, worst-case rationale, sample selection, applicable standard, acceptance criteria and linkage to the risk or claim the study is intended to support. We do not simply arrange testing; we connect laboratory output to a defensible regulatory evidence strategy.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Structure Testing That Your NZ Sponsor Can Defend"
-        description="Our testing strategists define study protocols, justify worst-case testing rationale, and manage accredited laboratories."
-      />
-    </>
-  );
+function NZTestingStrategyPage() {
+  return <NzSubpageLayout data={PAGE_DATA} />;
 }

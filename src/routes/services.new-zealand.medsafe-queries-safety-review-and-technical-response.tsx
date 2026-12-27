@@ -1,72 +1,46 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  Search,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { NzSubpageLayout, type NzSubpageData } from "@/components/site/NZSubpageLayout";
 
-export const Route = createFileRoute("/services/new-zealand/medsafe-queries-safety-review-and-technical-response")({
+export const Route = createFileRoute(
+  "/services/new-zealand/medsafe-queries-safety-review-and-technical-response",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Medsafe Inquiries & Technical Response | NKB Regovanta",
-      },
+      { title: "Medsafe Inquiries & Technical Response | NKB Regovanta" },
       {
         name: "description",
         content:
           "Strategic response formulation for Medsafe inquiries, safety reviews, and audits in New Zealand - root-cause analysis and evidence coordination.",
       },
       { property: "og:title", content: "Medsafe Inquiries & Technical Response | NKB Regovanta" },
-      { property: "og:description", content: "Strategic response formulation for Medsafe inquiries, safety reviews, and audits in New Zealand - root-cause analysis and evidence coordination." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/new-zealand/medsafe-queries-safety-review-and-technical-response" },
+      {
+        property: "og:description",
+        content:
+          "Strategic response formulation for Medsafe inquiries, safety reviews, and audits in New Zealand - root-cause analysis and evidence coordination.",
+      },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/new-zealand/medsafe-queries-safety-review-and-technical-response",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Medsafe Inquiries & Technical Response | NKB Regovanta" },
-      { name: "twitter:description", content: "Strategic response formulation for Medsafe inquiries, safety reviews, and audits in New Zealand - root-cause analysis and evidence coordination." },
+      {
+        name: "twitter:description",
+        content:
+          "Strategic response formulation for Medsafe inquiries, safety reviews, and audits in New Zealand - root-cause analysis and evidence coordination.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/new-zealand/medsafe-queries-safety-review-and-technical-response" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/new-zealand/medsafe-queries-safety-review-and-technical-response",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -74,8 +48,13 @@ export const Route = createFileRoute("/services/new-zealand/medsafe-queries-safe
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Medsafe Queries, Safety Review & Technical Response Support (New Zealand)",
-          description: "Expert support for Medsafe regulatory inquiries, safety reviews, and compliance audit responses for medical device sponsors in New Zealand.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "Expert support for Medsafe regulatory inquiries, safety reviews, and compliance audit responses for medical device sponsors in New Zealand.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
           areaServed: { "@type": "Country", name: "New Zealand" },
         }),
       },
@@ -84,15 +63,100 @@ export const Route = createFileRoute("/services/new-zealand/medsafe-queries-safe
   component: NZMedsafeQueriesPage,
 });
 
-function NZMedsafeQueriesPage() {
-  const triggers = [
+const PAGE_DATA: NzSubpageData = {
+  heroVariant: "tasman-banner",
+  eyebrow: "Safety Review & Response",
+  h1: "Medsafe Queries, Safety Review & Technical Response",
+  heroSummary:
+    "The Best Response Addresses the Safety Concern Behind the Request. Medsafe may seek information where there are concerns about a device, its safety, sponsor compliance, a recall or post-market event. A strong response should identify the underlying regulatory question, assemble the relevant evidence and ensure the sponsor and manufacturer provide one consistent position.",
+  ctaLabel: "Prepare Your Medsafe Response",
+  overviewHeading:
+    "Structured, Evidence-Backed Responses to Medsafe Safety Inquiries",
+  overviewParagraphs: [
+    "Because New Zealand operates a post-market-focused framework, an official Medsafe inquiry or safety review often signals heightened scrutiny into device evidence, sponsor records, overseas recalls, adverse events, or marketing claims. Uncoordinated or surface-level replies between the sponsor and overseas manufacturer can escalate routine reviews into supply restrictions.",
+    "Resolving inquiries cleanly requires diagnosing the true safety or regulatory concern behind each question, verifying consistency across ISO 14971 risk files, clinical evidence, WAND entries, and commercial labels, and delivering one unified, scientifically referenced position.",
+    "NKB Regovanta leads rapid response coordination between New Zealand Sponsors and global manufacturers - deconstructing questions item by item, compiling technical citations, drafting CAPA plans where warranted, and ensuring responses meet requested deadlines.",
+  ],
+  highlightTitle: "Keys to Defensible Medsafe Replies",
+  highlightPoints: [
+    "Unified narrative aligned cleanly between NZ Sponsor and overseas manufacturer.",
+    "Root-cause analysis addressing underlying safety or compliance questions.",
+    "Objective citations referencing verifiable test data, risk files, or literature.",
+    "Cross-document reconciliation covering WAND, labels, brochures, and IFUs.",
+  ],
+  tableHeading: "Common Medsafe Inquiry Types & Response Strategy",
+  tableHeaders: ["Inquiry Category", "Core Authority Focus", "Structured Response Action"],
+  tableRows: [
+    {
+      col1: "Safety / Adverse Event",
+      col2: "Patient harm, malfunction & root cause",
+      col3: "Investigation summary, ISO 14971 update & 10-day vigilance alignment.",
+    },
+    {
+      col1: "WAND / Classification",
+      col2: "Incorrect GMDN, risk class, or missing entry",
+      col3: "Schedule 2 rationale, descriptor correction & filing verification.",
+    },
+    {
+      col1: "Evidence Substantiation",
+      col2: "Missing pre-clinical or clinical proof",
+      col3: "Indexed CER, test report citations, or focused supplemental testing plan.",
+    },
+    {
+      col1: "Advertising & Claims",
+      col2: "Section 58 breaches or unbacked promises",
+      col3: "Claim audit, tracked redlines, and immediate website/brochure correction.",
+    },
+    {
+      col1: "Recall / Alert Follow-up",
+      col2: "NZ batch exposure & customer reach",
+      col3: "Distribution trace reconciliation, FSN proof & Recall Code closure.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Our Medsafe Response Methodology",
+  pillarsSubheading:
+    "Turning urgent regulatory letters into clear, evidence-based closure packages.",
+  pillars: [
+    {
+      title: "Inquiry Deconstruction",
+      desc: "Map each Medsafe question to its safety basis, affected technical record, and requested deadline.",
+    },
+    {
+      title: "Root-Cause Diagnosis",
+      desc: "Uncover whether the prompt stems from evidence gaps, mislabeling, WAND errors, or complaint trends.",
+    },
+    {
+      title: "Sponsor-Factory Alignment",
+      desc: "Coordinate one consistent statement across the New Zealand Sponsor, distributors, and overseas manufacturer.",
+    },
+    {
+      title: "Evidence & Literature Back-Up",
+      desc: "Leverage valid existing international reports and scientific literature before commissioning new testing.",
+    },
+    {
+      title: "CAPA & Risk Closure",
+      desc: "Formulate realistic corrective actions updating ISO 14971 risk tables, IFUs, and WAND entries.",
+    },
+    {
+      title: "Cross-Document QA",
+      desc: "Verify final letters and redlined attachments contain zero internal contradictions before submission.",
+    },
+  ],
+  triggers: [
     "Medsafe issues a formal inquiry or request for information regarding a device supplied in New Zealand",
     "A product safety concern, adverse event report, or international alert prompts a Medsafe review",
     "Medsafe requests technical documentation, clinical evidence, or risk management files from the sponsor",
     "Responding to quality system, distribution traceability, or labeling compliance audits",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Does the drafted response answer Medsafe's core safety question directly rather than evasively?",
+    "Is every technical statement supported by verifiable laboratory data, standards, or clinical literature?",
+    "Do revised documents remain strictly consistent across all technical file sections and product labels?",
+    "Can existing international evidence be scientifically justified to resolve Medsafe concerns?",
+    "Is the complete response package finalized and submitted within the timeframe requested by Medsafe?",
+  ],
+  supportTitle: "Our Medsafe Response Methodology",
+  supportItems: [
     "Question-by-question regulatory and safety analysis of the Medsafe inquiry",
     "Root-cause analysis to identify the underlying safety or regulatory concern behind the request",
     "Sponsor and manufacturer evidence coordination and gap assessment",
@@ -105,106 +169,51 @@ function NZMedsafeQueriesPage() {
     "Corrective action (CAPA) formulation and recall/field-action response support",
     "Consolidated technical response drafting and structured rebuttal letters",
     "Cross-document consistency review prior to official Medsafe submission",
-  ];
+  ],
+  principleTitle: "Response Logic:",
+  principleText:
+    "We use the logic: Request -> Underlying Safety / Regulatory Concern -> Evidence Gap -> Corrective Strategy -> Consolidated Response. We avoid answering only the surface wording when the real issue is evidence sufficiency, safety, classification or sponsor control.",
+  faqs: [
+    {
+      q: "Why coordinate the sponsor and overseas manufacturer before replying to Medsafe?",
+      a: "Conflicting statements from a local importer and the factory undermine credibility. A single reconciled response backed by controlled engineering evidence protects both parties.",
+    },
+    {
+      q: "Can existing EU, TGA, or FDA evidence resolve a Medsafe inquiry?",
+      a: "Often yes, provided the data directly matches the exact device configuration, claims, and safety question raised in New Zealand.",
+    },
+    {
+      q: "What happens if an inquiry reveals a genuine advertising or WAND discrepancy?",
+      a: "Document immediate containment (correcting web pages, brochures, or WAND entries), state root cause transparently, and verify controls preventing recurrence.",
+    },
+    {
+      q: "Do you guarantee a specific regulatory outcome from Medsafe?",
+      a: "No. Regulatory decisions remain solely with Medsafe. Our focus is assembling accurate, consistent, and scientifically substantiated responses that address every concern thoroughly.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Technical Documentation",
+      to: "/services/new-zealand/medsafe-technical-documentation-and-evidence-new-zealand",
+    },
+    {
+      label: "Post-Market & Recalls",
+      to: "/services/new-zealand/post-market-surveillance-adverse-events-and-recall-support-new-zealand",
+    },
+    {
+      label: "QMS & Compliance Readiness",
+      to: "/services/new-zealand/qms-compliance",
+    },
+    {
+      label: "NZ Sponsor Services",
+      to: "/services/new-zealand/new-zealand-sponsor-services-medsafe",
+    },
+  ],
+  bottomCtaTitle: "Resolve Medsafe Regulatory Queries and Safety Inquiries",
+  bottomCtaDesc:
+    "Our senior regulatory strategists deconstruct inquiries, draft evidence-based justifications, and close Medsafe requests.",
+};
 
-  const challenges = [
-    "Does the drafted response answer Medsafe's core safety question directly rather than evasively?",
-    "Is every technical statement supported by verifiable laboratory data, standards, or clinical literature?",
-    "Do revised documents remain strictly consistent across all technical file sections and product labels?",
-    "Can existing international evidence be scientifically justified to resolve Medsafe concerns?",
-    "Is the complete response package finalized and submitted within the timeframe requested by Medsafe?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/new-zealand-medsafe-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to New Zealand Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Safety Review &amp; Response
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Medsafe Queries, Safety Review &amp; Technical Response
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              The Best Response Addresses the Safety Concern Behind the Request. Medsafe may seek information where there are concerns about a device, its safety, sponsor compliance, a recall or post-market event. A strong response should identify the underlying regulatory question, assemble the relevant evidence and ensure the sponsor and manufacturer provide one consistent position.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Prepare Your Medsafe Response <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Medsafe Response Methodology</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Response Logic:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We use the logic: Request -&gt; Underlying Safety / Regulatory Concern -&gt; Evidence Gap -&gt; Corrective Strategy -&gt; Consolidated Response. We avoid answering only the surface wording when the real issue is evidence sufficiency, safety, classification or sponsor control.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Resolve Medsafe Regulatory Queries and Safety Inquiries"
-        description="Our senior regulatory strategists deconstruct inquiries, draft evidence-based justifications, and close Medsafe requests."
-      />
-    </>
-  );
+function NZMedsafeQueriesPage() {
+  return <NzSubpageLayout data={PAGE_DATA} />;
 }

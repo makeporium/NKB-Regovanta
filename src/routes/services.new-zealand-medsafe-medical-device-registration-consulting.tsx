@@ -593,24 +593,26 @@ function NZHubPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
-          2. 5-ITEM STRENGTHS STRIP
+          2. 5-ITEM STRENGTHS STRIP (Balanced Spacious 3+2 Grid)
       ══════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#0e2448] via-[#13355c] to-[#0b4f4a] border-y border-[#d4b06a]/35 py-7 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#0e2448] via-[#13355c] to-[#0b4f4a] border-y border-[#d4b06a]/35 py-12 sm:py-14 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {trustBarItems.map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+            {trustBarItems.map((item, idx) => (
               <div
                 key={item.title}
-                className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/60 hover:bg-white/[0.1]"
+                className={`${
+                  idx < 3 ? "lg:col-span-2" : "lg:col-span-3"
+                } flex items-start gap-5 rounded-2xl border border-white/20 bg-white/[0.08] p-6 sm:p-7 backdrop-blur-xs shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#d4b06a]/70 hover:bg-white/[0.13]`}
               >
-                <div className="w-9 h-9 rounded-xl border border-[#d4b06a]/40 bg-white/10 flex items-center justify-center shrink-0 text-[#f3dca6]">
-                  <item.icon className="h-4.5 w-4.5" strokeWidth={2} />
+                <div className="w-14 h-14 rounded-2xl border border-[#d4b06a]/50 bg-[#071923]/60 flex items-center justify-center shrink-0 text-[#f3dca6] shadow-xs">
+                  <item.icon className="h-6 w-6" strokeWidth={2} />
                 </div>
-                <div>
-                  <p className="font-display text-sm sm:text-[15px] font-black text-white leading-snug">
+                <div className="space-y-1.5">
+                  <p className="font-display text-lg sm:text-[1.25rem] font-extrabold text-white leading-snug">
                     {item.title}
                   </p>
-                  <p className="text-[11.5px] font-medium text-blue-100/85 leading-snug mt-1">
+                  <p className="text-sm sm:text-[15px] font-medium text-blue-100/90 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -619,6 +621,31 @@ function NZHubPage() {
           </div>
         </div>
       </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        stats={[
+          {
+            valueMain: "20",
+            valueAccent: "+",
+            label: "Years of Cumulative Senior Regulatory Team Experience",
+          },
+          {
+            valueMain: "100",
+            valueAccent: "%",
+            label: "Medical Device, IVD & Compliance Focused",
+          },
+          {
+            valueMain: "13",
+            label: "Dedicated New Zealand Medsafe Service Pages",
+          },
+          {
+            valueMain: "30",
+            valueAccent: "d",
+            label: "Statutory WAND Notification Window Management",
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════
           3. ABOUT MEDSAFE, WAND FRAMEWORK, OBLIGATIONS & WHY CHOOSE
@@ -810,26 +837,36 @@ function NZHubPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
-          4. QUICK NAVIGATION BAR
+          4. CORE NEW ZEALAND SERVICES (Spacious 4x2 Quick-Nav Grid)
       ══════════════════════════════════════════════════════════════════ */}
-      <section className="bg-white border-b border-[#d6e0ee] py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-extrabold uppercase tracking-[0.2em] text-[#0e2448] mb-5">
-            Our Core New Zealand Regulatory Services
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <section className="bg-white border-b border-[#d6e0ee] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0b4f4a]">
+              Quick Access
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-3">
+              Our Core New Zealand Regulatory Services
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {quickNavItems.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="group flex flex-col items-center justify-center rounded-xl border border-[#c2d2e6] bg-[#f8fafd] p-3.5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a] hover:bg-white hover:shadow-md"
+                className="group flex items-center gap-4 rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f6f9fd] to-[#ebf2fa] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4b06a] hover:bg-white hover:shadow-lg"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#0b4f4a] text-[#f3dca6] flex items-center justify-center mb-2 transition-transform group-hover:scale-105">
-                  <item.icon className="h-4 w-4" />
+                <div className="w-12 h-12 rounded-xl bg-[#0b4f4a] text-[#f3dca6] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105">
+                  <item.icon className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-[#0e2448] leading-tight">
-                  {item.title}
-                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-base font-extrabold text-[#0e2448] leading-snug group-hover:text-[#0b4f4a] transition-colors">
+                    {item.title}
+                  </p>
+                  <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#8c641e]">
+                    Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
@@ -1033,6 +1070,19 @@ function NZHubPage() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          eyebrow: "Advisory Perspective",
+          quote:
+            "New Zealand rewards disciplined sponsor accountability rather than heavy pre-market dossier queues. Verifying device versus IVD exemption status, locking accurate GMDN and risk descriptors before the 30-day statutory WAND deadline, and keeping safety evidence audit-ready ensures durable Medsafe compliance.",
+          author: "NKB Regovanta",
+          role: "APAC & Medsafe Regulatory Advisory Practice",
+          company: "New Zealand",
+          sourceLine: "NKB Regovanta · APAC & Medsafe Regulatory Advisory Practice",
+          tag: "Medsafe & WAND Compliance",
+        }}
+      />
+
       {/* ══════════════════════════════════════════════════════════════════
           8. INTERACTIVE FAQ ACCORDION (16 Comprehensive FAQs)
       ══════════════════════════════════════════════════════════════════ */}
@@ -1080,42 +1130,6 @@ function NZHubPage() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        stats={[
-          {
-            valueMain: "20",
-            valueAccent: "+",
-            label: "Years of Cumulative Senior Regulatory Team Experience",
-          },
-          {
-            valueMain: "100",
-            valueAccent: "%",
-            label: "Medical Device, IVD & Compliance Focused",
-          },
-          {
-            valueMain: "13",
-            label: "Dedicated New Zealand Medsafe Service Pages",
-          },
-          {
-            valueMain: "30",
-            valueAccent: "d",
-            label: "Statutory WAND Notification Window Management",
-          },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "I worked with NKB Regovanta in connection with regulatory consultancy support for medical device projects. The team was approachable and willing to work through the details with the project team. Their inputs were useful in understanding the regulatory aspects and planning the next steps.",
-          author: "Parag Giri",
-          role: "Senior Project Manager",
-          company: "Wipro",
-          tag: "Medical Device Strategy",
-        }}
-      />
 
       {/* ══════════════════════════════════════════════════════════════════
           9. CLOSING PARTNER CTA

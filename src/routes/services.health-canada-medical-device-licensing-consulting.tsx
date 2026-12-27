@@ -467,6 +467,17 @@ function HealthCanadaPage() {
         </div>
       </section>
 
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        variant="tinted"
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "15", label: "Dedicated Health Canada & MDSAP Service Pages" },
+          { valueMain: "I", valueAccent: "-IV", label: "MDL, MDEL & Bilingual EN/FR Coverage" },
+        ]}
+      />
+
       {/* 3. SCOPE & APPLICABILITY (Plain-English 2x2 Introduction) */}
       <section id="scope" className="py-14 lg:py-16 bg-[#f4f7fc] border-b border-[#d6e0ee]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
@@ -827,6 +838,17 @@ function HealthCanadaPage() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "I worked with NKB Regovanta in connection with regulatory consultancy support for medical device projects. The team was approachable and willing to work through the details with the project team. Their inputs were useful in understanding the regulatory aspects and planning the next steps.",
+          author: "Parag Giri",
+          role: "Senior Project Manager",
+          company: "Wipro",
+          tag: "Medical Device Strategy",
+        }}
+      />
+
       {/* 7. REGULATIONS, STANDARDS, VIGILANCE & MHPD */}
       <section className="py-14 lg:py-16 bg-[#f4f7fc] border-y border-[#d6e0ee]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -914,28 +936,6 @@ function HealthCanadaPage() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        variant="tinted"
-        stats={[
-          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
-          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
-          { valueMain: "15", label: "Dedicated Health Canada & MDSAP Service Pages" },
-          { valueMain: "I", valueAccent: "-IV", label: "MDL, MDEL & Bilingual EN/FR Coverage" },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "I worked with NKB Regovanta in connection with regulatory consultancy support for medical device projects. The team was approachable and willing to work through the details with the project team. Their inputs were useful in understanding the regulatory aspects and planning the next steps.",
-          author: "Parag Giri",
-          role: "Senior Project Manager",
-          company: "Wipro",
-          tag: "Medical Device Strategy",
-        }}
-      />
 
       {/* 10. FINAL CTA */}
       <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">

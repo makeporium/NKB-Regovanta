@@ -698,25 +698,27 @@ function BrazilHubPage() {
         </div>
       </section>
 
-      {/* 2. 5-ITEM STRENGTHS GRID */}
-      <section className="bg-white border-b border-[#d6e0ee] py-12">
+      {/* 2. 5-ITEM STRENGTHS GRID (Balanced Spacious 3+2) */}
+      <section className="bg-white border-b border-[#d6e0ee] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {trustBarItems.map((item) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+            {trustBarItems.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="group flex flex-col gap-3 rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a] hover:shadow-md"
+                  className={`${
+                    idx < 3 ? "lg:col-span-2" : "lg:col-span-3"
+                  } group flex items-start gap-5 rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-6 sm:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#d4b06a] hover:shadow-lg`}
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0e2448] text-[#f3dca6] transition-colors group-hover:bg-[#16386e]">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#04241d] text-[#f3dca6] shadow-xs transition-colors group-hover:bg-[#0e2448]">
+                    <Icon className="h-6 w-6" />
                   </div>
-                  <div>
-                    <h2 className="font-display text-[15px] font-extrabold leading-snug text-[#0e2448]">
+                  <div className="space-y-1.5">
+                    <h2 className="font-display text-lg sm:text-[1.25rem] font-extrabold leading-snug text-[#0e2448]">
                       {item.title}
                     </h2>
-                    <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#16263d]">
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-[#16263d]">
                       {item.desc}
                     </p>
                   </div>
@@ -726,6 +728,17 @@ function BrazilHubPage() {
           </div>
         </div>
       </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        variant="tinted"
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "15", label: "Dedicated Brazil ANVISA & BGMP Service Pages" },
+          { valueMain: "I", valueAccent: "-IV", label: "Notificação, Registro & BGMP Readiness" },
+        ]}
+      />
 
       {/* 2B. ANVISA OVERVIEW, OBLIGATIONS, WHY CHOOSE & READY CTA (UP TOP) */}
       <section id="anvisa-overview" className="py-14 lg:py-16 bg-gradient-to-b from-[#eef4fc] via-[#f6f9fd] to-white border-b border-[#d6e0ee]">
@@ -1138,6 +1151,19 @@ function BrazilHubPage() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          eyebrow: "Advisory Perspective",
+          quote:
+            "Successful ANVISA market entry begins long before petition filing. Aligning RDC 751/2022 or RDC 830/2023 risk classification, Portuguese IFU controls, INMETRO certification scope, BGMP inspection readiness, and an independent Brazil Registration Holder early eliminates costly Exigências and protects commercial flexibility across Latin America.",
+          author: "NKB Regovanta",
+          role: "Brazil Regulatory Advisory Practice",
+          company: "ANVISA & BGMP",
+          sourceLine: "NKB Regovanta · Brazil Regulatory Advisory Practice",
+          tag: "ANVISA & BGMP Readiness",
+        }}
+      />
+
       {/* 6. FAQs (All 10 Original FAQs Verbatim) */}
       <section className="py-14 lg:py-16 bg-white border-b border-[#d6e0ee]">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -1186,28 +1212,6 @@ function BrazilHubPage() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        variant="tinted"
-        stats={[
-          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
-          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
-          { valueMain: "15", label: "Dedicated Brazil ANVISA & BGMP Service Pages" },
-          { valueMain: "I", valueAccent: "-IV", label: "Notificação, Registro & BGMP Readiness" },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "NKB Regovanta has demonstrated strong regulatory and quality expertise, combined with a highly practical and responsive working style. Their structured approach to gap assessment, documentation, compliance readiness and regulatory strategy has helped us manage complex requirements with greater clarity and confidence.",
-          author: "Rolandas Ragaisis",
-          role: "Managing Director",
-          company: "UAB Vitacon LT",
-          tag: "Medical Devices & Quality",
-        }}
-      />
 
       {/* 8. CLOSING PARTNER CTA */}
       <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">

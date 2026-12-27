@@ -530,6 +530,17 @@ function EUMdrIvdrHubPage() {
         </div>
       </section>
 
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        variant="tinted"
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "26", label: "Dedicated EU MDR & IVDR Service Pages" },
+          { valueMain: "I", valueAccent: "-III", label: "CE Marking Across Devices & Class A-D IVDs" },
+        ]}
+      />
+
       {/* 2A. PLAIN-ENGLISH EU INTRODUCTION: SCOPE, ELIGIBILITY & DEVICE CLASSES */}
       <section className="py-14 lg:py-16 bg-[#f4f7fc] border-b border-[#d6e0ee]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
@@ -1026,6 +1037,17 @@ function EUMdrIvdrHubPage() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "NKB Regovanta has demonstrated strong regulatory and quality expertise, combined with a highly practical and responsive working style. Their structured approach to gap assessment, documentation, compliance readiness and regulatory strategy has helped us manage complex requirements with greater clarity and confidence.",
+          author: "Rolandas Ragaisis",
+          role: "Managing Director",
+          company: "UAB Vitacon LT",
+          tag: "Medical Devices & EU MDR",
+        }}
+      />
+
       {/* 9. FREQUENTLY ASKED QUESTIONS (All 9 FAQs) */}
       <section className="py-14 lg:py-16 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -1071,28 +1093,6 @@ function EUMdrIvdrHubPage() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        variant="tinted"
-        stats={[
-          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
-          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
-          { valueMain: "26", label: "Dedicated EU MDR & IVDR Service Pages" },
-          { valueMain: "I", valueAccent: "-III", label: "CE Marking Across Devices & Class A-D IVDs" },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "NKB Regovanta has demonstrated strong regulatory and quality expertise, combined with a highly practical and responsive working style. Their structured approach to gap assessment, documentation, compliance readiness and regulatory strategy has helped us manage complex requirements with greater clarity and confidence.",
-          author: "Rolandas Ragaisis",
-          role: "Managing Director",
-          company: "UAB Vitacon LT",
-          tag: "Medical Devices & EU MDR",
-        }}
-      />
 
       {/* 10. FINAL CTA */}
       <section className="bg-gradient-to-r from-[#061326] via-[#0e264d] to-[#13386f] text-white py-14">

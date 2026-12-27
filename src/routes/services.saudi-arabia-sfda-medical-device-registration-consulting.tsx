@@ -592,25 +592,27 @@ function SaudiArabiaHubPage() {
         </div>
       </section>
 
-      {/* 2. 5-ITEM STRENGTHS GRID */}
-      <section className="bg-white border-b border-[#d6e0ee] py-12">
+      {/* 2. 5-ITEM STRENGTHS GRID (Balanced Spacious 3+2) */}
+      <section className="bg-white border-b border-[#d6e0ee] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {trustBarItems.map((item) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+            {trustBarItems.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="group flex flex-col gap-3 rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a] hover:shadow-md"
+                  className={`${
+                    idx < 3 ? "lg:col-span-2" : "lg:col-span-3"
+                  } group flex items-start gap-5 rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-6 sm:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#d4b06a] hover:shadow-lg`}
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0e2448] text-[#f3dca6] transition-colors group-hover:bg-[#16386e]">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0a5c3d] text-[#f3dca6] shadow-xs transition-colors group-hover:bg-[#0e2448]">
+                    <Icon className="h-6 w-6" />
                   </div>
-                  <div>
-                    <h2 className="font-display text-[15px] font-extrabold leading-snug text-[#0e2448]">
+                  <div className="space-y-1.5">
+                    <h2 className="font-display text-lg sm:text-[1.25rem] font-extrabold leading-snug text-[#0e2448]">
                       {item.title}
                     </h2>
-                    <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#16263d]">
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-[#16263d]">
                       {item.desc}
                     </p>
                   </div>
@@ -620,6 +622,16 @@ function SaudiArabiaHubPage() {
           </div>
         </div>
       </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "13", label: "Dedicated Saudi SFDA & MDMA Service Pages" },
+          { valueMain: "A", valueAccent: "-D", label: "Full Risk-Class Coverage via GHAD Portal" },
+        ]}
+      />
 
       {/* 3. ABOUT SFDA, LEGAL FRAMEWORK, OBLIGATIONS & WHY CHOOSE (UP TOP, ZERO DUPLICATES) */}
       <section
@@ -820,27 +832,37 @@ function SaudiArabiaHubPage() {
         </div>
       </section>
 
-      {/* 4. QUICK NAVIGATION BAR */}
-      <section className="bg-white border-b border-[#d6e0ee] py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
-          <p className="text-center text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
-            Our Core SFDA &amp; MDMA Regulatory Services
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-center">
+      {/* 4. CORE SFDA & MDMA SERVICES (Spacious 4x2 Quick-Nav Grid) */}
+      <section className="bg-white border-b border-[#d6e0ee] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0a5c3d]">
+              Quick Access
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-3">
+              Our Core SFDA &amp; MDMA Regulatory Services
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {quickNavItems.map((item) => {
               const Icon = item.icon;
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="group rounded-xl border border-[#c2d2e6] bg-[#f8fafd] p-3 transition-all hover:-translate-y-0.5 hover:border-[#d4b06a] hover:bg-white hover:shadow-md flex flex-col items-center justify-center gap-2"
+                  className="group flex items-center gap-4 rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f6f9fd] to-[#ebf2fa] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4b06a] hover:bg-white hover:shadow-lg"
                 >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0e2448] text-[#f3dca6]">
-                    <Icon className="h-4 w-4" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0a5c3d] text-[#f3dca6] shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-xs font-bold text-[#0e2448] leading-tight">
-                    {item.title}
-                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-base font-extrabold text-[#0e2448] leading-snug group-hover:text-[#0a5c3d] transition-colors">
+                      {item.title}
+                    </p>
+                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#8c641e]">
+                      Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </Link>
               );
             })}
@@ -1101,6 +1123,19 @@ function SaudiArabiaHubPage() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          eyebrow: "Advisory Perspective",
+          quote:
+            "SFDA MDMA approvals depend on precision across every GHAD portal attachment. Separating commercial distribution from an independent Authorized Representative, matching Technical File evidence to MDS-REQ 1, and localizing Arabic labelling early keeps reviews structured and post-market vigilance compliant.",
+          author: "NKB Regovanta",
+          role: "SFDA & GCC Regulatory Advisory Practice",
+          company: "Saudi Arabia",
+          sourceLine: "NKB Regovanta · SFDA & GCC Regulatory Advisory Practice",
+          tag: "SFDA MDMA & GHAD",
+        }}
+      />
+
       {/* 8. ALL 12 ORIGINAL FAQs */}
       <section className="py-14 lg:py-16 bg-white border-b border-[#d6e0ee]">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -1149,27 +1184,6 @@ function SaudiArabiaHubPage() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        stats={[
-          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
-          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
-          { valueMain: "13", label: "Dedicated Saudi SFDA & MDMA Service Pages" },
-          { valueMain: "A", valueAccent: "-D", label: "Full Risk-Class Coverage via GHAD Portal" },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "NKB Regovanta has a good understanding of the regulatory requirements applicable to medical devices and IVD products. I have appreciated their practical approach, attention to detail, and the way they keep the process clear and well coordinated. They are a dependable team for regulatory and compliance support.",
-          author: "Prashant Singh",
-          role: "Lead Consultant",
-          company: "TCS",
-          tag: "Medical Devices & IVD Compliance",
-        }}
-      />
 
       {/* 9. CLOSING PARTNER CTA */}
       <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">

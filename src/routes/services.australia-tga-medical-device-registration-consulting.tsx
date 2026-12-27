@@ -571,6 +571,16 @@ function AustraliaTgaHubPage() {
         </div>
       </section>
 
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "17", label: "Dedicated Australia TGA & ARTG Service Pages" },
+          { valueMain: "1", valueAccent: "-4", label: "All Medical Device & IVD Risk Classes" },
+        ]}
+      />
+
       {/* 2B. 6-ITEM TGA STRENGTHS GRID */}
       <section className="bg-white border-b border-[#d6e0ee] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1252,6 +1262,17 @@ function AustraliaTgaHubPage() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "What stands out about NKB Regovanta is their structured and solution-oriented approach to regulatory challenges. They bring clarity to complex requirements, maintain strong attention to compliance detail, and work with a high level of ownership and responsiveness throughout the engagement.",
+          author: "N. Chandra Shekhar",
+          role: "Executive Vice President",
+          company: "Kusum Healthcare Pvt Ltd",
+          tag: "Regulatory Strategy",
+        }}
+      />
+
       {/* 9. FAQs */}
       <section className="py-14 lg:py-16 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -1294,27 +1315,6 @@ function AustraliaTgaHubPage() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        stats={[
-          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
-          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
-          { valueMain: "17", label: "Dedicated Australia TGA & ARTG Service Pages" },
-          { valueMain: "1", valueAccent: "-4", label: "All Medical Device & IVD Risk Classes" },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "What stands out about NKB Regovanta is their structured and solution-oriented approach to regulatory challenges. They bring clarity to complex requirements, maintain strong attention to compliance detail, and work with a high level of ownership and responsiveness throughout the engagement.",
-          author: "N. Chandra Shekhar",
-          role: "Executive Vice President",
-          company: "Kusum Healthcare Pvt Ltd",
-          tag: "Regulatory Strategy",
-        }}
-      />
 
       {/* 10. FINAL CTA */}
       <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">

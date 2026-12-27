@@ -750,6 +750,16 @@ function USAMarket() {
         </div>
       </section>
 
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "19", label: "Dedicated US FDA Regulatory Service Pages" },
+          { valueMain: "I", valueAccent: "-III", label: "Full Risk-Class Coverage: 510(k), De Novo & PMA" },
+        ]}
+      />
+
       {/* 2. QUICK JUMP NAV STRIP */}
       <nav className="border-b border-[#d6e0ee] bg-[#f4f7fc]" aria-label="US FDA Sections">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5">
@@ -1295,6 +1305,17 @@ function USAMarket() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "NKB Regovanta has a good understanding of the regulatory requirements applicable to medical devices and IVD products. I have appreciated their practical approach, attention to detail, and the way they keep the process clear and well coordinated. They are a dependable team for regulatory and compliance support.",
+          author: "Prashant Singh",
+          role: "Lead Consultant",
+          company: "TCS",
+          tag: "Medical Devices & IVD Compliance",
+        }}
+      />
+
       {/* 12. FREQUENTLY ASKED QUESTIONS (6 FAQs) */}
       <section className="py-14 lg:py-16 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -1340,27 +1361,6 @@ function USAMarket() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        stats={[
-          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
-          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
-          { valueMain: "19", label: "Dedicated US FDA Regulatory Service Pages" },
-          { valueMain: "I", valueAccent: "-III", label: "Full Risk-Class Coverage: 510(k), De Novo & PMA" },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "NKB Regovanta has a good understanding of the regulatory requirements applicable to medical devices and IVD products. I have appreciated their practical approach, attention to detail, and the way they keep the process clear and well coordinated. They are a dependable team for regulatory and compliance support.",
-          author: "Prashant Singh",
-          role: "Lead Consultant",
-          company: "TCS",
-          tag: "Medical Devices & IVD Compliance",
-        }}
-      />
 
       {/* 13. FINAL CONSULTATION CTA */}
       <section className="bg-gradient-to-r from-[#061326] via-[#0e264d] to-[#13386f] text-white py-14">

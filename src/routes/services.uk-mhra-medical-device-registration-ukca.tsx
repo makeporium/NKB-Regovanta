@@ -475,6 +475,16 @@ function UKMhraHubPage() {
         </div>
       </section>
 
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "12", label: "Dedicated UK MHRA & UKCA Service Pages" },
+          { valueMain: "2002", valueAccent: "", label: "UK MDR Regulatory Framework Coverage" },
+        ]}
+      />
+
       {/* 7. UPGRADED 2x2 EXECUTIVE CARDS (Previously cramped into 1 narrow row at top!) */}
       <section className="py-14 lg:py-16 bg-[#f4f7fc] border-b border-[#d6e0ee]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
@@ -761,6 +771,17 @@ function UKMhraHubPage() {
         </div>
       </section>
 
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "My experience with NKB Regovanta has been positive, particularly in the area of EU IVDR requirements. Their team has been responsive and clear in explaining the regulatory expectations and documentation requirements. They bring a practical approach to IVDR projects and are easy to work with.",
+          author: "Mohd Farrukh Khan",
+          role: "Senior Manager",
+          company: "Genpact",
+          tag: "EU IVDR Compliance",
+        }}
+      />
+
       {/* 9. FREQUENTLY ASKED QUESTIONS (All 9 FAQs) */}
       <section className="py-14 lg:py-16 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -806,27 +827,6 @@ function UKMhraHubPage() {
           </div>
         </div>
       </section>
-
-      <EditorialStatsBand
-        heading="Experience Matters. Why Companies Trust NKB Regovanta."
-        stats={[
-          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
-          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
-          { valueMain: "12", label: "Dedicated UK MHRA & UKCA Service Pages" },
-          { valueMain: "2002", valueAccent: "", label: "UK MDR Regulatory Framework Coverage" },
-        ]}
-      />
-
-      <ClientFeedbackSpotlightBand
-        data={{
-          quote:
-            "My experience with NKB Regovanta has been positive, particularly in the area of EU IVDR requirements. Their team has been responsive and clear in explaining the regulatory expectations and documentation requirements. They bring a practical approach to IVDR projects and are easy to work with.",
-          author: "Mohd Farrukh Khan",
-          role: "Senior Manager",
-          company: "Genpact",
-          tag: "EU IVDR Compliance",
-        }}
-      />
 
       {/* 10. FINAL CTA */}
       <section className="bg-gradient-to-r from-[#0c1a33] via-[#172b52] to-[#243b6b] text-white py-14">
