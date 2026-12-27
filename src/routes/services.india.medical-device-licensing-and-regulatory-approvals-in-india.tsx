@@ -139,61 +139,127 @@ function MedicalDevicesIndiaPage() {
       />
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#071b36] via-[#0b274e] to-[#0f3468] text-white pt-24 pb-20 lg:pt-32 lg:pb-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#071b36] via-[#0b274e] to-[#0f3468] text-white pt-12 pb-16 lg:pt-14 lg:pb-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.25),rgba(255,255,255,0))]" />
         
         {/* Decorative Grid Lines */}
         <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/10 border border-blue-400/20 px-4 py-1.5 text-xs font-semibold text-blue-300 backdrop-blur-md mb-6">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#F5C754]" />
-              <span>MDR 2017 & CDSCO Comprehensive Regulatory Services</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-block border-b-2 border-[#F5C754] pb-1.5 mb-5">
+                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#F5C754]">
+                  India · CDSCO &amp; Medical Devices Rules, 2017
+                </span>
+              </div>
+
+              <h1 data-lock-h1 className="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-white leading-[1.08]">
+                Medical Device <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-blue-100 to-amber-200">Licensing &amp; Regulatory Approvals</span> in India
+              </h1>
+
+              <p className="mt-5 text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-2xl">
+                Whether you are an overseas manufacturer importing into India, a domestic manufacturer scaling production, or seeking an Authorized Indian Representative (AIR), NKB Regovanta simplifies every CDSCO pathway under Medical Devices Rules, 2017 - from Class A - D classification and SUGAM filings to query resolution, BIS/WPC clearances, and post-approval compliance.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <a
+                  href="#enquiry-form"
+                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#F5C754] to-[#e5b53e] px-7 py-3.5 text-sm font-extrabold text-navy-deep shadow-lg shadow-amber-500/20 hover:brightness-105 transition-all"
+                >
+                  Request CDSCO Regulatory Assessment
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="#forms-overview"
+                  className="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/25 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-all"
+                >
+                  View Statutory Forms &amp; Flowcharts
+                </a>
+              </div>
             </div>
 
-            <h1 data-lock-h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              Medical Device <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-blue-100 to-amber-200">Licensing & Regulatory Approvals</span> in India
-            </h1>
+            {/* Right-side Audience Pathway Cards (Importer / Manufacturer / Authorized Agent) */}
+            <div className="lg:col-span-5 space-y-3.5">
+              <Link
+                to="/india-regulatory-services/medical-device-for-importer"
+                className="group block rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-xs transition-all duration-300 hover:border-[#F5C754]/70 hover:bg-white/[0.13] hover:-translate-y-0.5"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F5C754]">
+                      For Importers
+                    </p>
+                    <h2 className="text-base sm:text-lg font-extrabold text-white mt-1">
+                      Import License (MD-14 / MD-15) &amp; Test License
+                    </h2>
+                    <p className="text-xs sm:text-sm text-blue-100/85 mt-1 leading-relaxed">
+                      Overseas manufacturers entering India via SUGAM portal filings, DMF/PMF compilation, and CDSCO liaison.
+                    </p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-[#F5C754] mt-1 transition-transform group-hover:translate-x-1" />
+                </div>
+              </Link>
 
-            <p className="mt-6 text-base sm:text-lg lg:text-xl text-blue-100/80 leading-relaxed max-w-3xl">
-              As a premier medical device consultant and regulatory consultancy, NKB Regovanta delivers end-to-end CDSCO market access - from risk-based Class A - D classification and SUGAM online portal filings to Authorized Indian Representative (AIR) representation, Central & State FDA manufacturing licenses, and clinical investigation permissions across India.
-            </p>
+              <Link
+                to="/india-regulatory-services/medical-device-for-manufacturer"
+                className="group block rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-xs transition-all duration-300 hover:border-[#F5C754]/70 hover:bg-white/[0.13] hover:-translate-y-0.5"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F5C754]">
+                      For Manufacturers
+                    </p>
+                    <h2 className="text-base sm:text-lg font-extrabold text-white mt-1">
+                      Manufacturing &amp; Loan Licenses (MD-3 to MD-10)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-blue-100/85 mt-1 leading-relaxed">
+                      State FDA (Class A &amp; B) and Central CDSCO (Class C &amp; D) licensing, ISO 13485 readiness, and inspection support.
+                    </p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-[#F5C754] mt-1 transition-transform group-hover:translate-x-1" />
+                </div>
+              </Link>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#enquiry-form"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F5C754] to-[#e5b53e] px-7 py-3.5 text-sm font-bold text-navy-deep shadow-lg shadow-amber-500/20 hover:brightness-105 transition-all"
+                className="group block rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-xs transition-all duration-300 hover:border-[#F5C754]/70 hover:bg-white/[0.13] hover:-translate-y-0.5"
               >
-                Request CDSCO Regulatory Assessment
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#forms-overview"
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all"
-              >
-                View Statutory Forms & Flowcharts
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F5C754]">
+                      Authorized Agent &amp; Regulatory Bodies
+                    </p>
+                    <h2 className="text-base sm:text-lg font-extrabold text-white mt-1">
+                      AIR Support, CDSCO, BIS, WPC &amp; Legal Metrology
+                    </h2>
+                    <p className="text-xs sm:text-sm text-blue-100/85 mt-1 leading-relaxed">
+                      In-country legal representation, post-approval changes, query resolution, and multi-agency compliance.
+                    </p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-[#F5C754] mt-1 transition-transform group-hover:translate-x-1" />
+                </div>
               </a>
             </div>
+          </div>
 
-            {/* Quick Metrics Bar */}
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 border-t border-white/15 pt-8">
-              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
-                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">100%</div>
-                <div className="text-xs font-semibold text-blue-100/85 mt-2">CDSCO Statutory Compliance</div>
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
-                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">Class A - D</div>
-                <div className="text-xs font-semibold text-blue-100/85 mt-2">Full Scope Spectrum Coverage</div>
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
-                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">MDR 2017</div>
-                <div className="text-xs font-semibold text-blue-100/85 mt-2">GSR Notified Rules Alignment</div>
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
-                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">AIR & Form 9</div>
-                <div className="text-xs font-semibold text-blue-100/85 mt-2">In-Country Legal Representation</div>
-              </div>
+          {/* Quick Metrics Bar */}
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 border-t border-white/15 pt-8">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+              <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">100%</div>
+              <div className="text-xs font-semibold text-blue-100/85 mt-2">CDSCO Statutory Compliance</div>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+              <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">Class A - D</div>
+              <div className="text-xs font-semibold text-blue-100/85 mt-2">Full Scope Spectrum Coverage</div>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+              <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">MDR 2017</div>
+              <div className="text-xs font-semibold text-blue-100/85 mt-2">GSR Notified Rules Alignment</div>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+              <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">AIR &amp; Form 9</div>
+              <div className="text-xs font-semibold text-blue-100/85 mt-2">In-Country Legal Representation</div>
             </div>
           </div>
         </div>

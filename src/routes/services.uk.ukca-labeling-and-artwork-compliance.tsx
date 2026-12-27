@@ -1,128 +1,147 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  FileText,
-  ArrowRight,
-  Barcode,
-  Globe2,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import ukHeroImg from "@/assets/uk-hero-visual.optimized.webp";
 
-export const Route = createFileRoute("/services/uk/ukca-labeling-and-artwork-compliance")({
+export const Route = createFileRoute(
+  "/services/uk/ukca-labeling-and-artwork-compliance",
+)({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex, follow" },
-      { title: "UKCA Labeling & UKRP Identification | NKB Regovanta" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { title: "UKCA Labeling & Artwork Compliance | NKB Regovanta" },
       {
         name: "description",
         content:
-          "UKCA marking labeling requirements, Instructions for Use (IFU), UK Responsible Person (UKRP) identification on packaging, and symbology compliance.",
+          "UKCA and transitional CE labeling compliance, UK Responsible Person (UKRP) address rules, IFU review, ISO 15223-1 symbols, and artwork audits under UK MDR 2002.",
       },
-      { property: "og:title", content: "UKCA Labeling & UKRP Identification | NKB Regovanta" },
+      { property: "og:title", content: "UKCA Labeling & Artwork Compliance | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "UKCA marking labeling requirements, Instructions for Use (IFU), UK Responsible Person (UKRP) identification on packaging, and symbology compliance.",
+          "UKCA labeling, UKRP details, IFU compliance, and artwork audits for Great Britain medical devices and IVDs.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uk/ukca-labeling-and-artwork-compliance" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uk/ukca-labeling-and-artwork-compliance",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "UKCA Labeling & UKRP Identification | NKB Regovanta" },
+      { name: "twitter:title", content: "UKCA Labeling & Artwork Compliance | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "UKCA marking labeling requirements, Instructions for Use (IFU), UK Responsible Person (UKRP) identification on packaging, and symbology compliance.",
+          "UKCA labeling, UKRP details, IFU compliance, and artwork audits for Great Britain medical devices and IVDs.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uk/ukca-labeling-and-artwork-compliance" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "UKCA Labeling & Artwork Compliance Consulting",
-          description: "UKCA marking labeling requirements, Instructions for Use (IFU), and UKRP packaging identification.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "AdministrativeArea",
-            name: "United Kingdom",
-          },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uk/ukca-labeling-and-artwork-compliance",
       },
     ],
   }),
-  component: UKLabelingPage,
+  component: UkLabelingPage,
 });
 
-function UKLabelingPage() {
-  const labelingItems = [
-    "UKCA marking symbol placement, proportions and legibility on primary/secondary packaging",
-    "UK Responsible Person (UKRP) legal name and address identification requirements",
-    "Instructions for Use (IFU) authoring, contraindications, and risk warning alignment",
-    "Dual-market packaging design (UKCA + CE mark co-existence)",
-    "UDI barcode placement and GMDN / product identifier consistency",
-  ];
-
+function UkLabelingPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uk-mhra-medical-device-registration-ukca"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl">
-              UKCA Labeling &amp; Artwork Compliance
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              We audit packaging artwork, sterile barrier labels, and Instructions for Use to verify compliance with UKCA marking rules and mandatory UKRP identification.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/services/uk/uk-mdr-technical-documentation-and-gap-assessment"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                View Technical File Review <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <h2 className="text-xl font-extrabold text-navy">UK Labeling Rules &amp; Verification</h2>
-            <div className="grid grid-cols-1 gap-2.5">
-              {labelingItems.map((item, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-surface/40 border border-gray-200/80 flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Audit Your Packaging and Labeling for UKCA Compliance"
-        description="Our labeling specialists review artwork and IFUs to ensure full compliance with UK regulations."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/uk-mhra-medical-device-registration-ukca",
+        backLabel: "Back to UK MHRA Services",
+        eyebrow: "United Kingdom · UKCA & UKRP Labeling",
+        h1: "UKCA Labeling & Artwork Compliance",
+        heroSummary:
+          "Compliant packaging, Instructions for Use (IFUs), and symbols are mandatory before placing medical devices or IVDs on the Great Britain market. NKB Regovanta reviews UKCA and transitional CE marks, UKRP name/address placement, English-language clarity, and claims consistency under UK MDR 2002.",
+        heroImage: ukHeroImg,
+        heroImageAlt: "UKCA Labeling and Artwork Compliance for Medical Devices",
+        ctaLabel: "Request Labeling Audit",
+        overviewHeading: "Avoiding Artwork Errors and Customs Holds in Great Britain",
+        overviewParagraphs: [
+          "Under UK MDR 2002, every device label and IFU supplied in Great Britain must present accurate manufacturer details, intended purpose, safety warnings, sterility/traceability symbols, and applicable conformity marks in English.",
+          "For non-UK manufacturers using UKCA marking, the name and address of the appointed UK Responsible Person (UKRP) must also appear clearly on the label, outer packaging, or IFU. Our artwork review catches missing marks, symbol errors, outdated addresses, and unsupported claims before print production.",
+        ],
+        highlightTitle: "Key UK Labeling Requirements",
+        highlightPoints: [
+          "Correct UKCA mark proportions (or valid transitional CE marking)",
+          "UK Responsible Person (UKRP) name & UK address placement",
+          "English-language clarity across primary labels, cartons & IFUs",
+          "Alignment between intended use claims, DORS records & Technical Files",
+        ],
+        pillarsHeading: "UK Labeling & Artwork Services",
+        pillarsSubheading:
+          "Comprehensive pre-print review across primary packaging, secondary cartons, IFUs, and eIFUs.",
+        pillars: [
+          {
+            title: "UKCA & CE Mark Verification",
+            desc: "Confirm correct conformity mark usage, Approved Body / Notified Body identification numbers, and mark dimensions on artwork.",
+          },
+          {
+            title: "UKRP Name & Address Review",
+            desc: "Verify mandatory UK Responsible Person designation details appear accurately alongside the legal manufacturer's address.",
+          },
+          {
+            title: "ISO 15223-1 Symbols Audit",
+            desc: "Check harmonized symbols covering sterility, single-use, lot/serial numbers, manufacturing dates, expiry, and storage conditions.",
+          },
+          {
+            title: "IFU & eIFU Compliance",
+            desc: "Review Instructions for Use against UK MDR 2002 essential requirements, contraindications, warnings, and residual risk disclosures.",
+          },
+          {
+            title: "Claims & Intended Purpose Check",
+            desc: "Verify packaging copy, brochures, and marketing claims stay strictly aligned with documented clinical evidence and risk files.",
+          },
+          {
+            title: "Dual GB / EU Pack Harmonization",
+            desc: "Optimize shared artwork layouts supporting Great Britain (UKCA/UKRP), Northern Ireland (CE/UKNI), and EU (EC REP) without clutter.",
+          },
+        ],
+        checklistHeading: "Artwork Audit Checklist",
+        checklistItems: [
+          "Product name, model/reference number, and clear intended purpose",
+          "Legal manufacturer name and registered address",
+          "UK Responsible Person (UKRP) name and address (where required)",
+          "UKCA or valid transitional CE mark with Body number (if applicable)",
+          "Lot/batch/serial code, expiration date, and sterility indicators",
+          "English warnings, precautions, and safe-use instructions",
+        ],
+        faqs: [
+          {
+            q: "Must the UKRP address appear directly on the device label?",
+            a: "For devices bearing the UKCA mark manufactured outside the UK, the UKRP's name and UK address must appear on the label, outer packaging, or Instructions for Use as applicable under UK MDR 2002.",
+          },
+          {
+            q: "Can a single pack carry both CE and UKCA marks?",
+            a: "Yes, dual-marked packaging is widely used when the device meets both EU and UK conformity requirements and includes accurate EC REP and UKRP details without obstructing clarity.",
+          },
+          {
+            q: "Does English-language labeling apply to all devices in Great Britain?",
+            a: "Yes. All labels and Instructions for Use supplied with medical devices and IVDs in Great Britain must be clearly presented in English.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "UK Responsible Person (UKRP)",
+            to: "/services/uk/uk-responsible-person-ukrp-services",
+          },
+          {
+            label: "CE Recognition & UKCA Strategy",
+            to: "/services/uk/ce-recognition-and-ukca-market-access-strategy",
+          },
+          {
+            label: "MHRA DORS Registration",
+            to: "/services/uk/mhra-dors-device-registration-system",
+          },
+          {
+            label: "UK MDR Technical Documentation",
+            to: "/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
+          },
+        ],
+      }}
+    />
   );
 }

@@ -1,229 +1,135 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Database,
-  ArrowRight,
-  ShieldCheck,
-  Building2,
-  Barcode,
-  Layers,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
-export const Route = createFileRoute("/services/eu/eudamed-udi-and-economic-operator-compliance")({
+export const Route = createFileRoute(
+  "/services/eu/eudamed-udi-and-economic-operator-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "EUDAMED Registration & UDI | NKB Regovanta" },
+      { title: "EUDAMED, UDI & Economic Operator Compliance | NKB Regovanta" },
       {
         name: "description",
-        content: "EUDAMED registration consulting, SRN acquisition, Basic UDI-DI strategy, and economic operator compliance under EU MDR & IVDR.",
+        content:
+          "Complete EUDAMED registration, EU UDI hierarchy (Basic UDI-DI, UDI-DI, UDI-PI), EMDN nomenclature, SRN onboarding, and economic operator compliance under MDR and IVDR.",
       },
-      { property: "og:title", content: "EUDAMED Registration & UDI | NKB Regovanta" },
+      { property: "og:title", content: "EUDAMED, UDI & Economic Operator Compliance | NKB Regovanta" },
       {
         property: "og:description",
-        content: "EUDAMED registration consulting, SRN acquisition, Basic UDI-DI strategy, and economic operator compliance under EU MDR & IVDR.",
+        content:
+          "SRN actor registration, Basic UDI-DI structuring, EMDN codes, and EUDAMED device uploads under EU MDR and IVDR.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/eudamed-udi-and-economic-operator-compliance" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/eu/eudamed-udi-and-economic-operator-compliance",
+      },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "EUDAMED Registration & UDI | NKB Regovanta" },
-      { name: "twitter:description", content: "EUDAMED registration consulting, SRN acquisition, Basic UDI-DI strategy, and economic operator compliance under EU MDR & IVDR." },
+      { name: "twitter:title", content: "EUDAMED, UDI & Economic Operator Compliance | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "SRN actor registration, Basic UDI-DI structuring, EMDN codes, and EUDAMED device uploads.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/eudamed-udi-and-economic-operator-compliance" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/eu/eudamed-udi-and-economic-operator-compliance",
+      },
+    ],
   }),
-  component: EUEUDAMEDPage,
+  component: EUEudamedUdiPage,
 });
 
-function EUEUDAMEDPage() {
-  const consistencyChain = [
-    { num: "01", label: "Technical Documentation" },
-    { num: "02", label: "Declaration of Conformity" },
-    { num: "03", label: "Product Labeling" },
-    { num: "04", label: "UDI-DI / Basic UDI-DI" },
-    { num: "05", label: "EUDAMED Database" },
-    { num: "06", label: "Economic Operator Records" },
-  ];
-
-  const supportAreas = [
-    "Actor registration & Single Registration Number (SRN) acquisition",
-    "Manufacturer and European Authorized Representative (EC REP) data alignment",
-    "Importer and distributor compliance verification under MDR/IVDR Articles 13 & 14",
-    "Basic UDI-DI hierarchy structuring and grouping strategy",
-    "UDI-DI / UDI-PI barcode symbology and packaging label implementation (GS1 / HIBCC)",
-    "Device and certificate data formatting for mandatory EUDAMED modules",
-    "EU Declaration of Conformity (DoC) data harmonization with EUDAMED records",
-    "Multilingual labeling and UDI consistency audits across all 27 EU member states",
-    "Economic-operator agreement drafting and regulatory mandate review",
-    "Regulatory database lifecycle maintenance following engineering and labeling changes",
-    "Coordinated updates linking Annex II/III files directly to public registry entries",
-  ];
-
+function EUEudamedUdiPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "EUDAMED, UDI & Economic Operator Compliance",
-              url: "https://www.nkbregovanta.com/services/eu/eudamed-udi-and-economic-operator-compliance",
-              description:
-                "Actor registration, Single Registration Number (SRN), UDI assignment, and EUDAMED module submission under EU MDR and IVDR.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "EUDAMED & UDI", item: "https://www.nkbregovanta.com/services/eu/eudamed-udi-and-economic-operator-compliance" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU Services Hub
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Database className="h-3.5 w-3.5" /> Controlled Regulatory Dataset
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EUDAMED, UDI &amp; Economic Operator Compliance
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Regulatory data consistency is an integral part of technical compliance - not merely an administrative registration task. We harmonize technical documentation, UDI assignments, and EUDAMED modules across the commercial supply chain.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Prepare Your EU Registration &amp; UDI Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Consistency Check Flow */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl font-extrabold text-navy tracking-tight">
-                  The End-to-End Data Consistency Chain
-                </h2>
-                <p className="text-[13px] text-navy/75 leading-relaxed font-medium">
-                  We verify that every device identifier and manufacturer statement remains 100% harmonized across all data touchpoints.
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2">
-                  {consistencyChain.map((item) => (
-                    <div key={item.num} className="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                      <span className="text-[10px] font-extrabold text-blue-600 block">{item.num}</span>
-                      <p className="text-[11px] font-extrabold text-navy mt-0.5 leading-tight">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Support Areas */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  11 Key Registration &amp; Supply Chain Services
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {supportAreas.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Expert Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Expert Differentiator</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Controlled Datasets Eliminate Costly Mismatches
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  We review regulatory data as one controlled dataset. Minor discrepancies in trade names, Basic UDI-DI grouping, model codes, intended purpose statements, manufacturer address or certificate numbers create severe customs delays and post-market audit nonconformities.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  EUDAMED 6 Modules
-                </h4>
-                <div className="space-y-2.5 text-xs font-medium text-navy/75">
-                  <p>1. Actor Registration (SRN)</p>
-                  <p>2. UDI &amp; Device Registration</p>
-                  <p>3. Notified Bodies &amp; Certificates</p>
-                  <p>4. Clinical Investigations &amp; Studies</p>
-                  <p>5. Vigilance &amp; Post-Market</p>
-                  <p>6. Market Surveillance</p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">EUDAMED &amp; UDI Setup</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Obtain your SRN and structure your Basic UDI-DI hierarchy with our regulatory data experts.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Start EUDAMED Setup <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Unify Your Device Identification and European Registry Data"
-        description="Our regulatory informatics specialists structure Basic UDI-DI architectures and manage complete EUDAMED compliance."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+        backLabel: "Back to EU MDR & IVDR Hub",
+        eyebrow: "European Union · EUDAMED, UDI & EMDN",
+        h1: "EUDAMED, UDI & Economic Operator Compliance",
+        heroSummary:
+          "Accurate traceability across Europe relies on structured Unique Device Identification (Basic UDI-DI, UDI-DI, UDI-PI), EMDN nomenclature mapping, Single Registration Number (SRN) validation, and clean device uploads inside EUDAMED. NKB Regovanta manages every step.",
+        heroImage: euHeroImg,
+        heroImageAlt: "EUDAMED, UDI and Economic Operator Compliance",
+        ctaLabel: "Discuss EUDAMED & UDI",
+        overviewHeading: "Structuring Clean Traceability Data for European Authorities",
+        overviewParagraphs: [
+          "EUDAMED is the European Commission's central IT system uniting six interconnected modules: Actor Registration, UDI/Devices, Notified Bodies & Certificates, Clinical Investigations & Performance Studies, Vigilance & Post-Market Surveillance, and Market Surveillance.",
+          "Incorrect Basic UDI-DI groupings, mismatched EMDN codes, or missing economic operator verification (Manufacturer, EU Authorized Representative, Importer, Distributor) create major friction during customs checks and Notified Body audits. We establish clean, maintainable data structures before submission.",
+        ],
+        highlightTitle: "Core EUDAMED & UDI Elements",
+        highlightPoints: [
+          "Actor Registration & Single Registration Number (SRN) issuance",
+          "Basic UDI-DI device-family architecture & UDI-DI issuance",
+          "Accurate EMDN nomenclature mapping across every SKU",
+          "Aligned EAR, Importer & Distributor economic operator duties",
+        ],
+        pillarsHeading: "EUDAMED & UDI Support Services",
+        pillarsSubheading:
+          "End-to-end data governance from issuing-agency setup through ongoing portfolio updates.",
+        pillars: [
+          {
+            title: "Actor Registration & SRN Setup",
+            desc: "Register manufacturers, EU Authorized Representatives, importers, and system/procedure pack producers to obtain verified SRNs.",
+          },
+          {
+            title: "Basic UDI-DI & UDI-DI Architecture",
+            desc: "Design logical Basic UDI-DI device groups using GS1, HIBCC, IFA, or ICCBBA issuing entities aligned with CE certificates.",
+          },
+          {
+            title: "EMDN Nomenclature Mapping",
+            desc: "Assign precise European Medical Device Nomenclature (EMDN) codes matching intended purpose and risk classifications.",
+          },
+          {
+            title: "EUDAMED Device Data Upload",
+            desc: "Prepare, validate, and submit structured product records, risk attributes, sterility/measuring flags, and packaging hierarchies.",
+          },
+          {
+            title: "Economic Operator Alignment",
+            desc: "Clarify Article 11, 13, and 14 responsibilities across EU Authorized Representatives, importers, and distributors.",
+          },
+          {
+            title: "Ongoing Lifecycle Maintenance",
+            desc: "Manage new variants, certificate links, UDI-DI change triggers, and discontinued-device updates inside EUDAMED.",
+          },
+        ],
+        checklistHeading: "EUDAMED Submission Data Checklist",
+        checklistItems: [
+          "Verified Actor registration details & signed summary declaration",
+          "Active EU Authorized Representative SRN (non-EU manufacturers)",
+          "Defined Basic UDI-DI family groupings & check-digit validation",
+          "Assigned UDI-DI, packaging hierarchy & direct-marking scope",
+          "Mapped EMDN nomenclature code per device",
+          "Certificate links, risk class, storage & warning attributes",
+        ],
+        faqs: [
+          {
+            q: "What is the difference between Basic UDI-DI and UDI-DI?",
+            a: "Basic UDI-DI is the main access key connecting a family of devices with the same intended purpose, risk class, and design characteristics inside EUDAMED and certificates. It does not appear on the physical label, whereas UDI-DI appears on the label and identifies the specific model/version.",
+          },
+          {
+            q: "Which issuing agencies are accepted for EU UDI?",
+            a: "The European Commission designates GS1, HIBCC, ICCBBA, and IFA as accredited issuing entities for EU UDI assignment.",
+          },
+          {
+            q: "Do importers also need an SRN in EUDAMED?",
+            a: "Yes. EU importers placing devices on the Union market must register in the Actor module and maintain traceability of manufacturers and supply-chain partners.",
+          },
+        ],
+        relatedLinks: [
+          { label: "EU CE Registration & EUDAMED", to: "/services/eu/ce-registration" },
+          { label: "EU Labeling & IFU Compliance", to: "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance" },
+          { label: "EU Authorized Representative (EAR)", to: "/services/eu/european-authorized-representative-ec-rep-ear-services" },
+          { label: "Change Assessment", to: "/services/eu/change-assessment" },
+        ],
+      }}
+    />
   );
 }

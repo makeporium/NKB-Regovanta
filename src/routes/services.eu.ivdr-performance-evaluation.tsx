@@ -1,227 +1,124 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  FlaskConical,
-  ShieldCheck,
-  ArrowRight,
-  Microscope,
-  FileCheck2,
-  Activity,
-  Layers,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
 export const Route = createFileRoute("/services/eu/ivdr-performance-evaluation")({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "IVDR Performance Evaluation PER | NKB Regovanta" },
+      { title: "EU IVDR Performance Evaluation Plan & Report (PEP / PER) | NKB Regovanta" },
       {
         name: "description",
-        content: "Authoring and defense of IVDR Performance Evaluation Plans (PEP), Performance Evaluation Reports (PER), Annex XIII evidence architecture, and PMPF.",
+        content:
+          "EU IVDR (2017/746) Annex XIII Performance Evaluation Plans (PEP) and Reports (PER), integrating Scientific Validity (SVR), Analytical (APR), and Clinical Performance (CPR).",
       },
-      { property: "og:title", content: "IVDR Performance Evaluation PER | NKB Regovanta" },
+      { property: "og:title", content: "EU IVDR Performance Evaluation (PEP / PER) | NKB Regovanta" },
       {
         property: "og:description",
-        content: "Authoring and defense of IVDR Performance Evaluation Plans (PEP), Performance Evaluation Reports (PER), Annex XIII evidence architecture, and PMPF.",
+        content:
+          "Author complete EU IVDR PEP and PER dossiers uniting SVR, APR, CPR, risk files, and PMPF.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/ivdr-performance-evaluation" },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "IVDR Performance Evaluation PER | NKB Regovanta" },
-      { name: "twitter:description", content: "Authoring and defense of IVDR Performance Evaluation Plans (PEP), Performance Evaluation Reports (PER), Annex XIII evidence architecture, and PMPF." },
+      { name: "twitter:title", content: "EU IVDR Performance Evaluation (PEP / PER) | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Author complete EU IVDR PEP and PER dossiers uniting SVR, APR, CPR, risk files, and PMPF.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/ivdr-performance-evaluation" }],
   }),
-  component: EUIVDRPerformanceEvaluationPage,
+  component: EUIvdrPerPage,
 });
 
-function EUIVDRPerformanceEvaluationPage() {
-  const modelSteps = [
-    { num: "01", label: "Intended Purpose" },
-    { num: "02", label: "Performance Claims" },
-    { num: "03", label: "Scientific Validity" },
-    { num: "04", label: "Analytical Performance" },
-    { num: "05", label: "Clinical Performance" },
-    { num: "06", label: "PER Integration" },
-    { num: "07", label: "PMPF Lifecycle" },
-  ];
-
-  const pepItems = [
-    "Intended purpose, intended user and clinical utility definition",
-    "Analyte / marker identification and associated medical condition",
-    "Target clinical population, specimen types and storage conditions",
-    "Specific analytical and clinical performance claims",
-    "Applicable state of the art and standard-of-care benchmark methods",
-    "Methodology, protocols and criteria for generating required evidence",
-    "Identification of scientific validity, analytical and clinical performance datasets",
-    "Quantitative evidence gap analysis and justification of needed studies",
-    "Predefined acceptance criteria and statistical hypotheses",
-    "PMPF strategy and annual / biennial lifecycle update triggers",
-  ];
-
+function EUIvdrPerPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "IVDR Performance Evaluation (PEP & PER) Evidence Architecture",
-              url: "https://www.nkbregovanta.com/services/eu/ivdr-performance-evaluation",
-              description:
-                "Authoring, gap assessment, and Notified Body defense of IVDR Performance Evaluation Plans and Reports under Annex XIII of Regulation (EU) 2017/746.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "IVDR Performance Evaluation", item: "https://www.nkbregovanta.com/services/eu/ivdr-performance-evaluation" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-emerald-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu/eu-ivdr-2017-746-regulatory-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU IVDR Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
-              <FileCheck2 className="h-3.5 w-3.5" /> Annex XIII 3-Pillar Evidence
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EU IVDR Performance Evaluation (PER) Architecture
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Under Annex XIII, the Performance Evaluation Report (PER) integrates Scientific Validity, Analytical Performance and Clinical Performance into one definitive conclusion on whether clinical evidence supports safety, diagnostic accuracy and GSPR conformity.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#123820] text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-[#0a2012] transition-all shadow-sm"
-              >
-                Build Your IVDR Performance Evidence Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Model */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl font-extrabold text-navy tracking-tight">
-                  The IVDR Performance Evaluation Model
-                </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-2">
-                  {modelSteps.map((item) => (
-                    <div key={item.num} className="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                      <span className="text-[10px] font-extrabold text-emerald-700 block">{item.num}</span>
-                      <p className="text-[11px] font-extrabold text-navy mt-0.5 leading-tight">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* PEP Structure */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  Performance Evaluation Plan (PEP) Scope
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {pepItems.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#059669] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Expert Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-[#123820] to-[#091a0f] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-emerald-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Expert Differentiator</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Evidence Matrix Before Writing
-                </h3>
-                <p className="text-[13.5px] text-emerald-100/90 leading-relaxed font-normal">
-                  We do not start by blindly writing the PER. We first construct an evidence matrix linking each intended-purpose element and performance claim to the specific data needed to substantiate it, identifying and closing gaps before Notified Body review.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  PER Deliverables
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p>• Performance Evaluation Plan (PEP)</p>
-                  <p>• Scientific Validity Report (SVR)</p>
-                  <p>• Analytical Performance Report (APR)</p>
-                  <p>• Clinical Performance Report (CPR)</p>
-                  <p>• Integrated Performance Evaluation Report (PER)</p>
-                  <p>• Post-Market Performance Follow-up (PMPF) Plan</p>
-                </div>
-              </div>
-
-              <div className="bg-emerald-50/60 p-6 rounded-2xl border border-emerald-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Build Your PER</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Have our IVD scientists draft or remediate your Performance Evaluation documentation.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-[#123820] hover:bg-[#0a2012] text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Request PER Authoring <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Author Robust Performance Evaluation Documentation Under EU IVDR"
-        description="Our clinical and analytical specialists build audit-ready PER files that ensure smooth Notified Body approval."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
+        backLabel: "Back to EU IVDR Overview",
+        eyebrow: "European Union · EU IVDR Article 56 & Annex XIII",
+        h1: "EU IVDR Performance Evaluation (PEP & PER)",
+        heroSummary:
+          "The Performance Evaluation Report (PER) is the scientific cornerstone of every EU IVDR Technical File - integrating Scientific Validity (SVR), Analytical Performance (APR), and Clinical Performance (CPR) into one continuous lifecycle proof of safety and effectiveness.",
+        heroImage: euHeroImg,
+        heroImageAlt: "EU IVDR Performance Evaluation Plan and Report Support",
+        ctaLabel: "Build Your PEP & PER",
+        overviewHeading: "Uniting Three Scientific Pillars Into One Audit-Ready Dossier",
+        overviewParagraphs: [
+          "Under EU IVDR (2017/746), manufacturers must plan, conduct, and continuously update a structured performance evaluation proving the analyte associates with the target clinical condition (Scientific Validity), the device measures it reliably (Analytical Performance), and results correlate with clinical outcomes (Clinical Performance).",
+          "Inconsistent conclusions between your SVR, APR, CPR, risk management file, and IFU are among the most common Notified Body rejection points. NKB Regovanta authors cohesive, reviewer-ready PEP and PER packages built for first-pass clarity.",
+        ],
+        highlightTitle: "The Three Mandatory IVDR Pillars",
+        highlightPoints: [
+          "Scientific Validity Report (SVR) - analyte-to-condition link",
+          "Analytical Performance Report (APR) - measurement accuracy",
+          "Clinical Performance Report (CPR) - clinical correlation",
+          "Overarching PER - integrated benefit-risk & PMPF verdict",
+        ],
+        pillarsHeading: "PEP & PER Consulting Services",
+        pillarsSubheading:
+          "Complete lifecycle performance evaluation across Class A, B, C, and D diagnostics.",
+        pillars: [
+          {
+            title: "Performance Evaluation Plan (PEP)",
+            desc: "Define intended purpose, target population, literature protocols, study methods, acceptance criteria, and PMPF update strategy.",
+          },
+          {
+            title: "Scientific Validity Report (SVR)",
+            desc: "Perform systematic literature searches and guideline reviews establishing state-of-the-art analyte-to-disease association.",
+          },
+          {
+            title: "APR & CPR Integration",
+            desc: "Synthesize analytical validation and clinical performance datasets cleanly with full traceability back to source reports.",
+          },
+          {
+            title: "Overarching Benefit-Risk Appraisal",
+            desc: "Connect performance conclusions directly with ISO 14971 residual risks, Common Specifications, and IFU warnings.",
+          },
+          {
+            title: "SSP Alignment (Class C & D)",
+            desc: "Align PER findings with Summary of Safety and Performance (SSP) documents required for higher-risk diagnostics.",
+          },
+          {
+            title: "Living PER Updates & NB Defense",
+            desc: "Incorporate annual PMS/PMPF outputs and answer Notified Body clinical/scientific review deficiencies cleanly.",
+          },
+        ],
+        checklistHeading: "Complete PER Package Checklist",
+        checklistItems: [
+          "Signed Performance Evaluation Plan (PEP) per Annex XIII Part A",
+          "Scientific Validity Report (SVR) with reproducible search strategy",
+          "Analytical Performance Report (APR) with source-data traceability",
+          "Clinical Performance Report (CPR) matching intended purpose & prevalence",
+          "Integrated Benefit-Risk conclusion linked to ISO 14971 risk file",
+          "Connected PMPF Plan addressing remaining evidence uncertainties",
+        ],
+        faqs: [
+          {
+            q: "Is a Performance Evaluation Report required for Class A IVDs?",
+            a: "Yes. Every IVD under Regulation (EU) 2017/746 requires a proportionate PEP and PER, even when self-declared.",
+          },
+          {
+            q: "How often must the PER be updated?",
+            a: "Class C and D IVDs require updates at least annually as part of continuous PMPF and PSUR maintenance; Class A and B updates occur as triggered by PMS data or periodically.",
+          },
+          {
+            q: "Can our team reuse existing academic papers for Scientific Validity?",
+            a: "Yes, provided papers pass systematic, documented appraisal for relevance, methodological rigor, and alignment with state-of-the-art diagnostics.",
+          },
+        ],
+        relatedLinks: [
+          { label: "IVDR Analytical Performance (APR)", to: "/services/eu/ivdr-analytical-performance" },
+          { label: "IVDR Clinical Performance (CPR)", to: "/services/eu/ivdr-clinical-performance" },
+          { label: "IVDR PMPF Strategy", to: "/services/eu/ivdr-pmpf" },
+          { label: "Class D IVDR Strategy", to: "/services/eu/class-d-ivdr" },
+        ],
+      }}
+    />
   );
 }

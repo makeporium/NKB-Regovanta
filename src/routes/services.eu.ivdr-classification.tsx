@@ -1,198 +1,147 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  FlaskConical,
-  ArrowRight,
-  ShieldCheck,
-  Scale,
-  Microscope,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
 export const Route = createFileRoute("/services/eu/ivdr-classification")({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "EU IVDR Classification Consultant | NKB Regovanta" },
+      { title: "EU IVDR Annex VIII Classification (Rules 1-7) | NKB Regovanta" },
       {
         name: "description",
-        content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1 - 7, CDx, and conformity assessment pathways.",
+        content:
+          "Defensible EU IVDR (2017/746) Annex VIII classification across Rules 1-7 for Class A, B, C, and D diagnostics, including near-patient, self-testing, and companion diagnostics.",
       },
-      { property: "og:title", content: "EU IVDR Classification Consultant | NKB Regovanta" },
+      { property: "og:title", content: "EU IVDR Annex VIII Classification (Rules 1-7) | NKB Regovanta" },
       {
         property: "og:description",
-        content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1 - 7, CDx, and conformity assessment pathways.",
+        content:
+          "Rule-by-rule EU IVDR Annex VIII classification rationales for Class A, B, C, and D diagnostic devices.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/ivdr-classification" },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "EU IVDR Classification Consultant | NKB Regovanta" },
-      { name: "twitter:description", content: "EU IVDR qualification and risk classification consulting across Class A, B, C, and D under Annex VIII Rules 1 - 7, CDx, and conformity assessment pathways." },
+      { name: "twitter:title", content: "EU IVDR Annex VIII Classification (Rules 1-7) | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Rule-by-rule EU IVDR Annex VIII classification rationales for Class A, B, C, and D IVDs.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/ivdr-classification" }],
   }),
-  component: EUIVDRClassificationPage,
+  component: EUIvdrClassificationPage,
 });
 
-function EUIVDRClassificationPage() {
-  const classificationItems = [
-    "Intended purpose, target analyte / biological marker and specimen type review",
-    "Target clinical population, user environment and medical decision context",
-    "Application of IVDR Annex VIII Rules 1 - 7 across all assay components",
-    "Application of the strictest rule where multiple intended purposes or rules apply",
-    "Companion diagnostic (CDx) classification and medicinal product co-development strategy",
-    "Near-patient testing (NPT) and self-testing regulatory scrutiny and usability impacts",
-    "Software qualification (standalone vs accessory) and IVD algorithm classification",
-    "Class A (sterile vs non-sterile), Class B, Class C and Class D conformity assessment selection",
-    "Notified Body designation code matching and review capacity planning",
-    "Performance evaluation depth and ongoing post-market obligations driven by class",
-  ];
-
+function EUIvdrClassificationPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "IVDR Classification & Conformity Assessment Consulting",
-              url: "https://www.nkbregovanta.com/services/eu/ivdr-classification",
-              description:
-                "Expert qualification, risk-based classification under Rules 1 - 7, and conformity assessment planning under Regulation (EU) 2017/746.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "IVDR Classification", item: "https://www.nkbregovanta.com/services/eu/ivdr-classification" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-emerald-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu/eu-ivdr-2017-746-regulatory-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU IVDR Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
-              <FlaskConical className="h-3.5 w-3.5" /> Annex VIII Rules 1 - 7
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EU IVDR Classification &amp; Conformity Assessment
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Under IVDR, over 85% of all in vitro diagnostic assays require Notified Body certification. We establish the exact reasoning chain from analyte, specimen and intended purpose to Annex VIII classification rules and evidence burden.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#123820] text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-[#0a2012] transition-all shadow-sm"
-              >
-                Define Your IVDR Regulatory Pathway <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Classification Strategy Deliverables */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  IVDR Classification Strategy Scope
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {classificationItems.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#059669] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Senior-Expert Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-[#123820] to-[#091a0f] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-emerald-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Senior-Expert Differentiator</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Harmonized Logic from Rule to PER &amp; Labeling
-                </h3>
-                <p className="text-[13.5px] text-emerald-100/90 leading-relaxed font-normal">
-                  We assess not only the rule outcome, but the exact reasoning chain from intended purpose to classification and then to the evidence burden. That rationale remains rock-solid in the technical documentation, PER, labeling and EUDAMED registration data.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  IVDR Risk Class Summary
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p><strong className="text-navy">Class A:</strong> General lab products &amp; instruments (Self-declaration unless sterile)</p>
-                  <p><strong className="text-navy">Class B:</strong> General IVDs &amp; self-tests without critical risk</p>
-                  <p><strong className="text-navy">Class C:</strong> Infectious agents, cancer markers, prenatal &amp; CDx</p>
-                  <p><strong className="text-navy">Class D:</strong> High-risk blood screening, life-threatening pathogens (EURL scope)</p>
-                </div>
-              </div>
-
-              <div className="bg-emerald-50/60 p-6 rounded-2xl border border-emerald-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Classify Your IVD Assay</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Establish defensible IVDR classification rationales before commissioning expensive laboratory studies.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-[#123820] hover:bg-[#0a2012] text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Classify Your Assay <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish an Unshakeable IVDR Classification &amp; Conformity Strategy"
-        description="Our IVD specialists analyze your assay markers, clinical claims, and risk class under Regulation (EU) 2017/746."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
+        backLabel: "Back to EU IVDR Overview",
+        eyebrow: "European Union · IVDR Annex VIII Rules 1-7",
+        h1: "EU IVDR Classification (Class A, B, C & D)",
+        heroSummary:
+          "Regulation (EU) 2017/746 replaced the legacy IVDD list-based approach with seven risk-based classification rules - moving most diagnostics into Classes B, C, and D requiring Notified Body conformity assessment. NKB Regovanta establishes defensible MDCG 2020-16 rationales.",
+        heroImage: euHeroImg,
+        heroImageAlt: "EU IVDR Annex VIII Classification Rules 1 to 7",
+        ctaLabel: "Verify Your IVDR Class",
+        overviewHeading: "Applying Annex VIII Rules 1-7 With Precision",
+        overviewParagraphs: [
+          "Under EU IVDR, classification evaluates both individual patient risk and public health risk based on exact intended purpose, target analyte, user context (central lab, near-patient / point-of-care, or self-testing), and the consequences of an incorrect result.",
+          "Whenever more than one rule applies, the strictest rule yielding the highest class governs. Misclassifying an assay early wastes months preparing the wrong conformity route or targeting an un-scoped Notified Body.",
+        ],
+        highlightTitle: "Key IVDR Classification Shifts",
+        highlightPoints: [
+          "Rule 1-2: Blood/donor screening & life-threatening agents (Class D)",
+          "Rule 3: Cancer screening, STIs, genetic & companion diagnostics (Class C)",
+          "Rule 4: Self-testing & near-patient tests (typically Class C or B)",
+          "Rule 5-7: General lab instruments, reagents & residual rules (Class A / B)",
+        ],
+        pillarsHeading: "IVDR Classification Services",
+        pillarsSubheading:
+          "Clear, audit-ready classification memos aligned with MDCG 2020-16 Rev. 3 principles.",
+        pillars: [
+          {
+            title: "Intended Purpose & Claim Lock",
+            desc: "Audit marketing claims, IFU wording, and target populations to prevent accidental up-classification from ambiguous terminology.",
+          },
+          {
+            title: "Rule 1-7 Evaluation Matrix",
+            desc: "Apply every Annex VIII rule systematically, citing exact MDCG 2020-16 examples for your analyte and diagnostic context.",
+          },
+          {
+            title: "Self-Test & Near-Patient Review",
+            desc: "Assess extra lay-user, usability, and Notified Body certificate obligations triggered by point-of-care or home-test claims.",
+          },
+          {
+            title: "Companion Diagnostics (CDx)",
+            desc: "Map medicinal-product consultation requirements alongside Class C conformity assessment for companion diagnostics.",
+          },
+          {
+            title: "Controls, Calibrators & Accessories",
+            desc: "Classify standalone reagents, instruments, calibrators, and software according to Rule 5, Rule 6, and software guidance.",
+          },
+          {
+            title: "Portfolio Transition Mapping",
+            desc: "Group legacy IVDD SKUs cleanly by IVDR risk class to prioritize Notified Body filings and transition readiness.",
+          },
+        ],
+        tableHeading: "EU IVDR Risk Class & Conformity Overview",
+        tableHeaders: ["IVDR Class", "Risk Profile", "Conformity Pathway"],
+        tableRows: [
+          {
+            col1: "Class A",
+            col2: "Low individual & low public health risk",
+            col3: "Self-declaration (NB only if sterile)",
+          },
+          {
+            col1: "Class B",
+            col2: "Moderate individual or low public health risk",
+            col3: "Notified Body QMS + sampling review",
+          },
+          {
+            col1: "Class C",
+            col2: "High individual or moderate public health risk",
+            col3: "Notified Body QMS + Technical File review",
+          },
+          {
+            col1: "Class D",
+            col2: "High individual & high public health risk",
+            col3: "Notified Body + Common Specs / EURL",
+          },
+        ],
+        checklistHeading: "Classification Memo Deliverables",
+        checklistItems: [
+          "Exact intended purpose statement aligned with IFU & labeling",
+          "Systematic Rule 1 through Rule 7 applicability matrix",
+          "MDCG 2020-16 justification referencing comparable diagnostic categories",
+          "Conformity assessment route & Notified Body IVR/IVS code mapping",
+          "Clear identification of Class D EURL or CDx consultation triggers",
+        ],
+        faqs: [
+          {
+            q: "Are general laboratory instruments Class A under IVDR?",
+            a: "Instruments specifically intended by the manufacturer for IVD use generally fall under Rule 5 as Class A, unless they carry independent higher-risk diagnostic functions.",
+          },
+          {
+            q: "How are pregnancy and fertility self-tests classified?",
+            a: "Under Rule 4(b), self-testing devices for pregnancy detection, fertility testing, and cholesterol determination fall into Class B rather than Class C.",
+          },
+          {
+            q: "Do software algorithms analyzing IVD results qualify under IVDR?",
+            a: "Yes. Software driving or influencing an IVD output is classified according to the same IVDR rules matching the diagnostic purpose.",
+          },
+        ],
+        relatedLinks: [
+          { label: "EU IVDR 2017/746 Overview", to: "/services/eu/eu-ivdr-2017-746-regulatory-consulting" },
+          { label: "Class D IVDR Strategy", to: "/services/eu/class-d-ivdr" },
+          { label: "IVDR Performance Evaluation (PER)", to: "/services/eu/ivdr-performance-evaluation" },
+          { label: "EU Qualification & Classification", to: "/services/eu/eu-mdr-and-ivdr-qualification-and-classification" },
+        ],
+      }}
+    />
   );
 }

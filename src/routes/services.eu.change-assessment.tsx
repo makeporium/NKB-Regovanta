@@ -1,36 +1,33 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Layers,
-  ShieldCheck,
-  ArrowRight,
-  RefreshCw,
-  FileText,
-  Building2,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
 export const Route = createFileRoute("/services/eu/change-assessment")({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "EU MDR Change Assessment Consultant | NKB Regovanta" },
+      { title: "EU MDR & IVDR Change Assessment | NKB Regovanta" },
       {
         name: "description",
-        content: "Regulatory change assessment under EU MDR & IVDR. Substantial change evaluation, Notified Body notification triggers, and technical documentation updates.",
+        content:
+          "Structured EU MDR and IVDR significant change assessments under Article 120/110 and MDCG guidance: evaluating design, intended purpose, software, supplier, and site modifications.",
       },
-      { property: "og:title", content: "EU MDR Change Assessment Consultant | NKB Regovanta" },
+      { property: "og:title", content: "EU MDR & IVDR Change Assessment | NKB Regovanta" },
       {
         property: "og:description",
-        content: "Regulatory change assessment under EU MDR & IVDR. Substantial change evaluation, Notified Body notification triggers, and technical documentation updates.",
+        content:
+          "Determine whether device modifications trigger Notified Body notification or impact legacy transition eligibility under EU MDR and IVDR.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/change-assessment" },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "EU MDR Change Assessment Consultant | NKB Regovanta" },
-      { name: "twitter:description", content: "Regulatory change assessment under EU MDR & IVDR. Substantial change evaluation, Notified Body notification triggers, and technical documentation updates." },
+      { name: "twitter:title", content: "EU MDR & IVDR Change Assessment | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "EU MDR and IVDR significant change assessments for design, intended purpose, software, and manufacturing modifications.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/change-assessment" }],
@@ -39,184 +36,89 @@ export const Route = createFileRoute("/services/eu/change-assessment")({
 });
 
 function EUChangeAssessmentPage() {
-  const changeTypes = [
-    "Design modifications and raw material / polymer changes",
-    "Software updates, cybersecurity patches and algorithmic refinements",
-    "Manufacturing site transfers, line additions and process validations",
-    "Supplier changes, critical subcontractor switches and material supply security",
-    "Sterilization method changes, packaging alterations and shelf-life extensions",
-    "Labeling, Instructions for Use (IFU), intended purpose and claim revisions",
-    "Performance specification changes and assay reformulation",
-    "Clinical / analytical / clinical-performance evidence impact evaluation",
-    "QMS scope changes and Notified Body certificate boundary impacts",
-    "Notified Body prior-approval vs annual notification trigger determinations",
-  ];
-
-  const decisionLogic = [
-    { num: "01", label: "Proposed Change Definition" },
-    { num: "02", label: "Impact on Intended Purpose & Design" },
-    { num: "03", label: "Risk & Evidence Impact Assessment" },
-    { num: "04", label: "V&V / Clinical Testing Need" },
-    { num: "05", label: "Technical File & QMS Update" },
-    { num: "06", label: "NB Notification / Registration Action" },
-  ];
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "EU MDR & IVDR Change Assessment & Lifecycle Control",
-              url: "https://www.nkbregovanta.com/services/eu/change-assessment",
-              description:
-                "Regulatory impact assessments for device, software, manufacturing, and labeling changes under EU MDR 2017/745 and IVDR 2017/746.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "Change Assessment", item: "https://www.nkbregovanta.com/services/eu/change-assessment" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU Services Hub
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Layers className="h-3.5 w-3.5" /> Lifecycle Change Control
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EU MDR &amp; IVDR Change Assessment &amp; Lifecycle Control
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              We assess the regulatory impact of engineering, supplier, manufacturing, software and labeling changes before implementation - determining whether a modification requires prior Notified Body approval or internal technical documentation updates.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Assess a Device, Manufacturing or Regulatory Change <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Decision Logic */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl font-extrabold text-navy tracking-tight">
-                  The 6-Step Regulatory Decision Logic
-                </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2">
-                  {decisionLogic.map((item) => (
-                    <div key={item.num} className="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                      <span className="text-[10px] font-extrabold text-blue-600 block">{item.num}</span>
-                      <p className="text-[11px] font-extrabold text-navy mt-0.5 leading-tight">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Change Types */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  10 Change Categories We Evaluate
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {changeTypes.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Senior-Expert Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Senior-Expert Differentiator</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Protecting Certificate Validity Before Tooling Changes
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  Implementing a significant change without mandatory Notified Body notification can result in immediate certificate suspension. We provide rigorous, documented regulatory impact assessments that justify whether a change is substantial under MDCG guidance.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  MDCG Change Guidance
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p><strong className="text-navy">MDCG 2020-3:</strong> Significant changes regarding the transitional provisions for MDR</p>
-                  <p><strong className="text-navy">MDCG 2022-6:</strong> Significant changes under IVDR Article 110</p>
-                  <p><strong className="text-navy">Notified Body Prior-Approval:</strong> Required for substantial design, material or intended-use expansions.</p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Assess a Proposed Change</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Evaluate whether your upcoming device modification triggers Notified Body notification.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Request Change Assessment <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Maintain Continuous CE Mark Conformity Through Every Device Evolution"
-        description="Our regulatory lifecycle consultants provide defensible change impact evaluations and Notified Body notifications."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+        backLabel: "Back to EU MDR & IVDR Hub",
+        eyebrow: "European Union · Lifecycle Change Control",
+        h1: "EU MDR & IVDR Change Assessment & Significant Change Control",
+        heroSummary:
+          "Unplanned design, software, supplier, or labelling modifications can invalidate legacy MDD/IVDD transition eligibility or trigger mandatory Notified Body notifications. NKB Regovanta delivers documented regulatory change-impact assessments aligned with MDCG 2020-3 and MDCG 2022-6 principles.",
+        heroImage: euHeroImg,
+        heroImageAlt: "EU MDR and IVDR Regulatory Change Assessment",
+        ctaLabel: "Assess a Planned Change",
+        overviewHeading: "Protecting Active Certificates & Transition Status",
+        overviewParagraphs: [
+          "Every modification to a CE-marked medical device or IVD must be screened through your QMS change-control system before implementation. Under EU MDR and IVDR, certain changes - such as alterations in intended purpose, critical materials, sterilization methods, or software algorithms - carry major regulatory consequences.",
+          "Our specialists document clear, evidence-backed decision trees distinguishing non-significant administrative updates from reportable changes requiring Notified Body review, supplemental V&V testing, CER/PER updates, or revised EUDAMED/UDI records.",
+        ],
+        highlightTitle: "High-Scrutiny Change Categories",
+        highlightPoints: [
+          "Intended purpose, indications, contraindications & target population",
+          "Design architecture, materials, components & software algorithms",
+          "Sterilization method, packaging barrier & shelf-life extensions",
+          "Manufacturing sites, critical suppliers & quality system scope",
+        ],
+        pillarsHeading: "Change Assessment Service Scope",
+        pillarsSubheading:
+          "Defensible impact evaluations protecting both active MDR/IVDR certificates and legacy transition devices.",
+        pillars: [
+          {
+            title: "Intended Purpose & Claims Screening",
+            desc: "Verify whether updated marketing claims, clinical indications, or user environments alter risk classification or clinical evidence needs.",
+          },
+          {
+            title: "Design, Material & Software Review",
+            desc: "Assess hardware, raw material, biocompatibility, cybersecurity, and software release modifications against original verification baselines.",
+          },
+          {
+            title: "Sterilization & Packaging Impact",
+            desc: "Evaluate changes in sterilization cycles, sterile barrier materials, shelf-life claims, and transport validation requirements.",
+          },
+          {
+            title: "Supplier & Manufacturing Site Changes",
+            desc: "Determine Notified Body notification duties for relocated manufacturing sites, outsourced processes, or critical supplier swaps.",
+          },
+          {
+            title: "Legacy Transition Eligibility Check",
+            desc: "Apply MDCG significant-change flowcharts to confirm legacy MDD/IVDD devices retain transitional selling rights.",
+          },
+          {
+            title: "Dossier, UDI & EUDAMED Updates",
+            desc: "Map cascading updates across Technical Documentation, ISO 14971 risk files, CER/PER, IFU, UDI-DI triggers, and Declarations of Conformity.",
+          },
+        ],
+        checklistHeading: "Change Assessment File Deliverables",
+        checklistItems: [
+          "Exact engineering/commercial description of the proposed change",
+          "Side-by-side comparison against the cleared/certified baseline",
+          "MDCG significant-change decision-tree evaluation",
+          "Required testing, risk, biocompatibility, or clinical rationale updates",
+          "Determination of Notified Body notification vs internal documentation",
+          "UDI-DI / EUDAMED / DoC / labeling update action plan",
+        ],
+        faqs: [
+          {
+            q: "What makes a change 'significant' for legacy MDD/IVDD devices?",
+            a: "Changes affecting intended purpose or materially altering design, safety, performance, or sterilization without being strictly required by authority corrective actions can disqualify legacy transition status.",
+          },
+          {
+            q: "Can minor administrative updates still require documentation?",
+            a: "Yes. Every change should be recorded inside QMS change control with a brief regulatory rationale demonstrating why no Notified Body notification was triggered.",
+          },
+          {
+            q: "Does a change always require a new UDI-DI?",
+            a: "Only when the change could lead to misidentification or altered traceability (such as version, model, sterility, or package quantity changes) under EU UDI triggering rules.",
+          },
+        ],
+        relatedLinks: [
+          { label: "MDR / IVDR Transition", to: "/services/eu/mdr-ivdr-transition" },
+          { label: "Notified Body Strategy", to: "/services/eu/notified-body" },
+          { label: "EUDAMED & UDI Compliance", to: "/services/eu/eudamed-udi-and-economic-operator-compliance" },
+          { label: "EU Technical Documentation", to: "/services/eu/technical-documentation" },
+        ],
+      }}
+    />
   );
 }

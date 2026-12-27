@@ -171,6 +171,10 @@
       "label": "US FDA Medical Device Labeling (21 CFR 801)"
     },
     {
+      "to": "/services/usa/us-fda-premarket-approval-pma-support",
+      "label": "US FDA Premarket Approval (PMA)"
+    },
+    {
       "to": "/services/usa/fda-udi-and-gudid-compliance-solutions",
       "label": "US FDA UDI & GUDID Compliance Solutions"
     },
@@ -181,106 +185,126 @@
   ],
   "/services/eu/": [
     {
-      "to": "/services/eu/ce-marking",
-      "label": "EU CE Marking Certification Consultant"
+      "to": "/services/eu/european-authorized-representative-ec-rep-ear-services",
+      "label": "EU Authorized Representative (EC REP / EAR)"
     },
     {
-      "to": "/services/eu/class-d-ivdr",
-      "label": "EU IVDR Class D Consulting"
+      "to": "/services/eu/ce-registration",
+      "label": "EU CE Device Registration & EUDAMED"
+    },
+    {
+      "to": "/services/eu/ce-marking",
+      "label": "EU CE Marking for Medical Devices & IVDs"
+    },
+    {
+      "to": "/services/eu/ivdr-analytical-performance",
+      "label": "EU IVDR Analytical Performance Report (APR)"
     },
     {
       "to": "/services/eu/ivdr-classification",
-      "label": "EU IVDR Classification Consultant"
+      "label": "EU IVDR Annex VIII Classification (Rules 1-7)"
+    },
+    {
+      "to": "/services/eu/class-d-ivdr",
+      "label": "EU IVDR Class D Consulting & EURL Verification"
+    },
+    {
+      "to": "/services/eu/ivdr-clinical-performance",
+      "label": "EU IVDR Clinical Performance Report (CPR)"
+    },
+    {
+      "to": "/services/eu/ivdr-performance-evaluation",
+      "label": "EU IVDR Performance Evaluation Plan & Report (PEP / PER)"
     },
     {
       "to": "/services/eu/ivdr-pmpf",
-      "label": "EU IVDR PMPF & PMS Consulting"
+      "label": "EU IVDR PMPF Plan & Evaluation Report"
     },
     {
       "to": "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
       "label": "EU IVDR Regulatory Compliance Consultant"
     },
     {
+      "to": "/services/eu/change-assessment",
+      "label": "EU MDR & IVDR Change Assessment"
+    },
+    {
       "to": "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance",
-      "label": "EU MDR & IVDR Labeling Compliance"
+      "label": "EU MDR & IVDR Labeling & IFU Compliance"
     },
     {
       "to": "/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc",
-      "label": "EU MDR & IVDR QMS Consultant"
-    },
-    {
-      "to": "/services/eu/mdr-ivdr-transition",
-      "label": "EU MDR & IVDR Transition Consultant"
-    },
-    {
-      "to": "/services/eu/article-117",
-      "label": "EU MDR Article 117 Consulting"
-    },
-    {
-      "to": "/services/eu/change-assessment",
-      "label": "EU MDR Change Assessment Consultant"
+      "label": "EU MDR & IVDR QMS Integration & PRRC"
     },
     {
       "to": "/services/eu/eu-mdr-and-ivdr-qualification-and-classification",
-      "label": "EU MDR Classification Consultant"
+      "label": "EU MDR & IVDR Qualification & Classification"
+    },
+    {
+      "to": "/services/eu/technical-documentation",
+      "label": "EU MDR & IVDR Technical Documentation (Annex II & III)"
+    },
+    {
+      "to": "/services/eu/article-117",
+      "label": "EU MDR Article 117 Notified Body Opinion"
     },
     {
       "to": "/services/eu/eu-mdr-clinical-evaluation-and-cer-strategy",
-      "label": "EU MDR Clinical Evaluation CER"
+      "label": "EU MDR Clinical Evaluation & CER Strategy"
     },
     {
       "to": "/services/eu/eu-mdr-2017-745-regulatory-consulting",
       "label": "EU MDR Compliance & CE Marking"
     },
     {
-      "to": "/services/eu/technical-documentation",
-      "label": "EU MDR Technical Documentation"
-    },
-    {
-      "to": "/services/eu/eu-mdr-testing-strategy-and-laboratory-coordination",
-      "label": "EU Medical Device Testing Strategy"
-    },
-    {
-      "to": "/services/eu/notified-body",
-      "label": "EU Notified Body Audit Readiness"
-    },
-    {
-      "to": "/services/eu/eu-notified-body-technical-review-and-deficiency-response",
-      "label": "EU Notified Body Deficiency Response"
+      "to": "/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution",
+      "label": "EU MDR PMCF Strategy & Evaluation Reports"
     },
     {
       "to": "/services/eu/eu-mdr-software-and-samd-regulatory-consulting",
-      "label": "EU SaMD & Cybersecurity Consultant"
+      "label": "EU MDR Software & SaMD Regulatory Consulting"
+    },
+    {
+      "to": "/services/eu/eu-mdr-testing-strategy-and-laboratory-coordination",
+      "label": "EU MDR Testing Strategy & Lab Coordination"
+    },
+    {
+      "to": "/services/eu/eu-notified-body-technical-review-and-deficiency-response",
+      "label": "EU Notified Body Deficiency Response & Review"
+    },
+    {
+      "to": "/services/eu/notified-body",
+      "label": "EU Notified Body Strategy & Selection"
+    },
+    {
+      "to": "/services/eu/eu-post-market-surveillance-pms-and-vigilance-support",
+      "label": "EU Post-Market Surveillance (PMS) & Vigilance"
     },
     {
       "to": "/services/eu/eudamed-udi-and-economic-operator-compliance",
-      "label": "EUDAMED Registration & UDI"
+      "label": "EUDAMED, UDI & Economic Operator Compliance"
     },
     {
-      "to": "/services/eu/european-authorized-representative-ec-rep-ear-services",
-      "label": "European Authorized Representative"
-    },
-    {
-      "to": "/services/eu/ivdr-analytical-performance",
-      "label": "IVDR Analytical Performance Strategy"
-    },
-    {
-      "to": "/services/eu/ivdr-clinical-performance",
-      "label": "IVDR Clinical Performance Studies"
-    },
-    {
-      "to": "/services/eu/ivdr-performance-evaluation",
-      "label": "IVDR Performance Evaluation PER"
-    },
-    {
-      "to": "/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution",
-      "label": "Post-Market Clinical Follow-Up PMCF"
+      "to": "/services/eu/mdr-ivdr-transition",
+      "label": "MDD to MDR & IVDD to IVDR Transition Consulting"
     }
   ],
   "/services/uk/": [
     {
+      "to": "/services/uk/mhra-dors-device-registration-system",
+      "label": "MHRA DORS Device Registration System"
+    },
+    {
       "to": "/services/uk/mhra-registration",
       "label": "MHRA Medical Device Registration"
+    },
+    {
+      "to": "/services/uk/mhra-liaison",
+      "label": "MHRA Regulatory Liaison & Query Support"
+    },
+    {
+      "to": "/services/uk/qms-implementation-and-uk-mdr-alignment",
+      "label": "QMS Implementation & UK MDR 2002 Alignment"
     },
     {
       "to": "/services/uk/uk-approved-body-and-conformity-assessment-readiness",
@@ -299,8 +323,16 @@
       "label": "UK Post-Market Surveillance PMS"
     },
     {
+      "to": "/services/uk/uk-regulatory-and-clinical-writing-services",
+      "label": "UK Regulatory & Clinical Writing Services"
+    },
+    {
       "to": "/services/uk/uk-responsible-person-ukrp-services",
       "label": "UK Responsible Person UKRP Services"
+    },
+    {
+      "to": "/services/uk/ukca-labeling-and-artwork-compliance",
+      "label": "UKCA Labeling & Artwork Compliance"
     },
     {
       "to": "/services/uk/ce-recognition-and-ukca-market-access-strategy",
@@ -310,7 +342,11 @@
   "/services/canada/": [
     {
       "to": "/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
-      "label": "Canada Medical Device Supply Chain"
+      "label": "Canada Medical Device Importer & Supply Chain Compliance"
+    },
+    {
+      "to": "/services/canada/health-canada-labelling-and-bilingual-ifu-compliance",
+      "label": "Health Canada Bilingual Labelling & IFU Compliance"
     },
     {
       "to": "/services/canada/health-canada-medical-device-and-ivd-classification",
@@ -321,24 +357,20 @@
       "label": "Health Canada Device Testing Strategy"
     },
     {
-      "to": "/services/canada/health-canada-technical-documentation-and-evidence-strategy",
-      "label": "Health Canada IMDRF ToC Technical Dossier"
-    },
-    {
       "to": "/services/canada/health-canada-inspection-readiness-and-defense",
-      "label": "Health Canada Inspection Defense"
+      "label": "Health Canada Inspection Readiness & Defense"
     },
     {
       "to": "/services/canada/health-canada-ivd-registration-and-performance-strategy",
-      "label": "Health Canada IVD Regulatory Strategy"
-    },
-    {
-      "to": "/services/canada/health-canada-labelling-and-bilingual-ifu-compliance",
-      "label": "Health Canada Labelling Compliance"
+      "label": "Health Canada IVD Registration & Performance Strategy"
     },
     {
       "to": "/services/canada/health-canada-medical-device-establishment-licence-mdel",
-      "label": "Health Canada MDEL Consulting"
+      "label": "Health Canada MDEL Establishment Licence"
+    },
+    {
+      "to": "/services/canada/health-canada-mdl-and-mdel-annual-renewals",
+      "label": "Health Canada MDL & MDEL Annual Renewals"
     },
     {
       "to": "/services/canada/health-canada-medical-device-licence-mdl-application",
@@ -350,11 +382,19 @@
     },
     {
       "to": "/services/canada/health-canada-post-market-surveillance-and-mpr",
-      "label": "Health Canada Post-Market Surveillance"
+      "label": "Health Canada Post-Market Surveillance & MPR"
+    },
+    {
+      "to": "/services/canada/health-canada-regulatory-liaison-support",
+      "label": "Health Canada Regulatory Liaison Support"
     },
     {
       "to": "/services/canada/health-canada-samd-and-cybersecurity-compliance",
-      "label": "Health Canada SaMD & Cybersecurity"
+      "label": "Health Canada SaMD & Cybersecurity Compliance"
+    },
+    {
+      "to": "/services/canada/health-canada-technical-documentation-and-evidence-strategy",
+      "label": "Health Canada Technical Documentation & Evidence"
     },
     {
       "to": "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness",

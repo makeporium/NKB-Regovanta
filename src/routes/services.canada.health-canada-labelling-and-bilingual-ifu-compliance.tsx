@@ -1,182 +1,148 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  Languages,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/health-canada-labelling-and-bilingual-ifu-compliance")({
+export const Route = createFileRoute(
+  "/services/canada/health-canada-labelling-and-bilingual-ifu-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Health Canada Labelling Compliance | NKB Regovanta",
-      },
+      { title: "Health Canada Bilingual Labelling & IFU Compliance | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Health Canada bilingual labelling compliance under SOR/98-282 Part 21: French/English translation, packaging artwork, IFUs, and electronic labelling.",
+          "Health Canada English and French bilingual medical device labelling, IFU compliance, symbols, warnings, and packaging artwork review under SOR/98-282 sections 21-23.",
       },
-      { property: "og:title", content: "Health Canada Labelling Compliance | NKB Regovanta" },
+      { property: "og:title", content: "Health Canada Bilingual Labelling & IFU Compliance | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Health Canada bilingual labelling compliance under SOR/98-282 Part 21: French/English translation, packaging artwork, IFUs, and electronic labelling.",
+          "Bilingual English and French medical device labelling, IFU reviews, and SOR/98-282 packaging audits for Canada.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/health-canada-labelling-and-bilingual-ifu-compliance" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/health-canada-labelling-and-bilingual-ifu-compliance",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Health Canada Labelling Compliance | NKB Regovanta" },
+      { name: "twitter:title", content: "Health Canada Bilingual Labelling & IFU Compliance | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Health Canada bilingual labelling compliance under SOR/98-282 Part 21: French/English translation, packaging artwork, IFUs, and electronic labelling.",
+          "Bilingual English and French medical device labelling, IFU reviews, and SOR/98-282 packaging audits for Canada.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/health-canada-labelling-and-bilingual-ifu-compliance" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Health Canada Labelling & Bilingual Compliance",
-          description: "Bilingual English and French medical device labelling, packaging artwork, and IFU compliance review in Canada.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "Canada",
-          },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/health-canada-labelling-and-bilingual-ifu-compliance",
       },
     ],
   }),
-  component: CanadaLabelingPage,
+  component: CanadaLabellingPage,
 });
 
-function CanadaLabelingPage() {
-  const labellingReviewItems = [
-    "Device name and legal manufacturer identity",
-    "Device identifier and catalogue/model information",
-    "Intended use and directions for use",
-    "Warnings, precautions, contraindications and limitations",
-    "Sterility, storage and expiry information where applicable",
-    "Primary and secondary packaging artwork",
-    "IFU and package inserts",
-    "IVD performance specifications where applicable",
-    "Near-patient IVD labelling considerations",
-    "Electronic labelling strategy where eligible",
-    "Alignment of claims with the licensed indications and evidence package",
-    "English/French language requirements based on the intended user and sales channel",
-  ];
-
+function CanadaLabellingPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
-              SOR/98-282 Part 21 Rules
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Health Canada Labelling &amp; Bilingual IFU Compliance
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Canadian labelling requirements are not a translation exercise. The label, package, instructions for use and promotional claims must remain consistent with the licensed device, intended use and performance evidence.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Canadian Labelling <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Our Labelling Review Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-4">Our Labelling Review Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {labellingReviewItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 mt-6">
-              <p className="text-xs font-bold text-amber-900">Language Requirement:</p>
-              <p className="text-xs text-amber-900/80 font-medium leading-relaxed mt-1">
-                For devices sold to the general public, specified label information and directions for use must be available in both English and French. For other devices, labelling may be in either official language, with the other official language made available on request. Near-patient IVD requirements should be assessed separately.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Audit Your Artwork and IFUs for Health Canada Compliance"
-        description="Our labelling team reviews bilingual requirements, packaging legibility, symbol alignment, and electronic labelling."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Services",
+        eyebrow: "Canada · SOR/98-282 Sections 21-23",
+        h1: "Health Canada Bilingual Labelling & IFU Compliance",
+        heroSummary:
+          "Non-compliant English and French labelling is one of the top reasons for Health Canada screening deficiencies and customs holds. NKB Regovanta audits device labels, outer cartons, Instructions for Use (IFUs), symbols, and claims strictly against SOR/98-282 Sections 21 to 23.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Health Canada Bilingual English and French Labelling Compliance",
+        ctaLabel: "Request Bilingual Label Review",
+        overviewHeading: "Mandatory Bilingual Standards in Canada",
+        overviewParagraphs: [
+          "Under Sections 21 to 23 of Canada's Medical Devices Regulations (SOR/98-282), medical devices and IVDs sold to the general public must bear labelling in both English and French. For devices sold exclusively to healthcare professionals, labelling must at minimum be available in either English or French, with the other official language supplied promptly upon request.",
+          "Beyond translation accuracy, Health Canada scrutinizes whether intended use statements, device identifiers, manufacturer addresses, sterility symbols, contraindications, and directions for use match the exact approved MDL application and supporting evidence.",
+        ],
+        highlightTitle: "Core Labelling Verification Points",
+        highlightPoints: [
+          "English & French regulatory accuracy (not literal machine translation)",
+          "Exact match between label claims, device identifier & MDL submission",
+          "Recognized ISO 15223-1 symbols and clear storage/sterility indicators",
+          "Control of label updates that trigger MDL amendments",
+        ],
+        pillarsHeading: "Labelling & Artwork Services",
+        pillarsSubheading:
+          "Pre-print artwork audits preventing rejections, relabelling costs, and import detentions.",
+        pillars: [
+          {
+            title: "Primary & Outer Carton Audits",
+            desc: "Verify device name, catalogue identifier, legal manufacturer address, lot/serial codes, and expiry formatting across packaging levels.",
+          },
+          {
+            title: "English & French IFU Alignment",
+            desc: "Check Instructions for Use for consistent bilingual warnings, precautions, contraindications, and clinical indications.",
+          },
+          {
+            title: "Symbols & Traceability Review",
+            desc: "Evaluate harmonized symbols (single-use, sterile, consult IFU, temperature limits) and ensure any non-standard icons carry text explanations.",
+          },
+          {
+            title: "Claims & Intended Use Check",
+            desc: "Cross-check packaging copy, brochures, and website claims against cleared Health Canada indications and clinical evidence.",
+          },
+          {
+            title: "IVD-Specific Labelling Checks",
+            desc: "Confirm analyte description, specimen handling, storage stability, assay limitations, and professional vs self-testing wording.",
+          },
+          {
+            title: "Label Change Impact Reviews",
+            desc: "Assess whether proposed artwork, warning, or indication edits trigger a significant-change MDL amendment or administrative update.",
+          },
+        ],
+        checklistHeading: "Mandatory Label Elements (SOR/98-282)",
+        checklistItems: [
+          "Device name and unique device identifier / catalogue number",
+          "Name and address of the legal manufacturer",
+          "Control number (lot, batch, or serial number) for Class III & IV devices",
+          "Indication of contents (size, net weight, volume, or unit count)",
+          "The word 'Sterile' if intended to be sold in sterile condition",
+          "Expiration date and applicable storage/handling conditions",
+          "Directions for use, warnings, and contraindications in English/French",
+        ],
+        faqs: [
+          {
+            q: "Is French labelling always mandatory in Canada?",
+            a: "Devices sold to the general public must carry both English and French on the label. Professional-use devices must provide at least one official language at sale and make the other available on request.",
+          },
+          {
+            q: "Can we use EU or US FDA packaging for Canada?",
+            a: "Existing artwork can often be adapted, but it must be audited to confirm SOR/98-282 Section 21-23 elements, bilingual wording, and alignment with the Canadian licence.",
+          },
+          {
+            q: "Do labelling changes require notifying Health Canada?",
+            a: "Changes affecting indications, warnings, contraindications, or safety claims can require an MDL amendment before launching the updated label.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "MDL Application Support",
+            to: "/services/canada/health-canada-medical-device-licence-mdl-application",
+          },
+          {
+            label: "MDL Amendments & Changes",
+            to: "/services/canada/health-canada-mdl-amendments-and-significant-changes",
+          },
+          {
+            label: "Supply Chain & Importer Compliance",
+            to: "/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
+          },
+          {
+            label: "IVD Registration Strategy",
+            to: "/services/canada/health-canada-ivd-registration-and-performance-strategy",
+          },
+        ],
+      }}
+    />
   );
 }

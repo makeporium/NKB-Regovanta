@@ -1,212 +1,135 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  ShieldCheck,
-  ArrowRight,
-  Building2,
-  Globe2,
-  FileText,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
-export const Route = createFileRoute("/services/eu/european-authorized-representative-ec-rep-ear-services")({
+export const Route = createFileRoute(
+  "/services/eu/european-authorized-representative-ec-rep-ear-services",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "European Authorized Representative | NKB Regovanta" },
+      { title: "EU Authorized Representative (EC REP / EAR) | NKB Regovanta" },
       {
         name: "description",
-        content: "European Authorized Representative (EC REP / EAR) representation in the EU for medical device and IVD manufacturers under MDR & IVDR Article 11.",
+        content:
+          "European Authorized Representative (EC REP / EAR) compliance coordination under EU MDR Article 11 and IVDR: mandate setup, DoC verification, EUDAMED, and vigilance liaison.",
       },
-      { property: "og:title", content: "European Authorized Representative | NKB Regovanta" },
+      { property: "og:title", content: "EU Authorized Representative (EC REP / EAR) | NKB Regovanta" },
       {
         property: "og:description",
-        content: "European Authorized Representative (EC REP / EAR) representation in the EU for medical device and IVD manufacturers under MDR & IVDR Article 11.",
+        content:
+          "Mandatory EU Authorized Representative (EC REP / EAR) onboarding, compliance verification, and authority liaison for non-EU manufacturers.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/european-authorized-representative-ec-rep-ear-services" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/eu/european-authorized-representative-ec-rep-ear-services",
+      },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "European Authorized Representative | NKB Regovanta" },
-      { name: "twitter:description", content: "European Authorized Representative (EC REP / EAR) representation in the EU for medical device and IVD manufacturers under MDR & IVDR Article 11." },
+      { name: "twitter:title", content: "EU Authorized Representative (EC REP / EAR) | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Mandatory EU Authorized Representative (EC REP / EAR) onboarding, compliance verification, and authority liaison.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/european-authorized-representative-ec-rep-ear-services" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/eu/european-authorized-representative-ec-rep-ear-services",
+      },
+    ],
   }),
-  component: EUEARPage,
+  component: EUEarServicesPage,
 });
 
-function EUEARPage() {
-  const earOfferings = [
-    {
-      title: "Device Registration with EU Competent Authorities",
-      desc: "As your appointed European Authorized Representative (EAR), NKB Regovanta fulfills all MDR/IVDR local representation mandates for non-EU manufacturers, facilitating direct device registration and maintaining mandatory regulatory records.",
-    },
-    {
-      title: "Documentation & Technical Conformity Assurance",
-      desc: "Our regulatory compliance experts conduct rigorous verifications of your Declaration of Conformity (DoC), CE Certificates, and Annex II/III Technical Files to ensure continuous audit readiness.",
-    },
-    {
-      title: "Direct Competent Authority & Notified Body Liaison",
-      desc: "NKB Regovanta manages all formal communications, safety inquiries, and clarification requests from EU Competent Authorities and Notified Bodies on your behalf.",
-    },
-    {
-      title: "Vigilance & Incident Communication",
-      desc: "We serve as the primary conduit for safety notifications, coordinating Field Safety Corrective Actions (FSCA), Field Safety Notices (FSN), and serious incident reporting.",
-    },
-    {
-      title: "Inspection & Audit Representation",
-      desc: "We maintain all statutorily required files, official correspondence, and post-market records immediately accessible for authority inspections and audits.",
-    },
-  ];
-
+function EUEarServicesPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "European Authorized Representative (EAR / EC REP) Services",
-              url: "https://www.nkbregovanta.com/services/eu/european-authorized-representative-ec-rep-ear-services",
-              description:
-                "Legally mandated European Authorized Representative representation under Regulation (EU) 2017/745 and Regulation (EU) 2017/746.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "EC REP (EAR)", item: "https://www.nkbregovanta.com/services/eu/european-authorized-representative-ec-rep-ear-services" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU Services Hub
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Globe2 className="h-3.5 w-3.5" /> MDR / IVDR Article 11 Mandate
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              European Authorized Representative (EC REP / EAR) Services
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              For medical device and IVD manufacturers located outside the EU/EEA, appointing a legally designated European Authorized Representative (EC REP) is a mandatory prerequisite to place products on the Union market.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Appoint Your EC REP <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  Core EAR Responsibilities &amp; Capabilities
-                </h2>
-                <div className="grid grid-cols-1 gap-3.5 pt-2">
-                  {earOfferings.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-4"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0b3a96] flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5">
-                        0{idx + 1}
-                      </div>
-                      <div>
-                        <h4 className="text-[14px] font-extrabold text-navy">{item.title}</h4>
-                        <p className="text-[12.5px] text-navy/70 mt-1 font-medium leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Expert Representation</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Active Regulatory Guardianship Across 27 Member States
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  We do not act as passive mailbox representatives. We actively safeguard your commercial access, scrutinize labeling and PRRC qualifications, verify technical documentation completeness, and interface with European authorities.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  EC REP Mandate Requirements
-                </h4>
-                <ul className="space-y-2.5 text-xs text-navy/75 font-medium">
-                  <li>• Written mandate contract per Article 11</li>
-                  <li>• Verified PRRC availability at EC REP</li>
-                  <li>• Technical file access &amp; 10/15-year archiving</li>
-                  <li>• EUDAMED Actor Registration &amp; SRN linkage</li>
-                </ul>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Appoint Your EAR</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Establish legally compliant representation in the European Union.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Request EC REP Agreement <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Secure Legally Mandated Representation Across the European Union"
-        description="Partner with NKB Regovanta as your European Authorized Representative (EC REP)."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+        backLabel: "Back to EU MDR & IVDR Hub",
+        eyebrow: "European Union · Article 11 Mandate",
+        h1: "European Authorized Representative (EC REP / EAR) Services",
+        heroSummary:
+          "Manufacturers established outside the European Union must designate a single EU Authorized Representative (EC REP / EAR) under Article 11 of EU MDR (2017/745) and IVDR (2017/746). NKB Regovanta coordinates mandate execution, technical file checks, EUDAMED verification, and ongoing authority liaison.",
+        heroImage: euHeroImg,
+        heroImageAlt: "European Authorized Representative EC REP EAR Services",
+        ctaLabel: "Appoint Your EU Representative",
+        overviewHeading: "Mandatory Legal Representation for Non-EU Manufacturers",
+        overviewParagraphs: [
+          "Under EU MDR and IVDR, an Authorized Representative is not just a mailing address on your label - they assume statutory responsibility to verify your Declaration of Conformity and Technical Documentation, validate your EUDAMED actor registration, retain mandatory records, and act as the primary EU point of contact for Competent Authorities.",
+          "Selecting an independent regulatory representative (rather than a commercial distributor) protects your product portfolio, intellectual property, and freedom to appoint multiple European distributors without re-labelling.",
+        ],
+        highlightTitle: "Statutory Article 11 Responsibilities",
+        highlightPoints: [
+          "Verify EU Declaration of Conformity & Technical Documentation exist",
+          "Keep copies of DoC, certificates & Technical Files available to authorities",
+          "Support EUDAMED actor registration & Single Registration Number (SRN)",
+          "Cooperate on serious incidents, vigilance, FSCA & corrective actions",
+        ],
+        pillarsHeading: "EAR / EC REP Service Offerings",
+        pillarsSubheading:
+          "Complete representation governance from initial mandate signing through ongoing market surveillance.",
+        pillars: [
+          {
+            title: "Mandate & Agreement Onboarding",
+            desc: "Establish a compliant written Article 11 mandate defining exact device scope, record access, vigilance duties, and PRRC interfaces.",
+          },
+          {
+            title: "Pre-Market Documentation Review",
+            desc: "Verify Declarations of Conformity, CE certificates, labeling symbols, and Technical File completeness before market placement.",
+          },
+          {
+            title: "EUDAMED Actor Verification",
+            desc: "Coordinate legal manufacturer validation inside EUDAMED and link EC REP SRN details accurately across device registrations.",
+          },
+          {
+            title: "Competent Authority Liaison",
+            desc: "Manage official correspondence, inspection requests, and clarification queries from EU member-state health authorities.",
+          },
+          {
+            title: "Vigilance & FSCA Coordination",
+            desc: "Act as rapid EU liaison for incident reporting, Field Safety Notices (FSNs), and corrective actions.",
+          },
+          {
+            title: "Independent Label Continuity",
+            desc: "Keep your packaging stable across multiple EU importers and distributors without locking regulatory control to one reseller.",
+          },
+        ],
+        checklistHeading: "EAR Onboarding Requirements",
+        checklistItems: [
+          "Signed written Article 11 EU Authorized Representative Mandate",
+          "Legal manufacturer details & device family portfolio list",
+          "Signed EU Declaration of Conformity & valid CE certificates",
+          "Access protocol for complete Annex II/III Technical Documentation",
+          "Approved labeling & IFU artwork displaying EC REP symbol + address",
+          "Agreed vigilance, complaint, and FSCA escalation contact matrix",
+        ],
+        faqs: [
+          {
+            q: "Should we appoint our EU distributor as our Authorized Representative?",
+            a: "Generally no. Appointing an independent regulatory EAR avoids tying your labeling and market access to one commercial distributor and ensures specialized regulatory expertise.",
+          },
+          {
+            q: "Can a non-EU manufacturer have different EARs for different generic device groups?",
+            a: "Yes, though each generic device group may only have one designated EAR under EU MDR and IVDR.",
+          },
+          {
+            q: "Does the EAR share legal liability for defective devices?",
+            a: "Under Article 11(5), an Authorized Representative can be held jointly and severally liable with a non-EU manufacturer for defective devices if the manufacturer fails to comply with its obligations.",
+          },
+        ],
+        relatedLinks: [
+          { label: "EUDAMED & UDI Compliance", to: "/services/eu/eudamed-udi-and-economic-operator-compliance" },
+          { label: "EU Labeling & IFU Compliance", to: "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance" },
+          { label: "EU PMS & Vigilance", to: "/services/eu/eu-post-market-surveillance-pms-and-vigilance-support" },
+          { label: "EU QMS Integration & PRRC", to: "/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc" },
+        ],
+      }}
+    />
   );
 }

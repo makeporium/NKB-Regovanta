@@ -1,193 +1,135 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  FileText,
-  ShieldCheck,
-  ArrowRight,
-  Barcode,
-  Globe2,
-  Languages,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
-export const Route = createFileRoute("/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance")({
+export const Route = createFileRoute(
+  "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "EU MDR & IVDR Labeling Compliance | NKB Regovanta" },
+      { title: "EU MDR & IVDR Labeling & IFU Compliance | NKB Regovanta" },
       {
         name: "description",
-        content: "EU MDR & IVDR labeling compliance: Instructions for Use (IFU), eIFU (EU) 2021/2226, ISO 15223-1 symbols, and 24-language translation governance.",
+        content:
+          "EU MDR (2017/745) and IVDR (2017/746) labeling, eIFU, ISO 15223-1 symbols, multilingual national language compliance, UDI carrier checks, and EC REP artwork audits.",
       },
-      { property: "og:title", content: "EU MDR & IVDR Labeling Compliance | NKB Regovanta" },
+      { property: "og:title", content: "EU MDR & IVDR Labeling & IFU Compliance | NKB Regovanta" },
       {
         property: "og:description",
-        content: "EU MDR & IVDR labeling compliance: Instructions for Use (IFU), eIFU (EU) 2021/2226, ISO 15223-1 symbols, and 24-language translation governance.",
+        content:
+          "Multilingual EU MDR & IVDR labeling, IFU, eIFU, ISO 15223-1 symbol, and UDI artwork review across 27 EU member states.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance",
+      },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "EU MDR & IVDR Labeling Compliance | NKB Regovanta" },
-      { name: "twitter:description", content: "EU MDR & IVDR labeling compliance: Instructions for Use (IFU), eIFU (EU) 2021/2226, ISO 15223-1 symbols, and 24-language translation governance." },
+      { name: "twitter:title", content: "EU MDR & IVDR Labeling & IFU Compliance | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Multilingual EU MDR & IVDR labeling, IFU, eIFU, ISO 15223-1 symbol, and UDI artwork review.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance",
+      },
+    ],
   }),
   component: EULabelingPage,
 });
 
 function EULabelingPage() {
-  const labelingItems = [
-    "Annex I Chapter III Section 23 (MDR) / Section 20 (IVDR) GSPR compliance audit",
-    "ISO 15223-1 medical device symbology validation and symbol justification",
-    "UDI carrier (GS1 / HIBCC) layout, Human Readable Interpretation (HRI) and 2D DataMatrix placement",
-    "Sterile barrier system and protective packaging label distinction",
-    "Instructions for Use (IFU) authoring, risk warnings, contraindications and clinical claims alignment",
-    "Electronic Instructions for Use (eIFU) compliance under Regulation (EU) 2021/2226",
-    "National language requirement mapping across target EU member state markets",
-    "Translation governance procedures and technical accuracy verification",
-  ];
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "EU MDR & IVDR Labeling, IFU & Multilingual Compliance",
-              url: "https://www.nkbregovanta.com/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance",
-              description:
-                "Packaging artwork, IFU authoring, symbology, and multilingual compliance under EU MDR and IVDR.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "Labeling & IFU", item: "https://www.nkbregovanta.com/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU Services Hub
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Languages className="h-3.5 w-3.5" /> ISO 15223-1 &amp; Multilingual IFU
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EU MDR &amp; IVDR Labeling &amp; IFU Compliance
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Labeling is the visible interface of your regulatory compliance. We verify product labels, primary and secondary packaging, UDI placement, sterile barriers and Instructions for Use against stringent MDR/IVDR mandates.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Audit Your Artwork &amp; IFU <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  Labeling &amp; IFU Deliverables
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {labelingItems.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Expert Differentiator</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  100% Alignment with Risk Management and CER/PER
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  Warnings, contraindications, risk information and clinical claims in the Instructions for Use should be consistent with the risk management file and clinical evidence. The wording should suit the intended user while preserving the supported meaning and scope.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  Multilingual Compliance
-                </h4>
-                <p className="text-xs text-navy/75 font-medium leading-relaxed">
-                  Each EU member state defines specific language requirements for user information. We provide official country-by-country translation tables to ensure compliance across all target distribution territories.
-                </p>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Labeling Review</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Submit your packaging proofs and IFUs for comprehensive regulatory audit.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Review Packaging Proofs <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Ensure Flawless Packaging, Symbology, and Multilingual IFUs"
-        description="Our labeling specialists audit and align your artwork across European regulatory standards."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+        backLabel: "Back to EU MDR & IVDR Hub",
+        eyebrow: "European Union · Annex I Section 23 / 20",
+        h1: "EU MDR & IVDR Labeling & IFU Compliance",
+        heroSummary:
+          "Packaging artwork, Instructions for Use (IFUs), eIFUs, symbols, and UDI carriers must satisfy Annex I Section 23 (MDR) or Section 20 (IVDR) plus national official-language rules across all 27 EU member states. NKB Regovanta audits every label before print release.",
+        heroImage: euHeroImg,
+        heroImageAlt: "EU MDR and IVDR Labeling and IFU Compliance",
+        ctaLabel: "Request EU Artwork Review",
+        overviewHeading: "Preventing Customs Holds and Notified Body Findings",
+        overviewParagraphs: [
+          "Under EU MDR and IVDR, labeling is part of your legal safety evidence - not just packaging design. Missing MD/IVD symbols, inaccurate EC REP details, absent UDI carriers, unsupported performance claims, or untranslated IFUs routinely trigger customs detentions and major audit non-conformities.",
+          "Our specialists review primary labels, outer cartons, IFUs, eIFU eligibility under Regulation (EU) 2021/2226, and multilingual translations to guarantee consistency across Technical Documentation, CER/PER, risk files, and EUDAMED.",
+        ],
+        highlightTitle: "Core EU Labeling Mandates",
+        highlightPoints: [
+          "Mandatory MD or IVD symbol per EN ISO 15223-1",
+          "Legal manufacturer & EU Authorized Representative (EC REP) details",
+          "UDI carrier placement (human-readable + AIDC barcode)",
+          "Official member-state language coverage for labels & IFUs",
+        ],
+        pillarsHeading: "EU Labeling & IFU Services",
+        pillarsSubheading:
+          "Comprehensive pre-print artwork verification across single-market and multi-language packs.",
+        pillars: [
+          {
+            title: "Annex I GSPR Labeling Audit",
+            desc: "Line-by-line verification of labels and IFUs against EU MDR Annex I Section 23 or IVDR Annex I Section 20 requirements.",
+          },
+          {
+            title: "ISO 15223-1 Symbol Verification",
+            desc: "Check harmonized symbols covering sterility, single-use, MD/IVD indicators, EC REP, importer, lot/serial, and storage conditions.",
+          },
+          {
+            title: "Multilingual Translation Governance",
+            desc: "Verify target EU member-state language obligations for professional vs lay-user devices and review translation accuracy.",
+          },
+          {
+            title: "eIFU Eligibility & Controls",
+            desc: "Assess whether electronic Instructions for Use qualify under Regulation (EU) 2021/2226 and verify website access safeguards.",
+          },
+          {
+            title: "UDI Carrier & Barcode Checks",
+            desc: "Confirm UDI-DI, UDI-PI, packaging hierarchy levels, and direct marking alignment with EUDAMED records.",
+          },
+          {
+            title: "Claims & Intended Purpose Alignment",
+            desc: "Cross-check packaging copy and promotional claims strictly against your CE certificate, CER/PER, and risk management file.",
+          },
+        ],
+        checklistHeading: "EU Artwork Verification Checklist",
+        checklistItems: [
+          "CE mark with 4-digit Notified Body number (where required)",
+          "MD or IVD symbol and ISO 15223-1 mandatory traceability symbols",
+          "Legal manufacturer, EC REP, and importer details (as applicable)",
+          "Intended purpose, warnings, precautions & residual risk disclosures",
+          "Plain-text and machine-readable AIDC UDI carrier",
+          "Required national language versions for every target EU country",
+        ],
+        faqs: [
+          {
+            q: "Can we use symbols instead of translating every label term?",
+            a: "Yes, harmonized ISO 15223-1 symbols reduce multilingual text burden significantly, though critical warnings and IFUs still require official target-country languages.",
+          },
+          {
+            q: "Does every EU device qualify for electronic IFUs (eIFU)?",
+            a: "No. eIFU availability is restricted to eligible professional-use categories under Regulation (EU) 2021/2226; lay-user and self-test devices generally require paper IFUs.",
+          },
+          {
+            q: "Where must the Importer's details appear?",
+            a: "EU importer name and registered address must appear on the device, its packaging, or an accompanying document without obscuring manufacturer label information.",
+          },
+        ],
+        relatedLinks: [
+          { label: "EUDAMED & UDI Compliance", to: "/services/eu/eudamed-udi-and-economic-operator-compliance" },
+          { label: "EU Authorized Representative (EAR)", to: "/services/eu/european-authorized-representative-ec-rep-ear-services" },
+          { label: "EU Technical Documentation", to: "/services/eu/technical-documentation" },
+          { label: "EU CE Marking Guide", to: "/services/eu/ce-marking" },
+        ],
+      }}
+    />
   );
 }

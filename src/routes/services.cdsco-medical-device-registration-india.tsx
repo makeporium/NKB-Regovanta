@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CosmeticReveal } from "@/components/site/CosmeticsRichElements";
 import type { LucideIcon } from "lucide-react";
 import {
   FileText,
   Factory,
   ArrowRight,
   ShieldCheck,
+  CheckCircle2,
   Download,
   FileCheck2,
   ClipboardCheck,
@@ -201,7 +203,7 @@ function IndiaCDSCOPage() {
               <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#c9d3e0]" />
               <span className="h-[0.2cqw] w-[3.5cqw] rounded-full bg-[#0f9d3a]" />
             </div>
-            <p className="mt-[1.5cqw] max-w-[36cqw] text-[1.22cqw] leading-[1.65] text-[#465569]">
+            <p className="mt-[1.5cqw] max-w-[39cqw] text-[clamp(15px,1.55cqw,20px)] font-medium leading-[1.6] text-[#16263d]">
               Expert CDSCO consultancy services for medical device import licenses, manufacturing licenses, MDR 2017 compliance, and seamless regulatory approvals in India.
             </p>
           </div>
@@ -238,14 +240,154 @@ function IndiaCDSCOPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-[#c9d3e0]" />
             <span className="h-[3px] w-12 rounded-full bg-[#0f9d3a]" />
           </div>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#465569]">
+          <p className="mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#16263d]">
             Expert CDSCO consultancy services for medical device import licenses, manufacturing licenses, MDR 2017 compliance, and seamless regulatory approvals in India.
           </p>
           <img width={1942} height={745} src={heroImg} alt="CDSCO medical device registration and licensing in India - NKB Regovanta" loading="eager" fetchPriority="high" decoding="async" className="mt-5 w-full rounded-xl" />
         </div>
 
+      </section>
+
+      {/* SCOPE & APPLICABILITY: PLAIN-ENGLISH CDSCO INTRODUCTION */}
+      <section className="py-14 lg:py-16 bg-[#f4f7fc] border-y border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <CosmeticReveal direction="up" className="text-center max-w-3xl mx-auto">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+              Scope &amp; Applicability
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-1">
+              Understanding CDSCO Medical Device Registration in India
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-[#16263d] leading-relaxed">
+              Before filing on the SUGAM portal, here is how India&apos;s Medical Devices Rules, 2017 work, who needs an Authorized Indian Representative (AIR), and which device classes apply.
+            </p>
+          </CosmeticReveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <CosmeticReveal direction="left">
+              <div className="h-full rounded-2xl border border-[#1d355e] bg-[#0e2448] text-white p-7 sm:p-8 flex flex-col justify-between shadow-md">
+                <div className="space-y-4">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e7c985]">
+                    Indian Regulatory Framework
+                  </p>
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold">
+                    What Is CDSCO &amp; MDR 2017 Licensing?
+                  </h3>
+                  <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                    Under the <strong>Drugs and Cosmetics Act, 1940</strong> and <strong>Medical Devices Rules, 2017 (MDR 2017)</strong>, every medical device and IVD manufactured or imported into India must be licensed through the <strong>Central Drugs Standard Control Organization (CDSCO)</strong> or State Licensing Authority (SLA) based on risk class.
+                  </p>
+                </div>
+                <div className="pt-6">
+                  <Link
+                    to="/services/india/medical-device-licensing-and-regulatory-approvals-in-india"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-5 py-2.5 text-sm font-extrabold text-[#07162e] hover:bg-[#e1c07d] transition-colors"
+                  >
+                    Explore Full MDR 2017 Guide <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="right">
+              <div className="h-full rounded-2xl border-2 border-[#c29b57]/55 bg-[#fffbf2] p-7 sm:p-8 space-y-4 shadow-sm">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8f6a27]">
+                  Mandatory Requirement
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
+                  Who Needs an Authorized Agent (AIR) in India?
+                </h3>
+                <p className="text-sm sm:text-base text-[#16263d]">You must appoint an Indian Authorized Agent if you:</p>
+                <ul className="space-y-3 pt-1">
+                  {[
+                    "Are an overseas manufacturer without a legal entity or wholesale licence in India",
+                    "Plan to import Class A, B, C, or D medical devices or IVDs into India",
+                    "Need to file Form MD-14 / MD-15 applications on the CDSCO SUGAM portal",
+                    "Require local compliance, query resolution, and post-approval representation",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm sm:text-[15px] font-medium text-[#1b3152]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#c29b57] mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="left">
+              <div className="h-full rounded-2xl border border-[#cbd6e6] bg-white p-7 sm:p-8 space-y-5 shadow-sm">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+                    Our Clients
+                  </p>
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-1">
+                    Who We Work With
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    { icon: Download, label: "Global Importers & Foreign OEMs" },
+                    { icon: Factory, label: "Indian Medical Device Manufacturers" },
+                    { icon: Microscope, label: "IVD & Diagnostic Kit Brands" },
+                    { icon: Building2, label: "Distributors & Healthcare Startups" },
+                  ].map((c) => (
+                    <div
+                      key={c.label}
+                      className="flex items-center gap-3 rounded-xl border border-[#dce4f0] bg-[#f8fafd] p-4"
+                    >
+                      <div className="h-10 w-10 rounded-lg bg-[#0e2448] text-[#d4b06a] flex items-center justify-center shrink-0">
+                        <c.icon className="h-5 w-5" />
+                      </div>
+                      <span className="text-sm font-extrabold text-[#0e2448] leading-snug">
+                        {c.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="right">
+              <div className="h-full rounded-2xl border border-[#cbd6e6] bg-white p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+                <div className="space-y-5">
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+                      Full Risk Spectrum (MDR 2017)
+                    </p>
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-1">
+                      Device Classes in India
+                    </h3>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { cls: "Class A", note: "Low Risk · State / GSR 777(E)" },
+                      { cls: "Class B", note: "Low-Moderate · SLA / CDSCO" },
+                      { cls: "Class C", note: "Moderate-High · CDSCO" },
+                      { cls: "Class D", note: "High Risk · CDSCO" },
+                    ].map((item) => (
+                      <div
+                        key={item.cls}
+                        className="rounded-xl border border-[#b7cae2] bg-[#eef4fc] px-4 py-3"
+                      >
+                        <p className="text-base font-extrabold text-[#0e2448]">{item.cls}</p>
+                        <p className="text-xs font-semibold text-[#16263d] mt-0.5">{item.note}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-5 pt-4 border-t border-[#e5ebf3] text-xs sm:text-sm font-semibold text-[#16263d]">
+                  Covering Import (MD-14/15), Manufacturing (MD-3 to MD-10), Test (MD-12/13, MD-16/17) &amp; New Devices (MD-26 to MD-29)
+                </p>
+              </div>
+            </CosmeticReveal>
+          </div>
+        </div>
+      </section>
+
+
+      {/* 3 PATHWAY CARDS (For Importer | For Manufacturer | Authorized Agent in India) */}
+      <section className="py-12 lg:py-16 bg-white border-b border-[#d6e0ee]">
         {/* 3 Big Hero Pathway Options FIRST & Elevated (For Importer | For Manufacturer | Authorized Agent in India) */}
-        <div className="relative z-20 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-2 md:-mt-12 lg:-mt-20 xl:-mt-24 pb-8 lg:pb-10">
+        <div className="relative z-20 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-2">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             {/* 1. For Importer */}
             <div className="flex flex-col justify-between rounded-2xl border-2 border-[#0e2448]/18 border-t-[5px] border-t-[#c29b57] bg-white p-5 sm:p-6 shadow-[0_14px_36px_rgba(14,36,72,0.11)] ring-1 ring-[#c29b57]/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e2448] hover:border-t-[#c29b57] hover:shadow-[0_20px_46px_rgba(14,36,72,0.18)]">

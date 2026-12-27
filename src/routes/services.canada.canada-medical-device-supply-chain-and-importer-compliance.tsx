@@ -1,94 +1,45 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/canada-medical-device-supply-chain-and-importer-compliance")({
+export const Route = createFileRoute(
+  "/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Canada Medical Device Supply Chain | NKB Regovanta",
-      },
+      { title: "Canada Medical Device Importer & Supply Chain Compliance | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Importer MDEL obligations, distribution traceability, quality agreements, and recall procedures across the Canadian medical device supply chain.",
+          "Health Canada importer, distributor, and supply-chain compliance under SOR/98-282: MDEL obligations, distribution records, complaint handling, recall readiness, and SOP setup.",
       },
-      { property: "og:title", content: "Canada Medical Device Supply Chain | NKB Regovanta" },
+      { property: "og:title", content: "Canada Medical Device Importer & Supply Chain Compliance | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Importer MDEL obligations, distribution traceability, quality agreements, and recall procedures across the Canadian medical device supply chain.",
+          "Health Canada importer and distributor compliance under SOR/98-282: MDEL, distribution records, recalls, and SOP setup.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/canada-medical-device-supply-chain-and-importer-compliance" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Canada Medical Device Supply Chain | NKB Regovanta" },
+      { name: "twitter:title", content: "Canada Medical Device Importer & Supply Chain Compliance | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Importer MDEL obligations, distribution traceability, quality agreements, and recall procedures across the Canadian medical device supply chain.",
+          "Health Canada importer and distributor compliance under SOR/98-282: MDEL, distribution records, recalls, and SOP setup.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/canada-medical-device-supply-chain-and-importer-compliance" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Canadian Manufacturer, Importer & Supply-Chain Compliance",
-          description: "MDEL importer compliance, distribution traceability, quality agreements, and recall responsibility mapping in Canada.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: { "@type": "Country", name: "Canada" },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
       },
     ],
   }),
@@ -96,81 +47,101 @@ export const Route = createFileRoute("/services/canada/canada-medical-device-sup
 });
 
 function CanadaSupplyChainPage() {
-  const supplyChainItems = [
-    "Legal manufacturer and establishment-role assessment",
-    "Importer and distributor MDEL requirements and verification",
-    "Verification of device licensing (MDL/MDEL) before import or commercial sale",
-    "Distribution records, lot-level tracking, and supply-chain traceability",
-    "Complaint communication workflows between Canadian partners and the legal manufacturer",
-    "Mandatory problem reporting responsibilities and timeline enforcement",
-    "Recall responsibilities, Health Canada notifications, and effectiveness checks",
-    "Storage, handling, temperature monitoring, and transport controls",
-    "Quality agreements, regulatory contracts, and responsibility mapping",
-    "Change notification protocols and licence maintenance interfaces",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
-              Economic Operators &amp; Importers
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Canada Medical Device Supply Chain &amp; Importer Compliance
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Canadian market access depends on more than the manufacturer’s device licence. The roles of the importer and distributor, MDEL status, traceability, complaint routing and regulatory responsibilities must be clear across the supply chain.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Canadian Supply-Chain Compliance <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Supply Chain Items */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-4">Supply Chain &amp; Importer Compliance Framework</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supplyChainItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 mt-6">
-              <p className="text-xs font-bold text-navy">Expert Focus:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                A compliant supply chain requires clear ownership of the regulatory decisions: who verifies licence status, who receives complaints, who assesses reportability, who communicates recalls and who maintains the records Health Canada may request.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Align Your Canadian Import and Distribution Operations"
-        description="Our team drafts quality agreements, audits importer standard operating procedures, and verifies MDEL compliance."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Services",
+        eyebrow: "Canada · Importers, Distributors & Supply Chain",
+        h1: "Canada Medical Device Supply Chain & Importer Compliance",
+        heroSummary:
+          "Importing or distributing medical devices in Canada carries direct legal responsibilities under the Medical Devices Regulations (SOR/98-282). NKB Regovanta helps importers, distributors, and foreign manufacturers align MDEL obligations, written SOPs, distribution traceability, complaint handling, and recall readiness.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Canada Medical Device Importer and Supply Chain Compliance",
+        ctaLabel: "Review Supply Chain Compliance",
+        overviewHeading: "Statutory Obligations for Importers & Distributors",
+        overviewParagraphs: [
+          "Even when a foreign manufacturer holds an active Class II, III, or IV Medical Device Licence (MDL), Canadian importers and distributors must generally hold their own Medical Device Establishment Licence (MDEL) before bringing products into Canada or selling them downstream.",
+          "Under SOR/98-282, establishment licence holders are legally required to maintain documented procedures and objective records covering distribution traceability, complaint handling, Mandatory Problem Reporting (MPR), and rapid recall execution. Weak agreements between manufacturers and importers are a frequent trigger for Health Canada inspection observations.",
+        ],
+        highlightTitle: "Key Supply-Chain Responsibilities",
+        highlightPoints: [
+          "Confirm MDEL coverage across every importer and distributor in your chain",
+          "Maintain traceable distribution records enabling rapid product recalls",
+          "Define complaint escalation & MPR roles between importer and manufacturer",
+          "Verify bilingual EN/FR labelling and valid MDL status before import",
+        ],
+        pillarsHeading: "Importer & Distributor Compliance Services",
+        pillarsSubheading:
+          "Structured governance bridging foreign manufacturers and Canadian commercial partners.",
+        pillars: [
+          {
+            title: "Supply-Chain Role & MDEL Mapping",
+            desc: "Audit whether each entity acting as importer, distributor, wholesaler, or 3PL warehouse requires an active MDEL under SOR/98-282.",
+          },
+          {
+            title: "Quality & Distribution Agreements",
+            desc: "Define clear regulatory accountability for complaints, adverse incidents, recalls, labelling checks, and record retention.",
+          },
+          {
+            title: "Distribution Traceability Systems",
+            desc: "Structure lot/serial distribution logs capturing recipient, quantity, date, and device identifiers required for Health Canada recalls.",
+          },
+          {
+            title: "Mandatory Written SOP Suite",
+            desc: "Draft compliant SOPs for distribution records, complaint handling, recall execution, and handling/storage controls (where applicable).",
+          },
+          {
+            title: "Pre-Import Compliance Gatechecks",
+            desc: "Verify active MDL listing, bilingual English/French labelling, and valid manufacturer records before customs clearance.",
+          },
+          {
+            title: "Importer Inspection Preparedness",
+            desc: "Prepare Canadian importers and distributors for Health Canada regulatory inspections with mock record-retrieval drills.",
+          },
+        ],
+        checklistHeading: "Required Importer & Distributor Controls",
+        checklistItems: [
+          "Active MDEL covering imported/distributed device classes and sites",
+          "Written procedures for distribution records, complaints, and recalls",
+          "Signed quality agreement detailing MPR and safety escalation roles",
+          "Verified active MDL status in MDALL for every Class II-IV product",
+          "Confirmed bilingual English and French labelling on incoming stock",
+          "Storage, temperature, and handling records matching device specifications",
+        ],
+        faqs: [
+          {
+            q: "Does an importer still need an MDEL if the manufacturer has an MDL?",
+            a: "Yes. In most cases, Canadian importers and distributors must hold their own MDEL even when the foreign manufacturer holds an active Class II, III, or IV MDL.",
+          },
+          {
+            q: "What records must a Canadian importer maintain?",
+            a: "Importers must keep traceable distribution records, complaint logs, recall records, and written SOPs ready for Health Canada inspection upon request.",
+          },
+          {
+            q: "Can NKB Regovanta help set up importer SOPs from scratch?",
+            a: "Yes. We draft tailored SOPs covering distribution traceability, complaints, recalls, and MPR coordination aligned with SOR/98-282.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "MDEL Establishment Licensing",
+            to: "/services/canada/health-canada-medical-device-establishment-licence-mdel",
+          },
+          {
+            label: "Post-Market Surveillance & MPR",
+            to: "/services/canada/health-canada-post-market-surveillance-and-mpr",
+          },
+          {
+            label: "Inspection Readiness & Defense",
+            to: "/services/canada/health-canada-inspection-readiness-and-defense",
+          },
+          {
+            label: "Bilingual Labelling Compliance",
+            to: "/services/canada/health-canada-labelling-and-bilingual-ifu-compliance",
+          },
+        ],
+      }}
+    />
   );
 }

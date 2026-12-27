@@ -1,236 +1,124 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  FlaskConical,
-  ShieldCheck,
-  ArrowRight,
-  Beaker,
-  TestTubes,
-  HelpCircle,
-  Dna,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
 export const Route = createFileRoute("/services/eu/ivdr-analytical-performance")({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "IVDR Analytical Performance Strategy | NKB Regovanta" },
+      { title: "EU IVDR Analytical Performance Report (APR) | NKB Regovanta" },
       {
         name: "description",
-        content: "Define and execute IVDR analytical performance studies: precision, LoD/LoQ, specificity, interference, cross-reactivity, and metrological traceability.",
+        content:
+          "EU IVDR (2017/746) Annex XIII Analytical Performance Reports (APR): sensitivity, specificity, precision, LoD/LoB/LoQ, linearity, interferences, and stability validation.",
       },
-      { property: "og:title", content: "IVDR Analytical Performance Strategy | NKB Regovanta" },
+      { property: "og:title", content: "EU IVDR Analytical Performance Report (APR) | NKB Regovanta" },
       {
         property: "og:description",
-        content: "Define and execute IVDR analytical performance studies: precision, LoD/LoQ, specificity, interference, cross-reactivity, and metrological traceability.",
+        content:
+          "Defensible EU IVDR Annex XIII Analytical Performance Reports (APR) and study design for Class A-D IVDs.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/ivdr-analytical-performance" },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "IVDR Analytical Performance Strategy | NKB Regovanta" },
-      { name: "twitter:description", content: "Define and execute IVDR analytical performance studies: precision, LoD/LoQ, specificity, interference, cross-reactivity, and metrological traceability." },
+      { name: "twitter:title", content: "EU IVDR Analytical Performance Report (APR) | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "EU IVDR Annex XIII Analytical Performance Reports (APR) and study design for Class A-D IVDs.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/ivdr-analytical-performance" }],
   }),
-  component: EUIVDRAnalyticalPerformancePage,
+  component: EUIvdrAnalyticalPage,
 });
 
-function EUIVDRAnalyticalPerformancePage() {
-  const charList = [
-    "Analytical sensitivity & detection limits (LoB, LoD, LoQ)",
-    "Analytical specificity & discrimination capability",
-    "Trueness / systematic bias against certified reference materials",
-    "Precision: Repeatability (within-run) & Reproducibility (between-day/site/operator)",
-    "Measuring range, linearity and hook effect determination",
-    "Cut-off determination for qualitative and semi-quantitative assays",
-    "Interference testing (endogenous substances like bilirubin/hemoglobin & drug metabolites)",
-    "Cross-reactivity against phylogenetically related or homologous targets",
-    "Carry-over assessment in automated analyzers",
-    "Specimen matrix equivalence, collection tube validation and specimen stability",
-    "Reagent, calibrator and control in-use, onboard and transport stability",
-    "Metrological traceability of calibrator values (ISO 17511)",
-    "Lot-to-lot consistency and assay robustness against environmental variations",
-  ];
-
-  const protocolQuestions = [
-    "Does the study material / matrix accurately represent true clinical specimens?",
-    "Are lots, operators, testing sites, instruments and days sufficient to challenge reproducibility?",
-    "Are specimen concentrations and edge-of-range samples statistically sound?",
-    "Are tested interferents and potential cross-reactants scientifically justified?",
-    "Is the comparator / reference measurement procedure appropriate?",
-    "Were statistical acceptance criteria predefined and justified prior to testing?",
-    "Are experimental deviations transparently reported with impact evaluations?",
-    "Can the final study report be mapped directly to the GSPR claim and PER?",
-  ];
-
+function EUIvdrAnalyticalPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "IVDR Analytical Performance Protocol Strategy & Lab Coordination",
-              url: "https://www.nkbregovanta.com/services/eu/ivdr-analytical-performance",
-              description:
-                "Design, protocol development, and laboratory coordination of analytical performance evaluations under Annex XIII of EU IVDR 2017/746.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "EU IVDR", item: "https://www.nkbregovanta.com/services/eu/eu-ivdr-2017-746-regulatory-consulting" },
-                { "@type": "ListItem", position: 5, name: "Analytical Performance", item: "https://www.nkbregovanta.com/services/eu/ivdr-analytical-performance" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-emerald-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu/eu-ivdr-2017-746-regulatory-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU IVDR Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
-              <Beaker className="h-3.5 w-3.5" /> Annex XIII Section 1.2
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EU IVDR Analytical Performance Strategy
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Analytical evidence must be claim-driven, protocol-defined and traceable to the final PER. We define the study matrix, review protocols before laboratory execution, and verify data integrity against Notified Body expectations.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#123820] text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-[#0a2012] transition-all shadow-sm"
-              >
-                Plan Your IVDR Analytical Performance Studies <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Characteristics */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  13 Key Analytical Performance Characteristics
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {charList.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#059669] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Protocol Review Questions */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h3 className="text-lg font-extrabold text-navy">
-                  Protocol Review Questions We Challenge Upfront
-                </h3>
-                <div className="grid grid-cols-1 gap-2.5 pt-1">
-                  {protocolQuestions.map((q, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md shrink-0">
-                        {idx + 1}
-                      </span>
-                      <span className="text-[13px] font-medium text-navy/85">{q}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Laboratory Coordination */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-[#123820] to-[#091a0f] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-emerald-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Laboratory Coordination</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Pre-Execution Protocol Vetting
-                </h3>
-                <p className="text-[13.5px] text-emerald-100/90 leading-relaxed font-normal">
-                  Where external laboratory testing is required, NKB Regovanta coordinates with ISO 17025 accredited facilities, reviews test protocols before bench work begins, and audits final reports to guarantee they directly close the regulatory evidence gap.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  Applicable CLSI Guidelines
-                </h4>
-                <div className="space-y-2.5 text-xs font-medium text-navy/75">
-                  <p>• <strong className="text-navy">EP05-A3:</strong> Precision Evaluation</p>
-                  <p>• <strong className="text-navy">EP17-A2:</strong> LoB, LoD, LoQ Limits</p>
-                  <p>• <strong className="text-navy">EP07-A3:</strong> Interference Testing</p>
-                  <p>• <strong className="text-navy">EP06-A:</strong> Linearity &amp; Range</p>
-                  <p>• <strong className="text-navy">EP25-A:</strong> In-Vitro Stability Testing</p>
-                </div>
-              </div>
-
-              <div className="bg-emerald-50/60 p-6 rounded-2xl border border-emerald-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Protocol Review</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Have our analytical assay experts review your testing protocols prior to running expensive bench runs.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-[#123820] hover:bg-[#0a2012] text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Review Assay Protocol <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Execute Flawless Analytical Performance Studies for EU IVDR Clearance"
-        description="Our assay specialists design protocols, power calculations, and testing matrices that Notified Bodies approve."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu/eu-ivdr-2017-746-regulatory-consulting",
+        backLabel: "Back to EU IVDR Overview",
+        eyebrow: "European Union · EU IVDR Annex XIII",
+        h1: "EU IVDR Analytical Performance Strategy & APR",
+        heroSummary:
+          "Analytical performance proves your assay reliably and accurately detects or measures its target analyte. NKB Regovanta structures study protocols, statistical summaries, and Notified Body-ready Analytical Performance Reports (APR) under EU IVDR (2017/746).",
+        heroImage: euHeroImg,
+        heroImageAlt: "EU IVDR Analytical Performance Report Support",
+        ctaLabel: "Discuss Your APR Strategy",
+        overviewHeading: "One of the Three Pillars of IVDR Performance Evaluation",
+        overviewParagraphs: [
+          "Under EU IVDR Annex XIII Part A, every Performance Evaluation Report (PER) must stand on three pillars: Scientific Validity, Analytical Performance, and Clinical Performance. Analytical performance demonstrates how accurately, precisely, and reproducibly an IVD measures its analyte under real-world specimen conditions.",
+          "Incomplete CLSI-aligned protocols, missing cross-reactivity/interference panels, or inconsistent acceptance criteria across IFUs and reports are frequent causes of IVDR deficiency letters. Our scientific team connects laboratory data directly into clean, traceable APRs.",
+        ],
+        highlightTitle: "Core Analytical Parameters",
+        highlightPoints: [
+          "Analytical sensitivity (LoB, LoD, LoQ) & measuring interval / linearity",
+          "Analytical specificity, cross-reactivity & endogenous/exogenous interferences",
+          "Accuracy (trueness & precision: repeatability / reproducibility)",
+          "Matrix equivalency, carryover, hook effect & sample stability",
+        ],
+        pillarsHeading: "Analytical Performance Services",
+        pillarsSubheading:
+          "Structured study planning, gap audits, and APR authoring aligned with CLSI and EU IVDR standards.",
+        pillars: [
+          {
+            title: "Analytical Evidence Gap Audit",
+            desc: "Benchmark existing validation reports against IVDR Annex I GSPR Section 9.1, Annex XIII, and applicable Common Specifications.",
+          },
+          {
+            title: "CLSI-Aligned Protocol Review",
+            desc: "Design defensible protocols covering precision (EP05), detection limits (EP17), linearity (EP06), and interference testing (EP07).",
+          },
+          {
+            title: "APR Authoring & Data Synthesis",
+            desc: "Compile raw validation data, statistical tables, confidence intervals, and IFU-matched performance claims into a unified APR.",
+          },
+          {
+            title: "Stability & Specimen Validation",
+            desc: "Verify real-time, open-vial, calibration, transport, and sample-handling stability supporting claimed shelf-life.",
+          },
+          {
+            title: "Instrument-Reagent System Alignment",
+            desc: "Ensure analytical claims cover all validated analyzers, pipetting volumes, and reagent lot variations cleanly.",
+          },
+          {
+            title: "Notified Body Query Defense",
+            desc: "Resolve technical questions regarding specimen matrices, cut-off establishment, or missing interference testing.",
+          },
+        ],
+        checklistHeading: "APR Submission Checklist",
+        checklistItems: [
+          "Summary of analytical sensitivity (LoB/LoD/LoQ) & linearity range",
+          "Precision studies (repeatability, intermediate precision, reproducibility)",
+          "Trueness/accuracy comparison against certified reference materials",
+          "Analytical specificity, cross-reactivity & interference panel outcomes",
+          "High-dose hook effect, carryover, and matrix equivalency rationale",
+          "Consistency check between APR metrics and IFU performance tables",
+        ],
+        faqs: [
+          {
+            q: "Does every IVD need all analytical parameters tested?",
+            a: "Only applicable parameters must be demonstrated; any omitted parameter requires a clear, scientifically sound non-applicability rationale inside the PEP and APR.",
+          },
+          {
+            q: "Can legacy IVDD validation reports be reused?",
+            a: "Often yes, provided study designs, sample sizes, acceptance criteria, and device configurations match current state-of-the-art IVDR expectations.",
+          },
+          {
+            q: "How does APR connect to the Performance Evaluation Report (PER)?",
+            a: "The signed APR feeds directly into the overarching PER alongside the Scientific Validity Report (SVR) and Clinical Performance Report (CPR).",
+          },
+        ],
+        relatedLinks: [
+          { label: "IVDR Performance Evaluation (PER)", to: "/services/eu/ivdr-performance-evaluation" },
+          { label: "IVDR Clinical Performance (CPR)", to: "/services/eu/ivdr-clinical-performance" },
+          { label: "Class D IVDR Strategy", to: "/services/eu/class-d-ivdr" },
+          { label: "EU IVDR 2017/746 Overview", to: "/services/eu/eu-ivdr-2017-746-regulatory-consulting" },
+        ],
+      }}
+    />
   );
 }

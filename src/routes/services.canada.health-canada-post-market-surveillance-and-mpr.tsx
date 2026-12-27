@@ -1,187 +1,147 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/health-canada-post-market-surveillance-and-mpr")({
+export const Route = createFileRoute(
+  "/services/canada/health-canada-post-market-surveillance-and-mpr",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Health Canada Post-Market Surveillance | NKB Regovanta",
-      },
+      { title: "Health Canada Post-Market Surveillance & MPR | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Health Canada post-market surveillance: Mandatory Problem Reporting (MPR), 10/30-day incident timelines, recall management, and CAPA integration.",
+          "Health Canada Mandatory Problem Reporting (MPR), post-market surveillance (PMS), foreign risk notifications, recalls, and summary reporting under SOR/98-282.",
       },
-      { property: "og:title", content: "Health Canada Post-Market Surveillance | NKB Regovanta" },
+      { property: "og:title", content: "Health Canada Post-Market Surveillance & MPR | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Health Canada post-market surveillance: Mandatory Problem Reporting (MPR), 10/30-day incident timelines, recall management, and CAPA integration.",
+          "Health Canada MPR, foreign risk alerts, recalls, and summary report compliance for medical devices and IVDs.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/health-canada-post-market-surveillance-and-mpr" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/health-canada-post-market-surveillance-and-mpr",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Health Canada Post-Market Surveillance | NKB Regovanta" },
+      { name: "twitter:title", content: "Health Canada Post-Market Surveillance & MPR | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Health Canada post-market surveillance: Mandatory Problem Reporting (MPR), 10/30-day incident timelines, recall management, and CAPA integration.",
+          "Health Canada MPR, foreign risk alerts, recalls, and summary report compliance for medical devices and IVDs.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/health-canada-post-market-surveillance-and-mpr" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Health Canada Post-Market Surveillance & Mandatory Problem Reporting",
-          description: "MPR reportability assessments, preliminary and final incident reports, recall strategy, and post-market system design.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: { "@type": "Country", name: "Canada" },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/health-canada-post-market-surveillance-and-mpr",
       },
     ],
   }),
-  component: CanadaPMSPage,
+  component: CanadaPmsPage,
 });
 
-function CanadaPMSPage() {
-  const pmsSupport = [
-    "Complaint handling procedures and escalation logic",
-    "Reportability assessment under the Medical Devices Regulations (SOR/98-282 Part 1, Div. 2)",
-    "Preliminary and final incident reporting support",
-    "10-day and 30-day mandatory problem reporting assessment",
-    "Foreign incident / corrective-action assessment where applicable",
-    "Trend review and signal assessment",
-    "Recall strategy and Health Canada communication support",
-    "Corrective and preventive action (CAPA) integration",
-    "Risk-management file updates (ISO 14971)",
-    "Labelling and Instructions for Use (IFU) updates",
-    "Licence-impact and change assessment",
-    "Post-market documentation and regulatory record maintenance",
-  ];
-
+function CanadaPmsPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
-              Mandatory Problem Reporting (MPR)
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Health Canada Post-Market Surveillance &amp; MPR
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Canadian market access continues after licensing. Manufacturers, importers and distributors must maintain complaint, reporting, recall and corrective-action systems capable of identifying and responding to device risks.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Strengthen Your Canada Post-Market System <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Post-Market Deliverables */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-4">Our Post-Market Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {pmsSupport.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-              <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
-                <p className="text-xs font-bold text-amber-900">Reporting Timelines:</p>
-                <p className="text-xs text-amber-900/80 font-medium leading-relaxed mt-1">
-                  For incidents occurring in Canada, a preliminary report is generally due within <strong>10 calendar days</strong> when death or serious deterioration in health has occurred, and within <strong>30 calendar days</strong> when such an outcome did not occur but could occur if the incident recurred.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
-                <p className="text-xs font-bold text-navy">Expert Focus:</p>
-                <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                  We do not treat complaints as isolated quality records. We connect complaint data to reportability, risk, CAPA, recall decisions, licence impact and the technical evidence supporting the device.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Maintain Rigorous Health Canada Vigilance and Post-Market Compliance"
-        description="Our post-market specialists assess incident reportability, lodge MPR notifications, and manage recall communications."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Services",
+        eyebrow: "Canada · Vigilance, MPR & Summary Reports",
+        h1: "Health Canada Post-Market Surveillance & MPR",
+        heroSummary:
+          "Ongoing Canadian compliance requires structured monitoring of adverse incidents, foreign regulatory actions, complaints, and device safety trends. NKB Regovanta builds compliant Mandatory Problem Reporting (MPR), recall, foreign risk notification, and summary reporting systems under SOR/98-282.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Health Canada Post-Market Surveillance and Mandatory Problem Reporting",
+        ctaLabel: "Strengthen Your PMS System",
+        overviewHeading: "Continuous Safety Oversight in Canada",
+        overviewParagraphs: [
+          "Health Canada requires manufacturers and importers to actively monitor real-world performance after a device reaches the Canadian market. Serious incidents, deteriorations in health, device malfunctions, and relevant foreign regulatory actions must be evaluated promptly and reported where statutory criteria are met.",
+          "In addition, holders of Class II, III, and IV licences must prepare periodic summary reports evaluating complaints, incidents, and risk-benefit balance. Connecting your complaint logs, CAPAs, ISO 14971 risk file, and vigilance reporting into one workflow keeps licences defensible during MDSAP audits and Health Canada inspections.",
+        ],
+        highlightTitle: "Core Canadian PMS Pillars",
+        highlightPoints: [
+          "Clear Mandatory Problem Reporting (MPR) triage and filing workflows",
+          "Foreign risk notification tracking for Class II - IV devices",
+          "Structured recall notification and effectiveness-check procedures",
+          "Summary report preparation evaluating real-world safety trends",
+        ],
+        pillarsHeading: "Post-Market Surveillance Services",
+        pillarsSubheading:
+          "Practical systems protecting patients and active Health Canada licences across the product lifecycle.",
+        pillars: [
+          {
+            title: "MPR Triage & Reporting SOPs",
+            desc: "Establish clear criteria for evaluating domestic and foreign incidents, assigning reportability, and submitting preliminary/final MPR reports.",
+          },
+          {
+            title: "Foreign Risk Notification Tracking",
+            desc: "Monitor regulatory warnings, recalls, safety alerts, and licence suspensions across foreign jurisdictions requiring Health Canada disclosure.",
+          },
+          {
+            title: "Recall & Advisory Notice Management",
+            desc: "Coordinate health-hazard evaluations, customer communications, bilingual recall notices, and Health Canada closure reports.",
+          },
+          {
+            title: "Summary Report Authoring",
+            desc: "Compile periodic summary reports analyzing complaint volumes, incident trends, and conclusions on ongoing benefit-risk profiles.",
+          },
+          {
+            title: "Complaint & CAPA Integration",
+            desc: "Connect customer complaints directly to root-cause investigations, ISO 14971 risk-file updates, and design change reviews.",
+          },
+          {
+            title: "PMS Audit & Inspection Readiness",
+            desc: "Verify complete traceability of safety decisions, submitted reports, and closed recalls before MDSAP or Health Canada audits.",
+          },
+        ],
+        checklistHeading: "Key Post-Market Records to Maintain",
+        checklistItems: [
+          "Written Complaint Handling, MPR, and Recall SOPs",
+          "Centralized complaint log linked to lot/serial numbers",
+          "Documented reportability rationale for every serious incident",
+          "Copies of submitted MPR, foreign risk, and recall notifications",
+          "Periodic summary reports for Class II, III, and IV licences",
+          "Evidence of risk-file updates and CAPA effectiveness verification",
+        ],
+        faqs: [
+          {
+            q: "Who is responsible for Mandatory Problem Reporting in Canada?",
+            a: "Both the manufacturer and the Canadian importer share obligations to evaluate and report qualifying incidents to Health Canada, making clear written quality agreements essential.",
+          },
+          {
+            q: "Are foreign safety events ever reportable to Health Canada?",
+            a: "Yes. Certain serious incidents and foreign regulatory risk actions involving Class II, III, or IV devices marketed in Canada can trigger mandatory notification.",
+          },
+          {
+            q: "How do summary reports link to ISO 13485 and MDSAP?",
+            a: "Auditing Organizations review complaint trends, MPR timeliness, and summary reports directly during MDSAP audits to verify post-market control.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "MDSAP Canada & ISO 13485",
+            to: "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness",
+          },
+          {
+            label: "Inspection Readiness & Defense",
+            to: "/services/canada/health-canada-inspection-readiness-and-defense",
+          },
+          {
+            label: "Supply Chain & Importer Compliance",
+            to: "/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
+          },
+          {
+            label: "Regulatory Liaison Support",
+            to: "/services/canada/health-canada-regulatory-liaison-support",
+          },
+        ],
+      }}
+    />
   );
 }

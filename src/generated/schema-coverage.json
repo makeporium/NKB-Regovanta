@@ -440,22 +440,22 @@
     "form": false
   },
   "/services/canada/canada-medical-device-supply-chain-and-importer-compliance": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/canada/health-canada-inspection-readiness-and-defense": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/canada/health-canada-ivd-registration-and-performance-strategy": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/canada/health-canada-labelling-and-bilingual-ifu-compliance": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
@@ -465,7 +465,7 @@
     "form": false
   },
   "/services/canada/health-canada-mdl-and-mdel-annual-renewals": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
@@ -475,7 +475,7 @@
     "form": false
   },
   "/services/canada/health-canada-medical-device-establishment-licence-mdel": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
@@ -485,22 +485,22 @@
     "form": false
   },
   "/services/canada/health-canada-post-market-surveillance-and-mpr": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/canada/health-canada-regulatory-liaison-support": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/canada/health-canada-samd-and-cybersecurity-compliance": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/canada/health-canada-technical-documentation-and-evidence-strategy": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
@@ -535,28 +535,28 @@
     "form": false
   },
   "/services/eu/article-117": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/ce-marking": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/ce-registration": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/eu/change-assessment": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/class-d-ivdr": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-ivdr-2017-746-regulatory-consulting": {
@@ -570,98 +570,98 @@
     "form": false
   },
   "/services/eu/eu-mdr-and-ivdr-labeling-and-ifu-compliance": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-mdr-and-ivdr-qms-integration-and-prrc": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-mdr-and-ivdr-qualification-and-classification": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-mdr-clinical-evaluation-and-cer-strategy": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-mdr-software-and-samd-regulatory-consulting": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-mdr-testing-strategy-and-laboratory-coordination": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-notified-body-technical-review-and-deficiency-response": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/eu-post-market-surveillance-pms-and-vigilance-support": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/eu/eudamed-udi-and-economic-operator-compliance": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/european-authorized-representative-ec-rep-ear-services": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/ivdr-analytical-performance": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/ivdr-classification": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/ivdr-clinical-performance": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/ivdr-performance-evaluation": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/ivdr-pmpf": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/mdr-ivdr-transition": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/notified-body": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/eu/technical-documentation": {
-    "service": true,
-    "breadcrumb": true,
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/services/global-market-access-consulting-medical-devices": {
@@ -1135,12 +1135,12 @@
     "form": false
   },
   "/services/uk/mhra-dors-device-registration-system": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
   "/services/uk/mhra-liaison": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
@@ -1150,7 +1150,7 @@
     "form": false
   },
   "/services/uk/qms-implementation-and-uk-mdr-alignment": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
@@ -1170,7 +1170,7 @@
     "form": false
   },
   "/services/uk/uk-regulatory-and-clinical-writing-services": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },
@@ -1185,7 +1185,7 @@
     "form": false
   },
   "/services/uk/ukca-labeling-and-artwork-compliance": {
-    "service": true,
+    "service": false,
     "breadcrumb": false,
     "form": false
   },

@@ -1,197 +1,124 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  RefreshCw,
-  ArrowRight,
-  ShieldCheck,
-  FileText,
-  Clock,
-  Layers,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
 export const Route = createFileRoute("/services/eu/mdr-ivdr-transition")({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "EU MDR & IVDR Transition Consultant | NKB Regovanta" },
+      { title: "MDD to MDR & IVDD to IVDR Transition Consulting | NKB Regovanta" },
       {
         name: "description",
-        content: "EU MDR Article 120 & IVDR Article 110 transition consulting: gap analysis, technical documentation remediation, and Notified Body recertification.",
+        content:
+          "Structured legacy device transition from MDD/AIMDD to EU MDR (2017/745) and IVDD to EU IVDR (2017/746): gap assessments, dossier remediation, QMS alignment, and Notified Body readiness.",
       },
-      { property: "og:title", content: "EU MDR & IVDR Transition Consultant | NKB Regovanta" },
+      { property: "og:title", content: "MDD to MDR & IVDD to IVDR Transition Consulting | NKB Regovanta" },
       {
         property: "og:description",
-        content: "EU MDR Article 120 & IVDR Article 110 transition consulting: gap analysis, technical documentation remediation, and Notified Body recertification.",
+        content:
+          "Legacy medical device and IVD transition planning, gap remediation, and Notified Body readiness under EU MDR and IVDR.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/mdr-ivdr-transition" },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "EU MDR & IVDR Transition Consultant | NKB Regovanta" },
-      { name: "twitter:description", content: "EU MDR Article 120 & IVDR Article 110 transition consulting: gap analysis, technical documentation remediation, and Notified Body recertification." },
+      { name: "twitter:title", content: "MDD to MDR & IVDD to IVDR Transition Consulting | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Legacy medical device and IVD transition planning, gap remediation, and Notified Body readiness under EU MDR and IVDR.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/mdr-ivdr-transition" }],
   }),
-  component: EULegacyTransitionPage,
+  component: EUMdrIvdrTransitionPage,
 });
 
-function EULegacyTransitionPage() {
-  const transitionSteps = [
-    "Classification reassessment against MDR Annex VIII / IVDR Annex VIII rules",
-    "Conformity-assessment route impact & Notified Body scope confirmation",
-    "Annex II / III technical file gap assessment against new regulatory mandates",
-    "General Safety and Performance Requirements (GSPR) checklist remediation",
-    "ISO 14971 risk-management file overhaul & state-of-the-art updates",
-    "Clinical Evaluation (CER) / Performance Evaluation (PER) evidence gap closure",
-    "PMS, PMCF / PMPF, and PSUR infrastructure remediation",
-    "QMS updates aligned with MDR Article 10 & IVDR Article 10 mandates",
-    "Labeling, symbol updates, Basic UDI-DI assignment & EUDAMED readiness",
-    "Notified Body formal transition application, scheduling & audit defense",
-  ];
-
+function EUMdrIvdrTransitionPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "MDD to MDR & IVDD to IVDR Legacy Transition Consulting",
-              url: "https://www.nkbregovanta.com/services/eu/mdr-ivdr-transition",
-              description:
-                "Gap analysis, technical documentation remediation, and Notified Body recertification under EU MDR 2017/745 and IVDR 2017/746 transitional provisions.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "Legacy Transition", item: "https://www.nkbregovanta.com/services/eu/mdr-ivdr-transition" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU Services Hub
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <RefreshCw className="h-3.5 w-3.5" /> Article 120 &amp; Article 110 Compliance
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EU MDR &amp; IVDR Legacy Transition Consulting
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Transitioning legacy products to the MDR/IVDR framework requires methodical gap identification across clinical data, risk management and GSPR evidence. We upgrade your legacy files into audit-ready CE packages.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Assess Your Transition Roadmap <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Transition Roadmap */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  10-Point Transition Remediation Program
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {transitionSteps.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Senior-Expert Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Senior-Expert Differentiator</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Distinguish Documentation Gaps from True Evidence Gaps
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  We distinguish cosmetic documentation gaps from genuine clinical evidence gaps and regulatory strategy gaps. That prevents unnecessary, expensive rewriting and focuses your remediation budget exactly on what affects conformity and certification.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  Transition Deadline Milestones
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p><strong className="text-navy">Regulation (EU) 2023/607:</strong> Extended MDR transition deadlines apply only if formal Notified Body applications and QMS agreements are signed in time.</p>
-                  <p><strong className="text-navy">Regulation (EU) 2024/1860:</strong> Phased IVDR transition deadlines contingent on active QMS and Notified Body lodgement.</p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Legacy File Remediation</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Protect your market revenue by securing timely transition to MDR/IVDR.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Schedule Gap Analysis <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Seamlessly Transition Your European Legacy Medical Devices &amp; IVDs"
-        description="Our remediation experts transform legacy Directive files into audit-ready MDR and IVDR conformity packages."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+        backLabel: "Back to EU MDR & IVDR Hub",
+        eyebrow: "European Union · Legacy Directive Transition",
+        h1: "MDD to MDR & IVDD to IVDR Transition Consulting",
+        heroSummary:
+          "Migrating legacy products from the former MDD/AIMDD or IVDD directives into Regulation (EU) 2017/745 (MDR) and (EU) 2017/746 (IVDR) requires portfolio prioritization, technical file remediation, updated clinical/performance evidence, and proactive Notified Body coordination.",
+        heroImage: euHeroImg,
+        heroImageAlt: "MDD to MDR and IVDD to IVDR Transition Consulting",
+        ctaLabel: "Plan Your Transition Roadmap",
+        overviewHeading: "Maintaining Uninterrupted EU Market Continuity",
+        overviewParagraphs: [
+          "While transitional provisions provide breathing room for qualifying legacy devices, strict conditions apply - including active QMS compliance, ongoing post-market surveillance, zero unacceptable safety risks, and restrictions on significant design or intended-purpose changes.",
+          "NKB Regovanta turns legacy portfolios into structured, prioritized transition roadmaps so high-revenue SKUs remediate efficiently, obsolete SKUs are retired cleanly, and Notified Body submissions meet current expectations on the first review cycle.",
+        ],
+        highlightTitle: "Critical Transition Safeguards",
+        highlightPoints: [
+          "SKU-by-SKU portfolio triage and reclassification audit",
+          "Gap assessment across Technical Files, GSPR, CER/PER & ISO 14971",
+          "Strict control over design changes affecting legacy status",
+          "Early QMS, PRRC, PMS & EUDAMED alignment",
+        ],
+        pillarsHeading: "Transition & Remediation Services",
+        pillarsSubheading:
+          "End-to-end support from legacy file audit through MDR/IVDR certificate issuance.",
+        pillars: [
+          {
+            title: "Portfolio Triage & Reclassification",
+            desc: "Evaluate every legacy SKU against Annex VIII MDR/IVDR rules to identify up-classified devices, rationalized families, or retirement candidates.",
+          },
+          {
+            title: "Legacy Technical File Gap Audit",
+            desc: "Benchmark existing MDD/IVDD dossiers against Annex II/III, GSPR, state-of-the-art standards, and current Notified Body expectations.",
+          },
+          {
+            title: "CER / PER Evidence Remediation",
+            desc: "Close clinical evaluation gaps, replace legacy equivalence arguments where invalid, and build robust IVDR PER documentation.",
+          },
+          {
+            title: "QMS, PMS & Vigilance Upgrade",
+            desc: "Embed MDR/IVDR-mandated PMS Plans, PSURs, PMCF/PMPF, PRRC duties, and economic operator procedures into ISO 13485.",
+          },
+          {
+            title: "Notified Body Application Prep",
+            desc: "Compile complete, formatted submission packages aligned with target Notified Body review checklists to reduce round-by-round delays.",
+          },
+          {
+            title: "Labeling, UDI & EUDAMED Migration",
+            desc: "Transition packaging, symbols, IFUs, Basic UDI-DI assignments, and actor/device registrations cleanly into MDR/IVDR compliance.",
+          },
+        ],
+        checklistHeading: "Legacy Transition Readiness Checklist",
+        checklistItems: [
+          "Confirmed MDR / IVDR risk class for every SKU in the portfolio",
+          "Gap analysis comparing legacy directive files to Annex II & III",
+          "Verified compliance with transitional legacy-device conditions",
+          "Updated ISO 14971 risk files and harmonized standard test summaries",
+          "Upgraded CER (MDR) or PER (IVDR) with PMCF/PMPF plans",
+          "Formal PRRC appointment, QMS update & EAR agreement in place",
+        ],
+        faqs: [
+          {
+            q: "Can legacy MDD/IVDD equivalence data still be used for MDR?",
+            a: "Only when strict technical, biological, and clinical equivalence criteria and full technical file access requirements are satisfied under EU MDR Annex XIV.",
+          },
+          {
+            q: "Why do many IVDs jump from self-declaration to Notified Body review under IVDR?",
+            a: "IVDR Annex VIII introduced stricter risk-based rules that reclassified the majority of previously self-declared IVDD products into Class B, C, or D requiring Notified Body conformity assessment.",
+          },
+          {
+            q: "Should we start PMS and EUDAMED alignment before certification?",
+            a: "Yes. Legacy devices continuing under transition provisions must already fulfill applicable post-market surveillance, vigilance, and registration obligations.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Change Assessment", to: "/services/eu/change-assessment" },
+          { label: "EU Technical Documentation", to: "/services/eu/technical-documentation" },
+          { label: "Notified Body Strategy", to: "/services/eu/notified-body" },
+          { label: "EU MDR 2017/745 Overview", to: "/services/eu/eu-mdr-2017-745-regulatory-consulting" },
+        ],
+      }}
+    />
   );
 }

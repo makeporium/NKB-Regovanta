@@ -704,6 +704,76 @@ main .rounded-2xl.bg-slate-50.border {
   }
 }
 
+/* Global Color Grading & Readability Boost (applies across all pages) */
+main .text-\[\#3e516b\],
+main .text-\[\#42556f\],
+main .text-\[\#4a5d78\],
+main .text-\[\#4f617a\],
+main .text-\[\#3b4f69\],
+main .text-slate-600,
+main .text-slate-500,
+main .text-gray-600,
+main .text-gray-500 {
+  color: #16263d !important;
+}
+
+/* Soft tinted cards: rich cool-blue gradient + crisp border + depth */
+main .rounded-2xl.bg-\[\#f8fafd\],
+main .rounded-xl.bg-\[\#f8fafd\],
+main .rounded-xl.bg-\[\#fafbfd\],
+main .rounded-2xl.bg-slate-50 {
+  background-image: linear-gradient(155deg, #f3f7fd 0%, #e5eefb 100%);
+  border-color: #b7cae2;
+  box-shadow: 0 8px 22px -14px rgba(14, 36, 72, 0.22);
+}
+
+/* White bordered cards: subtle sheen gradient so they feel elevated, not flat */
+main .rounded-2xl.bg-white.border,
+main .rounded-xl.bg-white.border {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f3f7fd 100%);
+  border-color: #c2d2e6;
+  box-shadow: 0 6px 20px -14px rgba(14, 36, 72, 0.16);
+}
+
+@media (hover: hover) {
+  main .rounded-2xl.bg-\[\#f8fafd\]:hover,
+  main .rounded-xl.bg-\[\#f8fafd\]:hover,
+  main .rounded-xl.bg-\[\#fafbfd\]:hover,
+  main .rounded-2xl.bg-slate-50:hover,
+  main .rounded-2xl.bg-white.border:hover,
+  main .rounded-xl.bg-white.border:hover {
+    border-color: #c29b57;
+    box-shadow: 0 14px 30px -14px rgba(14, 36, 72, 0.24);
+  }
+}
+
+/* Section band separation: subtle blue-slate tonal grading */
+main section.bg-slate-50,
+main section.bg-\[\#f4f7fc\],
+main section.bg-\[\#f1f5fb\] {
+  background-image: linear-gradient(180deg, #eef4fc 0%, #e6eef9 100%);
+}
+
+/* Global upgrade for older Expert Focus / rounded-3xl callout panels */
+main .rounded-3xl.bg-slate-50 {
+  background-image: linear-gradient(160deg, #f3f7fd 0%, #e7f0fb 100%);
+  border-color: #b7cae2;
+  box-shadow: 0 10px 28px -18px rgba(14, 36, 72, 0.22);
+}
+
+main .rounded-2xl.bg-blue-50\/70.border-blue-200 {
+  background-image: linear-gradient(135deg, #07162e 0%, #13386f 100%);
+  border-color: rgba(194, 155, 87, 0.55);
+  color: #f8fafc;
+  box-shadow: 0 10px 24px -14px rgba(7, 22, 46, 0.35);
+}
+
+main .rounded-2xl.bg-blue-50\/70.border-blue-200 p {
+  color: #f1f5f9 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.65 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-float,
   .animate-marquee-slow,

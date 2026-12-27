@@ -508,10 +508,12 @@ function EUMdrIvdrHubPage() {
             ].map((item) => (
               <div
                 key={item.value}
-                className="group relative overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white/[0.08] px-5 py-6 text-center backdrop-blur-xs shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e7c985] hover:bg-white/[0.14]"
+                className="group relative flex flex-col justify-center overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white/[0.08] px-5 py-6 text-center backdrop-blur-xs shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e7c985] hover:bg-white/[0.14]"
               >
-                <div className="cosmetic-beam-track absolute inset-x-0 top-0 h-1 bg-[#d4b06a]/65" />
-                <p className="font-display text-3xl sm:text-4xl font-black tracking-tight leading-none text-[#f3dca6] group-hover:scale-105 transition-transform duration-300">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 overflow-hidden">
+                  <div className="cosmetic-beam-track h-full w-full bg-[#d4b06a]/65" />
+                </div>
+                <p className="font-display whitespace-nowrap text-2xl sm:text-3xl xl:text-[2rem] font-black tracking-tight leading-none text-[#f3dca6] group-hover:scale-105 transition-transform duration-300">
                   {item.value}
                 </p>
                 <p className="mt-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
@@ -521,6 +523,198 @@ function EUMdrIvdrHubPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 2A. PLAIN-ENGLISH EU INTRODUCTION: SCOPE, ELIGIBILITY & DEVICE CLASSES */}
+      <section className="py-14 lg:py-16 bg-[#f4f7fc] border-b border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <CosmeticReveal direction="up" className="text-center max-w-3xl mx-auto">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+              Scope &amp; Applicability
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-1">
+              Understanding EU MDR, IVDR &amp; CE Marking
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-[#16263d] leading-relaxed">
+              Before diving into dossiers and Notified Body submissions, here is what EU market access requires, who needs local representation, and which device classes are covered.
+            </p>
+          </CosmeticReveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* About EU Market Access */}
+            <CosmeticReveal direction="left">
+              <div className="h-full rounded-2xl border border-[#1d355e] bg-[#0e2448] text-white p-7 sm:p-8 flex flex-col justify-between shadow-md">
+                <div className="space-y-4">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e7c985]">
+                    European Regulatory Framework
+                  </p>
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold">
+                    What Is EU MDR &amp; IVDR CE Marking?
+                  </h3>
+                  <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                    Every medical device and in vitro diagnostic (IVD) sold in the European Union must carry a <strong>CE mark</strong> proving it meets EU safety and performance laws - <strong>Regulation (EU) 2017/745 (MDR)</strong> for medical devices and <strong>Regulation (EU) 2017/746 (IVDR)</strong> for IVDs. A single CE mark unlocks access across all 27 EU member states plus EEA countries.
+                  </p>
+                </div>
+                <div className="pt-6">
+                  <Link
+                    to="/services/eu/ce-marking"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-5 py-2.5 text-sm font-extrabold text-[#061326] hover:bg-[#e1c07d] transition-colors"
+                  >
+                    Learn more about CE Marking <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </CosmeticReveal>
+
+            {/* Who Needs an EAR? */}
+            <CosmeticReveal direction="right">
+              <div className="h-full rounded-2xl border-2 border-[#c29b57]/55 bg-[#fffbf2] p-7 sm:p-8 space-y-4 shadow-sm">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8f6a27]">
+                  Mandatory Requirement
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
+                  Who Needs an EU Authorized Representative (EAR)?
+                </h3>
+                <p className="text-sm sm:text-base text-[#16263d]">You must appoint an EAR (EC REP) if you:</p>
+                <ul className="space-y-3 pt-1">
+                  {[
+                    "Do not have a legal entity established inside the EU or EEA",
+                    "Manufacture medical devices or IVDs placed on the European market",
+                    "Need a mandated EU contact for Competent Authorities and vigilance reporting",
+                    "Must keep Declarations of Conformity and Technical Documentation accessible in the EU",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm sm:text-[15px] font-medium text-[#1b3152]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#c29b57] mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </CosmeticReveal>
+
+            {/* Who We Work With */}
+            <CosmeticReveal direction="left">
+              <div className="h-full rounded-2xl border border-[#cbd6e6] bg-white p-7 sm:p-8 space-y-5 shadow-sm">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+                    Our Clients
+                  </p>
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-1">
+                    Who We Work With
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    { icon: Shield, label: "Medical Device Manufacturers" },
+                    { icon: FlaskConical, label: "IVD Manufacturers" },
+                    { icon: Globe2, label: "Global Healthcare Companies" },
+                    { icon: Users, label: "Startups & Emerging Brands" },
+                  ].map((c) => (
+                    <div
+                      key={c.label}
+                      className="flex items-center gap-3 rounded-xl border border-[#dce4f0] bg-[#f8fafd] p-4"
+                    >
+                      <div className="h-10 w-10 rounded-lg bg-[#0e2448] text-[#d4b06a] flex items-center justify-center shrink-0">
+                        <c.icon className="h-5 w-5" />
+                      </div>
+                      <span className="text-sm font-extrabold text-[#0e2448] leading-snug">
+                        {c.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </CosmeticReveal>
+
+            {/* Device Classes We Support */}
+            <CosmeticReveal direction="right">
+              <div className="h-full rounded-2xl border border-[#cbd6e6] bg-white p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+                <div className="space-y-5">
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+                      Full Risk Spectrum
+                    </p>
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-1">
+                      Device Classes We Support
+                    </h3>
+                  </div>
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#0b3a96] mb-2">
+                        EU MDR 2017/745 (Medical Devices)
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {["Class I", "Is", "Im", "Ir", "IIa", "IIb", "III"].map((cls) => (
+                          <span
+                            key={cls}
+                            className="inline-flex items-center justify-center rounded-lg border border-[#b7cae2] bg-[#eef4fc] px-3.5 py-1.5 text-sm font-extrabold text-[#0e2448]"
+                          >
+                            {cls}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#9c5205] mb-2">
+                        EU IVDR 2017/746 (IVDs)
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {["Class A", "Class B", "Class C", "Class D"].map((cls) => (
+                          <span
+                            key={cls}
+                            className="inline-flex items-center justify-center rounded-lg border border-[#ebd5a7] bg-[#fff9eb] px-3.5 py-1.5 text-sm font-extrabold text-[#7a3f03]"
+                          >
+                            {cls}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-5 pt-4 border-t border-[#e5ebf3] text-xs sm:text-sm font-semibold text-[#16263d]">
+                  Including Software (SaMD), Active, Implantable &amp; Custom-Made Devices
+                </p>
+              </div>
+            </CosmeticReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. WHY PARTNER WITH NKB REGOVANTA */}
+      <section className="py-14 lg:py-16 bg-[#fffbf2] border-y border-[#ebd9b2]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <CosmeticReveal direction="left" className="lg:col-span-5 space-y-4">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8f6a27]">
+              Senior EU Advisory
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448]">
+              Why Partner With NKB Regovanta?
+            </h2>
+            <p className="text-sm sm:text-base text-[#42556f] leading-relaxed">
+              Practical, senior-led European MDR and IVDR guidance built around audit-ready dossiers, Notified Body clarity, and predictable market access.
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#081a36] transition-colors"
+              >
+                Request EU Assessment <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
+              </Link>
+            </div>
+          </CosmeticReveal>
+
+          <CosmeticReveal direction="right" className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {whyPartnerPoints.map((pt) => (
+              <div
+                key={pt}
+                className="flex items-start gap-3 rounded-xl border border-[#e5d8bc] bg-white p-4 text-sm font-medium text-[#1b3152] shadow-2xs"
+              >
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#c29b57] mt-0.5" />
+                <span>{pt}</span>
+              </div>
+            ))}
+          </CosmeticReveal>
         </div>
       </section>
 
@@ -800,43 +994,6 @@ function EUMdrIvdrHubPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 7. WHY PARTNER WITH NKB REGOVANTA */}
-      <section className="py-14 lg:py-16 bg-[#fffbf2] border-y border-[#ebd9b2]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <CosmeticReveal direction="left" className="lg:col-span-5 space-y-4">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8f6a27]">
-              Senior EU Advisory
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448]">
-              Why Partner With NKB Regovanta?
-            </h2>
-            <p className="text-sm sm:text-base text-[#42556f] leading-relaxed">
-              Practical, senior-led European MDR and IVDR guidance built around audit-ready dossiers, Notified Body clarity, and predictable market access.
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#081a36] transition-colors"
-              >
-                Request EU Assessment <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
-              </Link>
-            </div>
-          </CosmeticReveal>
-
-          <CosmeticReveal direction="right" className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {whyPartnerPoints.map((pt) => (
-              <div
-                key={pt}
-                className="flex items-start gap-3 rounded-xl border border-[#e5d8bc] bg-white p-4 text-sm font-medium text-[#1b3152] shadow-2xs"
-              >
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#c29b57] mt-0.5" />
-                <span>{pt}</span>
-              </div>
-            ))}
-          </CosmeticReveal>
         </div>
       </section>
 

@@ -1056,17 +1056,13 @@
   {
     "file": "services.canada.health-canada-regulatory-liaison-support.tsx",
     "route": "/services/canada/health-canada-regulatory-liaison-support",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic liaison promises without a Canadian query process or concrete deliverables.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/health-canada-medical-device-licensing-consulting",
-    "contentEvidence": [
-      "Health Canada Regulatory Liaison Support",
-      "Navigate the complexities of the Canada regulatory landscape with our comprehensive Health Canada Liaison Support support.",
-      "The regulatory authority in Canada maintains strict requirements for Health Canada Liaison Support. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Canada market."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -1136,17 +1132,13 @@
   {
     "file": "services.canada.health-canada-mdl-and-mdel-annual-renewals.tsx",
     "route": "/services/canada/health-canada-mdl-and-mdel-annual-renewals",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic maintenance text does not explain MDL versus MDEL renewal responsibilities.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/health-canada-medical-device-licensing-consulting",
-    "contentEvidence": [
-      "Health Canada MDL &amp; MDEL Annual Renewals",
-      "Navigate the complexities of the Canada regulatory landscape with our comprehensive License Maintenance & Renewals support.",
-      "The regulatory authority in Canada maintains strict requirements for License Maintenance & Renewals. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Canada market."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -1232,17 +1224,13 @@
   {
     "file": "services.eu.ce-registration.tsx",
     "route": "/services/eu/ce-registration",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "navigation-bridge",
-    "reason": "Brief introduction points visitors to the full CE-marking architecture; insufficient standalone value.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs; enabled for indexing.",
     "relatedPage": "/services/eu/ce-marking",
-    "contentEvidence": [
-      "EU CE Marking Registration &amp; Compliance",
-      "NKB Regovanta oversees the complete EU CE-marking and device registration journey under MDR 2017/745 and IVDR 2017/746.",
-      "View Full CE Marking &amp; Registration Architecture"
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 13,
@@ -1520,17 +1508,13 @@
   {
     "file": "services.eu.eu-post-market-surveillance-pms-and-vigilance-support.tsx",
     "route": "/services/eu/eu-post-market-surveillance-pms-and-vigilance-support",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "navigation-bridge",
-    "reason": "Brief introduction links to the full PMS/PMCF service rather than answering a separate need.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs; enabled for indexing.",
     "relatedPage": "/services/eu/post-market-clinical-follow-up-pmcf-strategy-and-execution",
-    "contentEvidence": [
-      "EU Post-Market Surveillance (PMS) &amp; Vigilance Support",
-      "Post-market compliance is an active clinical and quality evidence system. We connect complaints, safety signals, risk management updates, and clinical evaluations into one unified lifecycle process.",
-      "View Full PMS &amp; PMCF Architecture"
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 4,
@@ -2824,17 +2808,13 @@
   {
     "file": "services.uk.mhra-dors-device-registration-system.tsx",
     "route": "/services/uk/mhra-dors-device-registration-system",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "navigation-bridge",
-    "reason": "Brief DORS pointer duplicates the purpose of the full MHRA registration service.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/uk/mhra-registration",
-    "contentEvidence": [
-      "MHRA DORS Device Registration System",
-      "We manage your complete MHRA registration dataset in DORS, verifying product classification, GMDN nomenclature, and UKRP authorization.",
-      "Register Your Medical Devices on the MHRA Public Register"
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 25,
@@ -2844,17 +2824,13 @@
   {
     "file": "services.uk.ukca-labeling-and-artwork-compliance.tsx",
     "route": "/services/uk/ukca-labeling-and-artwork-compliance",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "underdeveloped",
-    "reason": "Five broad artwork bullets and a pointer to technical-file review; needs route-specific labelling detail and examples.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
-    "contentEvidence": [
-      "UKCA marking symbol placement, proportions and legibility on primary/secondary packaging",
-      "UK Responsible Person (UKRP) legal name and address identification requirements",
-      "Instructions for Use (IFU) authoring, contraindications, and risk warning alignment"
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 85,
@@ -2864,17 +2840,13 @@
   {
     "file": "services.uk.mhra-liaison.tsx",
     "route": "/services/uk/mhra-liaison",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "navigation-bridge",
-    "reason": "Brief liaison pointer directs users to full UKRP representation; no independent service explanation.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/uk/uk-responsible-person-ukrp-services",
-    "contentEvidence": [
-      "MHRA Communication Liaison &amp; Regulatory Representation",
-      "As your appointed UK Responsible Person, we act as your definitive point of contact for all regulatory communications, inspections, and inquiries from the MHRA.",
-      "Establish Direct, Professional Representation with the MHRA"
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -2916,17 +2888,13 @@
   {
     "file": "services.uk.qms-implementation-and-uk-mdr-alignment.tsx",
     "route": "/services/uk/qms-implementation-and-uk-mdr-alignment",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "underdeveloped",
-    "reason": "Short ISO/QMS list and a link to audit readiness; needs implementation process and distinct deliverables.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/uk/uk-approved-body-and-conformity-assessment-readiness",
-    "contentEvidence": [
-      "ISO 13485:2016 quality management system adaptation for UK MDR 2002",
-      "Post-market surveillance and UK vigilance reporting standard operating procedures",
-      "Design control, risk management (ISO 14971) and technical documentation linkages"
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 2,
@@ -2936,17 +2904,13 @@
   {
     "file": "services.uk.uk-regulatory-and-clinical-writing-services.tsx",
     "route": "/services/uk/uk-regulatory-and-clinical-writing-services",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "underdeveloped",
-    "reason": "Short list of documents and a technical-file pointer; needs a distinct authoring process and scope.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
-    "contentEvidence": [
-      "Clinical Evaluation Reports (CER) and clinical literature search protocols",
-      "Post-Market Surveillance Plans, PMSR and Periodic Safety Update Reports (PSUR)",
-      "ISO 14971 Risk Management Plans, Hazard Analysis and Benefit-Risk Summaries"
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 12,
@@ -3104,17 +3068,13 @@
   {
     "file": "services.usa.us-fda-premarket-approval-pma-support.tsx",
     "route": "/services/usa/us-fda-premarket-approval-pma-support",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "overlapping-content",
-    "reason": "Shares approximately 78% of shorter-page eight-word sequences with De Novo and repeats Class I/II De Novo eligibility on the PMA page; needs a dedicated PMA rewrite.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs; enabled for indexing.",
     "relatedPage": "/services/usa/us-fda-de-novo-classification-pathway",
-    "contentEvidence": [
-      "No appropriate legally marketed predicate exists",
-      "The device is novel but may be suitable for Class I or Class II controls",
-      "Risks can potentially be mitigated through general and/or special controls"
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {

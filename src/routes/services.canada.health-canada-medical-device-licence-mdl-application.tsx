@@ -112,30 +112,30 @@ function CanadaMDLPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
           <Link
             to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
+            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
           </Link>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
+            <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985] mb-5">
               Class II, III &amp; IV Devices
             </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-white leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               Health Canada Medical Device Licence (MDL) Application
             </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
+            <p className="text-base leading-relaxed text-blue-100/90 font-normal mb-8 max-w-2xl">
               A Medical Device Licence is required for Class II, III and IV medical devices before they may be imported or sold in Canada. The licence is issued to the manufacturer and is tied to the licensed device or device family/grouping.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
+                className="inline-flex items-center gap-2 bg-[#d4b06a] hover:bg-[#e1c07d] text-[#07162e] text-sm font-extrabold px-6 py-3.5 rounded-md transition-all shadow-md"
               >
                 Prepare Your Health Canada MDL Submission <ArrowRight className="h-4 w-4" />
               </Link>
@@ -180,14 +180,14 @@ function CanadaMDLPage() {
               {mdlSupport.map((item, idx) => (
                 <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
                   <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
+                  <span className="text-sm font-semibold text-[#16263d] leading-relaxed">{item}</span>
                 </div>
               ))}
             </div>
 
-            <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 mt-6">
-              <p className="text-xs font-bold text-navy">Expert Focus:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
+            <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#07162e] to-[#13386f] border border-[#c29b57]/50 text-white shadow-md mt-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e7c985]">Expert Focus:</p>
+              <p className="text-sm sm:text-base text-blue-50 font-medium leading-relaxed mt-2">
                 A technically strong dossier is not created by filling every available folder. The evidence must be proportionate to the device class, linked to the safety and effectiveness requirements and presented in a way that allows Health Canada to trace the claim to the supporting data.
               </p>
             </div>

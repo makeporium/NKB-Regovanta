@@ -1,37 +1,33 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Building2,
-  ArrowRight,
-  ShieldCheck,
-  Award,
-  Search,
-  FileText,
-  AlertTriangle,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 
 export const Route = createFileRoute("/services/eu/notified-body")({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "EU Notified Body Audit Readiness | NKB Regovanta" },
+      { title: "EU Notified Body Strategy & Selection | NKB Regovanta" },
       {
         name: "description",
-        content: "Notified Body selection, application scope, pre-assessment audits, technical file review defense, and nonconformity resolution under EU MDR and IVDR.",
+        content:
+          "Strategic EU Notified Body selection, NANDO scope verification, pre-submission readiness, conformity assessment coordination, and deficiency response under EU MDR and IVDR.",
       },
-      { property: "og:title", content: "EU Notified Body Audit Readiness | NKB Regovanta" },
+      { property: "og:title", content: "EU Notified Body Strategy & Selection | NKB Regovanta" },
       {
         property: "og:description",
-        content: "Notified Body selection, application scope, pre-assessment audits, technical file review defense, and nonconformity resolution under EU MDR and IVDR.",
+        content:
+          "Select the right designated EU Notified Body, prepare audit-ready submissions, and manage technical review inquiries under MDR and IVDR.",
       },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/eu/notified-body" },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "EU Notified Body Audit Readiness | NKB Regovanta" },
-      { name: "twitter:description", content: "Notified Body selection, application scope, pre-assessment audits, technical file review defense, and nonconformity resolution under EU MDR and IVDR." },
+      { name: "twitter:title", content: "EU Notified Body Strategy & Selection | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Select the right designated EU Notified Body, prepare audit-ready submissions, and manage technical review inquiries.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/eu/notified-body" }],
@@ -40,188 +36,92 @@ export const Route = createFileRoute("/services/eu/notified-body")({
 });
 
 function EUNotifiedBodyPage() {
-  const nbSupportItems = [
-    "Notified Body scope, designation code and suitability review",
-    "Application readiness, scheduling and certification planning",
-    "Pre-assessment and mock audit of Annex II/III technical documentation",
-    "QMS readiness and objective-evidence verification across procedures",
-    "Clinical evaluation (CER) / Performance evaluation (PER) audit readiness",
-    "GSPR and ISO 14971 risk traceability deep-dive review",
-    "Mock audits and technical staff / PRRC interview preparation",
-    "Technical review question-response strategy and timeline management",
-    "Nonconformity root-cause analysis and CAPA evidence preparation",
-    "Certificate maintenance, unannounced audits and annual surveillance readiness",
-  ];
-
-  const deficiencyFramework = [
-    { num: "01", label: "NB Finding" },
-    { num: "02", label: "Underlying Regulatory Concern" },
-    { num: "03", label: "Root Cause" },
-    { num: "04", label: "Evidence / QMS Gap" },
-    { num: "05", label: "Corrective Strategy" },
-    { num: "06", label: "Revised File & CAPA" },
-  ];
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "EU Notified Body Strategy & Audit Readiness",
-              url: "https://www.nkbregovanta.com/services/eu/notified-body",
-              description:
-                "Notified Body selection, audit preparation, technical file defense, and deficiency response under EU MDR and IVDR.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "European Union", item: "https://www.nkbregovanta.com/services/eu-mdr-ivdr-regulatory-consulting-ce-marking" },
-                { "@type": "ListItem", position: 4, name: "Notified Body", item: "https://www.nkbregovanta.com/services/eu/notified-body" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/eu-mdr-ivdr-regulatory-consulting-ce-marking"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to EU Services Hub
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Building2 className="h-3.5 w-3.5" /> Technical File Defense
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              EU Notified Body Strategy &amp; Audit Readiness
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              We prepare manufacturers to defend their files and quality systems - not just submit paperwork. We review evidence rationale, conduct mock audits, and draft root-cause deficiency responses.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Prepare for Notified Body Review <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Deficiency Analysis Framework */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl font-extrabold text-navy tracking-tight">
-                  Deficiency Analysis &amp; Resolution Framework
-                </h2>
-                <p className="text-[13px] text-navy/75 leading-relaxed font-medium">
-                  We resolve audit findings and nonconformities at their root cause rather than patching surface wording.
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2">
-                  {deficiencyFramework.map((item) => (
-                    <div key={item.num} className="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                      <span className="text-[10px] font-extrabold text-blue-600 block">{item.num}</span>
-                      <p className="text-[11px] font-extrabold text-navy mt-0.5 leading-tight">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 10 NB Readiness Support Areas */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  10 Key Notified Body Readiness Services
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {nbSupportItems.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Expert Differentiator */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Expert Differentiator</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Address the Regulatory Root Cause, Not Just the Question
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  When a Notified Body raises a question, we determine whether the issue is missing evidence, weak rationale, inconsistent documentation, inadequate implementation or a broader regulatory strategy gap. The response then addresses the root problem rather than only the wording of the finding.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  Notified Body Support Scope
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p>• Scope codes selection (TÜV SÜD, BSI, DEKRA, DNV, etc.)</p>
-                  <p>• Pre-submission completeness screening</p>
-                  <p>• Onsite &amp; remote audit representation support</p>
-                  <p>• Formal AI / deficiency response matrices</p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Facing an NB Nonconformity?</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Turn around Notified Body findings within tight official response windows with our regulatory defense team.
-                </p>
-                <Link
-                  to="/services/eu/eu-notified-body-technical-review-and-deficiency-response"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Deficiency Support <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Secure and Defend Your European CE Mark Certification"
-        description="Our seasoned consultants prepare your team and documentation for uncompromising Notified Body audits."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
+        backLabel: "Back to EU MDR & IVDR Hub",
+        eyebrow: "European Union · Notified Body Coordination",
+        h1: "EU Notified Body Strategy, Selection & Readiness",
+        heroSummary:
+          "Selecting the right MDR- or IVDR-designated Notified Body and submitting a structured, first-time-right dossier saves months of avoidable review rounds. NKB Regovanta manages NANDO scope checks, application prep, audit readiness, and technical deficiency defense.",
+        heroImage: euHeroImg,
+        heroImageAlt: "EU Notified Body Strategy and Selection Support",
+        ctaLabel: "Discuss Notified Body Strategy",
+        overviewHeading: "Aligning Your Dossier With Designated Notified Bodies",
+        overviewParagraphs: [
+          "Not all European Notified Bodies hold designation for every device code (MDA/MDN/MDS/MDT under MDR or IVR/IVS/IVT under IVDR). Engaging an improperly scoped body - or filing an unpolished Technical File before closing key evidence gaps - creates severe delays and wasted application fees.",
+          "Our consultants match your portfolio to appropriately designated Notified Bodies, run pre-submission mock reviews mirroring reviewer checklists, and manage round-by-round technical questions smoothly until certificate issuance.",
+        ],
+        highlightTitle: "What Drives Successful NB Reviews",
+        highlightPoints: [
+          "Verified NANDO designation matching exact MDR/IVDR product codes",
+          "Well-indexed, bookmarked Technical Files with zero contradictions",
+          "Traceable links connecting GSPR, risk, testing, CER/PER & IFU",
+          "Structured, evidence-backed responses to every NB question",
+        ],
+        pillarsHeading: "Notified Body Support Services",
+        pillarsSubheading:
+          "Practical coordination across selection, submission, QMS audits, and query resolution.",
+        pillars: [
+          {
+            title: "NANDO Scope & Capacity Matching",
+            desc: "Identify designated Notified Bodies covering your exact device codes, sterilization types, active functions, or IVD risk classes.",
+          },
+          {
+            title: "Application & Quotation Prep",
+            desc: "Compile accurate device scope descriptions, classification summaries, and QMS details for initial Notified Body application intake.",
+          },
+          {
+            title: "Pre-Submission Readiness Audit",
+            desc: "Perform a rigorous completeness and consistency check against Annex II/III before formally lodging your Technical Documentation.",
+          },
+          {
+            title: "QMS Certification Audit Prep",
+            desc: "Run mock ISO 13485 and MDR/IVDR quality system audits covering PRRC, PMS, risk, CAPA, and technical file linkage.",
+          },
+          {
+            title: "Technical Query & Deficiency Defense",
+            desc: "Deconstruct reviewer observations and author crisp, cross-referenced responses with supplemental evidence where needed.",
+          },
+          {
+            title: "Ongoing Surveillance & Renewals",
+            desc: "Support annual surveillance audits, significant change notifications, and certificate renewal submissions.",
+          },
+        ],
+        checklistHeading: "Pre-Application Notified Body Checklist",
+        checklistItems: [
+          "Verified MDR/IVDR device code matching target Notified Body NANDO scope",
+          "Complete Annex II/III Technical File indexed per reviewer template",
+          "Consistent intended purpose across CER/PER, IFU, labels, and risk file",
+          "Current ISO 13485 QMS procedures incorporating MDR/IVDR obligations",
+          "Documented PMS Plan, PMCF/PMPF plan & vigilance workflows",
+          "Clear project owner and response governance for technical inquiries",
+        ],
+        faqs: [
+          {
+            q: "Can we change our Notified Body if needed?",
+            a: "Yes, a formal transfer between designated Notified Bodies is permitted under MDR/IVDR via a documented tripartite transfer agreement, though careful planning is required to prevent certificate gaps.",
+          },
+          {
+            q: "Does a Class I non-sterile device need a Notified Body?",
+            a: "No. Self-declared Class I medical devices (and Class A non-sterile IVDs) do not require Notified Body conformity assessment, though full Technical Documentation and EUDAMED readiness still apply.",
+          },
+          {
+            q: "What causes the most common Notified Body review delays?",
+            a: "Missing literature search details, mismatched device claims across documents, outdated harmonized standard references, and poorly indexed evidence attachments.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "NB Technical Review & Deficiency Response",
+            to: "/services/eu/eu-notified-body-technical-review-and-deficiency-response",
+          },
+          { label: "EU Technical Documentation", to: "/services/eu/technical-documentation" },
+          { label: "EU CE Marking Guide", to: "/services/eu/ce-marking" },
+          { label: "MDD / IVDD Transition", to: "/services/eu/mdr-ivdr-transition" },
+        ],
+      }}
+    />
   );
 }

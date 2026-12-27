@@ -1,67 +1,30 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness")({
+export const Route = createFileRoute(
+  "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "MDSAP & ISO 13485 for Health Canada | NKB Regovanta",
-      },
+      { title: "MDSAP & ISO 13485 for Health Canada | NKB Regovanta" },
       {
         name: "description",
         content:
-          "MDSAP QMS readiness and ISO 13485 alignment for Health Canada MDL licences: gap assessment, audit prep, and nonconformity remediation.",
+          "MDSAP QMS readiness and ISO 13485 alignment for Health Canada Class II, III, and IV MDL licences: gap assessment, audit prep, SOP integration, and nonconformity remediation.",
       },
       { property: "og:title", content: "MDSAP & ISO 13485 for Health Canada | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "MDSAP QMS readiness and ISO 13485 alignment for Health Canada MDL licences: gap assessment, audit prep, and nonconformity remediation.",
+          "MDSAP QMS readiness and ISO 13485 alignment for Health Canada Class II, III, and IV MDL licences: gap assessment, audit prep, SOP integration, and nonconformity remediation.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,19 +32,25 @@ export const Route = createFileRoute("/services/canada/mdsap-canada-and-iso-1348
       {
         name: "twitter:description",
         content:
-          "MDSAP QMS readiness and ISO 13485 alignment for Health Canada MDL licences: gap assessment, audit prep, and nonconformity remediation.",
+          "MDSAP QMS readiness and ISO 13485 alignment for Health Canada Class II, III, and IV MDL licences.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "MDSAP Canada & ISO 13485 Quality-System Readiness",
-          description: "Medical Device Single Audit Program (MDSAP) QMS gap assessment, audit preparation, and ISO 13485 compliance alignment.",
+          name: "MDSAP Canada & ISO 13485 Quality System Readiness",
+          description:
+            "Medical Device Single Audit Program (MDSAP) QMS gap assessment, audit preparation, and ISO 13485 compliance alignment for Health Canada.",
           provider: {
             "@type": "Organization",
             name: "NKB Regovanta",
@@ -96,79 +65,129 @@ export const Route = createFileRoute("/services/canada/mdsap-canada-and-iso-1348
 });
 
 function CanadaMDSAPPage() {
-  const mdsapCapabilities = [
-    "MDSAP gap assessment against ISO 13485 and Health Canada regulatory requirements (SOR/98-282)",
-    "QMS scope and certificate alignment with the legal manufacturer and licensed devices",
-    "Design and development controls for applicable device classes",
-    "Risk-management integration (ISO 14971:2019)",
-    "Supplier and outsourced-process controls",
-    "Complaint handling and Mandatory Problem Reporting (MPR) interfaces",
-    "Recall and advisory notice processes",
-    "CAPA and nonconformity controls",
-    "Change control and licence-impact assessment",
-    "Post-market surveillance and regulatory reporting interfaces",
-    "MDSAP audit preparation and response to audit nonconformities",
-    "Coordination of regulatory evidence with the QMS and technical dossier",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
-              Mandatory for Class II, III &amp; IV
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              MDSAP Canada &amp; ISO 13485 Quality System Readiness
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              For manufacturers of Class II, III and IV devices, quality-system certification is a core part of the Canadian licensing framework. Health Canada relies on ISO 13485 certification issued through a recognized Medical Device Single Audit Program (MDSAP) auditing organization.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Assess Your MDSAP Canada Readiness <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-3">Our MDSAP Support Goes Beyond Certificate Collection</h2>
-            <p className="text-xs sm:text-[13px] text-navy/80 font-medium leading-relaxed mb-6">
-              The MDSAP certificate, the technical dossier and the Health Canada licence should not tell three different stories. The legal manufacturer, device scope, manufacturing controls, design responsibilities and post-market processes must remain aligned.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {mdsapCapabilities.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <ShieldCheck className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Prepare Your Quality System for MDSAP Canada Audit"
-        description="Our quality engineers audit QMS procedures, align MDSAP scopes, and coordinate with recognized auditing organizations."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Services",
+        eyebrow: "Canada · Mandatory for Class II, III & IV",
+        h1: "MDSAP Canada & ISO 13485 Quality System Readiness",
+        heroSummary:
+          "Health Canada requires manufacturers of Class II, III, and IV medical devices and IVDs to hold valid ISO 13485 certification issued through a recognized Medical Device Single Audit Program (MDSAP) Auditing Organization. NKB Regovanta aligns your QMS, SOPs, technical files, and licence scope so your MDSAP certificate, dossier, and MDL tell one consistent, audit-ready story.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "MDSAP Canada and ISO 13485 Quality System Readiness",
+        ctaLabel: "Assess Your MDSAP Readiness",
+        overviewHeading: "How MDSAP Works for Health Canada Licensing",
+        overviewParagraphs: [
+          "Under Canada's Medical Devices Regulations (SOR/98-282), standard standalone ISO 13485 certificates are not accepted for Class II, III, or IV Medical Device Licence (MDL) applications or renewals. Health Canada mandates certification under MDSAP, administered by recognized Auditing Organizations (AOs).",
+          "A single MDSAP audit evaluates ISO 13485:2016 alongside country-specific regulatory requirements for participating jurisdictions: Canada (Health Canada), United States (FDA), Australia (TGA), Brazil (ANVISA), and Japan (MHLW/PMDA). Ensuring alignment between your legal manufacturer name, licensed devices, manufacturing controls, and post-market reporting processes prevents costly major nonconformities and stalled MDL reviews.",
+        ],
+        highlightTitle: "Why Alignment Matters Beyond the Certificate",
+        highlightPoints: [
+          "MDSAP certificate scope must match every licensed Class II-IV device and site",
+          "Replaces standalone ISO 13485 audits for Canadian MDL eligibility",
+          "Links QMS procedures directly to Mandatory Problem Reporting (MPR) & recalls",
+          "Covers participating regulators across Canada, USA, Australia, Brazil & Japan",
+        ],
+        pillarsHeading: "Our MDSAP Canada Support Scope",
+        pillarsSubheading:
+          "Practical, hands-on quality system alignment from initial gap assessment through audit defense and nonconformity closure.",
+        pillars: [
+          {
+            title: "MDSAP & SOR/98-282 Gap Assessment",
+            desc: "Audit existing Quality Manual, SOPs, and objective evidence against ISO 13485:2016, the MDSAP Audit Approach, and Canadian-specific requirements.",
+          },
+          {
+            title: "Certificate & Licence Scope Alignment",
+            desc: "Verify that legal manufacturer identity, physical sites, outsourced processes, and product categories match your active and planned MDL applications.",
+          },
+          {
+            title: "Design, Risk & Supplier Controls",
+            desc: "Strengthen design and development controls, ISO 14971:2019 risk management integration, critical supplier evaluations, and quality agreements.",
+          },
+          {
+            title: "MPR, Recall & Post-Market Interfaces",
+            desc: "Embed Canada-specific complaint handling, Mandatory Problem Reporting (MPR), advisory notices, and recall procedures cleanly inside your QMS.",
+          },
+          {
+            title: "CAPA, Change Control & Licence Impact",
+            desc: "Build traceable CAPA and change-control workflows that evaluate whether design, material, or site edits trigger MDL amendments.",
+          },
+          {
+            title: "Mock Audits & AO Nonconformity Replies",
+            desc: "Conduct simulated MDSAP process audits, coach auditees, and author root-cause analyses and remediation plans for Auditing Organization findings.",
+          },
+        ],
+        tableHeading: "Standalone ISO 13485 vs MDSAP for Canada",
+        tableHeaders: ["Criterion", "Standalone ISO 13485", "MDSAP Certification"],
+        tableRows: [
+          {
+            col1: "Accepted for Class II-IV MDL",
+            col2: "No - not accepted by Health Canada",
+            col3: "Yes - mandatory for new & renewed MDLs",
+          },
+          {
+            col1: "Regulatory Scope Audited",
+            col2: "ISO 13485 quality standard only",
+            col3: "ISO 13485 + country-specific rules (e.g. SOR/98-282)",
+          },
+          {
+            col1: "Multi-Market Acceptance",
+            col2: "Varies by jurisdiction",
+            col3: "Accepted by Canada, US, Australia, Brazil & Japan",
+          },
+          {
+            col1: "Audit Body Requirement",
+            col2: "Standard accredited registrar",
+            col3: "MDSAP-recognized Auditing Organization (AO)",
+          },
+        ],
+        checklistHeading: "MDSAP Canada Audit Readiness Checklist",
+        checklistItems: [
+          "Quality Manual and SOPs updated with Health Canada SOR/98-282 clauses",
+          "Legal manufacturer, site addresses, and product scope verified on certificate",
+          "Traceable Design History Files (DHF) and ISO 14971:2019 risk files",
+          "Approved critical supplier list, evaluations, and written quality agreements",
+          "Documented complaint handling, MPR, recall, and advisory notice procedures",
+          "Internal audit records, management review outputs, and closed CAPAs",
+        ],
+        faqs: [
+          {
+            q: "Is MDSAP mandatory for Class I medical devices in Canada?",
+            a: "No. Class I medical devices generally fall under the Medical Device Establishment Licence (MDEL) pathway rather than MDL, so they do not require an MDSAP certificate.",
+          },
+          {
+            q: "Can a single MDSAP audit support markets outside Canada?",
+            a: "Yes. MDSAP is a single-audit program recognized by participating regulatory authorities in Canada, the United States, Australia, Brazil, and Japan, reducing duplicate QMS audits.",
+          },
+          {
+            q: "What happens if our MDSAP certificate scope does not match our MDL?",
+            a: "Health Canada can screen out or reject an MDL application, or suspend renewal processing, if the legal manufacturer name, manufacturing site, or device scope differs between the certificate and the licence.",
+          },
+          {
+            q: "Can NKB Regovanta help remediate MDSAP audit nonconformities?",
+            a: "Yes. We assist with root-cause investigation, correction and CAPA drafting, objective evidence compilation, and structured responses to your Auditing Organization.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "MDL Application Support",
+            to: "/services/canada/health-canada-medical-device-licence-mdl-application",
+          },
+          {
+            label: "MDL & MDEL Annual Renewals",
+            to: "/services/canada/health-canada-mdl-and-mdel-annual-renewals",
+          },
+          {
+            label: "Inspection Readiness & Defense",
+            to: "/services/canada/health-canada-inspection-readiness-and-defense",
+          },
+          {
+            label: "Global MDSAP Audit Readiness",
+            to: "/services/mdsap-audit-readiness-consulting",
+          },
+        ],
+      }}
+    />
   );
 }

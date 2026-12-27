@@ -1,183 +1,147 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/health-canada-medical-device-establishment-licence-mdel")({
+export const Route = createFileRoute(
+  "/services/canada/health-canada-medical-device-establishment-licence-mdel",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Health Canada MDEL Consulting | NKB Regovanta",
-      },
+      { title: "Health Canada MDEL Establishment Licence | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Health Canada MDEL consulting: Medical Device Establishment Licence application, importer & distributor compliance, complaint systems, and recall SOPs.",
+          "Health Canada Medical Device Establishment Licence (MDEL) consulting for Class I manufacturers, importers, and distributors under SOR/98-282, including SOPs and ALR.",
       },
-      { property: "og:title", content: "Health Canada MDEL Consulting | NKB Regovanta" },
+      { property: "og:title", content: "Health Canada MDEL Establishment Licence | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Health Canada MDEL consulting: Medical Device Establishment Licence application, importer & distributor compliance, complaint systems, and recall SOPs.",
+          "MDEL applications, SOP attestation readiness, and Annual Licence Review (ALR) support for Canada.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-establishment-licence-mdel" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-establishment-licence-mdel",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Health Canada MDEL Consulting | NKB Regovanta" },
+      { name: "twitter:title", content: "Health Canada MDEL Establishment Licence | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Health Canada MDEL consulting: Medical Device Establishment Licence application, importer & distributor compliance, complaint systems, and recall SOPs.",
+          "MDEL applications, SOP attestation readiness, and Annual Licence Review (ALR) support for Canada.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-establishment-licence-mdel" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Health Canada Medical Device Establishment Licence (MDEL) Consulting",
-          description: "MDEL application support, importer & distributor compliance procedures, and annual licence reviews in Canada.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "Canada",
-          },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-establishment-licence-mdel",
       },
     ],
   }),
-  component: CanadaMDELPage,
+  component: CanadaMdelPage,
 });
 
-function CanadaMDELPage() {
-  const mdelReviewItems = [
-    "Determine whether the establishment requires an MDEL and which activities must be included.",
-    "Confirm establishment name, address and regulatory activity information.",
-    "Identify device classes and categories handled by the establishment.",
-    "Review procedures for distribution records and traceability.",
-    "Review complaint handling and escalation procedures.",
-    "Review mandatory problem reporting procedures.",
-    "Review recall procedures and responsibilities.",
-    "Review storage, handling and distribution controls where relevant.",
-    "Assess importer/distributor responsibilities for verifying device licensing and labelling.",
-    "Support annual licence review requirements and licence amendments/notifications.",
-  ];
-
+function CanadaMdelPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
-              Establishment Licence (SOR/98-282)
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Health Canada Medical Device Establishment Licence (MDEL)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              An MDEL authorizes an establishment to conduct regulated activities involving medical devices in Canada. It commonly applies to Class I manufacturers and to importers and distributors of medical devices across all classes, subject to regulatory exemptions.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Assess Your MDEL Requirements <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* MDEL Is an Operational Compliance Licence */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-4">MDEL Is an Operational Compliance Licence</h2>
-            <p className="text-xs sm:text-[13px] text-navy/80 font-medium leading-relaxed mb-6">
-              An MDEL is not simply a company registration. The establishment must have procedures and controls capable of supporting the regulated activities listed on the licence.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {mdelReviewItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 mt-6">
-              <p className="text-xs font-bold text-amber-900">Inspection-Readiness Perspective:</p>
-              <p className="text-xs text-amber-900/80 font-medium leading-relaxed mt-1">
-                For an MDEL holder, Health Canada may look beyond the existence of procedures and examine whether the establishment can demonstrate effective implementation through records, complaint files, distribution data, recall capability and licensing controls.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish and Maintain Your Health Canada MDEL Licence"
-        description="Our quality and compliance consultants draft standard operating procedures, prepare initial MDEL filings, and manage annual licence reviews."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Services",
+        eyebrow: "Canada · Class I, Importers & Distributors",
+        h1: "Health Canada Medical Device Establishment Licence (MDEL)",
+        heroSummary:
+          "An MDEL authorizes Class I medical device manufacturers (without an authorized importer/distributor), Canadian importers, and distributors to legally import or sell medical devices in Canada. NKB Regovanta handles MDEL applications, required SOPs, attestations, and Annual Licence Reviews (ALR).",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Health Canada Medical Device Establishment Licence MDEL",
+        ctaLabel: "Start Your MDEL Application",
+        overviewHeading: "Who Requires a Health Canada MDEL?",
+        overviewParagraphs: [
+          "Under Section 44 of the Medical Devices Regulations (SOR/98-282), any entity importing or selling Class I, II, III, or IV medical devices in Canada must hold a Medical Device Establishment Licence (MDEL) unless a specific exemption applies - such as retailers, healthcare facilities, or Class II-IV manufacturers who sell solely through a licensed Canadian importer.",
+          "Unlike an MDL (which is issued for a specific Class II-IV product), an MDEL licenses the establishment's activities and legally binds the holder to attest that written procedures are in place for distribution records, complaint handling, recalls, and Mandatory Problem Reporting (MPR).",
+        ],
+        highlightTitle: "Core MDEL Compliance Obligations",
+        highlightPoints: [
+          "Verify whether your exact supply-chain role triggers an MDEL",
+          "Prepare compliant written SOPs BEFORE signing Health Canada attestations",
+          "Accurate listing of all manufacturers, sites, and device classes",
+          "Ongoing Annual Licence Review (ALR) and prompt change updates",
+        ],
+        pillarsHeading: "MDEL Application & Maintenance Scope",
+        pillarsSubheading:
+          "Complete setup from applicability verification through active MDEL listing and inspection readiness.",
+        pillars: [
+          {
+            title: "MDEL Applicability Assessment",
+            desc: "Determine whether Class I manufacturer, importer, distributor, or sterilizer exemptions apply to your commercial model.",
+          },
+          {
+            title: "FRM-0292 Application Preparation",
+            desc: "Compile accurate establishment details, manufacturer listings, device class selections, and senior official attestations.",
+          },
+          {
+            title: "Mandatory Written SOP Development",
+            desc: "Author tailored procedures covering distribution traceability, complaint handling, recalls, MPR, and handling/storage controls.",
+          },
+          {
+            title: "Small Business Fee Mitigation",
+            desc: "Check eligibility for reduced Health Canada establishment fees and coordinate supporting documentation before filing.",
+          },
+          {
+            title: "Screening & Clarification Replies",
+            desc: "Address Health Canada screening questions regarding site addresses, listed manufacturers, or activity declarations.",
+          },
+          {
+            title: "Annual Licence Review & Updates",
+            desc: "Manage ongoing ALR confirmations, added manufacturers, address edits, and cancellation requests cleanly.",
+          },
+        ],
+        checklistHeading: "Attestation & Application Readiness Checklist",
+        checklistItems: [
+          "Confirmed establishment legal name, address, and contact details",
+          "Complete list of manufacturers and device classes (Class I - IV)",
+          "Written Distribution Record SOP ready and active",
+          "Written Complaint Handling & Mandatory Problem Reporting SOP",
+          "Written Recall Procedure tested for traceability",
+          "Signed senior official attestation verifying SOPs are in place",
+        ],
+        faqs: [
+          {
+            q: "Does a Class I manufacturer need an MDSAP certificate for an MDEL?",
+            a: "No. Class I devices follow the MDEL pathway and do not require MDSAP certification, though written SOPs for distribution, complaints, and recalls are mandatory.",
+          },
+          {
+            q: "Can we submit the MDEL before writing the required SOPs?",
+            a: "No. Signing the MDEL attestation certifies that the written procedures are already established and in place. Submitting without them violates SOR/98-282.",
+          },
+          {
+            q: "Do foreign manufacturers need an MDEL for Class II-IV devices?",
+            a: "If you sell Class II, III, or IV devices solely through a Canadian importer/distributor that already holds an MDEL, the foreign manufacturer generally holds only the MDL.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "MDL Application Support",
+            to: "/services/canada/health-canada-medical-device-licence-mdl-application",
+          },
+          {
+            label: "MDL & MDEL Annual Renewals",
+            to: "/services/canada/health-canada-mdl-and-mdel-annual-renewals",
+          },
+          {
+            label: "Supply Chain & Importer Compliance",
+            to: "/services/canada/canada-medical-device-supply-chain-and-importer-compliance",
+          },
+          {
+            label: "Inspection Readiness & Defense",
+            to: "/services/canada/health-canada-inspection-readiness-and-defense",
+          },
+        ],
+      }}
+    />
   );
 }

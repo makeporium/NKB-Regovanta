@@ -836,6 +836,13 @@
     ]
   },
   {
+    "route": "/services/canada/health-canada-mdl-and-mdel-annual-renewals",
+    "canonical": "https://www.nkbregovanta.com/services/canada/health-canada-mdl-and-mdel-annual-renewals",
+    "legacyRoutes": [
+      "/services/canada/renewals"
+    ]
+  },
+  {
     "route": "/services/canada/health-canada-medical-device-and-ivd-classification",
     "canonical": "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-and-ivd-classification",
     "legacyRoutes": [
@@ -861,6 +868,13 @@
     "canonical": "https://www.nkbregovanta.com/services/canada/health-canada-post-market-surveillance-and-mpr",
     "legacyRoutes": [
       "/services/canada/pms"
+    ]
+  },
+  {
+    "route": "/services/canada/health-canada-regulatory-liaison-support",
+    "canonical": "https://www.nkbregovanta.com/services/canada/health-canada-regulatory-liaison-support",
+    "legacyRoutes": [
+      "/services/canada/liaison"
     ]
   },
   {
@@ -927,6 +941,11 @@
   {
     "route": "/services/eu/ce-marking",
     "canonical": "https://www.nkbregovanta.com/services/eu/ce-marking",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/services/eu/ce-registration",
+    "canonical": "https://www.nkbregovanta.com/services/eu/ce-registration",
     "legacyRoutes": []
   },
   {
@@ -1000,6 +1019,13 @@
     "canonical": "https://www.nkbregovanta.com/services/eu/eu-notified-body-technical-review-and-deficiency-response",
     "legacyRoutes": [
       "/services/eu/deficiency-response"
+    ]
+  },
+  {
+    "route": "/services/eu/eu-post-market-surveillance-pms-and-vigilance-support",
+    "canonical": "https://www.nkbregovanta.com/services/eu/eu-post-market-surveillance-pms-and-vigilance-support",
+    "legacyRoutes": [
+      "/services/eu/pms"
     ]
   },
   {
@@ -1578,9 +1604,28 @@
     ]
   },
   {
+    "route": "/services/uk/mhra-dors-device-registration-system",
+    "canonical": "https://www.nkbregovanta.com/services/uk/mhra-dors-device-registration-system",
+    "legacyRoutes": [
+      "/services/uk/dors-registration"
+    ]
+  },
+  {
+    "route": "/services/uk/mhra-liaison",
+    "canonical": "https://www.nkbregovanta.com/services/uk/mhra-liaison",
+    "legacyRoutes": []
+  },
+  {
     "route": "/services/uk/mhra-registration",
     "canonical": "https://www.nkbregovanta.com/services/uk/mhra-registration",
     "legacyRoutes": []
+  },
+  {
+    "route": "/services/uk/qms-implementation-and-uk-mdr-alignment",
+    "canonical": "https://www.nkbregovanta.com/services/uk/qms-implementation-and-uk-mdr-alignment",
+    "legacyRoutes": [
+      "/services/uk/qms"
+    ]
   },
   {
     "route": "/services/uk/uk-approved-body-and-conformity-assessment-readiness",
@@ -1604,6 +1649,13 @@
     ]
   },
   {
+    "route": "/services/uk/uk-regulatory-and-clinical-writing-services",
+    "canonical": "https://www.nkbregovanta.com/services/uk/uk-regulatory-and-clinical-writing-services",
+    "legacyRoutes": [
+      "/services/uk/regulatory-writing"
+    ]
+  },
+  {
     "route": "/services/uk/uk-responsible-person-ukrp-services",
     "canonical": "https://www.nkbregovanta.com/services/uk/uk-responsible-person-ukrp-services",
     "legacyRoutes": [
@@ -1615,6 +1667,13 @@
     "canonical": "https://www.nkbregovanta.com/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
     "legacyRoutes": [
       "/services/uk/vigilance"
+    ]
+  },
+  {
+    "route": "/services/uk/ukca-labeling-and-artwork-compliance",
+    "canonical": "https://www.nkbregovanta.com/services/uk/ukca-labeling-and-artwork-compliance",
+    "legacyRoutes": [
+      "/services/uk/labeling"
     ]
   },
   {
@@ -1742,6 +1801,13 @@
     "canonical": "https://www.nkbregovanta.com/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance",
     "legacyRoutes": [
       "/services/usa/testing-strategy"
+    ]
+  },
+  {
+    "route": "/services/usa/us-fda-premarket-approval-pma-support",
+    "canonical": "https://www.nkbregovanta.com/services/usa/us-fda-premarket-approval-pma-support",
+    "legacyRoutes": [
+      "/services/usa/pma"
     ]
   },
   {

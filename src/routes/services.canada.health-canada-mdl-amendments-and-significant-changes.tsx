@@ -127,30 +127,30 @@ function CanadaChangeManagementPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
           <Link
             to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
+            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
           </Link>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
+            <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985] mb-5">
               Significant Change Assessment
             </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
+            <h1 data-lock-h1 className="font-display font-extrabold text-white leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
               Health Canada MDL Amendments &amp; Significant Changes
             </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
+            <p className="text-base leading-relaxed text-blue-100/90 font-normal mb-8 max-w-2xl">
               A Health Canada licence must remain aligned with the device that is actually manufactured and sold. Certain changes to Class II, III and IV devices require a new or amended MDL, while other changes may be documented internally or handled through a different regulatory mechanism.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
+                className="inline-flex items-center gap-2 bg-[#d4b06a] hover:bg-[#e1c07d] text-[#07162e] text-sm font-extrabold px-6 py-3.5 rounded-md transition-all shadow-md"
               >
                 Assess a Canadian Device Change <ArrowRight className="h-4 w-4" />
               </Link>
@@ -192,8 +192,8 @@ function CanadaChangeManagementPage() {
           </div>
 
           <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
-            <p className="text-xs font-bold text-navy">Expert Focus:</p>
-            <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e7c985]">Expert Focus:</p>
+            <p className="text-sm sm:text-base text-blue-50 font-medium leading-relaxed mt-2">
               The question is not simply “Did the device change?” It is “Does the change alter the basis on which Health Canada accepted the device’s safety, effectiveness, quality or licensed indications?”
             </p>
           </div>

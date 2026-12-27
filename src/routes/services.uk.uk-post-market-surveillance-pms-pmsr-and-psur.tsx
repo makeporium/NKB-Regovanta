@@ -112,12 +112,12 @@ function UKPMSPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
           <Link
             to="/services/uk-mhra-medical-device-registration-ukca"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
+            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview
           </Link>
@@ -127,7 +127,7 @@ function UKPMSPage() {
               <RefreshCw className="h-3.5 w-3.5" /> Strengthened GB 2025 PMS Rules
             </div>
             <h1 data-lock-h1
-              className="font-display font-extrabold text-navy leading-[1.08] mb-4"
+              className="font-display font-extrabold text-white leading-[1.08] mb-4"
               style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
             >
               UK Post-Market Surveillance (PMS), PMSR &amp; PSUR

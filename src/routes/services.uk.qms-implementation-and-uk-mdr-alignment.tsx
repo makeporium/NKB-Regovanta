@@ -1,125 +1,146 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  ShieldCheck,
-  ArrowRight,
-  Layers,
-  Award,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import ukHeroImg from "@/assets/uk-hero-visual.optimized.webp";
 
-export const Route = createFileRoute("/services/uk/qms-implementation-and-uk-mdr-alignment")({
+export const Route = createFileRoute(
+  "/services/uk/qms-implementation-and-uk-mdr-alignment",
+)({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex, follow" },
-      { title: "UK MDR QMS & ISO 13485 Consulting | NKB Regovanta" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { title: "QMS Implementation & UK MDR 2002 Alignment | NKB Regovanta" },
       {
         name: "description",
-        content: "UK MDR 2002 Quality Management System consulting: ISO 13485:2016 implementation, UKCA technical files, and MHRA QMS compliance in Great Britain.",
+        content:
+          "ISO 13485 Quality Management System (QMS) implementation aligned with UK MDR 2002, MHRA post-market surveillance, UKRP interfaces, and Approved Body audit readiness.",
       },
-      { property: "og:title", content: "UK MDR QMS & ISO 13485 Consulting | NKB Regovanta" },
+      { property: "og:title", content: "QMS Implementation & UK MDR 2002 Alignment | NKB Regovanta" },
       {
         property: "og:description",
-        content: "UK MDR 2002 Quality Management System consulting: ISO 13485:2016 implementation, UKCA technical files, and MHRA QMS compliance in Great Britain.",
+        content:
+          "ISO 13485 QMS implementation aligned with UK MDR 2002, MHRA PMS expectations, and Approved Body audits.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uk/qms-implementation-and-uk-mdr-alignment" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uk/qms-implementation-and-uk-mdr-alignment",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "UK MDR QMS & ISO 13485 Consulting | NKB Regovanta" },
+      { name: "twitter:title", content: "QMS Implementation & UK MDR 2002 Alignment | NKB Regovanta" },
       {
         name: "twitter:description",
-        content: "UK MDR 2002 Quality Management System consulting: ISO 13485:2016 implementation, UKCA technical files, and MHRA QMS compliance in Great Britain.",
+        content:
+          "ISO 13485 QMS implementation aligned with UK MDR 2002, MHRA PMS expectations, and Approved Body audits.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uk/qms-implementation-and-uk-mdr-alignment" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "UK MDR 2002 Quality Management System (QMS) Consulting",
-          description: "ISO 13485 implementation and UK MDR 2002 QMS compliance for medical device manufacturers.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "AdministrativeArea",
-            name: "United Kingdom",
-          },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uk/qms-implementation-and-uk-mdr-alignment",
       },
     ],
   }),
-  component: UKQMSPage,
+  component: UkQmsPage,
 });
 
-function UKQMSPage() {
-  const qmsItems = [
-    "ISO 13485:2016 quality management system adaptation for UK MDR 2002",
-    "Post-market surveillance and UK vigilance reporting standard operating procedures",
-    "Design control, risk management (ISO 14971) and technical documentation linkages",
-    "Supplier quality management and critical subcontractor control",
-    "Internal quality audits and UK Approved Body audit preparation",
-  ];
-
+function UkQmsPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uk-mhra-medical-device-registration-ukca"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl">
-              QMS Implementation &amp; UK MDR Alignment
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              We guide the adaptation of ISO 13485-certified Quality Management Systems to satisfy UK Medical Devices Regulations 2002 and UK Approved Body certification prerequisites.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/services/uk/uk-approved-body-and-conformity-assessment-readiness"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                View Approved Body Audit Readiness <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <h2 className="text-xl font-extrabold text-navy">QMS Areas Covered</h2>
-            <div className="grid grid-cols-1 gap-2.5">
-              {qmsItems.map((item, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-surface/40 border border-gray-200/80 flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Align Your Quality Management System with UK Regulatory Mandates"
-        description="Connect with our quality assurance specialists to ensure total ISO 13485 and UK MDR compliance."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/uk-mhra-medical-device-registration-ukca",
+        backLabel: "Back to UK MHRA Services",
+        eyebrow: "United Kingdom · ISO 13485 & UK MDR 2002",
+        h1: "QMS Implementation & UK MDR Alignment",
+        heroSummary:
+          "Align your ISO 13485 Quality Management System with UK MDR 2002, Great Britain post-market surveillance obligations, UK Responsible Person (UKRP) interfaces, and UK Approved Body expectations without duplicating your global QMS.",
+        heroImage: ukHeroImg,
+        heroImageAlt: "ISO 13485 QMS Implementation and UK MDR 2002 Alignment",
+        ctaLabel: "Discuss UK QMS Alignment",
+        overviewHeading: "Building a UK-Ready Quality Management System",
+        overviewParagraphs: [
+          "Whether preparing for UKCA conformity assessment with a UK Approved Body or strengthening your internal controls under transitional CE recognition, manufacturers must maintain a robust QMS demonstrating ongoing safety, performance, and traceability for Great Britain.",
+          "Rather than maintaining a separate standalone manual for the UK, NKB Regovanta integrates UK MDR 2002 specifics directly into your existing ISO 13485 QMS - covering UKRP communication procedures, DORS record control, UK vigilance and FSCA escalation, PMSR/PSUR outputs, and document retention rules.",
+        ],
+        highlightTitle: "Core UK QMS Integration Points",
+        highlightPoints: [
+          "Seamless integration into existing ISO 13485 & EU MDR procedures",
+          "Defined UKRP communication, document access & escalation SOPs",
+          "Updated post-market surveillance, vigilance & FSCA workflows",
+          "Mock audit readiness for UK Approved Body conformity assessments",
+        ],
+        pillarsHeading: "UK QMS Implementation Services",
+        pillarsSubheading:
+          "Practical quality system alignment built for startups, growing brands, and multi-site global manufacturers.",
+        pillars: [
+          {
+            title: "UK MDR QMS Gap Assessment",
+            desc: "Audit existing Quality Manual, SOPs, and records against ISO 13485, UK MDR 2002, and Great Britain post-market obligations.",
+          },
+          {
+            title: "SOP & Manual Integration",
+            desc: "Draft or update targeted procedures for DORS registration control, UKRP liaison, labelling governance, and Declaration of Conformity management.",
+          },
+          {
+            title: "PMS, Vigilance & FSCA Procedures",
+            desc: "Embed UK-specific complaint handling, trend reporting, adverse incident evaluation, and Field Safety Corrective Action workflows.",
+          },
+          {
+            title: "Risk Management Alignment",
+            desc: "Connect ISO 14971 risk files directly with post-market signals, design changes, CAPA records, and clinical evidence reviews.",
+          },
+          {
+            title: "Supplier & Outsourced Controls",
+            desc: "Structure quality agreements, critical supplier evaluations, and manufacturing change notifications supporting UK technical files.",
+          },
+          {
+            title: "Internal & Mock Approved Body Audits",
+            desc: "Conduct simulated audits verifying objective evidence, traceability, and team readiness before formal certification reviews.",
+          },
+        ],
+        checklistHeading: "Key QMS Deliverables for UK Compliance",
+        checklistItems: [
+          "UK MDR 2002 gap matrix with prioritized remediation roadmap",
+          "Updated Quality Manual & UK regulatory addendum",
+          "UKRP interface, DORS maintenance, and technical file access SOPs",
+          "UK-aligned PMS, vigilance, FSCA, and CAPA procedures",
+          "Internal audit checklist and inspection-readiness briefing",
+        ],
+        faqs: [
+          {
+            q: "Do we need a completely separate QMS for the UK market?",
+            a: "No. Most manufacturers extend their existing ISO 13485 QMS with targeted UK MDR 2002 addenda and procedures covering UKRP duties, DORS listings, and Great Britain vigilance reporting.",
+          },
+          {
+            q: "Is ISO 13485 required for UKCA certification?",
+            a: "For devices requiring UK Approved Body conformity assessment, maintaining an audited ISO 13485-aligned Quality Management System is a foundational requirement.",
+          },
+          {
+            q: "Can NKB Regovanta prepare our team for a UK Approved Body audit?",
+            a: "Yes. We conduct gap reviews, close procedural deficiencies, run mock audits, and guide your team through non-conformity remediation.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "UK Approved Body Readiness",
+            to: "/services/uk/uk-approved-body-and-conformity-assessment-readiness",
+          },
+          {
+            label: "UK MDR Technical Documentation",
+            to: "/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
+          },
+          {
+            label: "UK PMS, PMSR & PSUR",
+            to: "/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur",
+          },
+          {
+            label: "ISO 13485 Implementation",
+            to: "/services/iso-13485-implementation-certification-consulting",
+          },
+        ],
+      }}
+    />
   );
 }

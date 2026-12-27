@@ -1,178 +1,147 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/health-canada-samd-and-cybersecurity-compliance")({
+export const Route = createFileRoute(
+  "/services/canada/health-canada-samd-and-cybersecurity-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Health Canada SaMD & Cybersecurity | NKB Regovanta",
-      },
+      { title: "Health Canada SaMD & Cybersecurity Compliance | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Health Canada SaMD qualification, IEC 62304 lifecycle documentation, cybersecurity threat modelling, and AI/ML change control plans.",
+          "Health Canada Software as a Medical Device (SaMD), AI/ML, IEC 62304, and pre-market medical device cybersecurity consulting under SOR/98-282.",
       },
-      { property: "og:title", content: "Health Canada SaMD & Cybersecurity | NKB Regovanta" },
+      { property: "og:title", content: "Health Canada SaMD & Cybersecurity Compliance | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Health Canada SaMD qualification, IEC 62304 lifecycle documentation, cybersecurity threat modelling, and AI/ML change control plans.",
+          "Health Canada SaMD classification, IEC 62304 lifecycle, AI/ML strategy, and cybersecurity compliance.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/health-canada-samd-and-cybersecurity-compliance" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/health-canada-samd-and-cybersecurity-compliance",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Health Canada SaMD & Cybersecurity | NKB Regovanta" },
+      { name: "twitter:title", content: "Health Canada SaMD & Cybersecurity Compliance | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Health Canada SaMD qualification, IEC 62304 lifecycle documentation, cybersecurity threat modelling, and AI/ML change control plans.",
+          "Health Canada SaMD classification, IEC 62304 lifecycle, AI/ML strategy, and cybersecurity compliance.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/health-canada-samd-and-cybersecurity-compliance" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Health Canada Medical Device Software, SaMD & Cybersecurity Consulting",
-          description: "SaMD qualification, IEC 62304 lifecycle, cybersecurity risk management, and AI/ML predetermined change control in Canada.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: { "@type": "Country", name: "Canada" },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/health-canada-samd-and-cybersecurity-compliance",
       },
     ],
   }),
-  component: CanadaSoftwarePage,
+  component: CanadaSamdPage,
 });
 
-function CanadaSoftwarePage() {
-  const softwareItems = [
-    "Determine whether the software qualifies as a medical device (SaMD / SiMD)",
-    "Assess classification under the Canadian framework (SOR/98-282)",
-    "Define software architecture, clinical algorithms, and system boundaries",
-    "Review software development lifecycle evidence (IEC 62304:2006+A1:2015)",
-    "Review software verification and validation (unit, integration, system testing)",
-    "Review SOUP / COTS / third-party software library controls and bill of materials",
-    "Cybersecurity risk management, threat modeling, and vulnerability mitigation",
-    "Interoperability and medical device data system (MDDS) interface evidence",
-    "Usability and human factors engineering for software interfaces (IEC 62366-1)",
-    "Clinical/performance evidence for software-driven diagnostic or treatment claims",
-    "Predetermined change/change-control strategy for machine-learning-enabled functions",
-    "Post-market monitoring, patching, and software update controls",
-  ];
-
+function CanadaSamdPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200">
-              SaMD &amp; IEC 62304
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Health Canada SaMD &amp; Cybersecurity Compliance
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Software-enabled medical devices and standalone software require a regulatory strategy that connects intended use, classification, software functions, risk controls, verification and validation, cybersecurity and lifecycle change management.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#e03131] hover:bg-[#c92a2a] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Canada Software Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Software Compliance Areas */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-4">Software &amp; Cybersecurity Compliance Framework</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {softwareItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 mt-6">
-              <p className="text-xs font-bold text-navy">Expert Focus:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                For software, the licensing question is not only whether the code works. Health Canada must be able to understand what the software does clinically, how failure could affect the user or patient, and how the manufacturer controls changes after licensing.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Authorize Your Digital Health and SaMD Software in Canada"
-        description="Our software regulatory experts audit lifecycle files, prepare cybersecurity threat analyses, and construct AI/ML change plans."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Services",
+        eyebrow: "Canada · Digital Health, SaMD & AI/ML",
+        h1: "Health Canada SaMD & Cybersecurity Compliance",
+        heroSummary:
+          "Software as a Medical Device (SaMD), connected hardware, and AI/ML-enabled diagnostics face dedicated Health Canada expectations for risk classification, software lifecycle documentation, verification, and cybersecurity. NKB Regovanta aligns your technical dossier with Health Canada guidance and IEC 62304.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Health Canada SaMD and Medical Device Cybersecurity Compliance",
+        ctaLabel: "Discuss Your SaMD Strategy",
+        overviewHeading: "Regulatory Expectations for Software & Connected Devices",
+        overviewParagraphs: [
+          "Health Canada distinguishes standalone software meeting the medical device definition (SaMD) from general wellness or administrative IT tools. Classification depends on the healthcare situation or condition and the significance of the information provided by the software for clinical decision-making.",
+          "For Class II, III, and IV connected devices and SaMD, reviewers evaluate IEC 62304 software lifecycle evidence, verification and validation protocols, usability engineering (IEC 62366-1), cybersecurity threat modeling, SBOM transparency, and post-market vulnerability management plans.",
+        ],
+        highlightTitle: "Core Digital Health Pillars",
+        highlightPoints: [
+          "Qualification and IMDRF-aligned risk classification for SaMD",
+          "IEC 62304 software development, verification & traceability files",
+          "Cybersecurity risk assessment, threat modeling & SBOM documentation",
+          "Change-control strategy for software updates & AI/ML iterations",
+        ],
+        pillarsHeading: "SaMD & Cybersecurity Consulting Scope",
+        pillarsSubheading:
+          "Practical regulatory engineering for digital health startups and connected MedTech manufacturers.",
+        pillars: [
+          {
+            title: "SaMD Qualification & Classification",
+            desc: "Evaluate intended use claims, clinical decision support boundaries, and Health Canada SaMD risk categorization rules.",
+          },
+          {
+            title: "IEC 62304 Lifecycle Documentation",
+            desc: "Structure software development plans, architecture specifications, requirements traceability, unit/integration tests, and release notes.",
+          },
+          {
+            title: "Cybersecurity Risk & Threat Modeling",
+            desc: "Compile design-control security documentation, authentication controls, encryption rationale, and penetration testing summaries.",
+          },
+          {
+            title: "Software Bill of Materials (SBOM)",
+            desc: "Review third-party libraries, SOUP (Software of Unknown Provenance), known vulnerability tracking, and patching workflows.",
+          },
+          {
+            title: "AI/ML & Predetermined Change Control",
+            desc: "Plan training/validation data summaries, bias evaluation, performance metrics, and structured update governance for adaptive algorithms.",
+          },
+          {
+            title: "Post-Market Patch & Vulnerability Strategy",
+            desc: "Align security advisory notices, software updates, and MDL amendment triggers for ongoing cybersecurity maintenance.",
+          },
+        ],
+        checklistHeading: "Key SaMD & Cybersecurity Deliverables",
+        checklistItems: [
+          "SaMD qualification memo and SOR/98-282 classification rationale",
+          "IEC 62304 software requirements, architecture, and traceability matrix",
+          "Software Verification & Validation (V&V) summary report",
+          "Cybersecurity threat model, risk assessment, and SOUP / SBOM inventory",
+          "Usability engineering file (IEC 62366-1) aligned with user workflows",
+          "Software update and post-market vulnerability management SOP",
+        ],
+        faqs: [
+          {
+            q: "Does every healthcare app require Health Canada licensing?",
+            a: "No. Software strictly for wellness, lifestyle tracking, or administrative record-keeping is typically outside medical device scope. Software intended to diagnose, treat, monitor, or drive clinical decisions generally qualifies as SaMD.",
+          },
+          {
+            q: "What cybersecurity documentation does Health Canada expect?",
+            a: "Health Canada expects evidence of secure-by-design architecture, threat modeling, vulnerability/SOUP tracking, security testing summaries, and ongoing post-market patching plans.",
+          },
+          {
+            q: "Do software updates require a new MDL amendment?",
+            a: "It depends on whether the update changes intended use, safety, effectiveness, or performance. We evaluate every release against Health Canada significant-change criteria.",
+          },
+        ],
+        relatedLinks: [
+          {
+            label: "Device & IVD Classification",
+            to: "/services/canada/health-canada-medical-device-and-ivd-classification",
+          },
+          {
+            label: "Technical Documentation Strategy",
+            to: "/services/canada/health-canada-technical-documentation-and-evidence-strategy",
+          },
+          {
+            label: "MDL Amendments & Changes",
+            to: "/services/canada/health-canada-mdl-amendments-and-significant-changes",
+          },
+          {
+            label: "Testing & Lab Coordination",
+            to: "/services/canada/health-canada-testing-strategy-and-laboratory-coordination",
+          },
+        ],
+      }}
+    />
   );
 }

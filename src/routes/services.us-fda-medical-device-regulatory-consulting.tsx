@@ -728,10 +728,12 @@ function USAMarket() {
               <div
                 key={item.value}
                 style={{ animationDelay: `${idx * 120}ms` }}
-                className="group relative overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white/[0.08] px-5 py-6 text-center backdrop-blur-xs shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e7c985] hover:bg-white/[0.14]"
+                className="group relative flex flex-col justify-center overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white/[0.08] px-5 py-6 text-center backdrop-blur-xs shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e7c985] hover:bg-white/[0.14]"
               >
-                <div className="cosmetic-beam-track absolute inset-x-0 top-0 h-1 bg-[#d4b06a]/60" />
-                <p className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight leading-none text-[#f3dca6] group-hover:scale-105 transition-transform duration-300">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 overflow-hidden">
+                  <div className="cosmetic-beam-track h-full w-full bg-[#d4b06a]/60" />
+                </div>
+                <p className="font-display whitespace-nowrap text-2xl sm:text-3xl xl:text-[2rem] font-black tracking-tight leading-none text-[#f3dca6] group-hover:scale-105 transition-transform duration-300">
                   {item.value}
                 </p>
                 <p className="mt-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
