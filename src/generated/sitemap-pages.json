@@ -127,11 +127,56 @@
     ]
   },
   {
+    "route": "/industries/cosmetics/all-international-cosmetic-markets",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/all-international-cosmetic-markets",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/asean-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/asean-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/australia-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/australia-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/california-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/california-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/canada-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/canada-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/china-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/china-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
     "route": "/industries/cosmetics/eu-cosmetics-regulatory-compliance",
     "canonical": "https://www.nkbregovanta.com/industries/cosmetics/eu-cosmetics-regulatory-compliance",
     "legacyRoutes": [
       "/industries/cosmetics/eu"
     ]
+  },
+  {
+    "route": "/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
   },
   {
     "route": "/industries/cosmetics/india-cosmetics-regulatory-compliance",
@@ -153,6 +198,31 @@
     "legacyRoutes": [
       "/industries/cosmetics/india/for-importer"
     ]
+  },
+  {
+    "route": "/industries/cosmetics/japan-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/japan-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/mocra-compliance-usa-cosmetics",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/mocra-compliance-usa-cosmetics",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/south-africa-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/south-africa-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/south-korea-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/south-korea-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/taiwan-cosmetics-regulatory-compliance",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/taiwan-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
   },
   {
     "route": "/industries/cosmetics/uk-cosmetics-regulatory-compliance",

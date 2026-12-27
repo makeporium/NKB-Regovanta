@@ -19,7 +19,7 @@ import {
   HelpCircle,
   AlertCircle,
   RotateCcw,
-  Sparkles,
+  ShieldCheck,
   Link2,
   Search,
   X,
@@ -1605,7 +1605,7 @@ export function RichBlogEditor({ value, onChange, placeholder, articleMeta }: Ri
             Reading time: <strong className="text-slate-800 font-semibold">{readTimeMin} min</strong>
           </span>
           <span className="flex items-center gap-1 text-emerald-700 font-medium">
-            <Sparkles className="h-3.5 w-3.5" />
+            <ShieldCheck className="h-3.5 w-3.5" />
             Automatic CSS & Hyperlink Protection Active
           </span>
         </div>
@@ -1877,7 +1877,7 @@ export function RichBlogEditor({ value, onChange, placeholder, articleMeta }: Ri
                   onClick={handleLinkAllKeywords}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-emerald-800 transition"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <ShieldCheck className="h-3.5 w-3.5" />
                   <span>Link All Detected Keywords</span>
                 </button>
               )}

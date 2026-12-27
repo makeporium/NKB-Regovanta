@@ -128,56 +128,20 @@ function ParallaxMedia({
   src,
   alt,
   className = "h-56 sm:h-64 w-full",
-  speed = 22,
 }: {
   src: string;
   alt: string;
   className?: string;
   speed?: number;
 }) {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const imgRef = useRef<HTMLImageElement | null>(null);
-
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const img = imgRef.current;
-    if (!wrap || !img) return;
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (reduced) return;
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const rect = wrap.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      if (rect.bottom < -60 || rect.top > vh + 60) return;
-      const centerFrac = (rect.top + rect.height / 2 - vh / 2) / vh;
-      const shift = Math.max(-speed, Math.min(speed, centerFrac * -speed));
-      img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.1)`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [speed]);
-
   return (
-    <div ref={wrapRef} className={`overflow-hidden ${className}`}>
+    <div className={`overflow-hidden ${className}`}>
       <img
-        ref={imgRef}
         src={src}
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="h-full w-full object-cover will-change-transform transition-transform duration-300 ease-out"
-        style={{ transform: "scale(1.1)" }}
+        className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
       />
     </div>
   );
@@ -187,7 +151,6 @@ function Reveal({
   children,
   className = "",
   delay = 0,
-  direction = "up",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -204,7 +167,7 @@ function Reveal({
       return;
     }
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
+    if (rect.top < window.innerHeight * 1.05) {
       setPhase("visible");
       return;
     }
@@ -216,31 +179,18 @@ function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px 100px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const hiddenClass =
-    direction === "left"
-      ? "reveal-hidden-left"
-      : direction === "right"
-        ? "reveal-hidden-right"
-        : "reveal-hidden";
-  const visibleClass =
-    direction === "left"
-      ? "reveal-visible-left"
-      : direction === "right"
-        ? "reveal-visible-right"
-        : "reveal-visible";
-
-  const animClass = phase === "hidden" ? hiddenClass : phase === "visible" ? visibleClass : "";
+  const animClass = phase === "hidden" ? "reveal-hidden" : phase === "visible" ? "reveal-visible" : "";
 
   return (
     <div
       ref={ref}
-      style={phase === "visible" && delay > 0 ? { animationDelay: `${delay}ms` } : undefined}
+      style={phase === "visible" && delay > 0 ? { animationDelay: `${Math.min(delay, 200)}ms` } : undefined}
       className={`${animClass} ${className}`.trim()}
     >
       {children}
@@ -290,7 +240,7 @@ const statsStrip = [
   { icon: Users, value: "Since 2018", label: "Regulatory & Quality Expertise" },
   { icon: Layers, countTarget: 350, countSuffix: "+", label: "Regulatory & Quality Projects" },
   { icon: Globe2, countTarget: 15, countSuffix: "+", label: "Countries Supported" },
-  { icon: MapPin, value: "Global & Pan-India", label: "Regulatory Support & Liaison" },
+  { icon: MapPin, value: "International & Domestic Reach", label: "Regulatory Support & Liaison" },
   { icon: Handshake, value: "End-to-End", label: "From Strategy to Market Access" },
   { icon: Briefcase, value: "Dedicated", label: "Dedicated Resources" },
 ];
@@ -540,93 +490,195 @@ const comprehensiveTiles = [
 
 const globalLifecyclePillars = [
   {
-    title: "Global regulatory strategy and market entry planning",
+    title: "Global Regulatory Strategy and Market Entry Planning",
     text: "Assess classification, intended purpose, existing approvals, predicates, market priorities, evidence gaps, testing, costs, timelines and local representation.",
   },
   {
-    title: "Multi-country registration",
+    title: "Multi-Country Registration",
     text: "Establish a common documentation foundation, adapt dossiers to country-specific requirements, sequence submissions, manage applications and resolve queries.",
   },
   {
-    title: "Technical documentation",
+    title: "Technical Documentation",
     text: "DMF, PMF, STED, eSTAR, design documentation, Essential Principles, GSPR, CER, PER, BEP, BER, risk management, software documentation, PMS, PMCF, PMPF, labelling and scientific justifications.",
   },
   {
-    title: "Submission remediation",
+    title: "Submission Remediation",
     text: "Identify underlying evidence and documentation gaps, prepare technically justified responses and support pending applications subject to authorisation.",
   },
   {
-    title: "Lifecycle management",
+    title: "Lifecycle Management",
     text: "Design, site, material, sterilisation and labelling changes; model additions, renewals, retention, vigilance and regulatory intelligence.",
   },
 ];
 
 const scientificItems = [
-  "ISO 10993 biological evaluation; BEP and BER",
-  "ISO 10993-17 toxicological risk assessment",
-  "ISO 10993-18 chemical characterisation assessment",
-  "Extractables and leachables; material safety and exposure assessment",
-  "Margin of Safety, NOAEL and toxicological endpoints",
-  "Scientific literature review, clinical evidence gaps and benefit-risk assessment",
-  "Scientific justifications and testing gap assessment",
+  {
+    title: "Biological Evaluation Planning (ISO 10993 BEP & BER)",
+    desc: "Assesses device materials and patient contact to determine which biological safety studies are needed.",
+  },
+  {
+    title: "Toxicological Risk Assessment (ISO 10993-17)",
+    desc: "Evaluates whether chemical substances released from device materials stay within safe daily exposure limits.",
+  },
+  {
+    title: "Chemical Characterisation (ISO 10993-18)",
+    desc: "Identifies chemicals and additives in device materials to support safety evaluations and avoid unnecessary animal testing.",
+  },
+  {
+    title: "Extractables, Leachables & Exposure Modelling",
+    desc: "Measures substances that could migrate from containers or device parts into patients during clinical use.",
+  },
+  {
+    title: "Safety Margin & Endpoint Justification",
+    desc: "Calculates Margin of Safety (MoS) and No Observed Adverse Effect Levels (NOAEL) to defend material safety.",
+  },
+  {
+    title: "Clinical Literature & Benefit-Risk Appraisal",
+    desc: "Reviews published clinical data to close evidence gaps and justify overall device safety versus clinical benefit.",
+  },
+  {
+    title: "Scientific Waivers & Testing Gap Strategy",
+    desc: "Identifies where existing material history or predicate equivalence can replace redundant lab tests.",
+  },
 ];
 
 const testingItems = [
-  "Biocompatibility: ISO 10993",
-  "Electrical safety: IEC 60601; EMC: IEC 60601-1-2",
-  "Risk management: ISO 14971; software lifecycle: IEC 62304",
-  "Usability: IEC 62366-1",
-  "Packaging: ISO 11607; transportation validation",
-  "Sterilisation validation and residuals",
-  "Accelerated and real-time ageing, stability and shelf life",
-  "Product-specific performance testing, cybersecurity and IVD analytical and clinical performance",
+  {
+    title: "Biocompatibility Testing (ISO 10993)",
+    desc: "Verifies that device materials do not cause skin irritation, sensitisation, toxicity, or tissue reactions.",
+  },
+  {
+    title: "Electrical Safety & EMC (IEC 60601 / 60601-1-2)",
+    desc: "Tests powered medical devices for shock protection, thermal safety, and electromagnetic interference immunity.",
+  },
+  {
+    title: "Risk Management & Software Lifecycle (ISO 14971 & IEC 62304)",
+    desc: "Pairs hazard identification and mitigation files with controlled medical software design and verification records.",
+  },
+  {
+    title: "Usability & Human Factors (IEC 62366-1)",
+    desc: "Evaluates user interfaces, screens, and labels to prevent risky operator or patient use errors.",
+  },
+  {
+    title: "Sterile Packaging & Transit Validation (ISO 11607)",
+    desc: "Confirms sterile barriers hold up through sealing, distribution shock, vibration, and storage conditions.",
+  },
+  {
+    title: "Sterilisation Validation & Chemical Residuals",
+    desc: "Validates EO, radiation, or steam sterilisation cycles and ensures post-sterilisation residues remain safe.",
+  },
+  {
+    title: "Ageing, Stability & Shelf-Life Studies",
+    desc: "Uses accelerated and real-time ageing tests to establish how long performance and sterility remain reliable.",
+  },
+  {
+    title: "Performance, Cybersecurity & IVD Accuracy Testing",
+    desc: "Coordinates bench functionality, connected-device cybersecurity checks, and IVD analytical or clinical trials.",
+  },
 ];
 
 const emergingTechPillars = [
   {
-    title: "SaMD",
-    text: "Qualification, classification, intended use, IEC 62304, verification and validation, cybersecurity, clinical evaluation and submission strategy.",
+    title: "Software as a Medical Device (SaMD)",
+    text: "Software qualification, risk classification, IEC 62304 coding lifecycle, cybersecurity, clinical evaluation and submission strategy.",
   },
   {
-    title: "AI/ML medical devices",
-    text: "Algorithm performance, data and validation strategy, clinical evidence, AI risk management, human factors and change management.",
+    title: "AI & Machine Learning Medical Devices",
+    text: "Algorithm validation, training dataset quality, bias mitigation, human factors and controlled post-clearance model update plans.",
   },
   {
-    title: "Digital health",
-    text: "Remote monitoring, wearables, contactless monitoring, connected equipment, clinical decision support and digital diagnostics.",
+    title: "Digital Health & Connected Devices",
+    text: "Remote patient monitoring, wearables, contactless sensors, clinical decision support and mobile diagnostic tools.",
   },
   {
-    title: "Novel medical devices",
-    text: "Predicate assessment, new device pathways, De Novo strategy, clinical evidence planning and scientific justification.",
+    title: "Novel & Breakthrough Medical Devices",
+    text: "Predicate feasibility checks, new-device India (MD-26/27) or US FDA De Novo pathways, clinical planning and scientific justification.",
   },
 ];
 
 const aestheticItems = [
-  "Dermal fillers, hyaluronic acid injectables and aesthetic implants",
-  "Microneedling, lasers, IPL, RF and HIFU",
-  "Skin rejuvenation, body contouring and hair removal technologies",
-  "Medical device versus cosmetic classification; claims assessment",
-  "CDSCO import and manufacturing strategy; US FDA pathway; EU MDR Annex XVI applicability",
-  "Clinical evidence, biocompatibility, toxicology, electrical safety, EMC and performance testing",
-  "Technical documentation, submissions and query management",
+  {
+    title: "Dermal Fillers & Aesthetic Implants",
+    desc: "Regulatory classification, biocompatibility, and clinical dossier planning for hyaluronic acid injectables and soft-tissue implants.",
+  },
+  {
+    title: "Energy-Based Aesthetics (Lasers, IPL, RF, HIFU & Microneedling)",
+    desc: "Electrical safety, EMC, optical/thermal performance evidence, and device registration across India, US, and Europe.",
+  },
+  {
+    title: "Skin Rejuvenation & Body Contouring Systems",
+    desc: "Substantiation for fat-reduction, toning, and resurfacing systems with clinical safety documentation.",
+  },
+  {
+    title: "Device vs Cosmetic Classification Boundary",
+    desc: "Determines whether claims, depth of action, and ingredients place a product under cosmetic law or medical device rules.",
+  },
+  {
+    title: "India CDSCO, US FDA & EU MDR Annex XVI Pathways",
+    desc: "Covers non-medical aesthetic products regulated under EU MDR Annex XVI alongside US FDA and Indian licensing routes.",
+  },
+  {
+    title: "Aesthetic Lab & Biocompatibility Evidence",
+    desc: "Coordinates ISO 10993 safety, electrical/EMC testing, and clinical evidence matched to aesthetic indications.",
+  },
+  {
+    title: "Dossier Writing & Deficiency Resolution",
+    desc: "Prepares full technical files, labels, and scientifically backed replies to regulatory authority queries.",
+  },
 ];
 
 const ivdItems = [
-  "IVD classification and pathway assessment",
-  "CDSCO import and manufacturing licensing; new IVD approvals",
-  "US FDA IVD strategy and EU IVDR compliance",
-  "Scientific validity, analytical and clinical performance",
-  "Performance evaluation plans and reports",
-  "Stability, risk management, PMPF and technical documentation",
+  {
+    title: "IVD Risk Classification & Pathway Scoping",
+    desc: "Maps Class A-D risk levels and regulatory approval routes across CDSCO India, EU IVDR, and US FDA.",
+  },
+  {
+    title: "CDSCO IVD Import, Manufacturing & Novel Kit Approvals",
+    desc: "Handles MD-14/15 import licences, MD-3 to MD-10 manufacturing permits, and MD-28/29 approvals for novel diagnostic kits.",
+  },
+  {
+    title: "US FDA & EU IVDR Global Submissions",
+    desc: "Prepares 510(k)/CLIA strategies for the US and Annex II/III technical files plus Notified Body readiness for EU IVDR.",
+  },
+  {
+    title: "Scientific Validity, Analytical & Clinical Performance",
+    desc: "Documents sensitivity, specificity, precision, interference, and real patient sample performance evidence.",
+  },
+  {
+    title: "Performance Evaluation Plans & Reports (PEP / PER)",
+    desc: "Compiles structured EU IVDR and Indian performance evaluation reports tying literature and study data together.",
+  },
+  {
+    title: "Reagent Stability, Risk Files & Post-Market Follow-Up (PMPF)",
+    desc: "Establishes shelf-life/in-use stability protocols, ISO 14971 risk files, and post-market diagnostic monitoring.",
+  },
 ];
 
 const qmsItems = [
-  "ISO 13485 implementation and certification readiness",
-  "US FDA QMSR and MDSAP readiness",
-  "QMS gap assessment, quality manuals and SOPs",
-  "ISO 14971 risk management and design controls",
-  "Supplier qualification, internal audits, CAPA and change control",
-  "Complaint handling, process validation, inspection readiness and nonconformity responses",
+  {
+    title: "ISO 13485 Setup & Certification Readiness",
+    desc: "Builds the international quality management system required by medical device regulators and Notified Bodies.",
+  },
+  {
+    title: "US FDA QMSR & MDSAP Multi-Country Audits",
+    desc: "Aligns procedures with US FDA quality rules (QMSR) and prepares for single-audit MDSAP coverage across five countries.",
+  },
+  {
+    title: "Gap Audits, Quality Manuals & SOP Writing",
+    desc: "Identifies missing quality controls and writes practical Standard Operating Procedures tailored to daily factory workflows.",
+  },
+  {
+    title: "Design Controls & Risk Management (ISO 14971)",
+    desc: "Integrates engineering design history tracking (DHF) and patient hazard reviews from early R&D onward.",
+  },
+  {
+    title: "Supplier Audits, Internal Audits & CAPA Management",
+    desc: "Establishes vendor qualification, routine self-inspections, and Corrective and Preventive Action tracking.",
+  },
+  {
+    title: "Inspection Readiness & Nonconformity Remediation",
+    desc: "Prepares teams through mock audits and drafts evidence-based responses to resolve audit observations quickly.",
+  },
 ];
 
 const representationRegions = [
@@ -648,60 +700,60 @@ const oneProductFlow = [
 ];
 
 const whyPartnerPoints = [
-  { title: "20+ years of senior regulatory expertise", icon: Users },
-  { title: "Professionals with prior CDSCO experience", icon: Award },
-  { title: "Integrated regulatory, scientific and technical expertise", icon: FlaskConical },
-  { title: "Dedicated project resources and clear ownership", icon: Briefcase },
-  { title: "Multi-country regulatory planning", icon: Globe2 },
-  { title: "Evidence-based cost optimisation where permitted", icon: Scale },
-  { title: "Proactive regulatory management and query resolution", icon: Activity },
-  { title: "Weekly progress updates", icon: TrendingUp },
-  { title: "Flexible project-based and long-term outsourcing models", icon: Handshake },
+  { title: "20+ Years of Senior Regulatory Expertise", icon: Users },
+  { title: "Professionals with Prior CDSCO Experience", icon: Award },
+  { title: "Integrated Regulatory, Scientific and Technical Expertise", icon: FlaskConical },
+  { title: "Dedicated Project Resources and Clear Ownership", icon: Briefcase },
+  { title: "Multi-Country Regulatory Planning", icon: Globe2 },
+  { title: "Evidence-Based Cost Optimisation Where Permitted", icon: Scale },
+  { title: "Proactive Regulatory Management and Query Resolution", icon: Activity },
+  { title: "Weekly Progress Updates", icon: TrendingUp },
+  { title: "Flexible Project-Based and Long-Term Outsourcing Models", icon: Handshake },
 ];
 
 const engagementProcess = [
-  { num: "01", title: "Product and market assessment", detail: "Intended purpose, approvals and target markets.", icon: FileText },
-  { num: "02", title: "Regulatory pathway and gap assessment", detail: "Classification, evidence and risks.", icon: Activity },
-  { num: "03", title: "Global roadmap", detail: "Priorities, deliverables, responsibilities and timelines.", icon: Globe2 },
-  { num: "04", title: "Documentation and scientific evaluation", detail: "", icon: BookOpen },
-  { num: "05", title: "Submission and regulatory communication", detail: "", icon: Layers },
-  { num: "06", title: "Query management and approval support", detail: "", icon: CheckCircle2 },
-  { num: "07", title: "Post-approval and lifecycle compliance", detail: "", icon: ShieldCheck },
+  { num: "01", title: "Product and Market Assessment", detail: "Review intended purpose, existing approvals, and target launch countries.", icon: FileText },
+  { num: "02", title: "Regulatory Pathway and Gap Assessment", detail: "Identify classification rules, missing studies, and technical risks.", icon: Activity },
+  { num: "03", title: "Global Roadmap", detail: "Set clear market priorities, deliverables, ownership, and timelines.", icon: Globe2 },
+  { num: "04", title: "Documentation and Scientific Evaluation", detail: "Compile technical files, toxicology assessments, and lab test plans.", icon: BookOpen },
+  { num: "05", title: "Submission and Regulatory Communication", detail: "Lodge compliant portal applications across target health authorities.", icon: Layers },
+  { num: "06", title: "Query Management and Approval Support", detail: "Draft evidence-backed replies to authority deficiency letters.", icon: CheckCircle2 },
+  { num: "07", title: "Post-Approval and Lifecycle Compliance", detail: "Manage renewals, design changes, vigilance, and licence retention.", icon: ShieldCheck },
 ];
 
 const verifiedCaseStudies = [
   {
-    title: "Converting a legacy technical file to EU MDR without rebuilding everything from zero",
+    title: "Converting a Legacy Technical File to EU MDR Without Rebuilding Everything from Zero",
     summary:
       "Multi-market gap assessment and technical file remediation aligning existing legacy evidence with EU MDR Annex II/III requirements.",
     to: "/case-studies/converting-a-legacy-technical-file-to-mdr-without-rebuilding-everything-from-zero",
   },
   {
-    title: "Using predicate and material equivalence to avoid repeating biocompatibility testing without regulatory need",
+    title: "Using Predicate and Material Equivalence to Avoid Repeating Biocompatibility Testing Without Regulatory Need",
     summary:
       "Scientific justification and toxicological evaluation demonstrating equivalence without unnecessary duplicate biological testing.",
     to: "/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need",
   },
   {
-    title: "Medical device testing strategy: test smarter, cover more",
+    title: "Medical Device Testing Strategy: Test Smarter, Cover More",
     summary:
       "Coordinated international standards selection and multi-market testing reuse to reduce avoidable test duplication.",
     to: "/case-studies/medical-device-testing-strategy-test-smarter-cover-more",
   },
   {
-    title: "Australia TGA ARTG inclusion case study",
+    title: "Australia TGA ARTG Inclusion Case Study",
     summary:
       "Structured classification, conformity evidence alignment and Sponsor coordination for Australian ARTG registration.",
     to: "/case-studies/australia-tga-artg-inclusion-case-study",
   },
   {
-    title: "AI and algorithm intended-use boundary and labelling alignment",
+    title: "AI and Algorithm Intended-Use Boundary and Labelling Alignment",
     summary:
       "Addressing regulatory scope, algorithm claim alignment and clinical evidence expectations for intelligent medical software.",
     to: "/case-studies/the-algorithm-can-do-more-should-the-label",
   },
   {
-    title: "Avoiding duplicate simulated-use work by leveraging an already-marketed safety feature",
+    title: "Avoiding Duplicate Simulated-Use Work by Leveraging an Already-Marketed Safety Feature",
     summary:
       "Structured human factors and design verification argument using existing marketed clinical and usability data.",
     to: "/case-studies/avoiding-duplicate-simulated-use-work-by-leveraging-an-already-marketed-safety-feature",
@@ -709,15 +761,15 @@ const verifiedCaseStudies = [
 ];
 
 const knowledgeCentreGuides = [
-  "Global market access guide",
-  "CDSCO import licence checklist",
-  "FDA 510(k) readiness checklist",
-  "EU MDR technical documentation checklist",
-  "IVDR performance evaluation checklist",
-  "Biocompatibility testing guide",
-  "SaMD readiness checklist",
-  "Global registration comparison guide",
-  "Regulatory change assessment guide",
+  "Global Market Access Guide",
+  "CDSCO Import Licence Checklist",
+  "FDA 510(k) Readiness Checklist",
+  "EU MDR Technical Documentation Checklist",
+  "IVDR Performance Evaluation Checklist",
+  "Biocompatibility Testing Guide",
+  "SaMD Readiness Checklist",
+  "Global Registration Comparison Guide",
+  "Regulatory Change Assessment Guide",
 ];
 
 const faqs = [
@@ -862,29 +914,6 @@ function GlobalRegulatoryAffairsPage() {
   const [resourceSuccess, setResourceSuccess] = useState<string | null>(null);
 
   const heroBgRef = useRef<HTMLImageElement | null>(null);
-
-  useEffect(() => {
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (reduced) return;
-
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const y = window.scrollY;
-        if (heroBgRef.current) {
-          const offset = Math.min(75, y * 0.16);
-          heroBgRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.05)`;
-        }
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
 
   function toggleMulti(list: string[], value: string, setter: (v: string[]) => void) {
     setter(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
@@ -1049,7 +1078,7 @@ function GlobalRegulatoryAffairsPage() {
         <div className="relative z-10 w-full mx-auto max-w-7xl px-4 pt-5 pb-6 sm:px-6 sm:pt-6 sm:pb-7 lg:px-8 lg:py-6">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-3 lg:pr-10">
-              <div className="border-l-4 border-[#c29b57] pl-4 space-y-1 animate-in fade-in slide-in-from-bottom-2 duration-600">
+              <div className="space-y-1">
                 <h1
                   data-lock-h1="true"
                   className="font-display text-2xl font-extrabold leading-[1.1] tracking-tight text-[#0e2448] sm:text-3xl lg:text-[35px] xl:text-[39px]"
@@ -1062,30 +1091,30 @@ function GlobalRegulatoryAffairsPage() {
                 </p>
               </div>
 
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0e2448]/75 animate-in fade-in slide-in-from-bottom-2 duration-600 delay-75">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0e2448]/75">
                 One Regulatory Partner. Multiple Markets. Comprehensive Solutions.
               </p>
 
-              <p className="text-[13px] sm:text-[14px] leading-relaxed text-[#253a56] font-medium max-w-[590px] animate-in fade-in slide-in-from-bottom-3 duration-700 delay-100">
+              <p className="text-[13px] sm:text-[14px] leading-relaxed text-[#253a56] font-medium max-w-[590px]">
                 NKB Regovanta Solutions Pvt. Ltd. provides comprehensive global medical device and in-vitro diagnostic regulatory consulting services to manufacturers, importers, exporters, healthcare innovators and multinational organisations seeking access to international healthcare markets.
               </p>
 
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 pt-1 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-200">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 pt-1">
                 <a
                   href="#global-assessment"
                   data-track="cta"
-                  className="group inline-flex whitespace-nowrap items-center gap-2 rounded-md bg-[#0e2448] px-4 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
+                  className="group inline-flex whitespace-nowrap items-center gap-2 rounded-md bg-[#0e2448] px-4 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-sm transition-all duration-500 ease-out hover:bg-[#0a192f] hover:shadow-md"
                 >
                   <span>Discuss Your Global Regulatory Requirements</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#d4b06a] transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#d4b06a] transition-transform duration-500 group-hover:translate-x-1" />
                 </a>
                 <Link
                   to="/contact"
                   data-track="cta"
-                  className="group inline-flex whitespace-nowrap items-center gap-2 rounded-md border border-[#0e2448]/35 bg-white px-4 py-2.5 text-xs sm:text-[13px] font-bold text-[#0e2448] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c29b57] hover:bg-white hover:shadow-sm"
+                  className="group inline-flex whitespace-nowrap items-center gap-2 rounded-md border border-[#0e2448]/35 bg-white px-4 py-2.5 text-xs sm:text-[13px] font-bold text-[#0e2448] transition-all duration-500 ease-out hover:border-[#c29b57] hover:bg-white hover:shadow-sm"
                 >
                   <span>Request a Customised Proposal</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#b48c46] transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#b48c46] transition-transform duration-500 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
@@ -1105,23 +1134,29 @@ function GlobalRegulatoryAffairsPage() {
         </div>
       </section>
 
-      {/* 2. Global Expertise at a Glance (Navy Credibility Strip matching Reference) */}
-      <section className="bg-gradient-to-r from-[#0a192f] via-[#0e2448] to-[#0a192f] text-white border-b border-[#071222]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-white/15">
+      {/* 2. Global Expertise at a Glance (Highlighted Navy-Cobalt-Gold Strip) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white border-y border-[#c29b57]/30 py-6 sm:py-8">
+        <div className="pointer-events-none absolute -top-20 left-1/4 h-56 w-56 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-56 w-56 rounded-full bg-[#c29b57]/15 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
             {statsStrip.map((stat, idx) => {
               const Icon = stat.icon;
               return (
-                <Reveal key={stat.label} delay={idx * 65} className="flex flex-col items-center justify-center px-3 py-4 text-center">
-                  <Icon className="mb-1.5 h-5 w-5 text-[#d4b06a] transition-transform duration-300 hover:scale-110" strokeWidth={1.75} />
-                  <div className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                <Reveal
+                  key={stat.label}
+                  delay={idx * 65}
+                  className="flex flex-col items-center justify-center rounded-2xl border border-white/12 bg-white/[0.06] px-3 py-4.5 text-center backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+                >
+                  <Icon className="mb-2 h-5 w-5 text-[#d4b06a] transition-transform duration-300 hover:scale-110" strokeWidth={1.75} />
+                  <div className="font-display text-2xl sm:text-[26px] font-black tracking-tight text-white leading-tight">
                     {stat.countTarget ? (
                       <CountUpStat target={stat.countTarget} suffix={stat.countSuffix} />
                     ) : (
                       stat.value
                     )}
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium leading-snug text-white/80">{stat.label}</div>
+                  <div className="mt-1.5 text-[11.5px] font-semibold leading-snug text-blue-100/85">{stat.label}</div>
                 </Reveal>
               );
             })}
@@ -1149,7 +1184,7 @@ function GlobalRegulatoryAffairsPage() {
           <Reveal className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Explore your target regulatory market
+                Explore Your Target Regulatory Market
               </h2>
             </div>
             <div className="lg:col-span-6">
@@ -1210,7 +1245,7 @@ function GlobalRegulatoryAffairsPage() {
                     Jurisdiction Scope &amp; Deliverables
                   </p>
                   <h3 className="font-display text-lg font-extrabold text-[#0e2448]">
-                    Select a market to view detailed scope or explore additional countries
+                    Select a Market to View Detailed Scope or Explore Additional Countries
                   </h3>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -1275,7 +1310,7 @@ function GlobalRegulatoryAffairsPage() {
                 {/* Additional international markets card */}
                 <div className="lg:col-span-4 rounded-xl bg-gradient-to-br from-[#0e2448] to-[#0a192f] p-5 text-white space-y-3">
                   <h4 className="font-display text-base font-extrabold text-white">
-                    Additional international markets
+                    Additional International Markets
                   </h4>
                   <p className="text-xs leading-relaxed text-white/85">
                     We assess regulatory feasibility for South Korea, Japan, Singapore, Malaysia, Thailand, Indonesia, Vietnam, Mexico, South Africa, Egypt and other markets. Registration execution and local representation depend on product requirements and available partnerships.
@@ -1300,7 +1335,7 @@ function GlobalRegulatoryAffairsPage() {
           <Reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="space-y-1.5 max-w-3xl">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Comprehensive global regulatory affairs services
+                End-to-End Global Medical Device &amp; IVD Services
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">
                 Beyond registration. Complete regulatory lifecycle support.
@@ -1385,7 +1420,7 @@ function GlobalRegulatoryAffairsPage() {
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-4 space-y-1">
                   <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
-                    One product. Multiple markets.
+                    One Product. Multiple Markets.
                   </h2>
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#d4b06a]">
                     One coordinated global regulatory strategy.
@@ -1438,17 +1473,20 @@ function GlobalRegulatoryAffairsPage() {
             </Reveal>
             <Reveal direction="right" delay={80} className="lg:col-span-7 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Scientific, toxicological and product safety expertise
+                Product Safety, Toxicology &amp; Material Risk Evaluation
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">Regulatory decisions backed by science.</p>
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                 Scientific evidence is fundamental to establishing product safety and addressing regulatory deficiencies. We evaluate existing evidence based on product characteristics, patient contact and applicable requirements.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-[#2f435d]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-[#2f435d]">
                 {scientificItems.map((item) => (
-                  <li key={item} className="flex items-start gap-2 rounded-lg border border-[#e0e6f0] bg-white p-3">
+                  <li key={item.title} className="flex items-start gap-2.5 rounded-lg border border-[#e0e6f0] bg-white p-3.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c29b57]" />
-                    <span>{item}</span>
+                    <div>
+                      <span className="block font-bold text-[#0e2448]">{item.title}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#4f617a]">{item.desc}</span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -1473,19 +1511,22 @@ function GlobalRegulatoryAffairsPage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <Reveal direction="left" className="lg:col-span-7 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Medical device testing and international standards
+                Pre-Market Laboratory Testing Coordination
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">
-                The right testing strategy. Stronger regulatory submissions.
+                Choosing the right lab tests early avoids costly delays and repeat studies during global submissions.
               </p>
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                 We identify applicable standards, review protocols, coordinate suitable external laboratories and assess reports for regulatory readiness.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-[#2f435d]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-[#2f435d]">
                 {testingItems.map((item) => (
-                  <li key={item} className="flex items-start gap-2 rounded-lg border border-[#e0e6f0] bg-[#f8fafd] p-3">
+                  <li key={item.title} className="flex items-start gap-2.5 rounded-lg border border-[#e0e6f0] bg-[#f8fafd] p-3.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c29b57]" />
-                    <span>{item}</span>
+                    <div>
+                      <span className="block font-bold text-[#0e2448]">{item.title}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#4f617a]">{item.desc}</span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -1528,7 +1569,7 @@ function GlobalRegulatoryAffairsPage() {
             </Reveal>
             <Reveal direction="right" delay={80} className="lg:col-span-7 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Specialised expertise for emerging healthcare technologies
+                Approvals for Software (SaMD), AI &amp; Connected Medical Devices
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">
                 Empowering the next generation of healthcare innovation.
@@ -1565,7 +1606,7 @@ function GlobalRegulatoryAffairsPage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <Reveal direction="left" className="lg:col-span-7 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Cosmetic and aesthetic medical devices
+                Regulatory Approvals for Aesthetic &amp; Cosmetic Medical Devices
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">
                 Specialised regulatory expertise at the intersection of beauty and medical technology.
@@ -1573,11 +1614,14 @@ function GlobalRegulatoryAffairsPage() {
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                 Classification depends on intended purpose, mechanism of action, invasiveness, claims and jurisdiction.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-[#2f435d]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-[#2f435d]">
                 {aestheticItems.map((item) => (
-                  <li key={item} className="flex items-start gap-2 rounded-lg border border-[#e0e6f0] bg-[#f8fafd] p-3">
+                  <li key={item.title} className="flex items-start gap-2.5 rounded-lg border border-[#e0e6f0] bg-[#f8fafd] p-3.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c29b57]" />
-                    <span>{item}</span>
+                    <div>
+                      <span className="block font-bold text-[#0e2448]">{item.title}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#4f617a]">{item.desc}</span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -1620,7 +1664,7 @@ function GlobalRegulatoryAffairsPage() {
             </Reveal>
             <Reveal direction="right" delay={80} className="lg:col-span-7 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Dedicated IVD regulatory services
+                In-Vitro Diagnostic (IVD) Kit &amp; Analyser Approvals
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">
                 Specialised regulatory solutions for diagnostic innovation.
@@ -1628,11 +1672,14 @@ function GlobalRegulatoryAffairsPage() {
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                 We support diagnostic reagents, test kits, clinical chemistry, immunoassays, molecular diagnostics, point-of-care tests, instruments and companion diagnostics.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-[#2f435d]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-[#2f435d]">
                 {ivdItems.map((item) => (
-                  <li key={item} className="flex items-start gap-2 rounded-lg border border-[#e0e6f0] bg-white p-3">
+                  <li key={item.title} className="flex items-start gap-2.5 rounded-lg border border-[#e0e6f0] bg-white p-3.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c29b57]" />
-                    <span>{item}</span>
+                    <div>
+                      <span className="block font-bold text-[#0e2448]">{item.title}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#4f617a]">{item.desc}</span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -1657,17 +1704,20 @@ function GlobalRegulatoryAffairsPage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <Reveal direction="left" className="lg:col-span-7 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Quality management systems and global compliance
+                Quality Management Systems (ISO 13485, FDA QMSR &amp; MDSAP)
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">Build quality into your organisation.</p>
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                 We assist manufacturers in establishing practical systems aligned with applicable regulatory requirements.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-[#2f435d]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-[#2f435d]">
                 {qmsItems.map((item) => (
-                  <li key={item} className="flex items-start gap-2 rounded-lg border border-[#e0e6f0] bg-[#f8fafd] p-3">
+                  <li key={item.title} className="flex items-start gap-2.5 rounded-lg border border-[#e0e6f0] bg-[#f8fafd] p-3.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c29b57]" />
-                    <span>{item}</span>
+                    <div>
+                      <span className="block font-bold text-[#0e2448]">{item.title}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#4f617a]">{item.desc}</span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -1701,7 +1751,7 @@ function GlobalRegulatoryAffairsPage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <Reveal direction="left" className="lg:col-span-7 space-y-3">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                International local regulatory representation
+                In-Country Legal Representation (Authorised Agent &amp; RP)
               </h2>
               <p className="text-sm font-semibold text-[#b48c46]">Your regulatory connection across global markets.</p>
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
@@ -1757,7 +1807,7 @@ function GlobalRegulatoryAffairsPage() {
           <Reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Global regulatory engagement process
+                Step-by-Step Global Approval Process
               </h2>
               <p className="mt-1 text-sm text-[#4f617a]">
                 A structured approach to international market access.
@@ -1807,7 +1857,7 @@ function GlobalRegulatoryAffairsPage() {
           <Reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Regulatory case studies
+                Regulatory Case Studies
               </h2>
               <p className="mt-1 text-sm font-semibold text-[#b48c46]">
                 Regulatory challenges. Scientific solutions. Practical outcomes.
@@ -1851,7 +1901,7 @@ function GlobalRegulatoryAffairsPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-8">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-              Frequently asked questions
+              Frequently Asked Questions
             </h2>
           </Reveal>
 
@@ -1895,7 +1945,7 @@ function GlobalRegulatoryAffairsPage() {
             <div className="lg:col-span-6 space-y-6 pt-1">
               <Reveal>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                  Why partner with NKB Regovanta?
+                  Why Partner with NKB Regovanta?
                 </h2>
                 <p className="mt-1 text-sm font-semibold text-[#b48c46]">
                   Beyond regulatory submissions. A strategic regulatory partnership.
@@ -1937,7 +1987,7 @@ function GlobalRegulatoryAffairsPage() {
               <div className="rounded-2xl border border-[#dce4f0] bg-white p-5 sm:p-7 shadow-lg">
                 <div className="mb-4 border-b border-[#ebf0f7] pb-3">
                   <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448]">
-                    Get your preliminary global regulatory assessment
+                    Get Your Preliminary Global Regulatory Assessment
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-[#4f617a]">
                     Ready to take your medical device global? Tell us about your product, existing approvals and target markets.
@@ -2268,7 +2318,7 @@ function GlobalRegulatoryAffairsPage() {
             </Reveal>
             <Reveal direction="right" delay={80} className="lg:col-span-7 space-y-5">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                Your innovation deserves the right regulatory partner.
+                Your Innovation Deserves the Right Regulatory Partner.
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#4f617a]">
                 From your first regulatory assessment to international market expansion, NKB Regovanta brings together regulatory expertise, scientific understanding and technical capabilities throughout the medical device lifecycle.
@@ -2308,7 +2358,7 @@ function GlobalRegulatoryAffairsPage() {
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
-                Regulatory knowledge centre
+                Regulatory Knowledge Centre
               </h2>
               <p className="text-xs sm:text-sm font-semibold text-[#d4b06a]">
                 Stay informed. Stay regulatory ready.

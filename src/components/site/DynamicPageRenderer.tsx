@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ShieldCheck,
-  Sparkles,
   ExternalLink,
   Layers,
   HelpCircle,
@@ -72,22 +71,22 @@ export function DynamicPageRenderer({ content, className = "", isPreview = false
         <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/60 via-indigo-50/30 to-white py-16 sm:py-24 border-b border-slate-100">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className={`space-y-6 ${hero.image ? "lg:col-span-7" : "lg:col-span-12 max-w-4xl mx-auto text-center"}`}>
+              <div className={`space-y-6 ${hero.image ? "lg:col-span-7" : "lg:col-span-12 max-w-6xl mx-auto text-center"}`}>
                 {hero.badge && (
                   <div className={`inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-3.5 py-1 text-xs font-bold text-[#0b3a96] border border-blue-200 shadow-2xs ${hero.image ? "" : "mx-auto"}`}>
-                    <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
                     <span>{decodeEntities(hero.badge)}</span>
                   </div>
                 )}
 
                 {hero.h1 && (
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-[1.15]">
+                  <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-tight text-slate-900 leading-[1.15]">
                     {decodeEntities(hero.h1)}
                   </h1>
                 )}
 
                 {hero.lead && (
-                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+                  <p className={`text-base sm:text-lg text-slate-600 leading-relaxed ${hero.image ? "max-w-3xl" : "max-w-5xl mx-auto"}`}>
                     {decodeEntities(hero.lead)}
                   </p>
                 )}

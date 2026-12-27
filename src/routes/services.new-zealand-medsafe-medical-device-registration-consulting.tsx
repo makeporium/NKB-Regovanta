@@ -20,7 +20,6 @@ import {
   Search,
   Shield,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   Syringe,
   Target,

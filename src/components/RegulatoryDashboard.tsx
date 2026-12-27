@@ -15,7 +15,6 @@ import {
     Search,
     ShieldAlert,
     ShieldCheck,
-    Sparkles,
     Zap,
 } from "lucide-react";
 import type {
@@ -297,7 +296,7 @@ export function RegulatoryDashboard({ items, cachedAt, title }: RegulatoryDashbo
                         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                             <div className="max-w-3xl">
                                 <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/10 border border-blue-400/20 px-4 py-1.5 text-xs font-semibold text-blue-300 backdrop-blur-md mb-4">
-                                    <Sparkles className="h-3.5 w-3.5 text-[#F5C754]" />
+                                    <ShieldCheck className="h-3.5 w-3.5 text-[#F5C754]" />
                                     <span>AI-Powered Multi-Jurisdiction Regulatory Intelligence</span>
                                 </div>
 
@@ -474,7 +473,7 @@ export function RegulatoryDashboard({ items, cachedAt, title }: RegulatoryDashbo
                     {/* ── 4. INTELLIGENCE FOOTER ── */}
                     <div className="mt-12 text-center border-t border-gray-200/80 pt-8 space-y-2">
                         <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0b3a96] bg-blue-50 border border-blue-100 px-4 py-1.5 rounded-full shadow-2xs">
-                            <Sparkles className="h-3.5 w-3.5 text-[#dca85b]" />
+                            <Globe2 className="h-3.5 w-3.5 text-[#dca85b]" />
                             <span>Powered by Google Gemini AI &amp; NKB Regovanta Global Regulatory Affairs</span>
                         </div>
                         <p className="text-xs text-gray-500 max-w-xl mx-auto">

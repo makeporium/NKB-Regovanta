@@ -1,177 +1,366 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, CheckCircle2, ShieldCheck, FileCheck2, ScrollText, AlertTriangle, Scale } from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
-import imgHero from "@/assets/industry-cosmetics.optimized.webp";
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  CosmeticMarketPageLayout,
+  type CosmeticPageData,
+} from "@/components/site/CosmeticsRichElements";
 
-export const Route = createFileRoute("/industries/cosmetics_/usa-cosmetics-regulatory-compliance")({
+export const Route = createFileRoute(
+  "/industries/cosmetics_/usa-cosmetics-regulatory-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "USA MoCRA Cosmetics Regulatory Services | NKB Regovanta" },
-      { name: "description", content: "USA MoCRA compliance: FDA cosmetic facility registration, Cosmetic Product Listing (SPL), safety substantiation, and US cosmetic labelling compliance." },
-      { property: "og:title", content: "USA MoCRA Cosmetics Regulatory Services | NKB Regovanta" },
-      { property: "og:description", content: "USA MoCRA compliance: FDA cosmetic facility registration, Cosmetic Product Listing (SPL), safety substantiation, and US cosmetic labelling compliance." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance" },
+      { title: "USA FDA & MoCRA Cosmetics Compliance | NKB Regovanta" },
+      {
+        name: "description",
+        content:
+          "US FDA cosmetics compliance under FD&C Act, FPLA & MoCRA: FEI facility registration, product listings (SPL), OTC drug checks, and US labelling audits.",
+      },
+      { property: "og:title", content: "USA FDA & MoCRA Cosmetics Compliance | NKB Regovanta" },
+      {
+        property: "og:description",
+        content:
+          "US FDA cosmetics compliance under FD&C Act, FPLA & MoCRA: FEI facility registration, product listings (SPL), OTC drug checks, and US labelling audits.",
+      },
+      {
+        property: "og:url",
+        content: "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "USA MoCRA Cosmetics Regulatory Services | NKB Regovanta" },
-      { name: "twitter:description", content: "USA MoCRA compliance: FDA cosmetic facility registration, Cosmetic Product Listing (SPL), safety substantiation, and US cosmetic labelling compliance." },
+      { name: "twitter:title", content: "USA FDA & MoCRA Cosmetics Compliance | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "US FDA cosmetics compliance under FD&C Act, FPLA & MoCRA: FEI facility registration, product listings (SPL), OTC drug checks, and US labelling audits.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance" },
-    ],
-    scripts: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "USA Cosmetics Regulatory Services & MoCRA Compliance",
-          "provider": {
-            "@type": "Organization",
-            "name": "NKB Regovanta",
-            "url": "https://www.nkbregovanta.com"
-          },
-          "description": "USA MoCRA compliance: FDA cosmetic facility registration, Cosmetic Product Listing (SPL), safety substantiation, and US cosmetic labelling compliance.",
-          "serviceType": "Cosmetics Regulatory Affairs"
-        })
-      }
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance",
+      },
     ],
   }),
-  component: USACosmetics,
+  component: USACosmeticsPage,
 });
 
-const services = [
-  {
-    icon: <ScrollText className="h-6 w-6 text-accent mb-4" />,
-    title: "FDA Product & Facility Registration",
-    desc: "We ensure seamless compliance with mandatory MoCRA requirements by managing both your FDA Cosmetic Product Listing and Cosmetic Facility Registration.",
+const usaData: CosmeticPageData = {
+  heroVariant: "visual-left",
+  flagCode: "us",
+  regionLabel: "United States",
+  h1: "Cosmetics Regulatory Services in the USA",
+  subtitle: "Federal Registration, Cosmetic vs OTC Drug Classification, US Labels & Color Additive Verification",
+  heroSummary:
+    "Selling beauty and personal care products in the world's largest consumer market means navigating overlapping US federal laws - the FD&C Act, Fair Packaging and Labeling Act (FPLA), 21 CFR color-additive mandates, and the Modernization of Cosmetics Regulation Act (MoCRA) - alongside state bans in California and beyond.",
+  heroVisual: {
+    placeholderId: "cosmetics-usa-hero",
+    title: "US Federal Cosmetics & FDA Market Compliance",
+    suggestedVisual:
+      "Placeholder for US beauty regulatory photo: Skincare/sunscreen carton with US dual-unit net weight (fl oz / ml), FDA FEI checklist",
   },
-  {
-    icon: <ShieldCheck className="h-6 w-6 text-accent mb-4" />,
-    title: "MoCRA Compliance & Strategy",
-    desc: "Navigate the updated Modernization of Cosmetics Regulation Act with our experts to ensure strict safety substantiation and regulatory adherence.",
+  snapshotStats: [
+    { label: "Federal Regulator", value: "US Food & Drug Administration (FDA)" },
+    { label: "Core Statutes", value: "FD&C Act, FPLA, 21 CFR & MoCRA" },
+    { label: "Mandatory Filings", value: "Facility Registration (FEI) & SPL Listing" },
+    { label: "Critical Check", value: "US Batch-Certified Colorants & OTC Rules" },
+  ],
+  frameworkOverview: {
+    heading: "The Modernized US Cosmetic Regulatory Landscape",
+    paragraphs: [
+      "Under Section 201(i) of the Federal Food, Drug, and Cosmetic (FD&C) Act, cosmetics are defined by intended use as articles intended to be rubbed, poured, sprinkled, or sprayed on, introduced into, or otherwise applied to the human body for cleansing, beautifying, promoting attractiveness, or altering the appearance.",
+      "With the enactment of MoCRA (Modernization of Cosmetics Regulation Act of 2022), FDA transitioned US cosmetics from a largely voluntary framework (formerly VCRP) into an enforceable federal regime mandating manufacturing facility registration, annual cosmetic product listings, adequate toxicological safety substantiation, Good Manufacturing Practices (cGMP), and 15-day serious adverse event reporting.",
+      "Crucially, US compliance is never just federal: foreign and domestic brands must simultaneously satisfy US FDA's strict positive list for batch-certified color additives (avoiding import alerts), adhere to US-only dual weight/volume typography rules under 21 CFR 701, keep claims strictly non-therapeutic (preventing unapproved OTC Drug detentions), and comply with state mandates led by California.",
+    ],
+    keyHighlights: [
+      {
+        title: "Zero Unapproved Drug Claims (21 CFR Borderline)",
+        desc: "Products promising SPF sun protection, anti-acne healing, dandruff treatment, antiperspirant action, or tissue regeneration are legally regulated as OTC Drugs in the US - not simple cosmetics.",
+      },
+      {
+        title: "FD&C / D&C Batch-Certified Color Additives",
+        desc: "Unlike most non-color ingredients, color additives used in cosmetics require explicit FDA 21 CFR Part 73/74 approval, and synthetic pigments must be batch-certified by the FDA prior to import.",
+      },
+      {
+        title: "State-Level Layering (California, Washington, NY)",
+        desc: "Federal FDA approval alone does not clear state prohibitions - PFAS bans, Prop 65 warnings, VOC limits, and 1,4-dioxane ceilings require concurrent state screening.",
+      },
+    ],
   },
-  {
-    icon: <Scale className="h-6 w-6 text-accent mb-4" />,
-    title: "Product Classification (Cosmetic vs. Drug)",
-    desc: "We help determine the precise regulatory category for your product, ensuring items with therapeutic claims are correctly registered under drug pathways if necessary.",
+  flowchart: {
+    heading: "US Cosmetics Import & Commercialization Compliance Pathway",
+    subheading: "Avoid FDA border Import Alerts and marketplace suspensions with this 7-step workflow.",
+    stages: [
+      {
+        step: "01",
+        title: "Cosmetic vs OTC Audit",
+        shortDesc: "Intended use & drug boundaries",
+        owner: "US Regulatory Team",
+        typicalTiming: "2 - 4 Days",
+        detail:
+          "Audit every SKU format, active ingredient (salicylic acid, zinc oxide, fluoride), and marketing claim against FDA Drug Monograph boundaries to avoid unapproved new-drug seizures.",
+        deliverables: [
+          "Cosmetic vs OTC Drug determination",
+          "Claims risk word scrubbing",
+          "Amazon / retail compliance prep",
+        ],
+      },
+      {
+        step: "02",
+        title: "US Formula & Color Check",
+        shortDesc: "21 CFR, MoCRA & State Lists",
+        owner: "Chemistry & Toxicology",
+        typicalTiming: "5 - 7 Days",
+        detail:
+          "Verify banned/restricted US ingredients (21 CFR 700), FDA batch-certified dye numbers vs EU CI numbers, PFAS bans, CARB VOC caps, and State prohibitions.",
+        deliverables: [
+          "21 CFR color additive verification",
+          "Federal + State chemical ban screen",
+          "Fragrance allergen & COA check",
+        ],
+      },
+      {
+        step: "03",
+        title: "Safety Substantiation",
+        shortDesc: "MoCRA Sec. 608 toxicology file",
+        owner: "Safety Assessor",
+        typicalTiming: "1 - 2 Weeks",
+        detail:
+          "Assemble documented toxicological proof and testing records proving 'adequate safety substantiation' for every marketed SKU under MoCRA statutory rules.",
+        deliverables: [
+          "Signed US Safety Substantiation Report",
+          "Margin of Safety (MoS) assessment",
+          "Cross-leveraged EU CPSR adaptation",
+        ],
+      },
+      {
+        step: "04",
+        title: "21 CFR 701 Label & FPLA Audit",
+        shortDesc: "PDP, INCI & dual units",
+        owner: "US Labeling Specialists",
+        typicalTiming: "4 - 6 Days",
+        detail:
+          "Verify Principal Display Panel (PDP) layout, dual US customary + metric weight (e.g., 1.7 FL. OZ. / 50 mL), US INCI naming ('Water (Aqua)' conventions), and MoCRA SAE contact details.",
+        deliverables: [
+          "Annotated PDP & Information Panel review",
+          "US INCI ingredient order formatting",
+          "Mandatory 21 CFR 740 warnings",
+        ],
+      },
+      {
+        step: "05",
+        title: "US Agent & FEI Registration",
+        shortDesc: "Facility DUNS + Cosmetics Direct",
+        owner: "US Regulatory Agent",
+        typicalTiming: "3 - 7 Days",
+        detail:
+          "Obtain DUNS & FDA Establishment Identifier (FEI) numbers for manufacturing/processing sites and designate an eligible US Agent for foreign establishments.",
+        deliverables: [
+          "Active FEI Facility Registration",
+          "Designated US Agent representation",
+          "2-year renewal tracking setup",
+        ],
+      },
+      {
+        step: "06",
+        title: "SPL Cosmetic Product Listing",
+        shortDesc: "FDA Electronic Submission",
+        owner: "Regulatory Operations",
+        typicalTiming: "3 - 5 Days",
+        detail:
+          "Submit accurate Structured Product Labeling (SPL) cosmetic listings naming the Responsible Person, FEI numbers, cosmetic category codes, and full ingredient roster.",
+        deliverables: [
+          "FDA Cosmetics Direct Listing Confirmation",
+          "Annual update governance calendar",
+          "Importer customs entry reference",
+        ],
+      },
+      {
+        step: "07",
+        title: "SAE Vigilance & State Filings",
+        shortDesc: "15-day SAE SOP & CSCP",
+        owner: "Post-Market Compliance",
+        typicalTiming: "Continuous",
+        detail:
+          "Maintain 3-year/6-year Adverse Event records, execute 15-business-day Serious Adverse Event submissions, and file California CSCP disclosures where triggered.",
+        deliverables: [
+          "MoCRA Adverse Event intake SOP",
+          "California CSCP state filing check",
+          "Mandatory recall readiness kit",
+        ],
+      },
+    ],
   },
-  {
-    icon: <FileCheck2 className="h-6 w-6 text-accent mb-4" />,
-    title: "FDA Labeling & Claims Review",
-    desc: "Our rigorous review process guarantees that your ingredient nomenclature, mandatory warnings, and marketing claims meet all FDA and FD&C Act standards.",
+  decisionWidget: {
+    heading: "US FDA Borderline Classifier: Cosmetic vs OTC Drug vs California Rules",
+    description:
+      "Select a US scenario to see why products smoothly accepted as cosmetics in Europe often require reformulation or OTC Drug registration in the US.",
+    cases: [
+      {
+        id: "us-otc",
+        label: "SPF, Anti-Acne & Anti-Dandruff",
+        tag: "FDA Drug Pathway",
+        headline: "When a Cosmetic Triggers Full US FDA Over-The-Counter (OTC) Drug Rules",
+        explanation:
+          "Even if a tinted moisturizer's main goal is makeup, claiming 'SPF 30' classifies it in the United States as BOTH a Cosmetic and an OTC Drug. That requires FDA Drug Establishment Registration, NDC number assignment, active-ingredient testing, and Drug Facts boxes on the label.",
+        actionItems: [
+          "Check active monograph compliance (Zinc Oxide, Titanium Dioxide, Salicylic Acid)",
+          "Use FDA Drug Facts Box typography instead of standard Cosmetic PDP alone",
+          "Complete FDA eDRLS Drug Registration & NDC listing prior to customs entry",
+          "Keep SPF claims off cosmetics if you prefer pure cosmetic classification",
+        ],
+      },
+      {
+        id: "us-colors",
+        label: "Color Additives & CI vs FD&C",
+        tag: "21 CFR Part 73/74/82",
+        headline: "Avoid Border Detentions Over Uncertified European Pigments",
+        explanation:
+          "EU labels use 'CI' color numbers, whereas US labels must declare exact FDA Color Index / FD&C / D&C names (e.g., Red 40, Blue 1 Lake). Furthermore, synthetic organic color additives manufactured outside certified batches trigger immediate FDA Detention Without Physical Examination (DWPE).",
+        actionItems: [
+          "Confirm every synthetic dye originates from an FDA Batch-Certified lot",
+          "Verify eye-area vs lip-only permissibility (several dyes permitted for lips are banned around eyes)",
+          "Translate CI numbers properly to approved US 21 CFR nomenclature",
+          "Check exempt mineral colors (Iron Oxides, Mica) for heavy metal purity",
+        ],
+      },
+      {
+        id: "us-label-inci",
+        label: "US Label vs EU Label Traps",
+        tag: "FPLA & 21 CFR 701",
+        headline: "Why EU Cartons Cannot Ship Unmodified Into the US Market",
+        explanation:
+          "EU packaging omits imperial net weights (fl oz / net wt oz), lists 'Aqua' before 'Water', puts 'Parfum' rather than 'Fragrance', and lacks US telephone/electronic contact details mandated by MoCRA for consumer adverse event reporting.",
+        actionItems: [
+          "Display dual Net Quantity at the bottom 30% of the Principal Display Panel",
+          "List US INCI priorities (e.g. Water (Aqua), Fragrance (Parfum)) cleanly",
+          "Print Responsible Person domestic address, US phone, or web contact for AEs",
+          "Include required 21 CFR 740 warning boxes (pressurized spray, coal tar, safety non-substantiated)",
+        ],
+      },
+    ],
   },
-  {
-    icon: <AlertTriangle className="h-6 w-6 text-accent mb-4" />,
-    title: "Adverse Event Tracking & Reporting",
-    desc: "We provide comprehensive post-marketing surveillance support to track, document, and report adverse events securely in accordance with MoCRA.",
-  },
-  {
-    icon: <CheckCircle2 className="h-6 w-6 text-accent mb-4" />,
-    title: "Ingredient & Formulation Analysis",
-    desc: "Thorough scientific evaluation of your cosmetic formulations to guarantee that all ingredients comply with the latest federal safety guidelines.",
-  },
-];
+  deepSections: [
+    {
+      id: "usa-mocra-link",
+      eyebrow: "Dedicated MoCRA Pillar",
+      title: "MoCRA Facility Registration, Product Listings & Small Business Rules",
+      paragraphs: [
+        "Signed into law as part of the Consolidated Appropriations Act, 2023, MoCRA fundamentally reshaped US FDA enforcement. Facility owners and operators manufacturing or processing cosmetic products for US distribution must register via Cosmetics Direct and renew biennially, while Responsible Persons submit annual cosmetic product listings.",
+        "Specific small businesses (average gross annual US cosmetic sales under $1,000,000 adjusted for inflation over the prior 3 years) may qualify for registration/listing exemptions ONLY if they do not manufacture eye-contact, injectable, internal-use, or >=24-hour altering products. See our dedicated MoCRA & California guides for granular thresholds.",
+      ],
+      bullets: [
+        "Mandatory FEI facility registration & 60-day new-facility filing clock",
+        "SPL Product Listing linking every SKU to its manufacturing facility FEI",
+        "Mandatory 15-business-day Serious Adverse Event reporting & 6-year record custody",
+      ],
+    },
+    {
+      id: "usa-state-compliance",
+      eyebrow: "Multi-State Mosaic",
+      title: "Going Beyond Federal FDA: California Prop 65, CSCP & National State Laws",
+      paragraphs: [
+        "A product fully compliant with federal FDA rules can still face expensive consumer lawsuits or retail delistings at the state level. California enforces Proposition 65 (cancer/reproductive warnings), AB 2762 Toxic-Free ingredient bans, AB 2771 PFAS prohibitions, and CSCP reporting.",
+        "Beyond California, states including Washington (Toxic-Free Cosmetics Act), New York (1,4-dioxane concentration ceilings in rinse-off products), Maryland, and Oregon enforce tightening chemical restrictions we track automatically inside your US formula check.",
+      ],
+      bullets: [
+        "Prop 65 contaminant risk checks (Diethanolamine, Benzene, Lead, TiO2 breathable powders)",
+        "PFAS-Free & New York 1,4-Dioxane compliance limits (< 1 ppm - 10 ppm)",
+        "CARB Aerosol & Fragrance Volatile Organic Compound (VOC) limits",
+      ],
+    },
+  ],
+  serviceCards: [
+    {
+      title: "US Formula, Colorant & State Check",
+      desc: "Detailed formula review covering FDA 21 CFR restrictions, batch-certified dye approvals, state PFAS/1,4-dioxane bans, and OTC boundaries.",
+      deliverable: "US Federal & State Formula Clearance",
+    },
+    {
+      title: "MoCRA Facility Registration & SPL",
+      desc: "Complete FDA Cosmetics Direct FEI registration, biennial renewals, Structured Product Listing submissions, and US Agent designation.",
+      deliverable: "FDA FEI + Active SPL Listing Numbers",
+    },
+    {
+      title: "Section 608 Safety Substantiation",
+      desc: "Documented toxicological risk assessment and safety substantiation dossiers satisfying MoCRA statutory proof obligations.",
+      deliverable: "Signed US Safety Substantiation File",
+    },
+    {
+      title: "US Packaging & 21 CFR 701 Audit",
+      desc: "PDP net weight placement, dual US/metric formatting, US INCI order, Drug vs Cosmetic claim scrubbing, and MoCRA AE contact verification.",
+      deliverable: "Annotated US Packaging Compliance Audit",
+    },
+    {
+      title: "California CSCP & Prop 65 Audit",
+      desc: "Specialized state screening covering California Safe Cosmetics Program filings, AB 2762/2771 bans, Prop 65 exposure, and CARB VOC caps.",
+      deliverable: "California State Readiness Summary",
+    },
+    {
+      title: "15-Day SAE & FDA Inspection Readiness",
+      desc: "Written Standard Operating Procedures for Serious Adverse Event intake, complaint logs, cGMP preparedness, and mandatory recall protocols.",
+      deliverable: "MoCRA Vigilance & Audit SOP Pack",
+    },
+  ],
+  faqs: [
+    {
+      q: "Do foreign cosmetic brands exporting to the US need a US Agent?",
+      a: "Yes. Any foreign manufacturing or processing facility registering under MoCRA must identify a US Agent who acts as the FDA's domestic communication contact for inspections and regulatory inquiries.",
+    },
+    {
+      q: "Can a European cosmetic brand use its existing EU safety report for US MoCRA?",
+      a: "Yes - an EU Cosmetic Product Safety Report (CPSR) provides an ideal scientific foundation for MoCRA Section 608 safety substantiation, once reconciled with US-specific colorant, OTC, and state rules.",
+    },
+    {
+      q: "What makes a cream an OTC Drug instead of a Cosmetic in the United States?",
+      a: "In the US, intended use determines classification: claiming to treat/prevent acne, eczema, rosacea, dandruff, sweat, cavities, or sunburn (SPF protection) makes the item an OTC Drug requiring strict FDA Drug Registration and NDC numbers.",
+    },
+    {
+      q: "Are fragrance allergens also mandatory on US cosmetic labels under MoCRA?",
+      a: "Yes. MoCRA authorized the FDA to establish mandatory label disclosure of fragrance allergens across all US cosmetic products, aligning US consumer transparency much closer to international standards.",
+    },
+  ],
+  relatedMarkets: [
+    { code: "mocra", name: "MoCRA Compliance (US)", tagline: "Deep Dive: FEI, SPL, SAE & Exemptions", to: "/industries/cosmetics/mocra-compliance-usa-cosmetics" },
+    { code: "ca-us", name: "California (US)", tagline: "Prop 65, CSCP & Toxic-Free Act", to: "/industries/cosmetics/california-cosmetics-regulatory-compliance" },
+    { code: "ca", name: "Canada", tagline: "Health Canada CNF & Hotlist", to: "/industries/cosmetics/canada-cosmetics-regulatory-compliance" },
+    { code: "eu", name: "European Union", tagline: "EC 1223/2009 & CPNP", to: "/industries/cosmetics/eu-cosmetics-regulatory-compliance" },
+  ],
+  ctaTitle: "Enter the United States Market With Full FDA & MoCRA Confidence",
+  ctaSubtitle:
+    "Avoid border detentions, OTC Drug traps, and state violations with turnkey US formula checks, FEI/SPL filings, and label audits.",
+};
 
-function USACosmetics() {
+function USACosmeticsPage() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="bg-white overflow-hidden pb-4 pt-0">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-          <div className="flex items-center gap-2 text-[11px] text-navy/60 font-semibold mb-4">
-            <Link to="/industries" className="hover:text-navy transition-colors">Industries</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/industries/cosmetics-regulatory-compliance-support" className="hover:text-navy transition-colors">Cosmetics</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">USA</span>
-          </div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-navy mb-2">USA Regulatory Services</p>
-          <h1 className="font-display font-extrabold leading-tight text-navy max-w-4xl" style={{ fontSize: "clamp(32px, 4vw, 52px)" }}>
-            Cosmetics Regulatory Services in the USA
-          </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-navy/70 font-medium max-w-3xl">
-            The United States represents the largest global market for cosmetic products. With the enactment of the Modernization of Cosmetics Regulation Act (MoCRA), navigating FDA requirements has become more critical and stringent than ever before. We provide the expertise you need to ensure flawless compliance and rapid market entry.
-          </p>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-12 bg-surface/30 border-t border-border mt-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="bg-white p-8 md:p-12 rounded-lg border border-border/50 shadow-sm">
-            <h2 className="text-2xl md:text-3xl font-bold text-navy mb-6">Navigating the Modernization of Cosmetics Regulation Act (MoCRA)</h2>
-            <div className="prose prose-blue max-w-none text-navy/80 space-y-6">
-              <p className="text-[15px] leading-relaxed">
-                Historically, the U.S. cosmetics industry operated with relatively minimal pre-market regulatory oversight. The introduction of <strong>MoCRA (Modernization of Cosmetics Regulation Act of 2022)</strong> revolutionized this landscape, significantly expanding the FDA's regulatory authority and imposing new mandatory compliance standards for manufacturers and brand owners.
-              </p>
-              <p className="text-[15px] leading-relaxed">
-                Under the new framework, the FDA possesses the authority to review cosmetic products directly and enforce mandatory recalls for non-compliance. Brands must now establish robust protocols for <strong>Post-Marketing Surveillance</strong> and rigorous adverse event reporting.
-              </p>
-              <p className="text-[15px] leading-relaxed">
-                A critical step in U.S. compliance is accurate product classification. The FDA strictly distinguishes between standard cosmetics and products with therapeutic claims. Items such as antiperspirants, anti-dandruff shampoos, acne treatments, and fluoride mouthwashes are legally classified as drugs in the U.S. market. Incorrect classification can lead to immediate regulatory action and border detentions.
-              </p>
-              <p className="text-[15px] leading-relaxed">
-                NKB Regovanta provides end-to-end regulatory support designed specifically to navigate these complexities. From securing your mandatory FDA Facility Registration and Product Listing to conducting meticulous label and claims reviews, we ensure your products align perfectly with the Federal Food, Drug, and Cosmetic (FD&C) Act and MoCRA guidelines.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Grid */}
-      <section className="py-16 bg-white border-t border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-             <h2 className="text-3xl font-bold text-navy">Comprehensive FDA Compliance Solutions</h2>
-             <p className="mt-4 text-[15px] text-navy/70 leading-relaxed">
-               We assess which FDA obligations apply to your products and activities, then organise the evidence, registration and ongoing compliance work needed for your US market plan.
-             </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s, idx) => (
-              <div key={idx} className="p-8 rounded-md bg-surface/50 border border-border hover:bg-surface transition-colors">
-                {s.icon}
-                <h3 className="font-bold text-navy text-lg mb-3">{s.title}</h3>
-                <p className="text-sm text-navy/70 leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-16 bg-surface/30 border-t border-border">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-navy mb-10 text-center">Frequently Asked Questions</h2>
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-lg font-bold text-navy mb-2">Is FDA registration now mandatory for cosmetics?</h3>
-              <p className="text-navy/70 text-[15px] leading-relaxed">
-                MoCRA requires facility registration and product listing for covered facilities and products, but exemptions apply, including for certain small businesses. Eligibility depends on the business and product category. <a className="underline" href="https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra">Check FDA's MoCRA exemptions</a>.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-navy mb-2">What does MoCRA compliance entail?</h3>
-              <p className="text-navy/70 text-[15px] leading-relaxed">
-                MoCRA requires strict adherence to updated FDA regulations, which introduce mandatory product/facility registration, enhanced safety substantiation, proactive post-market adverse event reporting, and grants the FDA legal authority to issue mandatory recalls.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-navy mb-2">What are the FDA cosmetic labeling requirements?</h3>
-              <p className="text-navy/70 text-[15px] leading-relaxed">
-                Labels must clearly display the product identity, net contents, a complete ingredient list using standard nomenclature, the manufacturer or importer's details, appropriate safety warnings, and only truthful, non-therapeutic claims.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand title="Ensure your cosmetics are FDA compliant" action="Contact Our US Experts" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "Service",
+              name: "US FDA Cosmetics Regulatory Compliance & MoCRA Services",
+              url: "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance",
+              areaServed: "United States",
+              provider: { "@type": "Organization", name: "NKB Regovanta Solutions Pvt. Ltd.", url: "https://www.nkbregovanta.com" },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
+                { "@type": "ListItem", position: 2, name: "Cosmetics", item: "https://www.nkbregovanta.com/industries/cosmetics-regulatory-compliance-support" },
+                { "@type": "ListItem", position: 3, name: "United States", item: "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance" },
+              ],
+            },
+          ]),
+        }}
+      />
+      <CosmeticMarketPageLayout data={usaData} />
     </>
   );
 }

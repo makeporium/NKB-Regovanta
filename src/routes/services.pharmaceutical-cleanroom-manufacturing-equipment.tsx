@@ -6,7 +6,6 @@ import {
   Phone,
   ShieldCheck,
   Building2,
-  Sparkles,
   Boxes,
   CheckCircle2,
   Layers,
@@ -974,7 +973,7 @@ function ManufacturingPage() {
             <div className="max-w-3xl">
               <div className="flex items-center gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase bg-[#0b3a96]/10 text-[#0b3a96] border border-[#0b3a96]/20 shadow-2xs">
-                  <Sparkles className="h-3.5 w-3.5 text-[#0b3a96]" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#0b3a96]" />
                   cGMP &amp; ISO 13485 Compliant Manufacturing
                 </span>
               </div>

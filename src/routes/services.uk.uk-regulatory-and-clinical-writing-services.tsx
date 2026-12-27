@@ -5,7 +5,7 @@ import {
   ChevronRight,
   FileText,
   ArrowRight,
-  Sparkles,
+  ShieldCheck,
   BookOpen,
 } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";

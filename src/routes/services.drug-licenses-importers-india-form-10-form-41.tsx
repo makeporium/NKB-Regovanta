@@ -1,19 +1,18 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { FormConsent } from "@/components/site/FormConsent";
 import { useState } from "react";
-import { 
-  Pill, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ChevronRight, 
-  ArrowRight, 
-  FileText, 
-  Clock, 
-  Sparkles, 
-  ChevronDown, 
-  Layers, 
-  Send, 
-  Lock, 
+import {
+  Pill,
+  ShieldCheck,
+  CheckCircle2,
+  ChevronRight,
+  ArrowRight,
+  FileText,
+  Clock,
+  ChevronDown,
+  Layers,
+  Send,
+  Lock,
   AlertCircle,
   Loader2,
   FileCheck,
@@ -24,7 +23,7 @@ import {
   FlaskConical,
   Store,
   FileSignature,
-  FileSpreadsheet
+  FileSpreadsheet,
 } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { CountryCodeSelect } from "@/components/site/CountryCodeSelect";

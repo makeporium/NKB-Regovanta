@@ -4,7 +4,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Shield,
-  Sparkles,
+  ShieldCheck,
   ArrowRight,
   RefreshCw,
 } from "lucide-react";

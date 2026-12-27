@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import { CATEGORY_DEFS, PAGE_SIZE, inCategory, type CategoryDef, type InsightCard } from "@/lib/insights";
 
@@ -48,7 +48,7 @@ export function InsightsListing({
       <section className="bg-surface pt-6 pb-16 lg:pt-10 lg:pb-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3a96]">
-            <Sparkles className="h-3.5 w-3.5" /> MedTech Intelligence &amp; Regulatory Insights
+            <ShieldCheck className="h-3.5 w-3.5" /> MedTech Intelligence &amp; Regulatory Insights
           </div>
           <h1 className="text-3xl font-extrabold leading-tight text-navy sm:text-5xl lg:text-6xl">{heading}</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:text-xl">{intro}</p>

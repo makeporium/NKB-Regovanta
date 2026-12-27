@@ -1,19 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormConsent } from "@/components/site/FormConsent";
 import { useState } from "react";
-import { 
-  Activity, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ChevronRight, 
-  ArrowRight, 
-  FileText, 
-  Clock, 
-  Sparkles, 
-  ChevronDown, 
-  Layers, 
-  Send, 
-  Lock, 
+import {
+  Activity,
+  ShieldCheck,
+  CheckCircle2,
+  ChevronRight,
+  ArrowRight,
+  FileText,
+  Clock,
+  ChevronDown,
+  Layers,
+  Send,
+  Lock,
   AlertCircle,
   FileCheck,
   Building2,
@@ -22,7 +21,7 @@ import {
   Stethoscope,
   Scan,
   BadgeAlert,
-  ClipboardList
+  ClipboardList,
 } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 

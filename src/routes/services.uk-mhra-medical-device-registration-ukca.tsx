@@ -15,7 +15,6 @@ import {
   RefreshCw,
   TrendingUp,
   Cpu,
-  Sparkles,
   Check,
   Stethoscope,
   Microscope,

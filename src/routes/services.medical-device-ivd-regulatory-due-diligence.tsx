@@ -16,7 +16,6 @@ import {
   HelpCircle,
   Plus,
   Minus,
-  Sparkles,
   Award,
   Clock,
   ExternalLink,
@@ -243,7 +242,7 @@ function RegulatoryDueDiligencePage() {
             "Mapping regulatory barriers to entry, patent-regulatory exclusivity intersections, breakthrough device designations, and fast-track opportunities.",
         },
         {
-          icon: Sparkles,
+          icon: ShieldCheck,
           title: "Approval Learnings & Recall Precedents",
           description:
             "Extraction of regulatory intelligence from competitor MAUDE adverse event reports, recall histories, and FDA Advisory Committee panel proceedings.",

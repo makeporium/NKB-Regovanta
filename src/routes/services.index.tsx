@@ -22,7 +22,6 @@ import {
     Monitor,
     Scale,
     ShieldCheck,
-    Sparkles,
     TrendingUp,
     Upload,
     Users,
@@ -44,18 +43,18 @@ import imgFood from "@/assets/services/food-nutraceuticals.optimized.webp";
 import imgScience from "@/assets/services/scientific-toxicology.optimized.webp";
 import imgTesting from "@/assets/services/testing-lab.optimized.webp";
 import imgIso from "@/assets/services/qms-iso.optimized.webp";
-import imgDocs from "@/assets/services/technical-docs.optimized.webp";
+import imgDocs from "@/assets/mfg-compliance-support.optimized.webp";
 import imgAllied from "@/assets/services/allied-india.optimized.webp";
 import imgDigital from "@/assets/services/digital-samd.optimized.webp";
 import imgAdvisory from "@/assets/services/strategic-advisory.optimized.webp";
 import imgWhyPartner from "@/assets/services/why-partner.optimized.webp";
 import imgIndustryPharma from "@/assets/industry-pharma.optimized.webp";
-import imgMarkets from "@/assets/markets.optimized.webp";
+import imgMarkets from "@/assets/Futuristic Globe Cityscape at Dawn.optimized.webp";
 import imgMfgEquipment from "@/assets/mfg-pharma-equipment.optimized.webp";
 import imgMdsap from "@/assets/mdsap.optimized.webp";
-import imgDocInspect from "@/assets/Document Inspection Icon Banner.optimized.webp";
+import imgDocInspect from "@/assets/industry-medical.optimized.webp";
 import imgEuMdrDevice from "@/assets/eu-mdr-device.optimized.webp";
-import imgIndiaWorld from "@/assets/India on World Map Accesing.optimized.webp";
+import imgIndiaWorld from "@/assets/Global Network Map with Golden Connections.optimized.webp";
 
 export const Route = createFileRoute("/services/")({
     head: () => ({
@@ -126,56 +125,20 @@ function ParallaxMedia({
     src,
     alt,
     className = "h-56 sm:h-64 w-full",
-    speed = 24,
 }: {
     src: string;
     alt: string;
     className?: string;
     speed?: number;
 }) {
-    const wrapRef = useRef<HTMLDivElement | null>(null);
-    const imgRef = useRef<HTMLImageElement | null>(null);
-
-    useEffect(() => {
-        const wrap = wrapRef.current;
-        const img = imgRef.current;
-        if (!wrap || !img) return;
-        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-        if (reduced) return;
-
-        let raf = 0;
-        const update = () => {
-            raf = 0;
-            const rect = wrap.getBoundingClientRect();
-            const vh = window.innerHeight || 800;
-            if (rect.bottom < -60 || rect.top > vh + 60) return;
-            const centerFrac = (rect.top + rect.height / 2 - vh / 2) / vh;
-            const shift = Math.max(-speed, Math.min(speed, centerFrac * -speed));
-            img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.1)`;
-        };
-        const onScroll = () => {
-            if (!raf) raf = requestAnimationFrame(update);
-        };
-        update();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll, { passive: true });
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
-            if (raf) cancelAnimationFrame(raf);
-        };
-    }, [speed]);
-
     return (
-        <div ref={wrapRef} className={`overflow-hidden ${className}`}>
+        <div className={`overflow-hidden ${className}`}>
             <img
-                ref={imgRef}
                 src={src}
                 alt={alt}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover will-change-transform transition-transform duration-300 ease-out"
-                style={{ transform: "scale(1.1)" }}
+                className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
             />
         </div>
     );
@@ -185,7 +148,6 @@ function Reveal({
     children,
     className = "",
     delay = 0,
-    direction = "up",
 }: {
     children: React.ReactNode;
     className?: string;
@@ -202,7 +164,7 @@ function Reveal({
             return;
         }
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
+        if (rect.top < window.innerHeight * 1.05) {
             setPhase("visible");
             return;
         }
@@ -214,31 +176,18 @@ function Reveal({
                     observer.disconnect();
                 }
             },
-            { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+            { threshold: 0.02, rootMargin: "0px 0px 100px 0px" },
         );
         observer.observe(el);
         return () => observer.disconnect();
     }, []);
 
-    const hiddenClass =
-        direction === "left"
-            ? "reveal-hidden-left"
-            : direction === "right"
-                ? "reveal-hidden-right"
-                : "reveal-hidden";
-    const visibleClass =
-        direction === "left"
-            ? "reveal-visible-left"
-            : direction === "right"
-                ? "reveal-visible-right"
-                : "reveal-visible";
-
-    const animClass = phase === "hidden" ? hiddenClass : phase === "visible" ? visibleClass : "";
+    const animClass = phase === "hidden" ? "reveal-hidden" : phase === "visible" ? "reveal-visible" : "";
 
     return (
         <div
             ref={ref}
-            style={phase === "visible" && delay > 0 ? { animationDelay: `${delay}ms` } : undefined}
+            style={phase === "visible" && delay > 0 ? { animationDelay: `${Math.min(delay, 200)}ms` } : undefined}
             className={`${animClass} ${className}`.trim()}
         >
             {children}
@@ -296,7 +245,7 @@ const verifiedStats = [
     { icon: Users, value: "Since 2018", label: "Regulatory & Quality Expertise" },
     { icon: Layers, value: "350+", countTarget: 350, countSuffix: "+", label: "Regulatory & Quality Projects" },
     { icon: Globe2, value: "15+", countTarget: 15, countSuffix: "+", label: "Countries Supported" },
-    { icon: MapPin, value: "Global & Pan-India", label: "Regulatory Support & Liaison" },
+    { icon: MapPin, value: "International & Domestic Reach", label: "Regulatory Support & Liaison" },
     { icon: Handshake, value: "End-to-End", label: "From Strategy to Market Access" },
 ];
 
@@ -310,37 +259,37 @@ const emergingTechHighlights = [
 
 const cdscoSubServices = [
     {
-        title: "Medical device import licence (MD-14 / MD-15)",
+        title: "Medical Device Import Licence (MD-14 / MD-15)",
         text: "For overseas manufacturers entering India, we support classification, Indian authorised agent arrangements, Device Master File (DMF), Plant Master File (PMF), essential principles documentation, application preparation and responses to CDSCO deficiencies. We also assess whether exemptions or alternative registration requirements apply.",
         to: "/services/india/import-license-for-predicate-medical-devices-forms-md-14-md-15",
     },
     {
-        title: "Manufacturing and loan licences",
+        title: "Manufacturing and Loan Licences",
         text: "Establish or expand Indian manufacturing operations with support for MD-3/MD-5, MD-7/MD-9 and applicable loan licence pathways MD-4/MD-6 and MD-8/MD-10. We review facility documentation, product scope, quality systems and inspection readiness.",
         to: "/india-regulatory-services/medical-device-for-manufacturer",
     },
     {
-        title: "Import and manufacturing test licences",
+        title: "Import and Manufacturing Test Licences",
         text: "We support MD-16/MD-17 and MD-12/MD-13 applications for applicable testing, evaluation, demonstration and investigation activities, including quantity justification and supporting documentation.",
         to: "/services/india/test-license-for-ivd-devices-forms-md-16-md-17",
     },
     {
-        title: "New medical devices and IVDs",
+        title: "New Medical Devices and IVDs",
         text: "For products without an established predicate or requiring a new-device pathway, we evaluate regulatory options, clinical evidence and scientific justification. Support includes MD-26/MD-27 for new medical devices and MD-28/MD-29 for new IVDs, where applicable.",
         to: "/services/india/manufacture-or-import-new-medical-device-forms-md-26-and-md-27",
     },
     {
-        title: "Clinical investigation and performance evaluation",
+        title: "Clinical Investigation and Performance Evaluation",
         text: "We support MD-22/MD-23 clinical investigation and MD-24/MD-25 clinical performance evaluation applications, protocol documentation and assessment of available evidence and applicable requirements.",
         to: "/services/india/clinical-investigation-license-india-forms-md-22-md-23",
     },
     {
-        title: "Indian authorised agent and post-approval compliance",
+        title: "Indian Authorised Agent and Post-Approval Compliance",
         text: "We support overseas manufacturers with authorised agent arrangements, licence retention, changes to products or manufacturing sites, labelling changes, and applicable post-market obligations. We also assist with MD-41/MD-42 wholesale registration.",
         to: "/services/india/authorized-agent-in-india",
     },
     {
-        title: "CDSCO query resolution and regulatory liaison",
+        title: "CDSCO Query Resolution and Regulatory Liaison",
         text: "If your application is pending or has received a deficiency, we review the regulatory observations, identify gaps and prepare structured responses backed by technical evidence. Our team coordinates appropriate follow-ups through official channels. Approval decisions remain with the authority.",
         to: "/services/india/post-approval-changes-medical-devices-and-ivd",
     },
@@ -348,17 +297,17 @@ const cdscoSubServices = [
 
 const internationalServices = [
     {
-        title: "US FDA regulatory consulting",
+        title: "US FDA Regulatory Consulting",
         text: "Support for Traditional and Special 510(k), eSTAR preparation, predicate selection, substantial equivalence assessment, De Novo strategy, FDA query responses, QMSR compliance, establishment registration and device listing. We identify evidence gaps before submission and help align labelling and performance claims with the proposed intended use.",
         to: "/services/us-fda-medical-device-regulatory-consulting",
     },
     {
-        title: "EU MDR and IVDR compliance",
+        title: "EU MDR and IVDR Compliance",
         text: "Support for classification, conformity assessment strategy, CE marking technical documentation, GSPR, clinical evaluation reports (CER), performance evaluation reports (PER), risk management, PMS, PMCF and PMPF, and notified body responses.",
         to: "/services/eu-mdr-ivdr-regulatory-consulting-ce-marking",
     },
     {
-        title: "UK and other international markets",
+        title: "UK and Other International Markets",
         text: "MHRA registration and UK Responsible Person coordination; Canada MDL/MDEL, Australia TGA/ARTG, South Korea MFDS, Saudi Arabia SFDA, UAE and Brazil ANVISA regulatory pathway assessment and registration support, subject to local requirements and partner availability.",
         to: "/markets",
     },
@@ -366,17 +315,17 @@ const internationalServices = [
 
 const cosmeticsServices = [
     {
-        title: "India cosmetics registration and manufacturing",
+        title: "India Cosmetics Registration and Manufacturing",
         text: "COS-1/COS-2 import registration support, manufacturing licence documentation, ingredient and label review, and applicable testing requirements under Indian cosmetics regulations.",
         to: "/industries/cosmetics/india/cosmetics-registration-for-importers-in-india",
     },
     {
-        title: "EU and UK cosmetics compliance",
+        title: "EU and UK Cosmetics Compliance",
         text: "CPSR Part A and Part B preparation with qualified safety assessor coordination, Product Information File (PIF), EU CPNP and UK SCPN notifications, Responsible Person arrangements, IFRA and fragrance allergen assessment, and label and claims review.",
         to: "/industries/cosmetics/eu-cosmetics-regulatory-compliance",
     },
     {
-        title: "US MoCRA and product safety",
+        title: "US MoCRA and Product Safety",
         text: "Facility registration and product listing support where applicable, safety substantiation documentation, ingredient assessment, exposure evaluation and coordination of stability, microbiological, preservative efficacy and SPF/UVA testing.",
         to: "/industries/cosmetics/usa-cosmetics-regulatory-compliance",
     },
@@ -384,83 +333,83 @@ const cosmeticsServices = [
 
 const foodNutraceuticalServices = [
     {
-        title: "FSSAI registration and licensing",
+        title: "FSSAI Registration and Licensing",
         text: "Basic registration, state and central licensing, manufacturing and import licensing, renewal, modification, product category additions and applicable annual returns.",
     },
     {
-        title: "Product and ingredient assessment",
+        title: "Product and Ingredient Assessment",
         text: "Standardised and proprietary foods, non-specified food and ingredient approval, additive permissibility, formulation review and applicable foreign food manufacturing facility registration.",
     },
     {
-        title: "Nutraceuticals and health supplements",
+        title: "Nutraceuticals and Health Supplements",
         text: "Functional foods, health supplements, foods for special dietary use (FSDU), foods for special medical purposes (FSMP), RDA assessment, ingredient limits and scientific safety evidence.",
     },
     {
-        title: "Labelling, claims and import compliance",
+        title: "Labelling, Claims and Import Compliance",
         text: "Nutrition and ingredient declarations, allergens, mandatory warnings, health and nutritional claims, scientific substantiation, Legal Metrology, import clearance documentation and international dietary supplement strategy.",
     },
     {
-        title: "Food testing and quality support",
+        title: "Food Testing and Quality Support",
         text: "Coordination of nutritional analysis, microbiology, contaminants and heavy metals, shelf-life studies and food safety management system readiness.",
     },
 ];
 
 const testingSubServices = [
     {
-        title: "Biocompatibility",
-        text: "ISO 10993 series; endpoint selection and biological safety evidence.",
+        title: "Biocompatibility (ISO 10993)",
+        text: "Evaluates whether device materials safely contact skin, blood, or tissue without irritation or toxicity, using existing safety evidence before ordering unnecessary tests.",
         to: "/insights/biological-evaluation-testing-medical-devices-iso-10993",
     },
     {
-        title: "Electrical safety and EMC",
-        text: "IEC 60601 series, including applicable collateral and particular standards; EMC assessment.",
+        title: "Electrical Safety & EMC (IEC 60601)",
+        text: "Confirms powered medical devices protect patients from electrical hazards and operate reliably without electromagnetic interference in hospital environments.",
         to: "/services/usa/us-fda-medical-device-testing-strategy-and-standards-compliance",
     },
     {
-        title: "Stability and shelf life",
-        text: "Accelerated and real-time ageing strategies, packaging integrity and shelf-life evidence.",
+        title: "Stability & Shelf Life",
+        text: "Plans accelerated and real-time ageing studies alongside packaging checks to scientifically prove how long your product remains safe and effective.",
         to: "/services/eu/eu-mdr-testing-strategy-and-laboratory-coordination",
     },
     {
-        title: "Sterilisation and packaging",
-        text: "Applicable EO or radiation validation, residuals, sterile barrier and ISO 11607 documentation.",
+        title: "Sterilisation & Sterile Packaging (ISO 11607)",
+        text: "Validates EO, gamma, or steam sterilisation cycles, safe chemical residual limits, and sterile barrier integrity through distribution and storage.",
         to: "/services/medical-device-technical-documentation-consulting",
     },
     {
-        title: "Performance and software",
-        text: "Product-specific bench testing, IEC 62304 software lifecycle evidence, usability and cybersecurity assessment.",
+        title: "Performance, Usability & Software (IEC 62304)",
+        text: "Covers bench functionality testing, software lifecycle files (IEC 62304), human-factors usability engineering (IEC 62366-1), and connected cybersecurity.",
         to: "/insights/iec-62304-medical-device-software-lifecycle",
     },
     {
-        title: "Cosmetics testing",
-        text: "Stability, microbiology, preservative efficacy, SPF and UVA testing coordination.",
+        title: "Cosmetics Testing Coordination",
+        text: "Arranges stability, microbiology, preservative efficacy challenge (ISO 11930), dermatological patch, and SPF/UVA performance reports for cosmetic launches.",
         to: "/industries/cosmetics-regulatory-compliance-support",
     },
 ];
 
 const alliedServices = [
     {
-        title: "AERB approvals",
+        title: "AERB Approvals",
         text: "Radiation-emitting equipment and diagnostic imaging regulatory requirements, applicable licensing and radiation safety documentation.",
         to: null,
     },
     {
-        title: "PCPNDT registration",
+        title: "PCPNDT Registration",
         text: "Registration and compliance support for applicable ultrasound, imaging and genetic facilities, including state-specific documentation.",
         to: "/services/pc-pndt-registration-consultant-certificate-india",
     },
     {
-        title: "BIS certification",
+        title: "BIS Certification",
         text: "Applicable Indian Standards and mandatory certification assessment, documentation and laboratory coordination.",
         to: null,
     },
     {
-        title: "WPC / ETA approval",
+        title: "WPC / ETA Approval",
         text: "Wireless equipment applicability assessment, RF documentation and Equipment Type Approval support.",
         to: "/services/wpc-approval-wireless-medical-devices-india",
     },
     {
-        title: "EPR registration",
+        title: "EPR Registration",
         text: "Extended Producer Responsibility assessment and registration support for applicable plastic packaging, e-waste and battery categories.",
         to: null,
     },
@@ -470,7 +419,7 @@ const alliedServices = [
         to: null,
     },
     {
-        title: "Food regulatory services: see dedicated section above",
+        title: "Food Regulatory Services: Dedicated Overview",
         text: "Explore our dedicated food and nutraceutical regulatory services for detailed support.",
         to: null,
         href: "#food-nutraceuticals",
@@ -532,7 +481,6 @@ const navbarServiceColumns: {
                     to: "/services/global-market-access-consulting-medical-devices",
                     image: imgMarkets,
                     alt: "Global medical device market access strategy map",
-                    fit: "contain",
                 },
                 {
                     title: "Manufacturing & Facilities",
@@ -574,7 +522,6 @@ const navbarServiceColumns: {
                     to: "/services/medical-device-audit-compliance-support",
                     image: imgDocInspect,
                     alt: "Regulatory audit inspection and compliance readiness support",
-                    fit: "contain",
                 },
                 {
                     title: "WPC Wireless Device Approval",
@@ -603,23 +550,23 @@ const navbarServiceColumns: {
     ];
 
 const whyPartnerItems = [
-    { title: "Senior regulatory expertise including prior CDSCO experience", icon: Users },
-    { title: "Integrated scientific and technical capabilities", icon: FlaskConical },
-    { title: "Dedicated project ownership", icon: Award },
-    { title: "Structured progress updates", icon: TrendingUp },
-    { title: "Pan-India coordination", icon: MapPin },
-    { title: "Evidence-based cost optimisation", icon: Scale },
-    { title: "Flexible engagement models", icon: Briefcase },
-    { title: "Support across the regulatory lifecycle", icon: Activity },
+    { title: "Senior Regulatory Expertise Including Prior CDSCO Experience", icon: Users },
+    { title: "Integrated Scientific and Technical Capabilities", icon: FlaskConical },
+    { title: "Dedicated Project Ownership", icon: Award },
+    { title: "Structured Progress Updates", icon: TrendingUp },
+    { title: "International & Domestic Coordination", icon: MapPin },
+    { title: "Evidence-Based Cost Optimisation", icon: Scale },
+    { title: "Flexible Engagement Models", icon: Briefcase },
+    { title: "Support Across the Regulatory Lifecycle", icon: Activity },
 ];
 
 const processSteps = [
-    { num: "01", title: "Understand your product and target markets." },
-    { num: "02", title: "Assess regulatory pathways and evidence gaps." },
-    { num: "03", title: "Agree scope, deliverables and timelines." },
-    { num: "04", title: "Prepare documentation and coordinate testing." },
-    { num: "05", title: "Support submission and query resolution." },
-    { num: "06", title: "Plan post-approval compliance." },
+    { num: "01", title: "Understand Your Product and Target Markets" },
+    { num: "02", title: "Assess Regulatory Pathways and Evidence Gaps" },
+    { num: "03", title: "Agree Scope, Deliverables and Timelines" },
+    { num: "04", title: "Prepare Documentation and Coordinate Testing" },
+    { num: "05", title: "Support Submission and Query Resolution" },
+    { num: "06", title: "Plan Post-Approval Compliance" },
 ];
 
 const faqs = [
@@ -718,31 +665,6 @@ function ServicesOverview() {
             }
             window.history.replaceState(null, "", window.location.pathname + window.location.search);
         }
-
-        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-        if (reduced) return;
-
-        let raf = 0;
-        const onScroll = () => {
-            if (raf) return;
-            raf = requestAnimationFrame(() => {
-                raf = 0;
-                const y = window.scrollY;
-                if (heroBgRef.current) {
-                    const offset = Math.min(90, y * 0.18);
-                    heroBgRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.05)`;
-                }
-                if (heroTilesRef.current && y < 650) {
-                    const lift = Math.min(28, y * 0.06);
-                    heroTilesRef.current.style.transform = `translate3d(0, -${lift.toFixed(1)}px, 0)`;
-                }
-            });
-        };
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-            if (raf) cancelAnimationFrame(raf);
-        };
     }, []);
 
     function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
@@ -852,60 +774,69 @@ function ServicesOverview() {
                     <img
                         ref={heroBgRef}
                         src={imgHero}
+                        width={1920}
+                        height={760}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
                         alt="Regulatory, scientific and technical consulting services for India and global markets"
-                        className="h-full w-full object-cover object-right will-change-transform"
-                        style={{ transform: "scale(1.05)" }}
+                        className="h-full w-full object-cover object-right"
+                        style={{
+                            maskImage: "linear-gradient(to right, transparent 0%, transparent 45%, black 58%, black 100%)",
+                            WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 45%, black 58%, black 100%)",
+                        }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#f8fafd] from-[41%] via-[#f8fafd]/75 via-[54%] to-transparent" />
                 </div>
 
-                <div className="relative z-10 mx-auto max-w-7xl px-4 pt-7 pb-9 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8 lg:pt-9 lg:pb-12">
+                <div className="relative z-10 mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6 sm:pt-7 sm:pb-9 lg:px-8 lg:pt-8 lg:pb-10">
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                         {/* Left Copy */}
                         <div className="lg:col-span-6 space-y-3.5 pb-1">
-                            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.13em] text-[#b48c46] animate-in fade-in slide-in-from-bottom-2 duration-500">
-                                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#c29b57]" />
+                            <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.13em] text-[#b48c46]">
+                                <span className="h-3.5 w-[3px] shrink-0 bg-[#c29b57]" aria-hidden="true" />
                                 <span>Regulatory, scientific &amp; technical consulting services for India and global markets</span>
                             </p>
 
-                            <h1
-                                data-lock-h1="true"
-                                className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0e2448] sm:text-4xl lg:text-[42px] animate-in fade-in slide-in-from-bottom-3 duration-700"
-                            >
-                                Your innovation. Our regulatory expertise. Global market access.
-                            </h1>
+                            <div>
+                                <h1
+                                    data-lock-h1="true"
+                                    className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0e2448] sm:text-4xl lg:text-[40px]"
+                                >
+                                    Your Innovation. Our Regulatory Expertise. Global Market Access.
+                                </h1>
+                            </div>
 
-                            <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#253a56] font-medium animate-in fade-in slide-in-from-bottom-3 duration-700 delay-100">
+                            <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#253a56] font-medium">
                                 NKB Regovanta Solutions Pvt. Ltd. supports manufacturers, importers, distributors and healthcare innovators across medical devices, in-vitro diagnostics (IVDs), software as a medical device (SaMD), cosmetics, food and nutraceuticals. Our integrated approach brings regulatory strategy, scientific evaluation, technical documentation, quality systems and testing coordination together to support compliant market entry.
                             </p>
 
-                            <p className="text-[13px] sm:text-sm leading-relaxed text-[#475b75] animate-in fade-in slide-in-from-bottom-3 duration-700 delay-150">
+                            <p className="text-[13px] sm:text-sm leading-relaxed text-[#475b75]">
                                 With over 20 years of senior regulatory expertise, including professionals with prior working experience at CDSCO, our team helps you navigate complex requirements from initial classification through submission, query resolution and post-market compliance. Whether you are launching a new product, expanding internationally or resolving a pending application, we develop a pathway aligned with your product and business objectives.
                             </p>
 
-                            <div className="flex flex-wrap items-center gap-3 pt-1 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-200">
+                            <div className="flex flex-wrap items-center gap-3 pt-1">
                                 <a
                                     href="#preliminary-assessment"
                                     onClick={(e) => scrollToSection(e, "#preliminary-assessment")}
                                     data-track="cta"
-                                    className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
+                                    className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-500 ease-out hover:bg-[#0a192f] hover:shadow-md"
                                 >
-                                    <span>Discuss your regulatory requirements</span>
-                                    <ArrowRight className="h-4 w-4 text-[#d4b06a] transition-transform duration-300 group-hover:translate-x-1" />
+                                    <span>Discuss Your Regulatory Requirements</span>
+                                    <ArrowRight className="h-4 w-4 text-[#d4b06a] transition-transform duration-500 group-hover:translate-x-1" />
                                 </a>
                                 <Link
                                     to="/contact"
                                     data-track="cta"
-                                    className="group inline-flex items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white/95 px-5 py-2.5 text-sm font-bold text-[#0e2448] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c29b57] hover:bg-white hover:shadow-sm"
+                                    className="group inline-flex items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white/95 px-5 py-2.5 text-sm font-bold text-[#0e2448] transition-all duration-500 ease-out hover:border-[#c29b57] hover:bg-white hover:shadow-sm"
                                 >
-                                    <span>Request a proposal</span>
-                                    <ArrowRight className="h-4 w-4 text-[#b48c46] transition-transform duration-300 group-hover:translate-x-1" />
+                                    <span>Request a Proposal</span>
+                                    <ArrowRight className="h-4 w-4 text-[#b48c46] transition-transform duration-500 group-hover:translate-x-1" />
                                 </Link>
                             </div>
                         </div>
 
                         {/* Right 5 Frosted Navy-Glass Tiles centered vertically over globe */}
-                        <div ref={heroTilesRef} className="lg:col-span-6 will-change-transform">
+                        <div ref={heroTilesRef} className="lg:col-span-6">
                             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                                 {heroPillars.map((pillar, idx) => {
                                     const Icon = pillar.icon;
@@ -914,17 +845,25 @@ function ServicesOverview() {
                                             key={pillar.label}
                                             href={pillar.href}
                                             onClick={(e) => scrollToSection(e, pillar.href)}
-                                            style={{ animationDelay: `${idx * 180}ms` }}
-                                            className={`group animate-hero-float flex flex-col items-center justify-center rounded-xl border border-white/25 bg-[#0e2448]/70 px-2.5 py-3.5 text-center text-white backdrop-blur-md shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#c29b57]/80 hover:bg-[#0e2448]/90 hover:shadow-xl ${idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                                            className={`group flex flex-col items-center justify-center rounded-xl border border-white/25 bg-[#0e2448]/75 px-2.5 py-3.5 text-center text-white backdrop-blur-md shadow-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#c29b57]/80 hover:bg-[#0e2448]/95 hover:shadow-lg ${idx === 4 ? "col-span-2 sm:col-span-1" : ""
                                                 }`}
                                         >
-                                            <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#c29b57]/60 bg-[#081730]/80 text-[#e1c07d] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                                            <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#c29b57]/60 bg-[#081730]/85 text-[#e1c07d] transition-colors duration-500 group-hover:border-[#e6c57a]">
                                                 <Icon className="h-4 w-4" />
                                             </div>
                                             <span className="text-[11px] font-bold leading-tight">{pillar.label}</span>
                                         </a>
                                     );
                                 })}
+                            </div>
+                            <div className="mt-4 lg:hidden overflow-hidden rounded-xl border border-[#dce4f0] shadow-xs">
+                                <img
+                                    src={imgHero}
+                                    width={1920}
+                                    height={760}
+                                    alt="Regulatory, scientific and technical consulting services showcase"
+                                    className="w-full h-auto object-cover"
+                                />
                             </div>
                         </div>
                     </div>
@@ -1028,7 +967,7 @@ function ServicesOverview() {
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                         <Reveal direction="left" className="lg:col-span-7 space-y-4">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                CDSCO regulatory consulting services in India
+                                CDSCO Medical Device &amp; IVD Approvals in India
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 Our core strength is supporting medical device and IVD manufacturers under the Medical Devices Rules, 2017. We assess the intended use, classification, existing approvals and technical evidence to identify the appropriate regulatory pathway for Class A, B, C and D products, including novel technologies. Our support extends from dossier development to regulatory follow-up and lifecycle compliance.
@@ -1092,7 +1031,7 @@ function ServicesOverview() {
                         </Reveal>
                         <Reveal direction="right" className="lg:col-span-7 lg:order-2 order-1 space-y-4">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                International medical device regulatory approvals
+                                International Medical Device Regulatory Approvals
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 Expand into global markets with a coordinated regulatory strategy. We assess country-specific requirements and opportunities to leverage existing evidence, reducing avoidable duplication while maintaining compliance.
@@ -1146,7 +1085,7 @@ function ServicesOverview() {
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                         <Reveal direction="left" className="lg:col-span-7 space-y-4">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                Cosmetics and personal care regulatory services
+                                Cosmetics and Personal Care Regulatory Services
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 From formulation review to market launch, we support skincare, haircare, perfumes, fragrances, sunscreens and personal care brands with regulatory documentation and safety assessment. Our approach integrates ingredient compliance, toxicology, labelling and market-specific obligations.
@@ -1210,7 +1149,7 @@ function ServicesOverview() {
                         </Reveal>
                         <Reveal direction="right" className="lg:col-span-7 lg:order-2 order-1 space-y-4">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                Cosmetic and aesthetic medical device regulatory services
+                                Aesthetic &amp; Cosmetic Medical Device Registrations
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 Aesthetic technologies sit at the intersection of beauty and healthcare. Classification depends on intended purpose, claims, mechanism of action, invasiveness and target jurisdiction. We help manufacturers establish the appropriate pathway before committing to testing or commercial launch.
@@ -1232,7 +1171,7 @@ function ServicesOverview() {
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <Reveal delay={60}>
                             <div className="h-full rounded-xl border border-[#dce4f0] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c29b57]/70 hover:shadow-md">
-                                <h3 className="text-base font-bold text-[#0e2448]">Products we support</h3>
+                                <h3 className="text-base font-bold text-[#0e2448]">Products We Support</h3>
                                 <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#4f617a]">
                                     Dermal fillers, hyaluronic acid injectables, microneedling devices, aesthetic implants, lasers, IPL, radiofrequency, HIFU, skin rejuvenation, body contouring and hair removal technologies.
                                 </p>
@@ -1240,7 +1179,7 @@ function ServicesOverview() {
                         </Reveal>
                         <Reveal delay={140}>
                             <div className="h-full rounded-xl border border-[#dce4f0] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c29b57]/70 hover:shadow-md">
-                                <h3 className="text-base font-bold text-[#0e2448]">Regulatory and scientific support</h3>
+                                <h3 className="text-base font-bold text-[#0e2448]">Regulatory and Scientific Support</h3>
                                 <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#4f617a]">
                                     Medical device versus cosmetic classification; CDSCO import and manufacturing pathways; predicate assessment; EU MDR Annex XVI applicability; US FDA pathway assessment; clinical evidence, biocompatibility, electrical safety and EMC strategy; labelling, technical documentation and query management.
                                 </p>
@@ -1256,7 +1195,7 @@ function ServicesOverview() {
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                         <Reveal direction="left" className="lg:col-span-7 space-y-4">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                Food, nutraceuticals and dietary supplement regulatory services
+                                FSSAI Food, Nutraceutical &amp; Supplement Approvals
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 We support food manufacturers, nutrition brands, importers and exporters in navigating FSSAI requirements from formulation and classification to licensing, labelling, scientific substantiation and ongoing compliance.
@@ -1306,19 +1245,19 @@ function ServicesOverview() {
                         </Reveal>
                         <Reveal direction="right" className="lg:col-span-7 lg:order-2 order-1 space-y-5">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                Scientific, toxicological and product safety services
+                                Product Safety, Toxicology &amp; Biocompatibility Assessments
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 Scientific evidence is central to a defensible regulatory strategy. We evaluate materials, exposure routes, contact duration and available safety data to identify relevant biological endpoints and support risk-based decisions.
                             </p>
 
-                            <div className="rounded-xl border border-[#dce4f0] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#c29b57]/70 hover:shadow-md">
+                            <div className="rounded-xl border border-[#dce4f0] bg-white p-5 transition-all duration-500 ease-out hover:border-[#c29b57]/70 hover:shadow-md">
                                 <h3 className="text-base font-bold text-[#0e2448]">
                                     <Link
                                         to="/case-studies/using-predicate-and-material-equivalence-to-avoid-repeating-biocompatibility-testing-without-regulatory-need"
                                         className="hover:text-[#163a70] hover:underline"
                                     >
-                                        Biological evaluation and toxicological risk assessment
+                                        Biological Evaluation and Toxicological Risk Assessment
                                     </Link>
                                 </h3>
                                 <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#4f617a]">
@@ -1348,7 +1287,7 @@ function ServicesOverview() {
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                         <Reveal direction="left" className="lg:col-span-7 space-y-4">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                Medical device and cosmetics testing coordination
+                                Laboratory Testing Coordination for Devices &amp; Cosmetics
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 We help identify applicable standards, develop test plans, coordinate with suitable laboratories and review reports for submission readiness. Testing is performed by selected laboratories, not represented as an in-house accredited service.
@@ -1400,7 +1339,7 @@ function ServicesOverview() {
                         </Reveal>
                         <Reveal direction="right" className="lg:col-span-7 lg:order-2 order-1 space-y-4">
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                Allied regulatory approvals across India
+                                Additional Indian Statutory Licences (AERB, BIS, WPC, PCPNDT &amp; Customs)
                             </h2>
                             <p className="text-sm sm:text-[15px] leading-relaxed text-[#3e516b]">
                                 A single coordinated approach to complementary statutory approvals can help businesses plan product launches and facility operations more effectively. We assess applicability before recommending a pathway.
@@ -1478,13 +1417,13 @@ function ServicesOverview() {
                         <div id="digital-health" className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-[#dce4f0] bg-[#f8fafd] p-6 sm:p-8 lg:grid-cols-12 transition-all duration-300 hover:shadow-md">
                             <div className="lg:col-span-7 space-y-3">
                                 <h2 className="font-display text-2xl font-extrabold text-[#0e2448]">
-                                    Specialised expertise for emerging healthcare technologies: digital health, AI and SaMD
+                                    Approvals for Medical Software (SaMD), AI &amp; Connected Devices
                                 </h2>
                                 <p className="text-sm leading-relaxed text-[#3e516b]">
                                     We help healthcare technology developers, startups and research institutions translate innovative product concepts into a regulatory strategy. Support includes intended use and classification, AI/ML evidence planning, software lifecycle documentation, clinical validation strategy, cybersecurity and risk management, and applicable CDSCO and international submissions.
                                 </p>
                                 <div className="rounded-xl border border-[#dce4f0] bg-white p-4">
-                                    <h3 className="text-sm font-bold text-[#0e2448]">Technologies and deliverables</h3>
+                                    <h3 className="text-sm font-bold text-[#0e2448]">Technologies and Deliverables</h3>
                                     <p className="mt-1.5 text-xs leading-relaxed text-[#4f617a]">
                                         Clinical decision support, AI-enabled imaging and diagnostics, remote patient monitoring, wearables, contactless monitoring, connected devices and novel healthcare technologies. Support includes software safety classification, IEC 62304 lifecycle documentation, verification and validation, algorithm performance evidence, human factors, cybersecurity, clinical evidence and AI/ML change management strategy.
                                     </p>
@@ -1518,7 +1457,7 @@ function ServicesOverview() {
                             </div>
                             <div className="lg:col-span-7 lg:order-2 order-1 space-y-3">
                                 <h2 className="font-display text-2xl font-extrabold text-[#0e2448]">
-                                    Quality management systems and audit readiness
+                                    Quality Management Systems (ISO 13485, QMSR &amp; Audit Readiness)
                                 </h2>
                                 <p className="text-sm leading-relaxed text-[#3e516b]">
                                     Build quality systems that support both regulatory compliance and operational effectiveness. We assist with ISO 13485 implementation, FDA QMSR, MDSAP readiness, ISO 22716 cosmetic GMP, supplier and internal audits, CAPA, SOP development, design controls and inspection readiness. Our gap assessments help prioritise remediation and prepare teams for external audits.
@@ -1546,7 +1485,7 @@ function ServicesOverview() {
                                         <ParallaxMedia src={imgDocs} alt="Technical documentation and regulatory writing" className="h-44 w-full" speed={16} />
                                     </div>
                                     <h2 className="font-display text-2xl font-extrabold text-[#0e2448]">
-                                        Technical documentation and regulatory writing
+                                        Regulatory Dossiers, Technical Files &amp; Clinical Writing
                                     </h2>
                                     <p className="text-sm leading-relaxed text-[#3e516b]">
                                         Access specialised regulatory writing support for individual deliverables or complete dossiers. Our scope includes DMF, PMF, CER, PER, GSPR, risk management files, BEP/BER, PMS/PMCF/PMPF documentation, CPSR, PIF and scientific responses. We review consistency across intended use, labelling, risk documentation and supporting evidence.
@@ -1572,7 +1511,7 @@ function ServicesOverview() {
                                         <ParallaxMedia src={imgAdvisory} alt="Strategic regulatory advisory and outsourcing" className="h-44 w-full" speed={16} />
                                     </div>
                                     <h2 className="font-display text-2xl font-extrabold text-[#0e2448]">
-                                        Strategic regulatory advisory and outsourcing
+                                        Regulatory Strategy, Due Diligence &amp; Ongoing Outsourcing
                                     </h2>
                                     <p className="text-sm leading-relaxed text-[#3e516b]">
                                         We act as an extension of your regulatory affairs function through project-based consulting, dedicated resources and long-term outsourcing. Our services include regulatory due diligence, market entry planning, portfolio gap assessment, regulatory intelligence and lifecycle management. Engagements are structured around agreed deliverables, ownership and reporting.
@@ -1649,7 +1588,7 @@ function ServicesOverview() {
                             <div className="lg:col-span-7 py-2 lg:pr-4 space-y-6">
                                 <Reveal>
                                     <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                                        Why partner with NKB Regovanta?
+                                        Why Partner with NKB Regovanta?
                                     </h2>
                                 </Reveal>
 
@@ -1696,7 +1635,7 @@ function ServicesOverview() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Reveal className="text-center max-w-2xl mx-auto mb-8">
                         <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                            How we work
+                            How We Work
                         </h2>
                     </Reveal>
 
@@ -1720,7 +1659,7 @@ function ServicesOverview() {
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                     <Reveal className="text-center mb-8">
                         <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-                            Frequently asked questions
+                            Frequently Asked Questions
                         </h2>
                     </Reveal>
 
@@ -1767,7 +1706,7 @@ function ServicesOverview() {
                         {/* Left Heading & Description */}
                         <Reveal direction="left" className="lg:col-span-5 space-y-5 pt-2">
                             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
-                                Facing a regulatory challenge?
+                                Facing a Regulatory Challenge?
                             </h2>
                             <p className="text-sm sm:text-base leading-relaxed text-white/85">
                                 Tell us about your product, target market and current regulatory status. Our team will help identify the next steps and discuss a suitable scope of support.
@@ -1789,7 +1728,7 @@ function ServicesOverview() {
                         <Reveal direction="right" delay={100} className="lg:col-span-7">
                             <div className="rounded-2xl border border-[#dce4f0] bg-white p-6 sm:p-8 text-[#0e2448] shadow-2xl">
                                 <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448] mb-5">
-                                    Request your preliminary regulatory assessment
+                                    Request Your Preliminary Regulatory Assessment
                                 </h3>
 
                                 <form onSubmit={handleAssessmentSubmit} className="space-y-4">

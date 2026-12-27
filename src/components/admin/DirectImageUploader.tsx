@@ -10,7 +10,7 @@ import {
   Search,
   RefreshCw,
   ExternalLink,
-  Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 
 interface DirectImageUploaderProps {
@@ -318,7 +318,7 @@ export function DirectImageUploader({
             Image ALT Text <span className="text-red-500 font-bold">*</span>
           </label>
           <span className="text-[10px] font-semibold text-emerald-700 flex items-center gap-0.5">
-            <Sparkles className="h-3 w-3" /> Mandatory for SEO
+            <ShieldCheck className="h-3 w-3" /> Mandatory for SEO
           </span>
         </div>
         <input

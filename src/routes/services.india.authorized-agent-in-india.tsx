@@ -15,7 +15,6 @@ import {
   Pill,
   Apple,
   FlaskConical,
-  Sparkles,
   FileText,
   Truck,
   RefreshCw,
@@ -201,7 +200,7 @@ const productIndustries = [
   {
     name: "Cosmetics",
     desc: "COS-1/COS-2 registration support, ingredient feasibility checks, and label compliance.",
-    icon: Sparkles,
+    icon: ShieldCheck,
     to: "/industries/cosmetics/india/cosmetics-registration-for-importers-in-india",
   },
 ] as const;
@@ -358,7 +357,7 @@ const segmentServices = [
   {
     name: "Cosmetics",
     image: imgCosmetics,
-    icon: Sparkles,
+    icon: ShieldCheck,
     summary:
       "Clear market-entry evaluation and CDSCO import registration coordination for global skincare, haircare, and personal care brands.",
     bullets: [

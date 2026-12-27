@@ -16,7 +16,6 @@ import {
   CheckCircle,
   ChevronRight,
   Scale,
-  Sparkles,
   ArrowRight,
   BadgePercent,
   FileCheck,
@@ -135,7 +134,7 @@ function USAgentServicePage() {
 
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/10 border border-blue-400/20 px-4 py-1.5 text-xs font-semibold text-blue-300 backdrop-blur-md mb-6">
-              <Sparkles className="h-3.5 w-3.5 text-[#F5C754]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#F5C754]" />
               <span>21 CFR 807.40 Official U.S. Agent &amp; Regulatory Representation</span>
             </div>
 
@@ -231,7 +230,7 @@ function USAgentServicePage() {
 
               <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
                 <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <Sparkles className="h-5 w-5" />
+                  <ShieldCheck className="h-5 w-5" />
                   <span className="text-xs font-extrabold uppercase tracking-widest">Our Difference</span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2">

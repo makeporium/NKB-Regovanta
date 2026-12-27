@@ -12,7 +12,6 @@ import {
   Lightbulb,
   Phone,
   ShieldCheck,
-  Sparkles,
   UserCheck,
 } from "lucide-react";
 
@@ -557,7 +556,7 @@ export function IndiaServiceDetailView(props: IndiaServiceDetailProps) {
 
                 <div className="rounded-md border border-slate-200 bg-navy-deep text-white p-6 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#dca85b]">
-                    <Sparkles className="h-4 w-4" />
+                    <ShieldCheck className="h-4 w-4" />
                     <span>NKB Regovanta Expert Advice</span>
                   </div>
                   <ul className="space-y-2.5 text-xs sm:text-sm text-white/85">

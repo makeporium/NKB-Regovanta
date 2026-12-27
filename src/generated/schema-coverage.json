@@ -26,12 +26,57 @@
   },
   "/industries/cosmetics-regulatory-compliance-support": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
+    "form": true
+  },
+  "/industries/cosmetics/all-international-cosmetic-markets": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/asean-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/australia-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/california-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/canada-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/china-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
     "form": false
   },
   "/industries/cosmetics/eu-cosmetics-regulatory-compliance": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
     "form": false
   },
   "/industries/cosmetics/india-cosmetics-regulatory-compliance": {
@@ -49,14 +94,39 @@
     "breadcrumb": false,
     "form": false
   },
+  "/industries/cosmetics/japan-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/mocra-compliance-usa-cosmetics": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/south-africa-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/south-korea-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/taiwan-cosmetics-regulatory-compliance": {
+    "service": true,
+    "breadcrumb": true,
+    "form": false
+  },
   "/industries/cosmetics/uk-cosmetics-regulatory-compliance": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/industries/cosmetics/usa-cosmetics-regulatory-compliance": {
     "service": true,
-    "breadcrumb": false,
+    "breadcrumb": true,
     "form": false
   },
   "/industries/ivd-regulatory-market-access-support": {

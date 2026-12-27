@@ -16,7 +16,6 @@ import {
   HelpCircle,
   Plus,
   Minus,
-  Sparkles,
   Award,
   Clock,
   ExternalLink,

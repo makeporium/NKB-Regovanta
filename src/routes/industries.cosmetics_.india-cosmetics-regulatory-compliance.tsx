@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronRight, CheckCircle2, ShieldCheck, FileCheck2, ArrowRight } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 import imgHero from "@/assets/industry-cosmetics.optimized.webp";
@@ -125,7 +125,7 @@ function IndiaCosmetics() {
       {/* Services Grid */}
       <section className="py-16 bg-white border-t border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-5xl mx-auto mb-12">
              <h2 className="text-3xl font-bold text-navy">Comprehensive CDSCO Support</h2>
              <p className="mt-4 text-navy/70 leading-relaxed">
                Whether you are importing or manufacturing locally, our tailored regulatory services ensure your cosmetic products meet all Indian safety and quality standards without unnecessary delays.

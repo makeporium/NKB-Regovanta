@@ -99,7 +99,7 @@ function MedicalDevices() {
 
       {/* Intro */}
       <section className="py-10 border-t border-border bg-surface/30">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-[14px] text-navy/80 leading-relaxed">
             Bringing a medical device to market requires a coordinated approach across regulatory strategy, quality systems, technical documentation, clinical evidence and post-market compliance. NKB Regovanta supports medical device manufacturers from early regulatory planning through market authorization and ongoing lifecycle compliance.
           </p>

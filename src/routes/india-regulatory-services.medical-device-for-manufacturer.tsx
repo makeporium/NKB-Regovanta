@@ -13,7 +13,6 @@ import {
   AlertCircle,
   ClipboardCheck,
   Award,
-  Sparkles,
 } from "lucide-react";
 
 const PAGE_URL = "https://www.nkbregovanta.com/india-regulatory-services/medical-device-for-manufacturer";
@@ -100,7 +99,7 @@ const whyAssistPillars = [
   {
     title: "Current MDR 2017 Alignment",
     desc: "Up-to-date tracking of GSR notifications, SUGAM portal updates, and Central or State Licensing Authority procedures.",
-    icon: Sparkles,
+    icon: ShieldCheck,
   },
 ] as const;
 

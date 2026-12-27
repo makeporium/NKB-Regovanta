@@ -4,7 +4,7 @@ import {
   CheckCircle2,
   ChevronRight,
   AlertTriangle,
-  Sparkles,
+  ShieldCheck,
   ArrowRight,
   Microscope,
   ShieldAlert,
@@ -193,7 +193,7 @@ function EUClassDIVDRPage() {
               {/* NKB Planning Approach */}
               <div className="p-7 rounded-2xl bg-gradient-to-br from-[#123820] to-[#091a0f] text-white shadow-md">
                 <div className="flex items-center gap-2.5 mb-3 text-emerald-300">
-                  <Sparkles className="h-5 w-5" />
+                  <ShieldCheck className="h-5 w-5" />
                   <span className="text-xs font-extrabold uppercase tracking-widest">NKB Planning Approach</span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2">

@@ -180,15 +180,12 @@ function USAMarket() {
 
             {/* ── HERO ── */}
             <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/50 to-slate-100">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-10">
-                    <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-                        <Link to="/" className="hover:text-navy transition-colors">Home</Link>
-                        <ChevronRight className="h-3 w-3" />
-                        <Link to="/services" className="hover:text-navy transition-colors">Services</Link>
-                        <ChevronRight className="h-3 w-3" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#e02020]">United States</span>
-                        <span className="text-navy/40 mx-1">|</span>
-                        <span className="text-navy/70">USFDA &amp; US FDA Regulatory Market Access</span>
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-7 pb-10">
+                    <div className="inline-flex items-center gap-2.5 border-b border-[#dce4f0] pb-1.5 mb-5">
+                        <span className="h-3 w-[3px] bg-[#c29b57]" aria-hidden="true" />
+                        <span className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#e02020]">United States</span>
+                        <span className="text-navy/30">|</span>
+                        <span className="text-[11px] font-semibold text-navy/75">USFDA &amp; US FDA Regulatory Market Access</span>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -355,15 +352,20 @@ function USAMarket() {
             </section>
 
             {/* ── STATS BAR ── */}
-            <section className="bg-navy text-white">
-                <div className="mx-auto max-w-[1400px] px-4">
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-x divide-white/10">
+            <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white border-y border-[#c29b57]/30">
+                <div className="pointer-events-none absolute -top-20 left-1/4 h-56 w-56 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-20 right-1/4 h-56 w-56 rounded-full bg-[#c29b57]/15 blur-3xl" />
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
                         {homeStats.map((stat) => (
-                            <div key={stat.value} className="flex flex-col items-center text-center p-6 xl:p-8">
-                                <stat.icon className="h-8 w-8 stroke-[1.5] text-blue-300 mb-4" />
-                                <p className="text-[26px] font-bold leading-none mb-2">{stat.value}</p>
-                                <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold mb-1">{stat.label}</p>
-                                <p className="text-[12px] opacity-80 leading-snug whitespace-pre-line">{stat.sub}</p>
+                            <div
+                                key={stat.value}
+                                className="flex flex-col items-center text-center rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+                            >
+                                <stat.icon className="h-7 w-7 stroke-[1.75] text-[#d4b06a] mb-3" />
+                                <p className="font-display text-3xl sm:text-[34px] font-black tracking-tight leading-none text-white mb-2">{stat.value}</p>
+                                <p className="text-[10px] uppercase tracking-[0.18em] text-[#e7c985] font-bold mb-1">{stat.label}</p>
+                                <p className="text-[11.5px] text-blue-100/85 leading-snug whitespace-pre-line">{stat.sub}</p>
                             </div>
                         ))}
                     </div>

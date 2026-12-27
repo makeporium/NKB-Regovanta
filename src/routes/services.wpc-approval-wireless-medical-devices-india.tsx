@@ -1,28 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormConsent } from "@/components/site/FormConsent";
 import { useState } from "react";
-import { 
-  Wifi, 
-  Radio, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ChevronRight, 
-  ArrowRight, 
-  FileText, 
-  Clock, 
-  Sparkles, 
-  ChevronDown, 
-  Layers, 
-  Cpu, 
-  Send, 
-  Lock, 
+import {
+  Wifi,
+  Radio,
+  ShieldCheck,
+  CheckCircle2,
+  ChevronRight,
+  ArrowRight,
+  FileText,
+  Clock,
+  ChevronDown,
+  Layers,
+  Cpu,
+  Send,
+  Lock,
   AlertCircle,
   FileCheck,
   Building,
   Check,
   Globe2,
   Workflow,
-  DownloadCloud
+  DownloadCloud,
 } from "lucide-react";
 import { CTABand } from "@/components/site/Bits";
 

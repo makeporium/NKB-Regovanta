@@ -1,9 +1,34 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ChevronDown, ChevronRight, ArrowRight, Mail, Phone, Linkedin } from "lucide-react";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  ArrowRight,
+  Mail,
+  Phone,
+  Linkedin,
+} from "lucide-react";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import navSubpages from "@/generated/nav-subpages.json";
+
+import imgGlobal from "@/assets/services/international-global.optimized.webp";
+import imgCosmetics from "@/assets/services/cosmetics.optimized.webp";
+import imgIndustryPharma from "@/assets/industry-pharma.optimized.webp";
+import imgAdvisory from "@/assets/services/strategic-advisory.optimized.webp";
+import imgCdsco from "@/assets/services/cdsco-india.optimized.webp";
+import imgMarkets from "@/assets/Futuristic Globe Cityscape at Dawn.optimized.webp";
+import imgMfgEquipment from "@/assets/mfg-pharma-equipment.optimized.webp";
+import imgIso from "@/assets/services/qms-iso.optimized.webp";
+import imgMdsap from "@/assets/mdsap.optimized.webp";
+import imgDocs from "@/assets/mfg-compliance-support.optimized.webp";
+import imgDocInspect from "@/assets/industry-medical.optimized.webp";
+import imgAllied from "@/assets/services/allied-india.optimized.webp";
+import imgEuMdrDevice from "@/assets/eu-mdr-device.optimized.webp";
+import imgIndiaWorld from "@/assets/Global Network Map with Golden Connections.optimized.webp";
+import imgUsaFda from "@/assets/usa-fda.optimized.webp";
 
 const supportedCountriesNav = [
   { name: "India", code: "in", auth: "CDSCO Registration", to: "/services/cdsco-medical-device-registration-india" },
@@ -19,7 +44,17 @@ const supportedCountriesNav = [
 ];
 
 /** One entry in the cascading Services menu. `children` open in a flyout beside the item. */
-type NavNode = { to: string; label: string; note?: string; flag?: string; menuOnly?: boolean; children?: NavNode[] };
+type NavNode = {
+  to: string;
+  label: string;
+  note?: string;
+  flag?: string;
+  menuOnly?: boolean;
+  children?: NavNode[];
+  desc?: string;
+  previewImage?: string;
+  previewSummary?: string;
+};
 
 // Sub-pages are generated at build time from the route files (scripts/generate_nav.cjs).
 const subpages = (prefix: string): NavNode[] | undefined => {
@@ -179,15 +214,66 @@ const countryNodes: NavNode[] = supportedCountriesNav.map((c) => {
 
 const cosmeticsIndia = subpages("/industries/cosmetics/india/");
 const cosmeticsNodes: NavNode[] = [
-  { to: "/industries/cosmetics/eu-cosmetics-regulatory-compliance", label: "EU Cosmetics Compliance", flag: "eu" },
   {
-    to: "/industries/cosmetics/india-cosmetics-regulatory-compliance",
-    label: "India Cosmetics Compliance",
-    flag: "in",
-    ...(cosmeticsIndia ? { children: cosmeticsIndia } : {}),
+    to: "#cosmetics-europe",
+    label: "Europe",
+    note: "EU 1223/2009 & UK OPSS",
+    menuOnly: true,
+    children: [
+      { to: "/industries/cosmetics/eu-cosmetics-regulatory-compliance", label: "European Union", note: "EC 1223/2009, CPNP & EU RP", flag: "eu" },
+      { to: "/industries/cosmetics/uk-cosmetics-regulatory-compliance", label: "United Kingdom", note: "UK OPSS SCPN & UK RP", flag: "gb" },
+    ],
   },
-  { to: "/industries/cosmetics/uk-cosmetics-regulatory-compliance", label: "UK Cosmetics Compliance", flag: "gb" },
-  { to: "/industries/cosmetics/usa-cosmetics-regulatory-compliance", label: "USA Cosmetics Compliance", flag: "us" },
+  {
+    to: "#cosmetics-north-america",
+    label: "North America",
+    note: "US FDA MoCRA, California & Canada",
+    menuOnly: true,
+    children: [
+      { to: "/industries/cosmetics/usa-cosmetics-regulatory-compliance", label: "United States", note: "FD&C Act & Federal Labelling", flag: "us" },
+      { to: "/industries/cosmetics/mocra-compliance-usa-cosmetics", label: "MoCRA Compliance (US)", note: "FEI, Product Listing & AE Records", previewImage: imgUsaFda },
+      { to: "/industries/cosmetics/california-cosmetics-regulatory-compliance", label: "California (US)", note: "Prop 65, CSCP & Toxic-Free Act", flag: "us-ca" },
+      { to: "/industries/cosmetics/canada-cosmetics-regulatory-compliance", label: "Canada", note: "Health Canada CNF & Hotlist", flag: "ca" },
+    ],
+  },
+  {
+    to: "#cosmetics-asia-pacific",
+    label: "Asia-Pacific",
+    note: "India, China, Japan, Korea, Taiwan, ASEAN & AU",
+    menuOnly: true,
+    children: [
+      {
+        to: "/industries/cosmetics/india-cosmetics-regulatory-compliance",
+        label: "India (CDSCO COS-1/2 & Mfg)",
+        note: "COS-1/COS-2, COS-8 & BIS",
+        flag: "in",
+        ...(cosmeticsIndia ? { children: cosmeticsIndia } : {}),
+      },
+      { to: "/industries/cosmetics/china-cosmetics-regulatory-compliance", label: "China", note: "CSAR, NMPA & IECIC Screening", flag: "cn" },
+      { to: "/industries/cosmetics/japan-cosmetics-regulatory-compliance", label: "Japan", note: "PMD Act, MAH & Quasi-Drugs", flag: "jp" },
+      { to: "/industries/cosmetics/south-korea-cosmetics-regulatory-compliance", label: "South Korea", note: "MFDS Functional & KPTA EDI", flag: "kr" },
+      { to: "/industries/cosmetics/taiwan-cosmetics-regulatory-compliance", label: "Taiwan", note: "TFDA Portal & Phased PIF", flag: "tw" },
+      { to: "/industries/cosmetics/asean-cosmetics-regulatory-compliance", label: "ASEAN", note: "ACD PIF, BPOM/Halal, HSA & NPRA", flag: "asean" },
+      { to: "/industries/cosmetics/australia-cosmetics-regulatory-compliance", label: "Australia", note: "AICIS, SUSMP & ACCC Labels", flag: "au" },
+    ],
+  },
+  {
+    to: "#cosmetics-other-regions",
+    label: "Other Regions",
+    note: "GCC, South Africa, Brazil & Andean (CAN)",
+    menuOnly: true,
+    children: [
+      { to: "/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance", label: "GCC / Middle East", note: "GSO 1943, SFDA GHAD & UAE Montaji", flag: "gcc" },
+      { to: "/industries/cosmetics/south-africa-cosmetics-regulatory-compliance", label: "South Africa", note: "SANS 289/1585, CTFA & SAHPRA", flag: "za" },
+      { to: "/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance", label: "Brazil & Mercosur", note: "ANVISA RDC 907 & Grau 1/2", flag: "br" },
+      { to: "/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance", label: "Andean Community (CAN)", note: "Decision 833 & NSO (CO/PE/EC/BO)", flag: "can" },
+    ],
+  },
+  {
+    to: "/industries/cosmetics/all-international-cosmetic-markets",
+    label: "All International Markets",
+    note: "Compare All 17+ Global Cosmetics Regimes",
+  },
 ];
 
 const mdsapNodes = subpages("/services/mdsap/");
@@ -199,30 +285,123 @@ const serviceCategories: { category: string; items: NavNode[] }[] = [
       {
         to: "/services/global-medical-device-ivd-regulatory-affairs-consulting",
         label: "Global Medical Device & IVD Registration",
+        desc: "CDSCO India, US FDA, EU MDR/IVDR, UK MHRA & TGA",
+        previewImage: imgGlobal,
+        previewSummary:
+          "Country-specific classification, testing strategies, multi-market dossiers, local representation, and global submissions.",
         children: countryNodes,
       },
-      { to: "/industries/cosmetics-regulatory-compliance-support", label: "Cosmetics Regulatory & Market Access", children: cosmeticsNodes },
-      { to: "/services/drug-device-combination-product-consulting", label: "Drug-Device Combination Product Consulting" },
-      { to: "/services/medical-device-ivd-regulatory-due-diligence", label: "Regulatory Due Diligence for Devices & IVDs" },
-      { to: "/services/drug-licenses-importers-india-form-10-form-41", label: "Drug Licenses for Importers (Form 41/10)" },
-      { to: "/services/global-market-access-consulting-medical-devices", label: "Market Access Strategy" },
-      { to: "/services/pharmaceutical-cleanroom-manufacturing-equipment", label: "Manufacturing & Facilities" },
+      {
+        to: "/industries/cosmetics-regulatory-compliance-support",
+        label: "Cosmetics Regulatory & Market Access",
+        desc: "EU CPNP, UK SCPN, US MoCRA, India COS-1/2 & APAC",
+        previewImage: imgCosmetics,
+        previewSummary:
+          "Full INCI formula audits, CPSR/PIF safety files, Responsible Person services, and compliant label reviews across 17+ markets.",
+        children: cosmeticsNodes,
+      },
+      {
+        to: "/services/drug-device-combination-product-consulting",
+        label: "Drug-Device Combination Product Consulting",
+        desc: "US FDA 21 CFR Part 4, EU MDR Art. 117 & DHF",
+        previewImage: imgIndustryPharma,
+        previewSummary:
+          "Primary mode of action assessment, Notified Body opinions, ISO 14971 risk files, and coordinated bridging studies.",
+      },
+      {
+        to: "/services/medical-device-ivd-regulatory-due-diligence",
+        label: "Regulatory Due Diligence for Devices & IVDs",
+        desc: "M&A dossier audits, QMS maturity & gap checks",
+        previewImage: imgAdvisory,
+        previewSummary:
+          "Decision-grade technical file gap assessments, regulatory risk evaluation, and compliance roadmaps for acquisitions.",
+      },
+      {
+        to: "/services/drug-licenses-importers-india-form-10-form-41",
+        label: "Drug Licenses for Importers (Form 41/10)",
+        desc: "CDSCO Registration Certificate, Form 10 & PMF/DMF",
+        previewImage: imgCdsco,
+        previewSummary:
+          "End-to-end Indian drug import site registration, Form 10/10-A import licences, and CDSCO query defense.",
+      },
+      {
+        to: "/services/global-market-access-consulting-medical-devices",
+        label: "Market Access Strategy",
+        desc: "Multi-country sequencing, budgets & launch plans",
+        previewImage: imgMarkets,
+        previewSummary:
+          "Structured market prioritisation, dossier reuse planning, and evidence mapping for faster global commercial rollout.",
+      },
+      {
+        to: "/services/pharmaceutical-cleanroom-manufacturing-equipment",
+        label: "Manufacturing & Facilities",
+        desc: "cGMP pharma machinery & SS 304/316 cleanroom units",
+        previewImage: imgMfgEquipment,
+        previewSummary:
+          "GMP-aligned stainless steel cleanroom furniture, blenders, conveyors, and regulated healthcare facility systems.",
+      },
     ],
   },
   {
     category: "Quality, Technical & Special Approvals",
     items: [
-      { to: "/services/iso-13485-implementation-certification-consulting", label: "ISO 13485 & QMS" },
+      {
+        to: "/services/iso-13485-implementation-certification-consulting",
+        label: "ISO 13485 & QMS",
+        desc: "ISO 13485, FDA QMSR, SOPs & audit readiness",
+        previewImage: imgIso,
+        previewSummary:
+          "Practical quality manual creation, SOP rollout, internal audits, and certification readiness aligned with FDA QMSR.",
+      },
       {
         to: "/services/mdsap-audit-readiness-consulting",
         label: "MDSAP Audit Readiness",
+        desc: "Single-audit compliance across US, CA, BR, AU & JP",
+        previewImage: imgMdsap,
+        previewSummary:
+          "Audit preparation uniting FDA, Health Canada, ANVISA, TGA, and PMDA quality system rules into one audit cycle.",
         ...(mdsapNodes ? { children: mdsapNodes } : {}),
       },
-      { to: "/services/medical-device-technical-documentation-consulting", label: "Technical Documentation & DHF" },
-      { to: "/services/medical-device-audit-compliance-support", label: "Audit & Compliance Support" },
-      { to: "/services/wpc-approval-wireless-medical-devices-india", label: "WPC Wireless Device Approval" },
-      { to: "/services/pc-pndt-registration-consultant-certificate-india", label: "PC-PNDT Certificate" },
-      { to: "/services/iec-ad-code-registration-india", label: "IEC & AD Code Registration" },
+      {
+        to: "/services/medical-device-technical-documentation-consulting",
+        label: "Technical Documentation & DHF",
+        desc: "DMF, PMF, STED, eSTAR, GSPR, CER, PER & BEP",
+        previewImage: imgDocs,
+        previewSummary:
+          "Expert regulatory writing for technical files, clinical evaluations, performance reports, and ISO 14971 risk files.",
+      },
+      {
+        to: "/services/medical-device-audit-compliance-support",
+        label: "Audit & Compliance Support",
+        desc: "Mock inspections, CAPA & nonconformity defense",
+        previewImage: imgDocInspect,
+        previewSummary:
+          "Hands-on mock inspections, root-cause CAPA remediation, and audit defense for CDSCO, FDA, and Notified Bodies.",
+      },
+      {
+        to: "/services/wpc-approval-wireless-medical-devices-india",
+        label: "WPC Wireless Device Approval",
+        desc: "Equipment Type Approval (ETA) & RF compliance",
+        previewImage: imgAllied,
+        previewSummary:
+          "Spectrum applicability checks, RF test coordination, and WPC ETA licensing for Bluetooth/Wi-Fi connected devices.",
+      },
+      {
+        to: "/services/pc-pndt-registration-consultant-certificate-india",
+        label: "PC-PNDT Certificate",
+        desc: "Statutory Form A/B imaging device registration",
+        previewImage: imgEuMdrDevice,
+        previewSummary:
+          "Dedicated compliance support under the PC-PNDT Act, 1994 for ultrasound, imaging systems, and diagnostic centres.",
+      },
+      {
+        to: "/services/iec-ad-code-registration-india",
+        label: "IEC & AD Code Registration",
+        desc: "DGFT IEC & ICEGATE port customs registration",
+        previewImage: imgIndiaWorld,
+        previewSummary:
+          "Fast-track DGFT Import Export Code and ICEGATE Authorised Dealer code registrations across Indian ports.",
+      },
     ],
   },
 ];
@@ -230,6 +409,95 @@ const serviceCategories: { category: string; items: NavNode[] }[] = [
 const allServiceItems: NavNode[] = serviceCategories.flatMap((category) => category.items);
 
 function NavFlag({ code, small = false }: { code: string; small?: boolean }) {
+  const sizeClass = small ? "h-3 w-[18px]" : "h-3.5 w-[22px]";
+  const svgProps = {
+    viewBox: "0 0 22 14",
+    width: small ? 18 : 22,
+    height: small ? 12 : 14,
+    "aria-hidden": true as const,
+    className: `${sizeClass} shrink-0 rounded-xs border border-gray-200`,
+  };
+
+  if (code === "cn") {
+    return (
+      <svg {...svgProps}>
+        <rect width="22" height="14" fill="#DE2910" />
+        <polygon points="4.2,2.1 4.8,3.9 6.6,3.9 5.1,5.0 5.7,6.8 4.2,5.7 2.7,6.8 3.3,5.0 1.8,3.9 3.6,3.9" fill="#FFDE00" />
+        <circle cx="8.1" cy="2.0" r="0.65" fill="#FFDE00" />
+        <circle cx="9.2" cy="3.5" r="0.65" fill="#FFDE00" />
+        <circle cx="9.2" cy="5.3" r="0.65" fill="#FFDE00" />
+        <circle cx="8.1" cy="6.8" r="0.65" fill="#FFDE00" />
+      </svg>
+    );
+  }
+  if (code === "tw") {
+    return (
+      <svg {...svgProps}>
+        <rect width="22" height="14" fill="#FE0000" />
+        <rect width="11" height="7.5" fill="#000095" />
+        <circle cx="5.5" cy="3.75" r="2.2" fill="#FFFFFF" />
+        <circle cx="5.5" cy="3.75" r="1.35" fill="#000095" />
+        <circle cx="5.5" cy="3.75" r="1.05" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+  if (code === "za") {
+    return (
+      <svg {...svgProps}>
+        <rect width="22" height="5.2" fill="#E03C31" />
+        <rect y="8.8" width="22" height="5.2" fill="#001489" />
+        <polygon points="0,0 9.5,7 0,14" fill="#000000" />
+        <polygon points="0,0 2.6,0 10.6,5.3 22,5.3 22,8.7 10.6,8.7 2.6,14 0,14 8.2,7" fill="#FFFFFF" />
+        <polygon points="0,0.8 1.9,0.8 10.2,6.1 22,6.1 22,7.9 10.2,7.9 1.9,13.2 0,13.2 7.5,7" fill="#007749" />
+        <polygon points="0,2.4 5.7,7 0,11.6" fill="#FFB81C" />
+        <polygon points="0,3.2 4.6,7 0,10.8" fill="#000000" />
+      </svg>
+    );
+  }
+  if (code === "asean") {
+    return (
+      <svg {...svgProps}>
+        <rect width="22" height="14" fill="#0033A0" />
+        <circle cx="11" cy="7" r="4.6" fill="#FFFFFF" />
+        <circle cx="11" cy="7" r="4.0" fill="#ED1C24" />
+        <path d="M9.4,4.2 L12.6,4.2 L12.0,9.8 L10.0,9.8 Z" fill="#FCD116" />
+        <rect x="9.6" y="6.6" width="2.8" height="0.8" fill="#ED1C24" />
+      </svg>
+    );
+  }
+  if (code === "gcc") {
+    return (
+      <svg {...svgProps}>
+        <rect width="22" height="14" fill="#006C35" />
+        <polygon points="11,2.2 15.2,4.6 15.2,9.4 11,11.8 6.8,9.4 6.8,4.6" fill="none" stroke="#F2C94C" strokeWidth="1.2" />
+        <circle cx="11" cy="7" r="1.9" fill="#F2C94C" />
+      </svg>
+    );
+  }
+  if (code === "can") {
+    return (
+      <svg {...svgProps}>
+        <rect width="22" height="14" fill="#007A3D" />
+        <circle cx="11" cy="7" r="3.6" fill="none" stroke="#F2A900" strokeWidth="1.15" />
+        <polygon points="11,4.2 13.6,8.8 8.4,8.8" fill="#F2A900" />
+      </svg>
+    );
+  }
+  if (code === "us-ca") {
+    return (
+      <svg {...svgProps}>
+        <rect width="22" height="14" fill="#FFFFFF" />
+        <rect y="11.2" width="22" height="2.8" fill="#B71234" />
+        <polygon points="3.3,2.0 3.7,3.1 4.9,3.1 3.9,3.8 4.3,4.9 3.3,4.2 2.3,4.9 2.7,3.8 1.7,3.1 2.9,3.1" fill="#B71234" />
+        <rect x="7" y="9.2" width="8.5" height="1.4" rx="0.7" fill="#3B873E" />
+        <ellipse cx="11.3" cy="7.2" rx="3.4" ry="1.8" fill="#7A4928" />
+        <circle cx="8.1" cy="6.6" r="1.1" fill="#7A4928" />
+        <rect x="8.6" y="7.8" width="1.1" height="1.7" fill="#7A4928" />
+        <rect x="12.7" y="7.8" width="1.1" height="1.7" fill="#7A4928" />
+      </svg>
+    );
+  }
+
   return (
     <img
       loading="lazy"
@@ -239,7 +507,7 @@ function NavFlag({ code, small = false }: { code: string; small?: boolean }) {
       alt=""
       width={small ? 18 : 22}
       height={small ? 12 : 14}
-      className={`${small ? "h-3 w-[18px]" : "h-3.5 w-[22px]"} shrink-0 rounded-xs border border-gray-200 object-cover`}
+      className={`${sizeClass} shrink-0 rounded-xs border border-gray-200 object-cover`}
     />
   );
 }
@@ -265,7 +533,7 @@ function FlyoutPanel({
   const panelRef = useRef<HTMLDivElement>(null);
   const [flipLeft, setFlipLeft] = useState(false);
   const open = items.find((item) => item.children && path[depth] === item.to);
-  const widthClass = depth === 1 ? "w-[255px]" : depth === 2 ? "w-[245px]" : "w-[285px]";
+  const widthClass = depth === 1 ? "w-[265px]" : depth === 2 ? "w-[255px]" : "w-[295px]";
 
   useEffect(() => {
     if (!open?.children || !panelRef.current) {
@@ -273,14 +541,12 @@ function FlyoutPanel({
       return;
     }
     const rect = panelRef.current.getBoundingClientRect();
-    setFlipLeft(rect.right + 290 > window.innerWidth - 12);
+    setFlipLeft(rect.right + 295 > window.innerWidth - 12);
   }, [open?.to, open?.children]);
 
   return (
     <div ref={panelRef} className="relative">
       <div
-        // Its own scroll area, sized to the screen: the mouse wheel scrolls this list, not the page
-        // (overscroll-contain). The next-level flyout is rendered outside this box, so it is never clipped.
         className={`max-h-[calc(100vh-14rem)] ${widthClass} overflow-y-auto overscroll-contain rounded-xl border border-gray-200 bg-white p-2 shadow-2xl`}
       >
         {items.map((item) => {
@@ -290,7 +556,21 @@ function FlyoutPanel({
           }`;
           const rowContent = (
             <>
-              {item.flag && <NavFlag code={item.flag} />}
+              {item.flag ? (
+                <NavFlag code={item.flag} />
+              ) : (
+                item.previewImage && (
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={item.previewImage}
+                    alt=""
+                    width={24}
+                    height={24}
+                    className="h-6 w-6 shrink-0 rounded-md border border-[#dce4f0] object-cover"
+                  />
+                )
+              )}
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="leading-snug">{item.label}</span>
                 {item.note && <span className="truncate text-[10px] leading-tight text-navy/55">{item.note}</span>}
@@ -352,6 +632,21 @@ function MobileNavTree({
     <div className={level === 0 ? "flex flex-col space-y-3" : "ml-2 mt-2 flex flex-col space-y-2 border-l-2 border-blue-100 pl-3"}>
       {items.map((item) => {
         const isOpen = openKeys.includes(item.to);
+        const leadingMedia = item.flag ? (
+          <NavFlag code={item.flag} small />
+        ) : (
+          item.previewImage && (
+            <img
+              loading="lazy"
+              decoding="async"
+              src={item.previewImage}
+              alt=""
+              width={20}
+              height={20}
+              className="h-5 w-5 shrink-0 rounded-sm border border-[#dce4f0] object-cover"
+            />
+          )
+        );
         return (
           <div key={item.to} className="flex flex-col">
             <div className="flex items-center justify-between gap-2">
@@ -361,7 +656,7 @@ function MobileNavTree({
                   onClick={() => toggle(item.to)}
                   className={`flex flex-1 items-center gap-2 text-left font-medium text-foreground/75 hover:text-navy ${level === 0 ? "text-sm" : "text-[13px]"}`}
                 >
-                  {item.flag && <NavFlag code={item.flag} small />}
+                  {leadingMedia}
                   <span>{item.label}</span>
                 </button>
               ) : (
@@ -371,7 +666,7 @@ function MobileNavTree({
                   className={`flex items-center gap-2 font-medium text-foreground/75 hover:text-navy ${level === 0 ? "text-sm" : "text-[13px]"}`}
                   activeProps={{ className: "text-navy font-bold" }}
                 >
-                  {item.flag && <NavFlag code={item.flag} small />}
+                  {leadingMedia}
                   <span>{item.label}</span>
                 </Link>
               )}
@@ -480,7 +775,7 @@ export function Header() {
               Home
             </Link>
 
-            {/* Services: two columns of services; items with sub-pages open cascading flyouts beside them */}
+            {/* Services: two columns with thumbnail pics and original cascading flyouts */}
             <div className="group relative" onMouseLeave={closeMenu}>
               <Link
                 to="/services"
@@ -491,38 +786,61 @@ export function Header() {
                 Services <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
               </Link>
 
-              <div className="invisible absolute -left-24 top-full z-50 w-[600px] translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="invisible absolute -left-24 top-full z-50 w-[680px] translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl">
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-2">
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-2 items-start">
                     {serviceCategories.map((cat, i) => (
                       <div key={i} className="flex flex-col">
-                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b3a96] pb-2 mb-1.5 border-b border-gray-100 flex items-center gap-1.5">
+                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b3a96] pb-2 mb-2 border-b border-gray-100 flex items-center gap-1.5">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#0b3a96]" />
                           {cat.category}
                         </div>
-                        <div className="space-y-0.5">
+                        <div className="space-y-1">
                           {cat.items.map((item) => {
-                            const open = Boolean(item.children) && menuPath[0] === item.to;
+                            const isActive = menuPath[0] === item.to;
+                            const hasOpenFlyout = Boolean(item.children) && isActive;
                             return (
                               <div key={item.to} className="relative">
                                 <Link
                                   to={item.to}
                                   onMouseEnter={() => hoverMenu(0, item.to)}
                                   onFocus={() => hoverMenu(0, item.to)}
-                                  className={`group/item flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition-all hover:bg-blue-50/70 hover:text-navy ${
-                                    open ? "bg-blue-50 text-navy" : "text-foreground/80"
+                                  className={`flex items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 text-[12.5px] font-medium transition-colors ${
+                                    isActive
+                                      ? "bg-blue-50/75 text-[#0b3a96] font-semibold"
+                                      : "text-foreground/85 hover:bg-blue-50/50 hover:text-navy"
                                   }`}
                                 >
-                                  <span className="leading-snug">{item.label}</span>
-                                  {item.children ? (
-                                    <ChevronRight className={`ml-1 h-3.5 w-3.5 shrink-0 ${open ? "text-[#0b3a96]" : "text-gray-400"}`} />
-                                  ) : (
-                                    <ChevronRight className="ml-1 h-3.5 w-3.5 shrink-0 text-gray-300 opacity-0 transition-all group-hover/item:translate-x-0.5 group-hover/item:text-[#0b3a96] group-hover/item:opacity-100" />
+                                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                    {item.previewImage && (
+                                      <img
+                                        src={item.previewImage}
+                                        alt=""
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="h-7 w-7 shrink-0 rounded-md border border-[#dce4f0] object-cover"
+                                      />
+                                    )}
+                                    <span className="leading-snug">{item.label}</span>
+                                  </div>
+                                  {item.children && (
+                                    <ChevronRight
+                                      className={`ml-1 h-3.5 w-3.5 shrink-0 ${
+                                        isActive ? "text-[#0b3a96]" : "text-gray-400"
+                                      }`}
+                                    />
                                   )}
                                 </Link>
-                                {open && item.children && (
-                                  <div className="absolute left-full top-0 z-10 pl-1.5">
-                                    <FlyoutPanel items={item.children} depth={1} path={menuPath} onHover={hoverMenu} onSelectGroup={openMenuImmediate} />
+
+                                {hasOpenFlyout && item.children && (
+                                  <div className="absolute left-full top-0 z-20 pl-1.5">
+                                    <FlyoutPanel
+                                      items={item.children}
+                                      depth={1}
+                                      path={menuPath}
+                                      onHover={hoverMenu}
+                                      onSelectGroup={openMenuImmediate}
+                                    />
                                   </div>
                                 )}
                               </div>
@@ -546,7 +864,7 @@ export function Header() {
               </div>
             </div>
 
-            {/* Markets Dropdown with Flags */}
+            {/* Markets Dropdown with Flags (Original clean compact grid) */}
             <div className="group relative">
               <Link
                 to="/markets"

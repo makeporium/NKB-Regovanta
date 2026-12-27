@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Award,
-  Sparkles,
   ArrowRight,
   Scale,
   Calendar,
@@ -199,7 +198,7 @@ function UKConformityAssurancePage() {
               {/* Senior Perspective */}
               <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
                 <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <Sparkles className="h-5 w-5" />
+                  <ShieldCheck className="h-5 w-5" />
                   <span className="text-xs font-extrabold uppercase tracking-widest">Senior Regulatory Perspective</span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2">

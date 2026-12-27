@@ -87,13 +87,13 @@ const industries = [
 function Industries() {
     return (
         <>
-            <section className="bg-surface py-16 lg:py-24">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+            <section className="bg-surface py-14 lg:py-20">
+                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Industries We Serve</p>
-                    <h1 className="mt-4 text-3xl font-extrabold text-navy sm:text-5xl leading-tight">
+                    <h1 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl lg:text-[42px] leading-tight">
                         Healthcare &amp; Life Sciences Regulatory Consulting
                     </h1>
-                    <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+                    <p className="mt-4 mx-auto max-w-4xl text-base sm:text-lg text-muted-foreground leading-relaxed">
                         Specialized regulatory, quality and market-access support for healthcare, diagnostic and pharmaceutical companies.
                     </p>
                 </div>

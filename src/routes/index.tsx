@@ -21,7 +21,6 @@ import {
     Truck,
     Headphones,
     Building2,
-    Sparkles,
     Quote,
     Star,
     CheckCircle2,
@@ -458,35 +457,46 @@ function Index() {
     return (
         <>
             {/* ── HERO ── */}
-            <section className="bg-gradient-to-r from-white via-blue-50/60 to-blue-200/80 overflow-hidden pb-2 lg:pb-2 pt-0">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-0">
+            <section className="relative overflow-hidden border-b border-[#e2e8f2] bg-[#f8fafd]">
+                <div className="pointer-events-none absolute -top-24 right-0 h-[460px] w-[520px] rounded-full bg-gradient-to-br from-[#dce8fa]/70 via-[#eef4fd]/50 to-[#fdf7ea]/40 blur-3xl" />
+                <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center py-6 sm:py-8 lg:py-10">
 
-                        {/* Left column — content, restoring top padding since it was fine */}
-                        <div className="max-w-2xl pt-6 lg:pt-10">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-navy/70 mb-3">
-                                Regulatory. Quality. Manufacturing. Market Access.
-                            </p>
+                        {/* Left column — exact content preserved, elevated editorial hierarchy */}
+                        <div className="lg:col-span-6 space-y-4">
+                            <div className="inline-flex items-center gap-3 border-b border-[#dce4f0] pb-2">
+                                <span className="h-3.5 w-[3px] bg-[#c29b57]" aria-hidden="true" />
+                                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#163a70]">
+                                    Regulatory. Quality. Manufacturing. Market Access.
+                                </p>
+                            </div>
 
-                            <h1 className="font-display font-extrabold leading-[1.05] text-navy" style={{ fontSize: 'clamp(26px, 3.2vw, 42px)' }}>
-                                Global Medical Device Regulatory & Market Access Consulting
-                            </h1>
-                            <p className="mt-2.5 text-[11.5px] xs:text-[13px] sm:text-[14px] md:text-[15px] lg:text-[14px] xl:text-[15.5px] font-bold text-blue-700 leading-snug tracking-tight sm:tracking-normal">
-                                Medical Devices | IVDs | Pharmaceuticals | Cosmetics | Manufacturing
-                            </p>
-                            <p className="mt-1.5 text-[13px] sm:text-[14.5px] md:text-[15.5px] lg:text-[14.5px] xl:text-[16px] font-bold text-blue-700 leading-snug">
-                                From First Idea to Global Market Access.
-                            </p>
+                            <div className="space-y-2">
+                                <h1
+                                    className="font-display font-extrabold leading-[1.08] tracking-tight text-[#0e2448]"
+                                    style={{ fontSize: "clamp(26px, 3.1vw, 41px)" }}
+                                >
+                                    Global Medical Device Regulatory &amp; Market Access Consulting
+                                </h1>
+                                <p className="text-[12.5px] sm:text-[14px] font-bold text-[#163a70] leading-snug">
+                                    Medical Devices | IVDs | Pharmaceuticals | Cosmetics | Manufacturing
+                                </p>
+                                <p className="text-[13.5px] sm:text-[15px] font-extrabold text-[#b48c46] leading-snug">
+                                    From First Idea to Global Market Access.
+                                </p>
+                            </div>
 
-                            <p className="mt-4 text-[14px] sm:text-[14.5px] font-medium text-navy/80 leading-relaxed">
-                                NKB Regovanta is a premier global <strong>medical device consultant</strong> and regulatory affairs <strong>consultancy</strong>. We provide end-to-end regulatory strategy, testing coordination, technical documentation, and market access for Medical Devices, IVDs, Pharmaceuticals, and Cosmetics across India (CDSCO), the United States (USFDA 510 k / 510k), and international markets.
-                            </p>
-                            <p className="mt-3 text-[13px] leading-relaxed text-navy/65 font-medium">
-                                As a trusted medical device consultancy, our senior consultants support manufacturers with USFDA 510(k) clearances, eSTAR submissions, CDSCO manufacturing & import licensing (MD-14/15, MD-3 to MD-9), EU MDR/IVDR CE marking, and ISO 13485 QMS certification.
-                            </p>
+                            <div className="space-y-2.5 max-w-xl">
+                                <p className="text-[14px] sm:text-[14.5px] font-medium text-[#253a56] leading-relaxed">
+                                    NKB Regovanta is a premier global <strong>medical device consultant</strong> and regulatory affairs <strong>consultancy</strong>. We provide end-to-end regulatory strategy, testing coordination, technical documentation, and market access for Medical Devices, IVDs, Pharmaceuticals, and Cosmetics across India (CDSCO), the United States (USFDA 510 k / 510k), and international markets.
+                                </p>
+                                <p className="text-[13px] leading-relaxed text-[#4f617a] font-medium">
+                                    As a trusted medical device consultancy, our senior consultants support manufacturers with USFDA 510(k) clearances, eSTAR submissions, CDSCO manufacturing &amp; import licensing (MD-14/15, MD-3 to MD-9), EU MDR/IVDR CE marking, and ISO 13485 QMS certification.
+                                </p>
+                            </div>
 
                             {/* Regulatory Authorities Strip */}
-                            <div className="mt-4 flex flex-wrap gap-x-2 gap-y-1 items-center">
+                            <div className="flex flex-wrap gap-1.5 items-center pt-0.5">
                                 {([
                                     { label: "CDSCO India", to: "/services/cdsco-medical-device-registration-india" },
                                     { label: "USFDA 510(k)", to: "/services/us-fda-medical-device-regulatory-consulting" },
@@ -499,46 +509,57 @@ function Index() {
                                     { label: "ANVISA", to: "/services/brazil-anvisa-medical-device-registration-consulting" },
                                     { label: "SFDA", to: "/services/saudi-arabia-sfda-medical-device-registration-consulting" },
                                     { label: "MOHAP", to: "/services/uae-mohap-medical-device-registration-consulting" },
-                                ] as const).map(({ label, to }, i, arr) => (
-                                    <span key={label} className="flex items-center gap-x-2">
-                                        <Link to={to} className="text-[10.5px] font-bold text-navy/70 hover:text-[#0b3a96] transition-colors">{label}</Link>
-                                        {i < arr.length - 1 && <span className="text-navy/25 text-[10px]">|</span>}
-                                    </span>
+                                ] as const).map(({ label, to }) => (
+                                    <Link
+                                        key={label}
+                                        to={to}
+                                        className="rounded-md border border-[#dce4f0] bg-white/95 px-2.5 py-1 text-[10.5px] font-bold text-[#0e2448] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c29b57] hover:bg-[#fdf7ea]"
+                                    >
+                                        {label}
+                                    </Link>
                                 ))}
                             </div>
 
-                            <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3 items-center">
+                            <div className="pt-2 flex flex-wrap items-center gap-2.5">
                                 <Link
                                     to="/contact"
-                                    className="inline-flex items-center gap-2 bg-navy px-4.5 py-2.5 text-[12.5px] font-semibold text-white hover:bg-navy-deep transition-all shadow-2xs hover:shadow-xs rounded-[2px]"
+                                    className="group inline-flex whitespace-nowrap items-center gap-2 rounded-md bg-[#0e2448] px-4 py-2.5 text-[12.5px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a192f] hover:shadow-md"
                                 >
-                                    Discuss Your Regulatory Pathway <ArrowRight className="h-3.5 w-3.5" />
+                                    <span>Discuss Your Regulatory Pathway</span>
+                                    <ArrowRight className="h-3.5 w-3.5 text-[#d4b06a] transition-transform duration-300 group-hover:translate-x-1" />
                                 </Link>
                                 <Link
                                     to="/services"
-                                    className="inline-flex items-center gap-2 border border-navy/60 bg-white px-4.5 py-2.5 text-[12.5px] font-semibold text-navy hover:bg-slate-50 transition-all shadow-2xs rounded-[2px]"
+                                    className="group inline-flex whitespace-nowrap items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white px-4 py-2.5 text-[12.5px] font-bold text-[#0e2448] shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0e2448] hover:shadow-sm"
                                 >
-                                    Explore Our Services <ArrowRight className="h-3.5 w-3.5" />
+                                    <span>Explore Our Services</span>
+                                    <ArrowRight className="h-3.5 w-3.5 text-[#b48c46] transition-transform duration-300 group-hover:translate-x-1" />
                                 </Link>
                                 <Link
                                     to="/services/pharmaceutical-cleanroom-manufacturing-equipment"
-                                    className="inline-flex items-center gap-2 bg-[#1b7941] hover:bg-[#156334] text-white px-4.5 py-2.5 text-[12.5px] font-semibold transition-all shadow-2xs hover:shadow-xs rounded-[2px]"
+                                    className="group inline-flex whitespace-nowrap items-center gap-2 rounded-md border border-[#c29b57] bg-[#fdf7ea] px-4 py-2.5 text-[12.5px] font-bold text-[#0e2448] shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#c29b57] hover:text-[#0a192f] hover:shadow-sm"
                                 >
-                                    Manufacturing Solutions <ArrowRight className="h-3.5 w-3.5" />
+                                    <span>Manufacturing Solutions</span>
+                                    <ArrowRight className="h-3.5 w-3.5 text-[#b48c46] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#0a192f]" />
                                 </Link>
                             </div>
                         </div>
 
-                        {/* Right column — image, pushed downwards with top margin */}
-                        <div className="flex justify-center lg:justify-end mt-2 lg:mt-8">
-                            <img
-                                src={heroImage}
-                                width={612}
-                                height={408}
-                                fetchPriority="high"
-                                alt="Global regulatory compliance for medical devices"
-                                className="w-full max-w-[580px] object-contain"
-                            />
+                        {/* Right column — restored & enhanced iconic visual with calm motion */}
+                        <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+                            <div className="relative w-full max-w-[640px] animate-hero-float">
+                                <div className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-br from-[#cfe2fc]/60 via-[#e8f1fe]/40 to-transparent blur-2xl" />
+                                <img
+                                    src={heroImage}
+                                    width={1280}
+                                    height={920}
+                                    fetchPriority="high"
+                                    loading="eager"
+                                    decoding="async"
+                                    alt="Global regulatory compliance for medical devices"
+                                    className="relative z-10 w-full h-auto object-contain"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -869,7 +890,7 @@ function Index() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
                         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#0b3a96]/10 text-[#0b3a96] border border-[#0b3a96]/20 mb-3 shadow-2xs">
-                            <Sparkles className="h-3.5 w-3.5 text-[#0b3a96]" />
+                            <Building2 className="h-3.5 w-3.5 text-[#0b3a96]" />
                             Our Clients &amp; Partners
                         </span>
                         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-navy tracking-tight mt-1">
@@ -913,7 +934,7 @@ function Index() {
                     {/* Trusted By Tagline */}
                     <div className="mt-10 sm:mt-12 text-center">
                         <div className="inline-flex items-center gap-2.5 text-sm sm:text-base font-extrabold text-[#0b3a96] bg-gradient-to-r from-blue-50 via-slate-50 to-blue-50 px-8 py-3 rounded-full border border-gray-200 shadow-2xs">
-                            <Sparkles className="h-4 w-4 text-[#dca85b] shrink-0" />
+                            <ShieldCheck className="h-4 w-4 text-[#dca85b] shrink-0" />
                             <span>Growing alongside leaders in healthcare, diagnostics and life sciences.</span>
                         </div>
                     </div>

@@ -24,7 +24,6 @@ import {
   Clock,
   Target,
   Scale,
-  Sparkles,
   Search,
   Check,
   ClipboardCheck,

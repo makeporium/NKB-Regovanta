@@ -154,8 +154,22 @@ import { Route as ApiAdminLinkScanRouteImport } from './routes/api.admin.link-sc
 import { Route as ApiWhatsappEngineRouteImport } from './routes/api.whatsapp.engine'
 import { Route as ApiWhatsappSyncLeadRouteImport } from './routes/api.whatsapp.sync-lead'
 import { Route as ApiWhatsappWebhookRouteImport } from './routes/api.whatsapp.webhook'
+import { Route as IndustriesCosmeticsAllInternationalCosmeticMarketsRouteImport } from './routes/industries.cosmetics_.all-international-cosmetic-markets'
+import { Route as IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.andean-community-can-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.asean-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.australia-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.brazil-mercosur-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.california-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.canada-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.china-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.eu-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.gcc-middle-east-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.india-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.japan-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsMocraComplianceUsaCosmeticsRouteImport } from './routes/industries.cosmetics_.mocra-compliance-usa-cosmetics'
+import { Route as IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.south-africa-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.south-korea-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.taiwan-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.uk-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.usa-cosmetics-regulatory-compliance'
 import { Route as IndustriesIvdEuIvdRegulatoryComplianceRouteImport } from './routes/industries.ivd_.eu-ivd-regulatory-compliance'
@@ -1162,16 +1176,108 @@ const ApiWhatsappWebhookRoute = ApiWhatsappWebhookRouteImport.update({
   path: '/api/whatsapp/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesCosmeticsAllInternationalCosmeticMarketsRoute =
+  IndustriesCosmeticsAllInternationalCosmeticMarketsRouteImport.update({
+    id: '/industries/cosmetics_/all-international-cosmetic-markets',
+    path: '/industries/cosmetics/all-international-cosmetic-markets',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRouteImport.update(
+    {
+      id: '/industries/cosmetics_/andean-community-can-cosmetics-regulatory-compliance',
+      path: '/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/asean-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/asean-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/australia-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/australia-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRouteImport.update(
+    {
+      id: '/industries/cosmetics_/brazil-mercosur-cosmetics-regulatory-compliance',
+      path: '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/california-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/california-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/canada-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/canada-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/china-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/china-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute =
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport.update({
     id: '/industries/cosmetics_/eu-cosmetics-regulatory-compliance',
     path: '/industries/cosmetics/eu-cosmetics-regulatory-compliance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRouteImport.update(
+    {
+      id: '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance',
+      path: '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute =
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport.update({
     id: '/industries/cosmetics_/india-cosmetics-regulatory-compliance',
     path: '/industries/cosmetics/india-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/japan-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/japan-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute =
+  IndustriesCosmeticsMocraComplianceUsaCosmeticsRouteImport.update({
+    id: '/industries/cosmetics_/mocra-compliance-usa-cosmetics',
+    path: '/industries/cosmetics/mocra-compliance-usa-cosmetics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRouteImport.update(
+    {
+      id: '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance',
+      path: '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/south-korea-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute =
+  IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRouteImport.update({
+    id: '/industries/cosmetics_/taiwan-cosmetics-regulatory-compliance',
+    path: '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance',
     getParentRoute: () => rootRouteImport,
   } as any)
 const IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute =
@@ -2576,8 +2682,22 @@ export interface FileRoutesByFullPath {
   '/api/whatsapp/engine': typeof ApiWhatsappEngineRoute
   '/api/whatsapp/sync-lead': typeof ApiWhatsappSyncLeadRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
+  '/industries/cosmetics/all-international-cosmetic-markets': typeof IndustriesCosmeticsAllInternationalCosmeticMarketsRoute
+  '/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/asean-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/australia-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/california-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/canada-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/china-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/japan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/mocra-compliance-usa-cosmetics': typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
   '/industries/ivd/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
@@ -2912,8 +3032,22 @@ export interface FileRoutesByTo {
   '/api/whatsapp/engine': typeof ApiWhatsappEngineRoute
   '/api/whatsapp/sync-lead': typeof ApiWhatsappSyncLeadRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
+  '/industries/cosmetics/all-international-cosmetic-markets': typeof IndustriesCosmeticsAllInternationalCosmeticMarketsRoute
+  '/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/asean-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/australia-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/california-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/canada-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/china-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/japan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/mocra-compliance-usa-cosmetics': typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
   '/industries/ivd/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
@@ -3251,8 +3385,22 @@ export interface FileRoutesById {
   '/api/whatsapp/engine': typeof ApiWhatsappEngineRoute
   '/api/whatsapp/sync-lead': typeof ApiWhatsappSyncLeadRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
+  '/industries/cosmetics_/all-international-cosmetic-markets': typeof IndustriesCosmeticsAllInternationalCosmeticMarketsRoute
+  '/industries/cosmetics_/andean-community-can-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/asean-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/australia-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/brazil-mercosur-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/california-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/canada-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/china-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/japan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/mocra-compliance-usa-cosmetics': typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/south-korea-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/taiwan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
   '/industries/ivd_/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
@@ -3591,8 +3739,22 @@ export interface FileRouteTypes {
     | '/api/whatsapp/engine'
     | '/api/whatsapp/sync-lead'
     | '/api/whatsapp/webhook'
+    | '/industries/cosmetics/all-international-cosmetic-markets'
+    | '/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/asean-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/australia-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/california-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/canada-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/china-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/japan-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/mocra-compliance-usa-cosmetics'
+    | '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
     | '/industries/ivd/eu-ivd-regulatory-compliance'
@@ -3927,8 +4089,22 @@ export interface FileRouteTypes {
     | '/api/whatsapp/engine'
     | '/api/whatsapp/sync-lead'
     | '/api/whatsapp/webhook'
+    | '/industries/cosmetics/all-international-cosmetic-markets'
+    | '/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/asean-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/australia-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/california-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/canada-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/china-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/japan-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/mocra-compliance-usa-cosmetics'
+    | '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
     | '/industries/ivd/eu-ivd-regulatory-compliance'
@@ -4265,8 +4441,22 @@ export interface FileRouteTypes {
     | '/api/whatsapp/engine'
     | '/api/whatsapp/sync-lead'
     | '/api/whatsapp/webhook'
+    | '/industries/cosmetics_/all-international-cosmetic-markets'
+    | '/industries/cosmetics_/andean-community-can-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/asean-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/australia-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/brazil-mercosur-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/california-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/canada-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/china-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/india-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/japan-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/mocra-compliance-usa-cosmetics'
+    | '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/south-korea-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/taiwan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/uk-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/usa-cosmetics-regulatory-compliance'
     | '/industries/ivd_/eu-ivd-regulatory-compliance'
@@ -4572,8 +4762,22 @@ export interface RootRouteChildren {
   ApiWhatsappEngineRoute: typeof ApiWhatsappEngineRoute
   ApiWhatsappSyncLeadRoute: typeof ApiWhatsappSyncLeadRoute
   ApiWhatsappWebhookRoute: typeof ApiWhatsappWebhookRoute
+  IndustriesCosmeticsAllInternationalCosmeticMarketsRoute: typeof IndustriesCosmeticsAllInternationalCosmeticMarketsRoute
+  IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute: typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
   IndustriesIvdEuIvdRegulatoryComplianceRoute: typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
@@ -5602,6 +5806,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWhatsappWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/cosmetics_/all-international-cosmetic-markets': {
+      id: '/industries/cosmetics_/all-international-cosmetic-markets'
+      path: '/industries/cosmetics/all-international-cosmetic-markets'
+      fullPath: '/industries/cosmetics/all-international-cosmetic-markets'
+      preLoaderRoute: typeof IndustriesCosmeticsAllInternationalCosmeticMarketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/andean-community-can-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/andean-community-can-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/andean-community-can-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/asean-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/asean-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/asean-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/asean-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/australia-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/australia-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/australia-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/australia-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/brazil-mercosur-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/brazil-mercosur-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/california-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/california-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/california-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/california-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/canada-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/canada-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/canada-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/canada-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/china-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/china-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/china-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/china-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': {
       id: '/industries/cosmetics_/eu-cosmetics-regulatory-compliance'
       path: '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
@@ -5609,11 +5869,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries/cosmetics_/india-cosmetics-regulatory-compliance': {
       id: '/industries/cosmetics_/india-cosmetics-regulatory-compliance'
       path: '/industries/cosmetics/india-cosmetics-regulatory-compliance'
       fullPath: '/industries/cosmetics/india-cosmetics-regulatory-compliance'
       preLoaderRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/japan-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/japan-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/japan-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/japan-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/mocra-compliance-usa-cosmetics': {
+      id: '/industries/cosmetics_/mocra-compliance-usa-cosmetics'
+      path: '/industries/cosmetics/mocra-compliance-usa-cosmetics'
+      fullPath: '/industries/cosmetics/mocra-compliance-usa-cosmetics'
+      preLoaderRoute: typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/south-korea-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/south-korea-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/taiwan-cosmetics-regulatory-compliance': {
+      id: '/industries/cosmetics_/taiwan-cosmetics-regulatory-compliance'
+      path: '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance'
+      fullPath: '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance'
+      preLoaderRoute: typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/cosmetics_/uk-cosmetics-regulatory-compliance': {
@@ -7830,10 +8132,38 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWhatsappEngineRoute: ApiWhatsappEngineRoute,
   ApiWhatsappSyncLeadRoute: ApiWhatsappSyncLeadRoute,
   ApiWhatsappWebhookRoute: ApiWhatsappWebhookRoute,
+  IndustriesCosmeticsAllInternationalCosmeticMarketsRoute:
+    IndustriesCosmeticsAllInternationalCosmeticMarketsRoute,
+  IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsAndeanCommunityCanCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsAseanCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute:
+    IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute,
+  IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute:
+    IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute:

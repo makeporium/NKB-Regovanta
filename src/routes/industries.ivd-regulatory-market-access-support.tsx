@@ -112,8 +112,8 @@ function IVD() {
       </section>
 
       {/* 2. TEXT INTRO SECTION */}
-      <section className="py-14 bg-[#f8f9fc]">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-12 bg-[#f8f9fc]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-[15px] font-semibold text-navy/80 leading-relaxed mb-4">
             IVD market access requires alignment across regulatory strategy, product classification, performance<br className="hidden md:block" />
             evidence, quality systems and post-market requirements.

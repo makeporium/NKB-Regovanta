@@ -9,7 +9,6 @@ import {
   Globe2,
   Layers,
   ArrowRight,
-  Sparkles,
   Activity,
   AlertCircle,
   HelpCircle,
@@ -149,7 +148,7 @@ function MedicalDevicesIndiaPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/10 border border-blue-400/20 px-4 py-1.5 text-xs font-semibold text-blue-300 backdrop-blur-md mb-6">
-              <Sparkles className="h-3.5 w-3.5 text-[#F5C754]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#F5C754]" />
               <span>MDR 2017 & CDSCO Comprehensive Regulatory Services</span>
             </div>
 
@@ -502,7 +501,7 @@ function MedicalDevicesIndiaPage() {
             <div className="bg-[#f8fafc] rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
               <div className="bg-[#0b3a96] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-bold text-base flex items-center gap-2.5">
-                  <Sparkles className="h-5 w-5 text-[#F5C754] shrink-0" />
+                  <ShieldCheck className="h-5 w-5 text-[#F5C754] shrink-0" />
                   New Medical Devices (Without Predicate)
                 </h3>
                 <span className="text-xs bg-white/10 px-3 py-1 rounded-full text-blue-100 font-medium">Special CLA Filings</span>

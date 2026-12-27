@@ -42,7 +42,6 @@ import {
   CheckCircle,
   AlertCircle,
   Search,
-  Sparkles,
 } from "lucide-react";
 import canadaHero3dImg from "@/assets/canada-hero-clean.optimized.webp";
 import canadaMapShieldImg from "@/assets/canada-map-shield.optimized.webp";

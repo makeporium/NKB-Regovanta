@@ -13,7 +13,6 @@ import {
   AlertCircle,
   ClipboardCheck,
   Award,
-  Sparkles,
 } from "lucide-react";
 
 const PAGE_URL = "https://www.nkbregovanta.com/india-regulatory-services/in-vitro-diagnostic-ivd-for-manufacturer";
@@ -87,7 +86,7 @@ const whyAssistPillars = [
   {
     title: "Current Regulatory Intelligence",
     desc: "Continuous tracking of CDSCO notifications, SUGAM workflows, and State Licensing Authority inspection practices.",
-    icon: Sparkles,
+    icon: ShieldCheck,
   },
 ] as const;
 

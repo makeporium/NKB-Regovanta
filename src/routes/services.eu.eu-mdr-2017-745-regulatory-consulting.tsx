@@ -15,7 +15,7 @@ import {
   RefreshCw,
   TrendingUp,
   Cpu,
-  Sparkles,
+  ShieldCheck,
   Check,
   Stethoscope,
   Microscope,
@@ -304,10 +304,10 @@ function EUMDRPage() {
                 Regulation (EU) 2017/745
               </span>
               <h1
-                className="font-display font-extrabold text-white leading-[1.08] tracking-tight mb-4"
-                style={{ fontSize: "clamp(26px, 3.5vw, 44px)" }}
+                className="font-display font-extrabold text-white leading-[1.2] tracking-tight mb-4"
+                style={{ fontSize: "clamp(26px, 3.3vw, 42px)" }}
               >
-                EU MDR 2017/745{" "}<br />Regulatory Consulting{" "}<br />for Medical Devices
+                EU MDR 2017/745 Regulatory Consulting for Medical Devices
               </h1>
               <p className="text-[13.5px] sm:text-[14.5px] text-blue-100/90 leading-relaxed font-normal mb-7 max-w-2xl">
                 End-to-end regulatory support for Medical Devices across Class I, Is, Im, Ir, IIa, IIb and III under Regulation (EU) 2017/745. NKB Regovanta connects regulatory strategy, testing, clinical evidence, technical documentation and Notified Body readiness to help you achieve and maintain CE marking with confidence.

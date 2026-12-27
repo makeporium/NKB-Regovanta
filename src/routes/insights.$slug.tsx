@@ -16,7 +16,6 @@ import {
   Linkedin,
   MessageCircle,
   HelpCircle,
-  Sparkles,
   Tag,
 } from "lucide-react";
 import { toast } from "sonner";
