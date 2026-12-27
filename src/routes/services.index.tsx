@@ -243,7 +243,7 @@ const heroPillars = [
 
 const verifiedStats = [
     { icon: Users, value: "Since 2018", label: "Regulatory & Quality Expertise" },
-    { icon: Layers, value: "350+", countTarget: 350, countSuffix: "+", label: "Regulatory & Quality Projects" },
+    { icon: Layers, value: "550+", countTarget: 550, countSuffix: "+", label: "Regulatory & Quality Projects" },
     { icon: Globe2, value: "15+", countTarget: 15, countSuffix: "+", label: "Countries Supported" },
     { icon: MapPin, value: "International & Domestic Reach", label: "Regulatory Support & Liaison" },
     { icon: Handshake, value: "End-to-End", label: "From Strategy to Market Access" },

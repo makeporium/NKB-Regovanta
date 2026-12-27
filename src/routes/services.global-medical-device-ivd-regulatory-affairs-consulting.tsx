@@ -238,7 +238,7 @@ function CountUpStat({ target, suffix = "" }: { target: number; suffix?: string 
 
 const statsStrip = [
   { icon: Users, value: "Since 2018", label: "Regulatory & Quality Expertise" },
-  { icon: Layers, countTarget: 350, countSuffix: "+", label: "Regulatory & Quality Projects" },
+  { icon: Layers, countTarget: 550, countSuffix: "+", label: "Regulatory & Quality Projects" },
   { icon: Globe2, countTarget: 15, countSuffix: "+", label: "Countries Supported" },
   { icon: MapPin, value: "International & Domestic Reach", label: "Regulatory Support & Liaison" },
   { icon: Handshake, value: "End-to-End", label: "From Strategy to Market Access" },

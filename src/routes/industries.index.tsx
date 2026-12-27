@@ -346,7 +346,7 @@ function Industries() {
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5 items-stretch text-center">
             <div className="flex flex-col items-center justify-center rounded-2xl border border-[#d4b06a]/35 bg-[#123063]/70 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]">
               <div className="font-display text-4xl sm:text-[2.75rem] font-black text-white leading-none">
-                350+
+                550+
               </div>
               <div className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#f3dca6]">
                 Regulatory &amp; Quality Projects
@@ -354,7 +354,7 @@ function Industries() {
             </div>
             <div className="flex flex-col items-center justify-center rounded-2xl border border-[#d4b06a]/35 bg-[#123063]/70 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]">
               <div className="font-display text-4xl sm:text-[2.75rem] font-black text-white leading-none">
-                21+
+                31+
               </div>
               <div className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#f3dca6]">
                 Global Clients Served

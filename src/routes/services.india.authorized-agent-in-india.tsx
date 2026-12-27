@@ -1047,7 +1047,7 @@ function AuthorizedAgentIndiaPage() {
                 Trusted by International Life Sciences &amp; Healthcare Brands
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Since 2018, NKB Regovanta has guided over 350 regulatory and quality engagements across 15+
+                Since 2018, NKB Regovanta has guided over 550 regulatory and quality engagements across 15+
                 international markets, helping manufacturers enter India and global jurisdictions with full regulatory
                 clarity.
               </p>
@@ -1062,13 +1062,13 @@ function AuthorizedAgentIndiaPage() {
                   </div>
                 </div>
                 <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
-                  <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">350+</div>
+                  <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">550+</div>
                   <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-blue-100/85">
                     Completed Projects
                   </div>
                 </div>
                 <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
-                  <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">21+</div>
+                  <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">31+</div>
                   <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-blue-100/85">
                     Global Clients
                   </div>

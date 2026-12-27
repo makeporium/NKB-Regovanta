@@ -97,8 +97,8 @@ export function ServiceBreadcrumbs({ path }: { path: string }) {
 
 const BENCHMARK_PILLARS = [
   { value: "2018", label: "Experience Since", sub: "Regulatory & Quality Practice" },
-  { value: "350+", label: "Projects Delivered", sub: "Filings, QMS & Testing" },
-  { value: "21+", label: "Global Clients", sub: "Devices, IVDs & Cosmetics" },
+  { value: "550+", label: "Projects Delivered", sub: "Filings, QMS & Testing" },
+  { value: "31+", label: "Global Clients", sub: "Devices, IVDs & Cosmetics" },
   { value: "15+", label: "Countries Covered", sub: "India, US, EU, UK, CA, AU, GCC" },
 ];
 

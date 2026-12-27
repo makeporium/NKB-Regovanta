@@ -584,11 +584,11 @@ const homeStats = [
   },
   {
     icon: CheckCircle,
-    value: "350+",
+    value: "550+",
     label: "Completed",
     sub: "Regulatory & Quality\nProjects",
   },
-  { icon: Users, value: "21+", label: "Supported", sub: "Global\nClients" },
+  { icon: Users, value: "31+", label: "Supported", sub: "Global\nClients" },
   {
     icon: Globe2,
     value: "15+",

@@ -373,7 +373,7 @@ function IVDForManufacturerPage() {
               <div className="h-0.5 w-16 bg-[#dca85b]" />
 
               <p className="text-sm sm:text-base font-semibold text-white/95 max-w-2xl">
-                Backed by 350+ regulatory and quality projects delivered since 2018. We manage all regulatory and compliance mandates seamlessly.
+                Backed by 550+ regulatory and quality projects delivered since 2018. We manage all regulatory and compliance mandates seamlessly.
               </p>
 
               <p className="text-sm sm:text-base leading-relaxed text-white/80 max-w-2xl">

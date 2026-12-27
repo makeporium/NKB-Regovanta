@@ -225,7 +225,7 @@ const countryNodes: NavNode[] = supportedCountriesNav.map((c) => {
   const baseChildren = c.code === "in" ? buildIndiaCategoryNodes() : subpages(COUNTRY_SECTION[c.code] ?? "");
   const overviewItem: NavNode = {
     to: c.to,
-    label: "Overview & Core Services",
+    label: "Overview & Core",
     note: COUNTRY_OVERVIEW_NOTE[c.code] ?? `Main ${c.name} Hub`,
     flag: c.code,
     isOverview: true,
@@ -596,7 +596,7 @@ function FlyoutPanel({
                 )
               )}
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="leading-snug">{item.label}</span>
+                <span className={item.isOverview ? "whitespace-nowrap leading-snug" : "leading-snug"}>{item.label}</span>
                 {item.note && (
                   <span
                     className={`truncate text-[10px] leading-tight ${
@@ -607,10 +607,8 @@ function FlyoutPanel({
                   </span>
                 )}
               </span>
-              {item.isOverview ? (
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#0b3a96]" />
-              ) : (
-                item.children && <ChevronRight className={`h-3.5 w-3.5 shrink-0 ${active ? "text-[#0b3a96]" : "text-gray-400"}`} />
+              {!item.isOverview && item.children && (
+                <ChevronRight className={`h-3.5 w-3.5 shrink-0 ${active ? "text-[#0b3a96]" : "text-gray-400"}`} />
               )}
             </>
           );
@@ -702,14 +700,13 @@ function MobileNavTree({
                   onClick={onNavigate}
                   className={`flex items-center gap-2 hover:text-navy ${
                     item.isOverview
-                      ? "rounded-md bg-[#f0f5fc] px-2 py-1 text-[13px] font-bold text-[#0b3a96]"
+                      ? "whitespace-nowrap rounded-md bg-[#f0f5fc] px-2 py-1 text-[13px] font-bold text-[#0b3a96]"
                       : `font-medium text-foreground/75 ${level === 0 ? "text-sm" : "text-[13px]"}`
                   }`}
                   activeProps={{ className: "text-navy font-bold" }}
                 >
                   {leadingMedia}
                   <span>{item.label}</span>
-                  {item.isOverview && <ArrowRight className="h-3 w-3 shrink-0 text-[#0b3a96]" />}
                 </Link>
               )}
               {item.children && (
