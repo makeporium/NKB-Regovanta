@@ -244,16 +244,22 @@ const koreaData: CosmeticPageData = {
       title: "MFDS Formula & BSE Audit",
       desc: "Complete review of ingredient caps, banned materials, functional triggers, and animal-origin BSE declarations.",
       deliverable: "South Korea Formula Review Report",
+      learnMoreTo: "/industries/cosmetics/cosmetic-formula-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "KCA Korean INCI Registration",
       desc: "Standardized Hangul INCI mapping and application guidance for unlisted botanical or polymer compounds.",
       deliverable: "KCA Standardized INCI Schedule",
+      learnMoreTo: "/industries/cosmetics/cosmetic-ingredient-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Functional Cosmetics Dossier",
       desc: "Preparation support for SPF/PA sunscreens, whitening, anti-wrinkle, and anti-hair-loss MFDS filings.",
       deliverable: "MFDS Functional Dossier Pack",
+      learnMoreTo: "/industries/cosmetics/cosmetic-laboratory-testing",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Korean Fragrance Allergen Check",
@@ -261,14 +267,18 @@ const koreaData: CosmeticPageData = {
       deliverable: "Hangul Allergen Disclosure Table",
     },
     {
-      title: "KPTA EDI Customs File Prep",
-      desc: "Preparation of quantitative formula certificates, manufacturing certifications, and COA templates for KPTA release.",
+      title: "KPTA EDI & Free Sales Certificate",
+      desc: "Preparation of quantitative formula certificates, legalized FSCs, and COA templates for KPTA release.",
       deliverable: "KPTA Import Submission Pack",
+      learnMoreTo: "/industries/cosmetics/free-sales-certificate",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Hangul Label & Claims Scrub",
       desc: "Inspection of primary/outer Hangul labels, expiration formatting, and Olive Young / digital claim wording.",
       deliverable: "Annotated Hangul Label Audit",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
   ],
   labelHotspots: [

@@ -244,11 +244,15 @@ const australiaData: CosmeticPageData = {
       title: "AIIC Inventory & CAS Audit",
       desc: "Detailed check of every chemical and impurity against Australia's AIIC inventory and conditions of introduction.",
       deliverable: "AIIC Chemical Screening Matrix",
+      learnMoreTo: "/industries/cosmetics/cosmetic-ingredient-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "AICIS Categorization Files",
       desc: "Step-by-step Exempted / Reported / Assessed AICIS categorization backed by non-animal toxicology records.",
       deliverable: "AICIS Introducer Compliance Pack",
+      learnMoreTo: "/industries/cosmetics/cosmetic-formula-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "SUSMP Poisons Standard Check",
@@ -257,18 +261,24 @@ const australiaData: CosmeticPageData = {
     },
     {
       title: "TGA vs Cosmetic Claims Review",
-      desc: "Boundary audit protecting skincare, scalp, and secondary SPF lines from unintended ARTG Medicine triggering.",
+      desc: "Boundary audit protecting skincare, scalp, CBD hemp-seed, and secondary SPF lines from ARTG triggering.",
       deliverable: "TGA Excluded Goods Verification",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "ACCC & NMI Artwork Review",
       desc: "Packaging audit checking ACCC descending INCI format, origin wording, metric font heights, and cautions.",
       deliverable: "Australia Artwork Compliance Audit",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
     {
-      title: "Australian Importer Pack",
-      desc: "Structured technical documentation empowering Australian distributors to satisfy AICIS annual & border audits.",
+      title: "Australian Importer & Safety Pack",
+      desc: "Toxicological documentation empowering Australian distributors to satisfy AICIS annual & border audits.",
       deliverable: "Importer Inspection Readiness File",
+      learnMoreTo: "/industries/cosmetics/cpsr-safety-assessment",
+      learnMoreLabel: "Learn more",
     },
   ],
   labelHotspots: [

@@ -342,17 +342,22 @@ function EUMDRPage() {
       </section>
 
       {/* ── 2. TRUST STATS BAR ── */}
-      <section className="bg-[#05152e] border-t border-white/10 text-white py-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] border-y border-[#c29b57]/30 text-white py-6 sm:py-7">
+        <div className="pointer-events-none absolute -top-20 left-1/4 h-48 w-48 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-48 w-48 rounded-full bg-[#c29b57]/15 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {mdrQuickStats.map((stat) => (
-              <div key={stat.title} className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/30 flex items-center justify-center shrink-0 mt-0.5">
-                  <stat.icon className="h-4 w-4 text-[#f5c754]" />
+              <div
+                key={stat.title}
+                className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+              >
+                <div className="w-9 h-9 rounded-xl bg-white/10 border border-[#d4b06a]/35 flex items-center justify-center shrink-0">
+                  <stat.icon className="h-4.5 w-4.5 text-[#f5c754]" />
                 </div>
                 <div>
-                  <p className="text-[12px] font-extrabold text-white leading-tight">{stat.title}</p>
-                  <p className="text-[10.5px] text-blue-200/70 leading-tight mt-0.5">{stat.desc}</p>
+                  <p className="font-display text-sm sm:text-[15px] font-black text-white leading-snug">{stat.title}</p>
+                  <p className="text-[11px] font-medium text-blue-100/80 leading-snug mt-1">{stat.desc}</p>
                 </div>
               </div>
             ))}

@@ -107,11 +107,11 @@ function Markets() {
             </section>
 
             {/* ── Flag strip ── */}
-            <section className="py-6 lg:py-4 border-t border-b border-border bg-white">
+            <section className="py-6 lg:py-5 border-t border-b border-border bg-gradient-to-r from-[#f7faff] via-white to-[#fdf9f0]">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-wrap justify-center lg:justify-start gap-y-6 gap-x-4 sm:gap-x-8 items-center">
+                    <div className="flex flex-wrap justify-center lg:justify-start gap-y-4 gap-x-3 sm:gap-x-6 items-center">
                         {flagMarkets.map((m) => (
-                            <Link to={m.to} key={m.label} className="flex items-center gap-2 justify-start lg:justify-center py-2 px-2 hover:bg-slate-50 transition-colors group">
+                            <Link to={m.to} key={m.label} className="flex items-center gap-2 justify-start lg:justify-center rounded-lg border border-transparent py-2 px-2.5 hover:border-[#dce4f0] hover:bg-white hover:shadow-xs transition-all duration-200 group">
                                 {m.code ? (
                                     <img loading="lazy" decoding="async"
                                         src={`/flags/w40/${m.code}.png`}
@@ -134,24 +134,24 @@ function Markets() {
             </section>
 
             {/* ── Stats + CTA Band ── */}
-            <section className="bg-navy text-white">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    {/* Responsive Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:gap-y-6 lg:divide-x divide-white/20">
-                        {stats.map((s, i) => (
-                            <div key={s.value} className="flex items-center gap-4 px-2 sm:px-6 py-6">
-                                <s.icon className="h-10 w-10 text-white/70 shrink-0" strokeWidth={1.25} />
+            <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white border-y border-[#c29b57]/30 py-8 sm:py-10">
+                <div className="pointer-events-none absolute -top-20 left-1/4 h-56 w-56 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-20 right-1/4 h-56 w-56 rounded-full bg-[#c29b57]/15 blur-3xl" />
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+                        {stats.map((s) => (
+                            <div key={s.value} className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                                <s.icon className="h-9 w-9 text-[#d4b06a] shrink-0" strokeWidth={1.6} />
                                 <div>
-                                    <div className="text-[24px] font-extrabold text-white leading-none">{s.value}</div>
-                                    <div className="text-[11.5px] text-white/70 leading-snug mt-1 whitespace-pre-line">{s.label}</div>
+                                    <div className="font-display text-3xl sm:text-[34px] font-black tracking-tight text-white leading-none">{s.value}</div>
+                                    <div className="text-[11px] font-semibold text-blue-100/85 leading-snug mt-1.5 whitespace-pre-line">{s.label}</div>
                                 </div>
                             </div>
                         ))}
-                        {/* Button */}
-                        <div className="flex items-center justify-center px-2 sm:px-6 py-6 border-t sm:border-t-0 sm:col-span-2 lg:col-span-1 lg:border-l-0">
+                        <div className="flex items-center justify-center sm:col-span-2 lg:col-span-1">
                             <Link
                                 to="/contact"
-                                className="inline-flex items-center justify-center rounded-sm bg-white text-navy font-bold px-5 py-3 text-[13px] transition-colors hover:bg-white/90 whitespace-nowrap w-full text-center leading-tight"
+                                className="inline-flex items-center justify-center rounded-xl bg-[#c29b57] text-[#07162e] font-extrabold px-5 py-3.5 text-[13px] transition-all hover:bg-[#d4b06a] shadow-lg whitespace-nowrap w-full text-center leading-tight"
                             >
                                 Get Global Market Access
                             </Link>

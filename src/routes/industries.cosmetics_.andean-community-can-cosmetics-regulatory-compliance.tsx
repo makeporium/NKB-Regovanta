@@ -241,14 +241,18 @@ const andeanData: CosmeticPageData = {
   ],
   serviceCards: [
     {
-      title: "Decision 833 Reference Audit",
-      desc: "Cross-check formula percentages against EU, PCPC, FDA & CAN Decision 833 restrictive thresholds.",
+      title: "Decision 833 & Res. 1905/1953 Audit",
+      desc: "Cross-check formula percentages against FDA/PCPC/EU lists, long-chain paraben bans & CAN Res. 2120 micro rules.",
       deliverable: "CAN Ingredient Compliance Matrix",
+      learnMoreTo: "/industries/cosmetics/cosmetic-formula-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Primary NSO Dossier Compilation",
-      desc: "Preparation of quantitative formula sheets, finished specs, process flows, and clinical claim proof packs.",
+      desc: "Preparation of quantitative actives, finished specs, process flows, and clinical claim proof packs.",
       deliverable: "INVIMA / DIGEMID NSO File Pack",
+      learnMoreTo: "/industries/cosmetics/pif-and-product-notifications",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Mutual Recognition Strategy",
@@ -256,19 +260,25 @@ const andeanData: CosmeticPageData = {
       deliverable: "4-Country NSO Expansion Roadmap",
     },
     {
-      title: "Spanish Res. 2310 Artwork Audit",
+      title: "Spanish Decision 516 Artwork Audit",
       desc: "Verification of Spanish usage directions, NSO code formatting, INCI descending order, and safety alerts.",
       deliverable: "Annotated Spanish Label Audit",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
     {
-      title: "Apostilled Legal Pack Setup",
-      desc: "Preparing Power of Attorney, Free Sale, and ISO 22716 GMP legalization packs required by Andean authorities.",
+      title: "Apostilled FSC & Legal Pack Setup",
+      desc: "Preparing Power of Attorney, Free Sale Certificates, and ISO 22716 GMP legalization packs for CAN authorities.",
       deliverable: "Consular / Apostille Checklist",
+      learnMoreTo: "/industries/cosmetics/free-sales-certificate",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Titular & Distributor Separation",
       desc: "Structuring neutral NSO Holder filings so multiple commercial importers can be authorized safely.",
       deliverable: "Importer Authorization Blueprint",
+      learnMoreTo: "/industries/cosmetics/responsible-person",
+      learnMoreLabel: "Learn more",
     },
   ],
   faqs: [

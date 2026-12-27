@@ -184,6 +184,7 @@ export function CosmeticReveal({
   children,
   className = "",
   delay = 0,
+  direction = "up",
 }: {
   children: ReactNode;
   className?: string;
@@ -199,11 +200,24 @@ export function CosmeticReveal({
       setPhase("visible");
       return;
     }
+
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.05) {
-      setPhase("visible");
-      return;
+    const isInInitialView = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+
+    if (isInInitialView) {
+      setPhase("hidden");
+      let innerRaf = 0;
+      const outerRaf = window.requestAnimationFrame(() => {
+        innerRaf = window.requestAnimationFrame(() => {
+          setPhase("visible");
+        });
+      });
+      return () => {
+        window.cancelAnimationFrame(outerRaf);
+        if (innerRaf) window.cancelAnimationFrame(innerRaf);
+      };
     }
+
     setPhase("hidden");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -212,18 +226,33 @@ export function CosmeticReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.02, rootMargin: "0px 0px 100px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -60px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [direction]);
 
-  const animClass = phase === "hidden" ? "reveal-hidden" : phase === "visible" ? "reveal-visible" : "";
+  const hiddenCls =
+    direction === "left"
+      ? "reveal-hidden-left"
+      : direction === "right"
+        ? "reveal-hidden-right"
+        : "reveal-hidden";
+  const visibleCls =
+    direction === "left"
+      ? "reveal-visible-left"
+      : direction === "right"
+        ? "reveal-visible-right"
+        : "reveal-visible";
+
+  const animClass = phase === "hidden" ? hiddenCls : phase === "visible" ? visibleCls : "";
 
   return (
     <div
       ref={ref}
-      style={phase === "visible" && delay > 0 ? { animationDelay: `${Math.min(delay, 200)}ms` } : undefined}
+      data-reveal-direction={direction}
+      data-reveal-state={phase}
+      style={phase === "visible" && delay > 0 ? { transitionDelay: `${Math.min(delay, 260)}ms` } : undefined}
       className={`${animClass} ${className}`.trim()}
     >
       {children}
@@ -306,6 +335,8 @@ export interface FlowStage {
   deliverables: string[];
   owner: string;
   typicalTiming: string;
+  learnMoreTo?: string;
+  learnMoreLabel?: string;
 }
 
 export function InteractiveComplianceFlowchart({
@@ -320,9 +351,24 @@ export function InteractiveComplianceFlowchart({
   stages: FlowStage[];
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || stages.length <= 1) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % stages.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [paused, stages.length]);
+
+  const progressPct = Math.round(((activeIdx + 1) / Math.max(stages.length, 1)) * 100);
 
   return (
-    <div className="rounded-lg border border-[#d9e2ef] bg-white p-5 sm:p-7 space-y-6">
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="rounded-xl border border-[#d9e2ef] bg-white p-5 sm:p-7 space-y-6 shadow-xs"
+    >
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between border-b border-[#e8eef6] pb-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
@@ -335,9 +381,24 @@ export function InteractiveComplianceFlowchart({
             <p className="mt-1 text-xs sm:text-sm text-[#4f617a] max-w-2xl">{subheading}</p>
           )}
         </div>
-        <span className="text-xs font-semibold text-[#546883] self-start md:self-auto">
-          Select a stage below to inspect deliverables
-        </span>
+        <div className="flex items-center gap-3 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#dce4f0] bg-[#fafbfd] px-3 py-1 text-[11px] font-bold text-[#0e2448] hover:border-[#c29b57]"
+          >
+            <span className={`h-2 w-2 rounded-full ${paused ? "bg-[#94a3b8]" : "bg-[#c29b57] animate-pulse"}`} />
+            <span>{paused ? "Paused · Click step" : "Live Tour"}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Animated Progress Track */}
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ebf0f7]">
+        <div
+          className="cosmetic-beam-track h-full rounded-full bg-gradient-to-r from-[#0b3a96] via-[#0e2448] to-[#c29b57] transition-all duration-500 ease-out"
+          style={{ width: `${progressPct}%` }}
+        />
       </div>
 
       {/* Interactive Connected Flowchart Track */}
@@ -348,17 +409,20 @@ export function InteractiveComplianceFlowchart({
             <button
               key={st.step}
               type="button"
-              onClick={() => setActiveIdx(idx)}
-              className={`group relative flex flex-col justify-between rounded-lg border p-3.5 text-left transition-colors duration-200 ${
+              onClick={() => {
+                setPaused(true);
+                setActiveIdx(idx);
+              }}
+              className={`group relative flex flex-col justify-between rounded-lg border p-3.5 text-left transition-all duration-300 ${
                 isActive
-                  ? "border-[#0e2448] bg-[#0e2448] text-white"
-                  : "border-[#dce4f0] bg-[#fafbfd] text-[#0e2448] hover:border-[#0e2448]/40 hover:bg-white"
+                  ? "border-[#0e2448] bg-[#0e2448] text-white shadow-md -translate-y-0.5"
+                  : "border-[#dce4f0] bg-[#fafbfd] text-[#0e2448] hover:border-[#c29b57]/60 hover:bg-white"
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span
-                    className={`inline-flex h-6 w-6 items-center justify-center rounded text-[11px] font-extrabold ${
+                    className={`inline-flex h-6 w-6 items-center justify-center rounded text-[11px] font-extrabold transition-colors ${
                       isActive
                         ? "bg-[#c29b57] text-[#0a192f]"
                         : "bg-white border border-[#dce4f0] text-[#0e2448]"
@@ -368,8 +432,8 @@ export function InteractiveComplianceFlowchart({
                   </span>
                   {idx < stages.length - 1 && (
                     <ArrowRight
-                      className={`h-3.5 w-3.5 shrink-0 hidden sm:block ${
-                        isActive ? "text-[#d4b06a]" : "text-[#94a3b8]"
+                      className={`h-3.5 w-3.5 shrink-0 hidden sm:block transition-transform duration-300 ${
+                        isActive ? "text-[#d4b06a] translate-x-0.5" : "text-[#94a3b8]"
                       }`}
                     />
                   )}
@@ -397,12 +461,12 @@ export function InteractiveComplianceFlowchart({
         })}
       </div>
 
-      {/* All Stages in SSR DOM (hidden vs active toggle preserves full crawlability) */}
+      {/* All Stages in SSR DOM (animated show transition on switch) */}
       <div className="rounded-lg border border-[#dce4f0] bg-[#f8fafd] p-5 sm:p-6">
         {stages.map((st, idx) => (
           <div
-            key={st.step}
-            className={activeIdx === idx ? "block space-y-4" : "hidden"}
+            key={`${st.step}-${activeIdx === idx ? "active" : "idle"}`}
+            className={activeIdx === idx ? "cosmetic-panel-enter block space-y-4" : "hidden"}
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dce4f0] pb-3">
               <div className="flex items-center gap-3">
@@ -439,6 +503,20 @@ export function InteractiveComplianceFlowchart({
                 ))}
               </div>
             </div>
+            {st.learnMoreTo && (
+              <div className="pt-2 border-t border-[#e2e8f2] flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#4f617a]">
+                  Need full scope details for this compliance stage?
+                </span>
+                <Link
+                  to={st.learnMoreTo}
+                  className="group inline-flex items-center gap-1.5 rounded-md bg-[#0e2448] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0a192f]"
+                >
+                  <span>{st.learnMoreLabel || `Learn more about ${st.title}`}</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#d4b06a] transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -500,8 +578,8 @@ export function InteractiveDecisionSwitch({
       <div className="rounded-lg border border-[#dce4f0] bg-[#f8fafd] p-5 sm:p-6">
         {cases.map((c, idx) => (
           <div
-            key={c.id}
-            className={selectedIdx === idx ? "block space-y-3" : "hidden"}
+            key={`${c.id}-${selectedIdx === idx ? "active" : "idle"}`}
+            className={selectedIdx === idx ? "cosmetic-panel-enter block space-y-3" : "hidden"}
           >
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
@@ -602,7 +680,7 @@ export function InteractiveLabelAnatomyDiagram({
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-5 rounded-lg border border-[#0e2448] bg-[#0e2448] p-4 text-white">
+        <CosmeticReveal direction="left" className="lg:col-span-5 rounded-lg border border-[#0e2448] bg-[#0e2448] p-4 text-white">
           <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-[#d4b06a] font-bold border-b border-white/15 pb-2.5 mb-3">
             <span>Outer Carton &amp; Primary Container</span>
             <span>INCI / GMP</span>
@@ -637,15 +715,15 @@ export function InteractiveLabelAnatomyDiagram({
               );
             })}
           </div>
-        </div>
+        </CosmeticReveal>
 
-        <div className="lg:col-span-7 space-y-3">
+        <CosmeticReveal direction="right" delay={70} className="lg:col-span-7 space-y-3">
           {hotspots.map((h, idx) => (
             <div
-              key={h.pin}
+              key={`${h.pin}-${activePin === idx ? "active" : "idle"}`}
               className={
                 activePin === idx
-                  ? "block rounded-lg border border-[#dce4f0] bg-[#f8fafd] p-5 space-y-4"
+                  ? "cosmetic-panel-enter block rounded-lg border border-[#dce4f0] bg-[#f8fafd] p-5 space-y-4"
                   : "hidden"
               }
             >
@@ -671,7 +749,7 @@ export function InteractiveLabelAnatomyDiagram({
               </div>
             </div>
           ))}
-        </div>
+        </CosmeticReveal>
       </div>
     </div>
   );
@@ -786,6 +864,8 @@ export interface CosmeticMarketSection {
   paragraphs: string[];
   bullets?: string[];
   callout?: { title: string; text: string };
+  learnMoreTo?: string;
+  learnMoreLabel?: string;
 }
 
 export type CosmeticHeroVariant =
@@ -831,6 +911,8 @@ export interface CosmeticPageData {
     title: string;
     desc: string;
     deliverable: string;
+    learnMoreTo?: string;
+    learnMoreLabel?: string;
   }[];
   labelHotspots?: typeof DEFAULT_HOTSPOTS;
   faqs: { q: string; a: string }[];
@@ -842,6 +924,198 @@ export interface CosmeticPageData {
   }[];
   ctaTitle: string;
   ctaSubtitle: string;
+}
+
+export function InteractiveSectionPillars({
+  sections,
+  regionLabel,
+}: {
+  sections: CosmeticMarketSection[];
+  regionLabel: string;
+}) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || sections.length <= 1) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % sections.length);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [paused, sections.length]);
+
+  const icons = [ShieldCheck, FileCheck2, FlaskConical, Tag, Globe2, Layers];
+  const progressPct = Math.round(((activeIdx + 1) / Math.max(sections.length, 1)) * 100);
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="space-y-6"
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
+            {regionLabel} Regulatory Pillars
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
+            Explore Core Compliance &amp; Filing Pillars
+          </h2>
+        </div>
+        <div className="flex items-center gap-3 self-start sm:self-auto">
+          <span className="text-xs font-extrabold text-[#0e2448] tabular-nums">
+            0{activeIdx + 1} / 0{sections.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#dce4f0] bg-[#fafbfd] px-3 py-1 text-[11px] font-bold text-[#0e2448] hover:border-[#c29b57]"
+          >
+            <span className={`h-2 w-2 rounded-full ${paused ? "bg-[#94a3b8]" : "bg-[#c29b57] animate-pulse"}`} />
+            <span>{paused ? "Manual" : "Auto-Showcase"}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-1 w-full overflow-hidden rounded-full bg-[#ebf0f7]">
+        <div
+          className="cosmetic-beam-track h-full rounded-full bg-gradient-to-r from-[#0b3a96] via-[#0e2448] to-[#c29b57] transition-all duration-500 ease-out"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        <CosmeticReveal direction="left" className="lg:col-span-5 divide-y divide-[#dce4f0] overflow-hidden rounded-xl border border-[#dce4f0] bg-white shadow-xs">
+          {sections.map((sec, idx) => {
+            const Icon = icons[idx % icons.length] ?? ShieldCheck;
+            const active = activeIdx === idx;
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => {
+                  setPaused(true);
+                  setActiveIdx(idx);
+                }}
+                className={`group flex w-full items-start gap-3.5 border-l-[3px] p-4 text-left transition-all duration-200 ${
+                  active
+                    ? "border-l-[#0e2448] bg-[#f4f7fc] text-[#0e2448]"
+                    : "border-l-transparent bg-white text-[#253a56] hover:bg-[#fafbfd]"
+                }`}
+              >
+                <div
+                  className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                    active ? "bg-[#0e2448] text-[#d4b06a] shadow-xs" : "bg-[#f4f7fc] text-[#4f617a]"
+                  }`}
+                >
+                  <Icon className="h-4.5 w-4.5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#b48c46]">
+                    0{idx + 1} · {sec.eyebrow || regionLabel}
+                  </span>
+                  <span className="mt-0.5 block text-sm font-extrabold leading-snug text-[#0e2448]">
+                    {sec.title}
+                  </span>
+                </div>
+                <ArrowRight
+                  className={`mt-2 h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                    active ? "text-[#0e2448] translate-x-0.5" : "text-[#94a3b8] opacity-60"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </CosmeticReveal>
+
+        <CosmeticReveal direction="right" delay={70} className="lg:col-span-7">
+          {sections.map((sec, idx) => {
+            const Icon = icons[idx % icons.length] ?? ShieldCheck;
+            const active = activeIdx === idx;
+            return (
+              <div
+                key={`${sec.id}-${active ? "active" : "idle"}`}
+                className={
+                  active
+                    ? "cosmetic-panel-enter block rounded-xl border border-[#dce4f0] border-t-[3px] border-t-[#c29b57] bg-[#fafbfd] p-6 sm:p-8 shadow-sm space-y-5"
+                    : "hidden"
+                }
+              >
+                <div className="flex items-start gap-4 border-b border-[#dce4f0] pb-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0e2448] text-[#d4b06a] shadow-xs">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
+                      0{idx + 1} · {sec.eyebrow || `${regionLabel} Compliance`}
+                    </span>
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448]">
+                      {sec.title}
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="space-y-3 text-xs sm:text-[14px] leading-relaxed text-[#3e516b]">
+                  {sec.paragraphs.map((p, pIdx) => (
+                    <p key={pIdx}>{p}</p>
+                  ))}
+                </div>
+
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <div className="space-y-2.5 pt-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0e2448]">
+                      Key Statutory Checkpoints
+                    </p>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {sec.bullets.map((b) => (
+                        <div
+                          key={b}
+                          className="flex items-start gap-2 rounded-lg border border-[#dce4f0] bg-white px-3 py-2.5 text-xs text-[#253a56]"
+                        >
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b48c46]" />
+                          <span>{b}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {sec.callout && (
+                  <div className="rounded-lg border-l-[3px] border-[#c29b57] bg-white px-4 py-3.5 shadow-2xs">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0e2448]">
+                      {sec.callout.title}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-[#4f617a]">
+                      {sec.callout.text}
+                    </p>
+                  </div>
+                )}
+
+                <div className="pt-1 flex flex-wrap items-center gap-3">
+                  {sec.learnMoreTo && (
+                    <Link
+                      to={sec.learnMoreTo}
+                      className="group inline-flex items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0e2448] transition-colors hover:border-[#0e2448] hover:bg-[#f4f7fc]"
+                    >
+                      <span>{sec.learnMoreLabel || `Learn more about ${sec.title}`}</span>
+                      <ArrowRight className="h-4 w-4 text-[#b48c46] transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  )}
+                  <a
+                    href="#enquire"
+                    className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0a192f]"
+                  >
+                    <span>Discuss {sec.title}</span>
+                    <ArrowRight className="h-4 w-4 text-[#d4b06a] transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </CosmeticReveal>
+      </div>
+    </div>
+  );
 }
 
 export function CosmeticMarketPageLayout({
@@ -914,7 +1188,7 @@ export function CosmeticMarketPageLayout({
           </div>
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8 lg:py-11">
-            <div className="max-w-3xl space-y-4">
+            <CosmeticReveal direction="left" className="max-w-3xl space-y-4">
               <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-300">
                 <RegionFlagBadge code={data.flagCode} label={data.regionLabel} size="sm" />
                 <span>{data.regionLabel} Regulatory Affairs</span>
@@ -930,20 +1204,23 @@ export function CosmeticMarketPageLayout({
                 {data.heroSummary}
               </p>
               {heroCtas(true)}
-            </div>
+            </CosmeticReveal>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15">
+            <CosmeticReveal direction="right" delay={80} className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               {data.snapshotStats.map((st, idx) => (
-                <div key={st.label} className="lg:px-5 lg:first:pl-0 lg:last:pr-0">
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#d4b06a]">
+                <div
+                  key={st.label}
+                  className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-4 backdrop-blur-xs transition-all duration-300 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+                >
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">
                     0{idx + 1} · {st.label}
                   </p>
-                  <p className="mt-1 font-display text-sm font-bold text-white leading-snug">
+                  <p className="mt-1.5 font-display text-base sm:text-lg font-extrabold text-white leading-snug">
                     {st.value}
                   </p>
                 </div>
               ))}
-            </div>
+            </CosmeticReveal>
           </div>
         </section>
       ) : variant === "centered-executive" ? (
@@ -981,13 +1258,13 @@ export function CosmeticMarketPageLayout({
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15 bg-[#0a192f] text-white">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15 bg-gradient-to-r from-[#07162e] via-[#0e264d] to-[#13366b] text-white">
                 {data.snapshotStats.map((st) => (
-                  <div key={st.label} className="px-4 py-3.5 text-center">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#d4b06a]">
+                  <div key={st.label} className="px-4 py-5 text-center transition-colors hover:bg-white/[0.05]">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">
                       {st.label}
                     </p>
-                    <p className="mt-1 font-display text-xs sm:text-sm font-bold text-white leading-snug">
+                    <p className="mt-1.5 font-display text-sm sm:text-base lg:text-[17px] font-extrabold text-white leading-snug">
                       {st.value}
                     </p>
                   </div>
@@ -1000,7 +1277,7 @@ export function CosmeticMarketPageLayout({
         <section className="relative overflow-hidden border-b border-[#dde5f1] bg-[#f8fafd]">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-6 space-y-3.5">
+              <CosmeticReveal direction="left" className="lg:col-span-6 space-y-3.5">
                 <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#4f617a]">
                   <RegionFlagBadge code={data.flagCode} label={data.regionLabel} size="sm" />
                   <span>{data.regionLabel} Statutory Compliance</span>
@@ -1016,9 +1293,9 @@ export function CosmeticMarketPageLayout({
                   {data.heroSummary}
                 </p>
                 {heroCtas(false)}
-              </div>
+              </CosmeticReveal>
 
-              <div className="lg:col-span-6 overflow-hidden rounded-lg border border-[#d4deec] bg-white">
+              <CosmeticReveal direction="right" delay={70} className="lg:col-span-6 overflow-hidden rounded-lg border border-[#d4deec] bg-white">
                 <div className="h-36 sm:h-44 w-full overflow-hidden border-b border-[#e5ecf5]">
                   <img
                     src={heroImg.src}
@@ -1044,7 +1321,7 @@ export function CosmeticMarketPageLayout({
                     ))}
                   </div>
                 </div>
-              </div>
+              </CosmeticReveal>
             </div>
           </div>
         </section>
@@ -1052,7 +1329,10 @@ export function CosmeticMarketPageLayout({
         <section className="relative overflow-hidden border-b border-[#dde5f1] bg-white">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className={`lg:col-span-7 space-y-3.5 ${variant === "visual-left" ? "lg:order-2" : ""}`}>
+              <CosmeticReveal
+                direction={variant === "visual-left" ? "right" : "left"}
+                className={`lg:col-span-7 space-y-3.5 ${variant === "visual-left" ? "lg:order-2" : ""}`}
+              >
                 <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#4f617a]">
                   <RegionFlagBadge code={data.flagCode} label={data.regionLabel} size="sm" />
                   <span>{data.regionLabel} Regulatory Framework</span>
@@ -1075,9 +1355,13 @@ export function CosmeticMarketPageLayout({
                 </p>
 
                 {heroCtas(false)}
-              </div>
+              </CosmeticReveal>
 
-              <div className={`lg:col-span-5 ${variant === "visual-left" ? "lg:order-1" : ""}`}>
+              <CosmeticReveal
+                direction={variant === "visual-left" ? "left" : "right"}
+                delay={70}
+                className={`lg:col-span-5 ${variant === "visual-left" ? "lg:order-1" : ""}`}
+              >
                 <figure className="overflow-hidden rounded-lg border border-[#d4deec] bg-[#fafbfd]">
                   <div className="h-64 sm:h-72 lg:h-[340px] w-full overflow-hidden">
                     <img
@@ -1092,23 +1376,27 @@ export function CosmeticMarketPageLayout({
                     {data.heroVisual.title}
                   </figcaption>
                 </figure>
-              </div>
+              </CosmeticReveal>
             </div>
           </div>
         </section>
       )}
 
-      {/* 2. Snapshot Credibility Bar (Shown only when Hero layout does not integrate stats) */}
+      {/* 2. Highlighted Snapshot Credibility Bar */}
       {!hasIntegratedHeroStats && (
-        <section className="bg-[#0a192f] text-white border-b border-[#071222]">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white border-y border-[#c29b57]/30 py-6 sm:py-7">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {data.snapshotStats.map((st, idx) => (
-                <CosmeticReveal key={st.label} delay={idx * 50} className="px-4 py-4 sm:py-5 text-center">
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#d4b06a]">
+                <CosmeticReveal
+                  key={st.label}
+                  delay={idx * 50}
+                  className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-4.5 text-center backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+                >
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">
                     {st.label}
                   </p>
-                  <p className="mt-1 font-display text-sm sm:text-base font-extrabold text-white leading-snug">
+                  <p className="mt-1.5 font-display text-base sm:text-lg font-extrabold text-white leading-snug">
                     {st.value}
                   </p>
                 </CosmeticReveal>
@@ -1178,51 +1466,12 @@ export function CosmeticMarketPageLayout({
         </div>
       </section>
 
-      {/* 5. Deep Regulatory Sections */}
+      {/* 5. Interactive Pillar Showcase (Matches Hub Tab-Switcher Architecture) */}
       <section className="py-10 lg:py-14 bg-white border-b border-[#e2e8f2]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {data.deepSections.map((sec, idx) => (
-              <CosmeticReveal key={sec.id} delay={(idx % 2) * 60} className="h-full">
-                <div className="flex h-full flex-col justify-between rounded-lg border border-[#dce4f0] bg-[#fafbfd] p-6 sm:p-7 transition-colors duration-300 hover:border-[#0e2448]/35 hover:bg-white">
-                  <div className="space-y-3.5">
-                    {sec.eyebrow && (
-                      <span className="inline-block text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#b48c46]">
-                        {sec.eyebrow}
-                      </span>
-                    )}
-                    <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448]">
-                      {sec.title}
-                    </h2>
-                    <div className="space-y-3 text-xs sm:text-[13.5px] leading-relaxed text-[#3e516b]">
-                      {sec.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{p}</p>
-                      ))}
-                    </div>
-                    {sec.bullets && sec.bullets.length > 0 && (
-                      <ul className="space-y-2 pt-1">
-                        {sec.bullets.map((b) => (
-                          <li key={b} className="flex items-start gap-2 text-xs sm:text-[13px] text-[#253a56]">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c29b57]" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                  {sec.callout && (
-                    <div className="mt-5 border-l-2 border-[#c29b57] bg-white px-4 py-3">
-                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0e2448]">
-                        {sec.callout.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#4f617a]">{sec.callout.text}</p>
-                    </div>
-                  )}
-                </div>
-              </CosmeticReveal>
-            ))}
-          </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <CosmeticReveal>
+            <InteractiveSectionPillars sections={data.deepSections} regionLabel={data.regionLabel} />
+          </CosmeticReveal>
         </div>
       </section>
 
@@ -1247,27 +1496,50 @@ export function CosmeticMarketPageLayout({
             </a>
           </CosmeticReveal>
 
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#d6e0ee] bg-[#d6e0ee] md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {data.serviceCards.map((card, idx) => {
               const Icons = [Globe2, FileCheck2, FlaskConical, ShieldCheck, Layers, Tag];
               const Icon = Icons[idx % Icons.length] ?? Globe2;
               return (
-                <div key={card.title} className="flex flex-col justify-between bg-white p-6">
-                  <div>
-                    <div className="mb-3 flex items-center gap-2.5 text-[#0e2448]">
-                      <Icon className="h-4.5 w-4.5 text-[#b48c46]" />
-                      <h3 className="text-base font-extrabold text-[#0e2448]">{card.title}</h3>
+                <CosmeticReveal
+                  key={card.title}
+                  direction={idx % 2 === 0 ? "left" : "right"}
+                  delay={(idx % 3) * 50}
+                  className="h-full"
+                >
+                  <div className="group flex h-full flex-col justify-between rounded-xl border border-[#dce4f0] border-t-[3px] border-t-[#0e2448] bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-t-[#c29b57] hover:shadow-lg">
+                    <div>
+                      <div className="mb-3.5 flex items-center justify-between gap-2">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f4f7fc] text-[#0e2448] transition-colors group-hover:bg-[#0e2448] group-hover:text-[#d4b06a]">
+                          <Icon className="h-4.5 w-4.5" />
+                        </div>
+                        <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#b48c46]">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <h3 className="text-base font-extrabold text-[#0e2448] group-hover:text-[#0b3a96] transition-colors">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#4f617a]">
+                        {card.desc}
+                      </p>
                     </div>
-                    <p className="text-xs sm:text-[13px] leading-relaxed text-[#4f617a]">
-                      {card.desc}
-                    </p>
+                    <div className="mt-4 pt-3 border-t border-[#ebf0f7] flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-[#0e2448]">
+                        Output: {card.deliverable}
+                      </span>
+                      {card.learnMoreTo && (
+                        <Link
+                          to={card.learnMoreTo}
+                          className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-[#b48c46] hover:text-[#0e2448]"
+                        >
+                          <span>{card.learnMoreLabel || "Learn more"}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#ebf0f7]">
-                    <span className="text-[11px] font-bold text-[#0e2448]">
-                      Output: {card.deliverable}
-                    </span>
-                  </div>
-                </div>
+                </CosmeticReveal>
               );
             })}
           </div>

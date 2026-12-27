@@ -415,17 +415,22 @@ function UKMarketCompletePage() {
       {/* ══════════════════════════════════════════════════════════════════
           2. TRUST STATS BAR (6 Items with Circular Icons - Matching Picture)
       ══════════════════════════════════════════════════════════════════ */}
-      <section className="bg-white border-b border-gray-200/80 py-4 shadow-2xs">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] border-y border-[#c29b57]/30 py-6 sm:py-7 text-white">
+        <div className="pointer-events-none absolute -top-20 left-1/4 h-48 w-48 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-48 w-48 rounded-full bg-[#c29b57]/15 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             {trustBarItems.map((item) => (
-              <div key={item.title} className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-full border border-gray-300 bg-slate-50 flex items-center justify-center shrink-0 text-navy mt-0.5 shadow-2xs">
-                  <item.icon className="h-3.5 w-3.5 text-navy/80" strokeWidth={2} />
+              <div
+                key={item.title}
+                className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+              >
+                <div className="w-9 h-9 rounded-xl border border-[#d4b06a]/35 bg-white/10 flex items-center justify-center shrink-0 text-[#d4b06a]">
+                  <item.icon className="h-4.5 w-4.5" strokeWidth={2} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-extrabold text-navy leading-tight">{item.title}</p>
-                  <p className="text-[9.5px] text-gray-500 leading-tight mt-0.5">{item.desc}</p>
+                  <p className="font-display text-sm sm:text-[15px] font-black text-white leading-snug">{item.title}</p>
+                  <p className="text-[11px] font-medium text-blue-100/80 leading-snug mt-1">{item.desc}</p>
                 </div>
               </div>
             ))}

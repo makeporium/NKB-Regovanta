@@ -244,11 +244,15 @@ const japanData: CosmeticPageData = {
       title: "MHLW Formula & Positive List Audit",
       desc: "Detailed evaluation against Japan Standards for Cosmetics, UV filter/preservative caps, and banned materials.",
       deliverable: "Japan Formula Compliance Matrix",
+      learnMoreTo: "/industries/cosmetics/cosmetic-formula-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "JCIA Japanese INCI Verification",
       desc: "Translation mapping against official JCIA nomenclature plus filing support for missing Japanese ingredient names.",
       deliverable: "Verified Japanese Ingredient Deck",
+      learnMoreTo: "/industries/cosmetics/cosmetic-ingredient-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Cosmetic vs Quasi-Drug Triage",
@@ -259,16 +263,22 @@ const japanData: CosmeticPageData = {
       title: "56-Claims & Copy Remediation",
       desc: "Comprehensive edit of packaging claims, e-commerce text, and visuals against PMD Act & Fair Competition Code.",
       deliverable: "Annotated Japanese Claims Audit",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "MAH & Dossier Coordination",
       desc: "Structured technical documentation, COA/SDS packs, and manufacturing flow charts ready for your Japanese MAH.",
       deliverable: "MAH Ready Technical Pack",
+      learnMoreTo: "/industries/cosmetics/responsible-person",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Japanese Statutory Artwork Audit",
       desc: "Label verification covering Japanese INCI >=1%/<=1% order, MAH address, batch code, and mandatory warnings.",
       deliverable: "Japan Label Compliance Report",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
   ],
   labelHotspots: [

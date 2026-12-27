@@ -109,12 +109,12 @@ function MedicalDevices() {
       {/* How We Support You */}
       <section className="py-12 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-[18px] font-bold text-navy mb-8">How We Support You</h2>
-          <div className="grid md:grid-cols-2 gap-3">
+          <h2 className="text-2xl sm:text-[26px] font-extrabold text-navy mb-6">How We Support You</h2>
+          <div className="grid md:grid-cols-2 gap-3.5">
             {services.map((s) => (
-              <div key={s} className="flex items-start gap-3">
-                <CheckCircle2 className="h-4 w-4 text-navy shrink-0 mt-0.5" />
-                <span className="text-[13.5px] text-navy/80">{s}</span>
+              <div key={s} className="flex items-start gap-3 rounded-xl border border-[#dce4f0] bg-[#f8fafd] px-4 py-3.5 transition-all duration-200 hover:border-[#c29b57]/60 hover:bg-white hover:shadow-xs">
+                <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
+                <span className="text-sm font-semibold text-navy/85">{s}</span>
               </div>
             ))}
           </div>
@@ -164,13 +164,13 @@ function MedicalDevices() {
       </section>
 
       {/* CTA */}
-      <section className="bg-navy text-white py-10">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white border-t border-[#c29b57]/30 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <h2 className="text-[17px] font-bold text-white">Ready to accelerate your medical device market access?</h2>
-            <p className="mt-1 text-[13px] text-white/70">Let NKB Regovanta guide your regulatory journey.</p>
+            <h2 className="text-2xl sm:text-[26px] font-extrabold text-white leading-snug">Ready to accelerate your medical device market access?</h2>
+            <p className="mt-1.5 text-sm text-blue-100/85">Let NKB Regovanta guide your regulatory journey.</p>
           </div>
-          <Link to="/contact" className="inline-flex items-center justify-center rounded-sm bg-white text-navy font-semibold px-8 py-3 text-[13.5px] transition-colors hover:bg-white/90 shrink-0 whitespace-nowrap">
+          <Link to="/contact" className="inline-flex items-center justify-center rounded-xl bg-[#c29b57] text-[#07162e] font-extrabold px-8 py-3.5 text-sm transition-colors hover:bg-[#d4b06a] shadow-lg shrink-0 whitespace-nowrap">
             Discuss Your Medical Device Project
           </Link>
         </div>

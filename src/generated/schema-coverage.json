@@ -64,9 +64,49 @@
     "breadcrumb": true,
     "form": false
   },
+  "/industries/cosmetics/canada-responsible-person": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/change-of-responsible-person": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
   "/industries/cosmetics/china-cosmetics-regulatory-compliance": {
     "service": true,
     "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/cosmetic-formula-review": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/cosmetic-ingredient-review": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/cosmetic-label-review": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/cosmetic-laboratory-testing": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/cosmetics-certifications": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/cpsr-safety-assessment": {
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/industries/cosmetics/eu-cosmetics-regulatory-compliance": {
@@ -74,9 +114,29 @@
     "breadcrumb": true,
     "form": false
   },
+  "/industries/cosmetics/eu-responsible-person": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/free-sales-certificate": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
   "/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance": {
     "service": true,
     "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/gluten-free-and-soy-free-certifications": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/gmo-free-certification": {
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/industries/cosmetics/india-cosmetics-regulatory-compliance": {
@@ -104,6 +164,41 @@
     "breadcrumb": true,
     "form": false
   },
+  "/industries/cosmetics/mocra-us-agent": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/natural-and-organic-certifications": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/pif-and-product-notifications": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/reach-for-cosmetics": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/regulatory-due-diligence": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/responsible-person": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
+  "/industries/cosmetics/safety-data-sheets": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
   "/industries/cosmetics/south-africa-cosmetics-regulatory-compliance": {
     "service": true,
     "breadcrumb": true,
@@ -124,9 +219,19 @@
     "breadcrumb": true,
     "form": false
   },
+  "/industries/cosmetics/uk-responsible-person": {
+    "service": false,
+    "breadcrumb": false,
+    "form": false
+  },
   "/industries/cosmetics/usa-cosmetics-regulatory-compliance": {
     "service": true,
     "breadcrumb": true,
+    "form": false
+  },
+  "/industries/cosmetics/vegan-certification": {
+    "service": false,
+    "breadcrumb": false,
     "form": false
   },
   "/industries/ivd-regulatory-market-access-support": {

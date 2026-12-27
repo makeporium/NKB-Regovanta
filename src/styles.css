@@ -214,6 +214,13 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-elevated:hover {
+  transform: translateY(-2px);
+  border-color: rgba(194, 155, 87, 0.55);
+  box-shadow: 0 10px 28px -12px rgba(14, 36, 72, 0.18);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -529,7 +536,7 @@ article li a:hover,
 @keyframes servicesFadeUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 22px, 0);
   }
   100% {
     opacity: 1;
@@ -537,26 +544,64 @@ article li a:hover,
   }
 }
 
+@keyframes cosmeticSlideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cosmeticSlideFromRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-hero-float {
   animation: heroFloatSlow 9s ease-in-out infinite;
 }
 
-.reveal-hidden,
-.reveal-hidden-left,
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-hidden-left {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
 .reveal-hidden-right {
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(44px, 0, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 .reveal-visible,
 .reveal-visible-left,
 .reveal-visible-right {
-  animation: servicesFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Smooth 3D Hover Flip Cards */
+/* Smooth 3D Hover Flip Cards — calm, subtle rotation speed */
 .flip-card {
-  perspective: 1100px;
+  perspective: 1650px;
 }
 
 .flip-card-inner {
@@ -564,7 +609,7 @@ article li a:hover,
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
 }
 
 @media (hover: hover) {
@@ -585,8 +630,83 @@ article li a:hover,
   transform: rotateY(180deg);
 }
 
+/* Smooth continuous horizontal marquee for trust & regulatory ribbons */
+@keyframes nkbMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: nkbMarqueeLeft 44s linear infinite;
+}
+
+.marquee-pause-on-hover:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+/* Smooth panel switch show animation for interactive tabs, maps & flowcharts */
+@keyframes cosmeticPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cosmetic-panel-enter {
+  animation: cosmeticPanelEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle horizontal shimmer progress beam for active stages */
+@keyframes cosmeticBeamMove {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.cosmetic-beam-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmetic-beam-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(212, 176, 106, 0.75), transparent);
+  animation: cosmeticBeamMove 3.4s ease-in-out infinite;
+}
+
+/* Sitewide elevation and typographic contrast for inner service & compliance cards */
+main .rounded-2xl.bg-white.border,
+main .rounded-2xl.bg-slate-50.border {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  main .rounded-2xl.bg-white.border:hover,
+  main .rounded-2xl.bg-slate-50.border:hover {
+    border-color: rgba(194, 155, 87, 0.55);
+    box-shadow: 0 12px 26px -14px rgba(14, 36, 72, 0.16);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-float,
+  .animate-marquee-slow,
   .reveal-visible,
   .reveal-visible-left,
   .reveal-visible-right {

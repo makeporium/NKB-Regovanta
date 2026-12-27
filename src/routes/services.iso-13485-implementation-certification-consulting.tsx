@@ -139,22 +139,24 @@ function Iso13485() {
       {/* ── Timeline, Flowchart, India MDR 2017 Alignment & Essential Tips ── */}
       <section className="py-12 sm:py-16 border-t border-border bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-md border border-slate-200 bg-surface p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Certification Timeline</p>
-              <p className="text-sm font-extrabold text-navy mt-1">6 to 9 Months</p>
-            </div>
-            <div className="rounded-md border border-slate-200 bg-surface p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Notified Body Audit</p>
-              <p className="text-sm font-extrabold text-navy mt-1">2 to 10 Days (Org Size)</p>
-            </div>
-            <div className="rounded-md border border-slate-200 bg-surface p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">India MDR Alignment</p>
-              <p className="text-sm font-extrabold text-navy mt-1">Fifth Schedule QMS / MD &amp; IVD</p>
-            </div>
-            <div className="rounded-md border border-slate-200 bg-surface p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Certificate Validity</p>
-              <p className="text-sm font-extrabold text-navy mt-1">3-Year Cycle (Surveillance Audits)</p>
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] p-5 sm:p-6 border border-[#c29b57]/30 shadow-lg text-white">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">Certification Timeline</p>
+                <p className="font-display text-lg sm:text-xl font-black text-white mt-1.5 leading-snug">6 to 9 Months</p>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">Notified Body Audit</p>
+                <p className="font-display text-lg sm:text-xl font-black text-white mt-1.5 leading-snug">2 to 10 Days (Org Size)</p>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">India MDR Alignment</p>
+                <p className="font-display text-lg sm:text-xl font-black text-white mt-1.5 leading-snug">Fifth Schedule QMS / MD &amp; IVD</p>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">Certificate Validity</p>
+                <p className="font-display text-lg sm:text-xl font-black text-white mt-1.5 leading-snug">3-Year Cycle (Surveillance Audits)</p>
+              </div>
             </div>
           </div>
 

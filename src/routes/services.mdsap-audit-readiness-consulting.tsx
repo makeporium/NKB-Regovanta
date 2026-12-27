@@ -323,26 +323,26 @@ function MdsapHubPage() {
               </p>
 
               {/* 5 Feature Badges Row */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2 mb-8">
-                <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-2xs text-center">
-                  <ClipboardCheck className="h-5 w-5 text-[#0b3a96] mx-auto mb-1" />
-                  <p className="text-[11px] font-bold text-navy leading-tight">MDSAP Readiness</p>
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 mb-8">
+                <div className="p-3 rounded-xl bg-gradient-to-br from-[#07162e] to-[#0e264d] border border-[#c29b57]/35 shadow-sm text-center transition-transform hover:-translate-y-0.5">
+                  <ClipboardCheck className="h-5 w-5 text-[#e7c985] mx-auto mb-1.5" />
+                  <p className="text-xs font-extrabold text-white leading-tight">MDSAP Readiness</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-2xs text-center">
-                  <Workflow className="h-5 w-5 text-[#0b3a96] mx-auto mb-1" />
-                  <p className="text-[11px] font-bold text-navy leading-tight">Process-Based Approach</p>
+                <div className="p-3 rounded-xl bg-white border border-[#dce4f0] shadow-xs text-center transition-all hover:-translate-y-0.5 hover:border-[#c29b57]">
+                  <Workflow className="h-5 w-5 text-[#0b3a96] mx-auto mb-1.5" />
+                  <p className="text-xs font-extrabold text-navy leading-tight">Process-Based Approach</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-2xs text-center">
-                  <Globe2 className="h-5 w-5 text-[#0b3a96] mx-auto mb-1" />
-                  <p className="text-[11px] font-bold text-navy leading-tight">5 Jurisdictions Aligned</p>
+                <div className="p-3 rounded-xl bg-gradient-to-br from-[#07162e] to-[#0e264d] border border-[#c29b57]/35 shadow-sm text-center transition-transform hover:-translate-y-0.5">
+                  <Globe2 className="h-5 w-5 text-[#e7c985] mx-auto mb-1.5" />
+                  <p className="text-xs font-extrabold text-white leading-tight">5 Jurisdictions Aligned</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-2xs text-center">
-                  <ShieldCheck className="h-5 w-5 text-[#0b3a96] mx-auto mb-1" />
-                  <p className="text-[11px] font-bold text-navy leading-tight">Stronger QMS Outcomes</p>
+                <div className="p-3 rounded-xl bg-white border border-[#dce4f0] shadow-xs text-center transition-all hover:-translate-y-0.5 hover:border-[#c29b57]">
+                  <ShieldCheck className="h-5 w-5 text-[#0b3a96] mx-auto mb-1.5" />
+                  <p className="text-xs font-extrabold text-navy leading-tight">Stronger QMS Outcomes</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-2xs text-center col-span-2 sm:col-span-1">
-                  <TrendingUp className="h-5 w-5 text-[#0b3a96] mx-auto mb-1" />
-                  <p className="text-[11px] font-bold text-navy leading-tight">Global Market Access</p>
+                <div className="p-3 rounded-xl bg-gradient-to-br from-[#07162e] to-[#0e264d] border border-[#c29b57]/35 shadow-sm text-center col-span-2 sm:col-span-1 transition-transform hover:-translate-y-0.5">
+                  <TrendingUp className="h-5 w-5 text-[#e7c985] mx-auto mb-1.5" />
+                  <p className="text-xs font-extrabold text-white leading-tight">Global Market Access</p>
                 </div>
               </div>
 
@@ -417,12 +417,12 @@ function MdsapHubPage() {
       {/* 2. REGULATORY PRINCIPLE CALLOUT BANNER */}
       <section className="py-10 bg-white border-b border-gray-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="p-7 sm:p-9 rounded-3xl bg-slate-50 border border-gray-200/90 shadow-xs">
+          <div className="p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#f3f7fd] via-white to-[#fdf8ee] border border-[#dce4f0] border-l-4 border-l-[#c29b57] shadow-sm">
             <div className="max-w-4xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0b3a96]/10 text-[#0b3a96] text-xs font-bold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0b3a96]/10 text-[#0b3a96] text-xs font-extrabold uppercase tracking-wider mb-3">
                 Our Regulatory Principle
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-navy mb-3">
+              <h2 className="text-2xl sm:text-[28px] font-extrabold text-navy mb-3.5 leading-snug">
                 Prepare Your QMS for One Connected Regulatory System Across Jurisdictions
               </h2>
               <p className="text-sm text-navy/80 leading-relaxed font-medium mb-3">

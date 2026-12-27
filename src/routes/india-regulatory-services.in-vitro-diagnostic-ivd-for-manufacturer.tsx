@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FormConsent } from "@/components/site/FormConsent";
 import { CountryCodeSelect } from "@/components/site/CountryCodeSelect";
+import { RegulatoryBenchmarkRibbon } from "@/components/site/ServicePageExtras";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   CheckCircle2,
@@ -1056,6 +1057,8 @@ function IVDForManufacturerPage() {
           </div>
         </div>
       </section>
+
+      <RegulatoryBenchmarkRibbon />
     </div>
   );
 }

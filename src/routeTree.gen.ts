@@ -161,17 +161,38 @@ import { Route as IndustriesCosmeticsAustraliaCosmeticsRegulatoryComplianceRoute
 import { Route as IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.brazil-mercosur-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.california-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.canada-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsCanadaResponsiblePersonRouteImport } from './routes/industries.cosmetics_.canada-responsible-person'
+import { Route as IndustriesCosmeticsChangeOfResponsiblePersonRouteImport } from './routes/industries.cosmetics_.change-of-responsible-person'
 import { Route as IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.china-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsCosmeticFormulaReviewRouteImport } from './routes/industries.cosmetics_.cosmetic-formula-review'
+import { Route as IndustriesCosmeticsCosmeticIngredientReviewRouteImport } from './routes/industries.cosmetics_.cosmetic-ingredient-review'
+import { Route as IndustriesCosmeticsCosmeticLabelReviewRouteImport } from './routes/industries.cosmetics_.cosmetic-label-review'
+import { Route as IndustriesCosmeticsCosmeticLaboratoryTestingRouteImport } from './routes/industries.cosmetics_.cosmetic-laboratory-testing'
+import { Route as IndustriesCosmeticsCosmeticsCertificationsRouteImport } from './routes/industries.cosmetics_.cosmetics-certifications'
+import { Route as IndustriesCosmeticsCpsrSafetyAssessmentRouteImport } from './routes/industries.cosmetics_.cpsr-safety-assessment'
 import { Route as IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.eu-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsEuResponsiblePersonRouteImport } from './routes/industries.cosmetics_.eu-responsible-person'
+import { Route as IndustriesCosmeticsFreeSalesCertificateRouteImport } from './routes/industries.cosmetics_.free-sales-certificate'
 import { Route as IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.gcc-middle-east-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRouteImport } from './routes/industries.cosmetics_.gluten-free-and-soy-free-certifications'
+import { Route as IndustriesCosmeticsGmoFreeCertificationRouteImport } from './routes/industries.cosmetics_.gmo-free-certification'
 import { Route as IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.india-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.japan-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsMocraComplianceUsaCosmeticsRouteImport } from './routes/industries.cosmetics_.mocra-compliance-usa-cosmetics'
+import { Route as IndustriesCosmeticsMocraUsAgentRouteImport } from './routes/industries.cosmetics_.mocra-us-agent'
+import { Route as IndustriesCosmeticsNaturalAndOrganicCertificationsRouteImport } from './routes/industries.cosmetics_.natural-and-organic-certifications'
+import { Route as IndustriesCosmeticsPifAndProductNotificationsRouteImport } from './routes/industries.cosmetics_.pif-and-product-notifications'
+import { Route as IndustriesCosmeticsReachForCosmeticsRouteImport } from './routes/industries.cosmetics_.reach-for-cosmetics'
+import { Route as IndustriesCosmeticsRegulatoryDueDiligenceRouteImport } from './routes/industries.cosmetics_.regulatory-due-diligence'
+import { Route as IndustriesCosmeticsResponsiblePersonRouteImport } from './routes/industries.cosmetics_.responsible-person'
+import { Route as IndustriesCosmeticsSafetyDataSheetsRouteImport } from './routes/industries.cosmetics_.safety-data-sheets'
 import { Route as IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.south-africa-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.south-korea-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.taiwan-cosmetics-regulatory-compliance'
 import { Route as IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.uk-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsUkResponsiblePersonRouteImport } from './routes/industries.cosmetics_.uk-responsible-person'
 import { Route as IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRouteImport } from './routes/industries.cosmetics_.usa-cosmetics-regulatory-compliance'
+import { Route as IndustriesCosmeticsVeganCertificationRouteImport } from './routes/industries.cosmetics_.vegan-certification'
 import { Route as IndustriesIvdEuIvdRegulatoryComplianceRouteImport } from './routes/industries.ivd_.eu-ivd-regulatory-compliance'
 import { Route as IndustriesIvdIndiaIvdRegulatoryComplianceRouteImport } from './routes/industries.ivd_.india-ivd-regulatory-compliance'
 import { Route as IndustriesIvdUsaIvdRegulatoryComplianceRouteImport } from './routes/industries.ivd_.usa-ivd-regulatory-compliance'
@@ -1222,16 +1243,76 @@ const IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute =
     path: '/industries/cosmetics/canada-cosmetics-regulatory-compliance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const IndustriesCosmeticsCanadaResponsiblePersonRoute =
+  IndustriesCosmeticsCanadaResponsiblePersonRouteImport.update({
+    id: '/industries/cosmetics_/canada-responsible-person',
+    path: '/industries/cosmetics/canada-responsible-person',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsChangeOfResponsiblePersonRoute =
+  IndustriesCosmeticsChangeOfResponsiblePersonRouteImport.update({
+    id: '/industries/cosmetics_/change-of-responsible-person',
+    path: '/industries/cosmetics/change-of-responsible-person',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute =
   IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRouteImport.update({
     id: '/industries/cosmetics_/china-cosmetics-regulatory-compliance',
     path: '/industries/cosmetics/china-cosmetics-regulatory-compliance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const IndustriesCosmeticsCosmeticFormulaReviewRoute =
+  IndustriesCosmeticsCosmeticFormulaReviewRouteImport.update({
+    id: '/industries/cosmetics_/cosmetic-formula-review',
+    path: '/industries/cosmetics/cosmetic-formula-review',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsCosmeticIngredientReviewRoute =
+  IndustriesCosmeticsCosmeticIngredientReviewRouteImport.update({
+    id: '/industries/cosmetics_/cosmetic-ingredient-review',
+    path: '/industries/cosmetics/cosmetic-ingredient-review',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsCosmeticLabelReviewRoute =
+  IndustriesCosmeticsCosmeticLabelReviewRouteImport.update({
+    id: '/industries/cosmetics_/cosmetic-label-review',
+    path: '/industries/cosmetics/cosmetic-label-review',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsCosmeticLaboratoryTestingRoute =
+  IndustriesCosmeticsCosmeticLaboratoryTestingRouteImport.update({
+    id: '/industries/cosmetics_/cosmetic-laboratory-testing',
+    path: '/industries/cosmetics/cosmetic-laboratory-testing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsCosmeticsCertificationsRoute =
+  IndustriesCosmeticsCosmeticsCertificationsRouteImport.update({
+    id: '/industries/cosmetics_/cosmetics-certifications',
+    path: '/industries/cosmetics/cosmetics-certifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsCpsrSafetyAssessmentRoute =
+  IndustriesCosmeticsCpsrSafetyAssessmentRouteImport.update({
+    id: '/industries/cosmetics_/cpsr-safety-assessment',
+    path: '/industries/cosmetics/cpsr-safety-assessment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute =
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport.update({
     id: '/industries/cosmetics_/eu-cosmetics-regulatory-compliance',
     path: '/industries/cosmetics/eu-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsEuResponsiblePersonRoute =
+  IndustriesCosmeticsEuResponsiblePersonRouteImport.update({
+    id: '/industries/cosmetics_/eu-responsible-person',
+    path: '/industries/cosmetics/eu-responsible-person',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsFreeSalesCertificateRoute =
+  IndustriesCosmeticsFreeSalesCertificateRouteImport.update({
+    id: '/industries/cosmetics_/free-sales-certificate',
+    path: '/industries/cosmetics/free-sales-certificate',
     getParentRoute: () => rootRouteImport,
   } as any)
 const IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute =
@@ -1242,6 +1323,18 @@ const IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute =
+  IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRouteImport.update({
+    id: '/industries/cosmetics_/gluten-free-and-soy-free-certifications',
+    path: '/industries/cosmetics/gluten-free-and-soy-free-certifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsGmoFreeCertificationRoute =
+  IndustriesCosmeticsGmoFreeCertificationRouteImport.update({
+    id: '/industries/cosmetics_/gmo-free-certification',
+    path: '/industries/cosmetics/gmo-free-certification',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute =
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRouteImport.update({
     id: '/industries/cosmetics_/india-cosmetics-regulatory-compliance',
@@ -1258,6 +1351,48 @@ const IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute =
   IndustriesCosmeticsMocraComplianceUsaCosmeticsRouteImport.update({
     id: '/industries/cosmetics_/mocra-compliance-usa-cosmetics',
     path: '/industries/cosmetics/mocra-compliance-usa-cosmetics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsMocraUsAgentRoute =
+  IndustriesCosmeticsMocraUsAgentRouteImport.update({
+    id: '/industries/cosmetics_/mocra-us-agent',
+    path: '/industries/cosmetics/mocra-us-agent',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsNaturalAndOrganicCertificationsRoute =
+  IndustriesCosmeticsNaturalAndOrganicCertificationsRouteImport.update({
+    id: '/industries/cosmetics_/natural-and-organic-certifications',
+    path: '/industries/cosmetics/natural-and-organic-certifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsPifAndProductNotificationsRoute =
+  IndustriesCosmeticsPifAndProductNotificationsRouteImport.update({
+    id: '/industries/cosmetics_/pif-and-product-notifications',
+    path: '/industries/cosmetics/pif-and-product-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsReachForCosmeticsRoute =
+  IndustriesCosmeticsReachForCosmeticsRouteImport.update({
+    id: '/industries/cosmetics_/reach-for-cosmetics',
+    path: '/industries/cosmetics/reach-for-cosmetics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsRegulatoryDueDiligenceRoute =
+  IndustriesCosmeticsRegulatoryDueDiligenceRouteImport.update({
+    id: '/industries/cosmetics_/regulatory-due-diligence',
+    path: '/industries/cosmetics/regulatory-due-diligence',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsResponsiblePersonRoute =
+  IndustriesCosmeticsResponsiblePersonRouteImport.update({
+    id: '/industries/cosmetics_/responsible-person',
+    path: '/industries/cosmetics/responsible-person',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsSafetyDataSheetsRoute =
+  IndustriesCosmeticsSafetyDataSheetsRouteImport.update({
+    id: '/industries/cosmetics_/safety-data-sheets',
+    path: '/industries/cosmetics/safety-data-sheets',
     getParentRoute: () => rootRouteImport,
   } as any)
 const IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute =
@@ -1286,10 +1421,22 @@ const IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute =
     path: '/industries/cosmetics/uk-cosmetics-regulatory-compliance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const IndustriesCosmeticsUkResponsiblePersonRoute =
+  IndustriesCosmeticsUkResponsiblePersonRouteImport.update({
+    id: '/industries/cosmetics_/uk-responsible-person',
+    path: '/industries/cosmetics/uk-responsible-person',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute =
   IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRouteImport.update({
     id: '/industries/cosmetics_/usa-cosmetics-regulatory-compliance',
     path: '/industries/cosmetics/usa-cosmetics-regulatory-compliance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesCosmeticsVeganCertificationRoute =
+  IndustriesCosmeticsVeganCertificationRouteImport.update({
+    id: '/industries/cosmetics_/vegan-certification',
+    path: '/industries/cosmetics/vegan-certification',
     getParentRoute: () => rootRouteImport,
   } as any)
 const IndustriesIvdEuIvdRegulatoryComplianceRoute =
@@ -2689,17 +2836,38 @@ export interface FileRoutesByFullPath {
   '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/california-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/canada-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/canada-responsible-person': typeof IndustriesCosmeticsCanadaResponsiblePersonRoute
+  '/industries/cosmetics/change-of-responsible-person': typeof IndustriesCosmeticsChangeOfResponsiblePersonRoute
   '/industries/cosmetics/china-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/cosmetic-formula-review': typeof IndustriesCosmeticsCosmeticFormulaReviewRoute
+  '/industries/cosmetics/cosmetic-ingredient-review': typeof IndustriesCosmeticsCosmeticIngredientReviewRoute
+  '/industries/cosmetics/cosmetic-label-review': typeof IndustriesCosmeticsCosmeticLabelReviewRoute
+  '/industries/cosmetics/cosmetic-laboratory-testing': typeof IndustriesCosmeticsCosmeticLaboratoryTestingRoute
+  '/industries/cosmetics/cosmetics-certifications': typeof IndustriesCosmeticsCosmeticsCertificationsRoute
+  '/industries/cosmetics/cpsr-safety-assessment': typeof IndustriesCosmeticsCpsrSafetyAssessmentRoute
   '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/eu-responsible-person': typeof IndustriesCosmeticsEuResponsiblePersonRoute
+  '/industries/cosmetics/free-sales-certificate': typeof IndustriesCosmeticsFreeSalesCertificateRoute
   '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/gluten-free-and-soy-free-certifications': typeof IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute
+  '/industries/cosmetics/gmo-free-certification': typeof IndustriesCosmeticsGmoFreeCertificationRoute
   '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/japan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/mocra-compliance-usa-cosmetics': typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  '/industries/cosmetics/mocra-us-agent': typeof IndustriesCosmeticsMocraUsAgentRoute
+  '/industries/cosmetics/natural-and-organic-certifications': typeof IndustriesCosmeticsNaturalAndOrganicCertificationsRoute
+  '/industries/cosmetics/pif-and-product-notifications': typeof IndustriesCosmeticsPifAndProductNotificationsRoute
+  '/industries/cosmetics/reach-for-cosmetics': typeof IndustriesCosmeticsReachForCosmeticsRoute
+  '/industries/cosmetics/regulatory-due-diligence': typeof IndustriesCosmeticsRegulatoryDueDiligenceRoute
+  '/industries/cosmetics/responsible-person': typeof IndustriesCosmeticsResponsiblePersonRoute
+  '/industries/cosmetics/safety-data-sheets': typeof IndustriesCosmeticsSafetyDataSheetsRoute
   '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/uk-responsible-person': typeof IndustriesCosmeticsUkResponsiblePersonRoute
   '/industries/cosmetics/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/vegan-certification': typeof IndustriesCosmeticsVeganCertificationRoute
   '/industries/ivd/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
   '/industries/ivd/india-ivd-regulatory-compliance': typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
   '/industries/ivd/usa-ivd-regulatory-compliance': typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
@@ -3039,17 +3207,38 @@ export interface FileRoutesByTo {
   '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/california-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/canada-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/canada-responsible-person': typeof IndustriesCosmeticsCanadaResponsiblePersonRoute
+  '/industries/cosmetics/change-of-responsible-person': typeof IndustriesCosmeticsChangeOfResponsiblePersonRoute
   '/industries/cosmetics/china-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/cosmetic-formula-review': typeof IndustriesCosmeticsCosmeticFormulaReviewRoute
+  '/industries/cosmetics/cosmetic-ingredient-review': typeof IndustriesCosmeticsCosmeticIngredientReviewRoute
+  '/industries/cosmetics/cosmetic-label-review': typeof IndustriesCosmeticsCosmeticLabelReviewRoute
+  '/industries/cosmetics/cosmetic-laboratory-testing': typeof IndustriesCosmeticsCosmeticLaboratoryTestingRoute
+  '/industries/cosmetics/cosmetics-certifications': typeof IndustriesCosmeticsCosmeticsCertificationsRoute
+  '/industries/cosmetics/cpsr-safety-assessment': typeof IndustriesCosmeticsCpsrSafetyAssessmentRoute
   '/industries/cosmetics/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/eu-responsible-person': typeof IndustriesCosmeticsEuResponsiblePersonRoute
+  '/industries/cosmetics/free-sales-certificate': typeof IndustriesCosmeticsFreeSalesCertificateRoute
   '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/gluten-free-and-soy-free-certifications': typeof IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute
+  '/industries/cosmetics/gmo-free-certification': typeof IndustriesCosmeticsGmoFreeCertificationRoute
   '/industries/cosmetics/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/japan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/mocra-compliance-usa-cosmetics': typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  '/industries/cosmetics/mocra-us-agent': typeof IndustriesCosmeticsMocraUsAgentRoute
+  '/industries/cosmetics/natural-and-organic-certifications': typeof IndustriesCosmeticsNaturalAndOrganicCertificationsRoute
+  '/industries/cosmetics/pif-and-product-notifications': typeof IndustriesCosmeticsPifAndProductNotificationsRoute
+  '/industries/cosmetics/reach-for-cosmetics': typeof IndustriesCosmeticsReachForCosmeticsRoute
+  '/industries/cosmetics/regulatory-due-diligence': typeof IndustriesCosmeticsRegulatoryDueDiligenceRoute
+  '/industries/cosmetics/responsible-person': typeof IndustriesCosmeticsResponsiblePersonRoute
+  '/industries/cosmetics/safety-data-sheets': typeof IndustriesCosmeticsSafetyDataSheetsRoute
   '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/uk-responsible-person': typeof IndustriesCosmeticsUkResponsiblePersonRoute
   '/industries/cosmetics/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics/vegan-certification': typeof IndustriesCosmeticsVeganCertificationRoute
   '/industries/ivd/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
   '/industries/ivd/india-ivd-regulatory-compliance': typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
   '/industries/ivd/usa-ivd-regulatory-compliance': typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
@@ -3392,17 +3581,38 @@ export interface FileRoutesById {
   '/industries/cosmetics_/brazil-mercosur-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/california-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/canada-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/canada-responsible-person': typeof IndustriesCosmeticsCanadaResponsiblePersonRoute
+  '/industries/cosmetics_/change-of-responsible-person': typeof IndustriesCosmeticsChangeOfResponsiblePersonRoute
   '/industries/cosmetics_/china-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/cosmetic-formula-review': typeof IndustriesCosmeticsCosmeticFormulaReviewRoute
+  '/industries/cosmetics_/cosmetic-ingredient-review': typeof IndustriesCosmeticsCosmeticIngredientReviewRoute
+  '/industries/cosmetics_/cosmetic-label-review': typeof IndustriesCosmeticsCosmeticLabelReviewRoute
+  '/industries/cosmetics_/cosmetic-laboratory-testing': typeof IndustriesCosmeticsCosmeticLaboratoryTestingRoute
+  '/industries/cosmetics_/cosmetics-certifications': typeof IndustriesCosmeticsCosmeticsCertificationsRoute
+  '/industries/cosmetics_/cpsr-safety-assessment': typeof IndustriesCosmeticsCpsrSafetyAssessmentRoute
   '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/eu-responsible-person': typeof IndustriesCosmeticsEuResponsiblePersonRoute
+  '/industries/cosmetics_/free-sales-certificate': typeof IndustriesCosmeticsFreeSalesCertificateRoute
   '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/gluten-free-and-soy-free-certifications': typeof IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute
+  '/industries/cosmetics_/gmo-free-certification': typeof IndustriesCosmeticsGmoFreeCertificationRoute
   '/industries/cosmetics_/india-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/japan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/mocra-compliance-usa-cosmetics': typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  '/industries/cosmetics_/mocra-us-agent': typeof IndustriesCosmeticsMocraUsAgentRoute
+  '/industries/cosmetics_/natural-and-organic-certifications': typeof IndustriesCosmeticsNaturalAndOrganicCertificationsRoute
+  '/industries/cosmetics_/pif-and-product-notifications': typeof IndustriesCosmeticsPifAndProductNotificationsRoute
+  '/industries/cosmetics_/reach-for-cosmetics': typeof IndustriesCosmeticsReachForCosmeticsRoute
+  '/industries/cosmetics_/regulatory-due-diligence': typeof IndustriesCosmeticsRegulatoryDueDiligenceRoute
+  '/industries/cosmetics_/responsible-person': typeof IndustriesCosmeticsResponsiblePersonRoute
+  '/industries/cosmetics_/safety-data-sheets': typeof IndustriesCosmeticsSafetyDataSheetsRoute
   '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/south-korea-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/taiwan-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   '/industries/cosmetics_/uk-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/uk-responsible-person': typeof IndustriesCosmeticsUkResponsiblePersonRoute
   '/industries/cosmetics_/usa-cosmetics-regulatory-compliance': typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  '/industries/cosmetics_/vegan-certification': typeof IndustriesCosmeticsVeganCertificationRoute
   '/industries/ivd_/eu-ivd-regulatory-compliance': typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
   '/industries/ivd_/india-ivd-regulatory-compliance': typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
   '/industries/ivd_/usa-ivd-regulatory-compliance': typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
@@ -3746,17 +3956,38 @@ export interface FileRouteTypes {
     | '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/california-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/canada-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/canada-responsible-person'
+    | '/industries/cosmetics/change-of-responsible-person'
     | '/industries/cosmetics/china-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/cosmetic-formula-review'
+    | '/industries/cosmetics/cosmetic-ingredient-review'
+    | '/industries/cosmetics/cosmetic-label-review'
+    | '/industries/cosmetics/cosmetic-laboratory-testing'
+    | '/industries/cosmetics/cosmetics-certifications'
+    | '/industries/cosmetics/cpsr-safety-assessment'
     | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/eu-responsible-person'
+    | '/industries/cosmetics/free-sales-certificate'
     | '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/gluten-free-and-soy-free-certifications'
+    | '/industries/cosmetics/gmo-free-certification'
     | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/japan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/mocra-compliance-usa-cosmetics'
+    | '/industries/cosmetics/mocra-us-agent'
+    | '/industries/cosmetics/natural-and-organic-certifications'
+    | '/industries/cosmetics/pif-and-product-notifications'
+    | '/industries/cosmetics/reach-for-cosmetics'
+    | '/industries/cosmetics/regulatory-due-diligence'
+    | '/industries/cosmetics/responsible-person'
+    | '/industries/cosmetics/safety-data-sheets'
     | '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/uk-responsible-person'
     | '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/vegan-certification'
     | '/industries/ivd/eu-ivd-regulatory-compliance'
     | '/industries/ivd/india-ivd-regulatory-compliance'
     | '/industries/ivd/usa-ivd-regulatory-compliance'
@@ -4096,17 +4327,38 @@ export interface FileRouteTypes {
     | '/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/california-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/canada-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/canada-responsible-person'
+    | '/industries/cosmetics/change-of-responsible-person'
     | '/industries/cosmetics/china-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/cosmetic-formula-review'
+    | '/industries/cosmetics/cosmetic-ingredient-review'
+    | '/industries/cosmetics/cosmetic-label-review'
+    | '/industries/cosmetics/cosmetic-laboratory-testing'
+    | '/industries/cosmetics/cosmetics-certifications'
+    | '/industries/cosmetics/cpsr-safety-assessment'
     | '/industries/cosmetics/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/eu-responsible-person'
+    | '/industries/cosmetics/free-sales-certificate'
     | '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/gluten-free-and-soy-free-certifications'
+    | '/industries/cosmetics/gmo-free-certification'
     | '/industries/cosmetics/india-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/japan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/mocra-compliance-usa-cosmetics'
+    | '/industries/cosmetics/mocra-us-agent'
+    | '/industries/cosmetics/natural-and-organic-certifications'
+    | '/industries/cosmetics/pif-and-product-notifications'
+    | '/industries/cosmetics/reach-for-cosmetics'
+    | '/industries/cosmetics/regulatory-due-diligence'
+    | '/industries/cosmetics/responsible-person'
+    | '/industries/cosmetics/safety-data-sheets'
     | '/industries/cosmetics/south-africa-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/south-korea-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/taiwan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics/uk-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/uk-responsible-person'
     | '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics/vegan-certification'
     | '/industries/ivd/eu-ivd-regulatory-compliance'
     | '/industries/ivd/india-ivd-regulatory-compliance'
     | '/industries/ivd/usa-ivd-regulatory-compliance'
@@ -4448,17 +4700,38 @@ export interface FileRouteTypes {
     | '/industries/cosmetics_/brazil-mercosur-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/california-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/canada-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/canada-responsible-person'
+    | '/industries/cosmetics_/change-of-responsible-person'
     | '/industries/cosmetics_/china-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/cosmetic-formula-review'
+    | '/industries/cosmetics_/cosmetic-ingredient-review'
+    | '/industries/cosmetics_/cosmetic-label-review'
+    | '/industries/cosmetics_/cosmetic-laboratory-testing'
+    | '/industries/cosmetics_/cosmetics-certifications'
+    | '/industries/cosmetics_/cpsr-safety-assessment'
     | '/industries/cosmetics_/eu-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/eu-responsible-person'
+    | '/industries/cosmetics_/free-sales-certificate'
     | '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/gluten-free-and-soy-free-certifications'
+    | '/industries/cosmetics_/gmo-free-certification'
     | '/industries/cosmetics_/india-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/japan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/mocra-compliance-usa-cosmetics'
+    | '/industries/cosmetics_/mocra-us-agent'
+    | '/industries/cosmetics_/natural-and-organic-certifications'
+    | '/industries/cosmetics_/pif-and-product-notifications'
+    | '/industries/cosmetics_/reach-for-cosmetics'
+    | '/industries/cosmetics_/regulatory-due-diligence'
+    | '/industries/cosmetics_/responsible-person'
+    | '/industries/cosmetics_/safety-data-sheets'
     | '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/south-korea-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/taiwan-cosmetics-regulatory-compliance'
     | '/industries/cosmetics_/uk-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/uk-responsible-person'
     | '/industries/cosmetics_/usa-cosmetics-regulatory-compliance'
+    | '/industries/cosmetics_/vegan-certification'
     | '/industries/ivd_/eu-ivd-regulatory-compliance'
     | '/industries/ivd_/india-ivd-regulatory-compliance'
     | '/industries/ivd_/usa-ivd-regulatory-compliance'
@@ -4769,17 +5042,38 @@ export interface RootRouteChildren {
   IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsBrazilMercosurCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsCanadaResponsiblePersonRoute: typeof IndustriesCosmeticsCanadaResponsiblePersonRoute
+  IndustriesCosmeticsChangeOfResponsiblePersonRoute: typeof IndustriesCosmeticsChangeOfResponsiblePersonRoute
   IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsCosmeticFormulaReviewRoute: typeof IndustriesCosmeticsCosmeticFormulaReviewRoute
+  IndustriesCosmeticsCosmeticIngredientReviewRoute: typeof IndustriesCosmeticsCosmeticIngredientReviewRoute
+  IndustriesCosmeticsCosmeticLabelReviewRoute: typeof IndustriesCosmeticsCosmeticLabelReviewRoute
+  IndustriesCosmeticsCosmeticLaboratoryTestingRoute: typeof IndustriesCosmeticsCosmeticLaboratoryTestingRoute
+  IndustriesCosmeticsCosmeticsCertificationsRoute: typeof IndustriesCosmeticsCosmeticsCertificationsRoute
+  IndustriesCosmeticsCpsrSafetyAssessmentRoute: typeof IndustriesCosmeticsCpsrSafetyAssessmentRoute
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsEuResponsiblePersonRoute: typeof IndustriesCosmeticsEuResponsiblePersonRoute
+  IndustriesCosmeticsFreeSalesCertificateRoute: typeof IndustriesCosmeticsFreeSalesCertificateRoute
   IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute: typeof IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute
+  IndustriesCosmeticsGmoFreeCertificationRoute: typeof IndustriesCosmeticsGmoFreeCertificationRoute
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute: typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute
+  IndustriesCosmeticsMocraUsAgentRoute: typeof IndustriesCosmeticsMocraUsAgentRoute
+  IndustriesCosmeticsNaturalAndOrganicCertificationsRoute: typeof IndustriesCosmeticsNaturalAndOrganicCertificationsRoute
+  IndustriesCosmeticsPifAndProductNotificationsRoute: typeof IndustriesCosmeticsPifAndProductNotificationsRoute
+  IndustriesCosmeticsReachForCosmeticsRoute: typeof IndustriesCosmeticsReachForCosmeticsRoute
+  IndustriesCosmeticsRegulatoryDueDiligenceRoute: typeof IndustriesCosmeticsRegulatoryDueDiligenceRoute
+  IndustriesCosmeticsResponsiblePersonRoute: typeof IndustriesCosmeticsResponsiblePersonRoute
+  IndustriesCosmeticsSafetyDataSheetsRoute: typeof IndustriesCosmeticsSafetyDataSheetsRoute
   IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute
   IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsUkResponsiblePersonRoute: typeof IndustriesCosmeticsUkResponsiblePersonRoute
   IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute: typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute
+  IndustriesCosmeticsVeganCertificationRoute: typeof IndustriesCosmeticsVeganCertificationRoute
   IndustriesIvdEuIvdRegulatoryComplianceRoute: typeof IndustriesIvdEuIvdRegulatoryComplianceRoute
   IndustriesIvdIndiaIvdRegulatoryComplianceRoute: typeof IndustriesIvdIndiaIvdRegulatoryComplianceRoute
   IndustriesIvdUsaIvdRegulatoryComplianceRoute: typeof IndustriesIvdUsaIvdRegulatoryComplianceRoute
@@ -5855,11 +6149,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/cosmetics_/canada-responsible-person': {
+      id: '/industries/cosmetics_/canada-responsible-person'
+      path: '/industries/cosmetics/canada-responsible-person'
+      fullPath: '/industries/cosmetics/canada-responsible-person'
+      preLoaderRoute: typeof IndustriesCosmeticsCanadaResponsiblePersonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/change-of-responsible-person': {
+      id: '/industries/cosmetics_/change-of-responsible-person'
+      path: '/industries/cosmetics/change-of-responsible-person'
+      fullPath: '/industries/cosmetics/change-of-responsible-person'
+      preLoaderRoute: typeof IndustriesCosmeticsChangeOfResponsiblePersonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries/cosmetics_/china-cosmetics-regulatory-compliance': {
       id: '/industries/cosmetics_/china-cosmetics-regulatory-compliance'
       path: '/industries/cosmetics/china-cosmetics-regulatory-compliance'
       fullPath: '/industries/cosmetics/china-cosmetics-regulatory-compliance'
       preLoaderRoute: typeof IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/cosmetic-formula-review': {
+      id: '/industries/cosmetics_/cosmetic-formula-review'
+      path: '/industries/cosmetics/cosmetic-formula-review'
+      fullPath: '/industries/cosmetics/cosmetic-formula-review'
+      preLoaderRoute: typeof IndustriesCosmeticsCosmeticFormulaReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/cosmetic-ingredient-review': {
+      id: '/industries/cosmetics_/cosmetic-ingredient-review'
+      path: '/industries/cosmetics/cosmetic-ingredient-review'
+      fullPath: '/industries/cosmetics/cosmetic-ingredient-review'
+      preLoaderRoute: typeof IndustriesCosmeticsCosmeticIngredientReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/cosmetic-label-review': {
+      id: '/industries/cosmetics_/cosmetic-label-review'
+      path: '/industries/cosmetics/cosmetic-label-review'
+      fullPath: '/industries/cosmetics/cosmetic-label-review'
+      preLoaderRoute: typeof IndustriesCosmeticsCosmeticLabelReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/cosmetic-laboratory-testing': {
+      id: '/industries/cosmetics_/cosmetic-laboratory-testing'
+      path: '/industries/cosmetics/cosmetic-laboratory-testing'
+      fullPath: '/industries/cosmetics/cosmetic-laboratory-testing'
+      preLoaderRoute: typeof IndustriesCosmeticsCosmeticLaboratoryTestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/cosmetics-certifications': {
+      id: '/industries/cosmetics_/cosmetics-certifications'
+      path: '/industries/cosmetics/cosmetics-certifications'
+      fullPath: '/industries/cosmetics/cosmetics-certifications'
+      preLoaderRoute: typeof IndustriesCosmeticsCosmeticsCertificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/cpsr-safety-assessment': {
+      id: '/industries/cosmetics_/cpsr-safety-assessment'
+      path: '/industries/cosmetics/cpsr-safety-assessment'
+      fullPath: '/industries/cosmetics/cpsr-safety-assessment'
+      preLoaderRoute: typeof IndustriesCosmeticsCpsrSafetyAssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/cosmetics_/eu-cosmetics-regulatory-compliance': {
@@ -5869,11 +6219,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/cosmetics_/eu-responsible-person': {
+      id: '/industries/cosmetics_/eu-responsible-person'
+      path: '/industries/cosmetics/eu-responsible-person'
+      fullPath: '/industries/cosmetics/eu-responsible-person'
+      preLoaderRoute: typeof IndustriesCosmeticsEuResponsiblePersonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/free-sales-certificate': {
+      id: '/industries/cosmetics_/free-sales-certificate'
+      path: '/industries/cosmetics/free-sales-certificate'
+      fullPath: '/industries/cosmetics/free-sales-certificate'
+      preLoaderRoute: typeof IndustriesCosmeticsFreeSalesCertificateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance': {
       id: '/industries/cosmetics_/gcc-middle-east-cosmetics-regulatory-compliance'
       path: '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
       fullPath: '/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance'
       preLoaderRoute: typeof IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/gluten-free-and-soy-free-certifications': {
+      id: '/industries/cosmetics_/gluten-free-and-soy-free-certifications'
+      path: '/industries/cosmetics/gluten-free-and-soy-free-certifications'
+      fullPath: '/industries/cosmetics/gluten-free-and-soy-free-certifications'
+      preLoaderRoute: typeof IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/gmo-free-certification': {
+      id: '/industries/cosmetics_/gmo-free-certification'
+      path: '/industries/cosmetics/gmo-free-certification'
+      fullPath: '/industries/cosmetics/gmo-free-certification'
+      preLoaderRoute: typeof IndustriesCosmeticsGmoFreeCertificationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/cosmetics_/india-cosmetics-regulatory-compliance': {
@@ -5895,6 +6273,55 @@ declare module '@tanstack/react-router' {
       path: '/industries/cosmetics/mocra-compliance-usa-cosmetics'
       fullPath: '/industries/cosmetics/mocra-compliance-usa-cosmetics'
       preLoaderRoute: typeof IndustriesCosmeticsMocraComplianceUsaCosmeticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/mocra-us-agent': {
+      id: '/industries/cosmetics_/mocra-us-agent'
+      path: '/industries/cosmetics/mocra-us-agent'
+      fullPath: '/industries/cosmetics/mocra-us-agent'
+      preLoaderRoute: typeof IndustriesCosmeticsMocraUsAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/natural-and-organic-certifications': {
+      id: '/industries/cosmetics_/natural-and-organic-certifications'
+      path: '/industries/cosmetics/natural-and-organic-certifications'
+      fullPath: '/industries/cosmetics/natural-and-organic-certifications'
+      preLoaderRoute: typeof IndustriesCosmeticsNaturalAndOrganicCertificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/pif-and-product-notifications': {
+      id: '/industries/cosmetics_/pif-and-product-notifications'
+      path: '/industries/cosmetics/pif-and-product-notifications'
+      fullPath: '/industries/cosmetics/pif-and-product-notifications'
+      preLoaderRoute: typeof IndustriesCosmeticsPifAndProductNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/reach-for-cosmetics': {
+      id: '/industries/cosmetics_/reach-for-cosmetics'
+      path: '/industries/cosmetics/reach-for-cosmetics'
+      fullPath: '/industries/cosmetics/reach-for-cosmetics'
+      preLoaderRoute: typeof IndustriesCosmeticsReachForCosmeticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/regulatory-due-diligence': {
+      id: '/industries/cosmetics_/regulatory-due-diligence'
+      path: '/industries/cosmetics/regulatory-due-diligence'
+      fullPath: '/industries/cosmetics/regulatory-due-diligence'
+      preLoaderRoute: typeof IndustriesCosmeticsRegulatoryDueDiligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/responsible-person': {
+      id: '/industries/cosmetics_/responsible-person'
+      path: '/industries/cosmetics/responsible-person'
+      fullPath: '/industries/cosmetics/responsible-person'
+      preLoaderRoute: typeof IndustriesCosmeticsResponsiblePersonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/safety-data-sheets': {
+      id: '/industries/cosmetics_/safety-data-sheets'
+      path: '/industries/cosmetics/safety-data-sheets'
+      fullPath: '/industries/cosmetics/safety-data-sheets'
+      preLoaderRoute: typeof IndustriesCosmeticsSafetyDataSheetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/cosmetics_/south-africa-cosmetics-regulatory-compliance': {
@@ -5925,11 +6352,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/cosmetics_/uk-responsible-person': {
+      id: '/industries/cosmetics_/uk-responsible-person'
+      path: '/industries/cosmetics/uk-responsible-person'
+      fullPath: '/industries/cosmetics/uk-responsible-person'
+      preLoaderRoute: typeof IndustriesCosmeticsUkResponsiblePersonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries/cosmetics_/usa-cosmetics-regulatory-compliance': {
       id: '/industries/cosmetics_/usa-cosmetics-regulatory-compliance'
       path: '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
       fullPath: '/industries/cosmetics/usa-cosmetics-regulatory-compliance'
       preLoaderRoute: typeof IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/cosmetics_/vegan-certification': {
+      id: '/industries/cosmetics_/vegan-certification'
+      path: '/industries/cosmetics/vegan-certification'
+      fullPath: '/industries/cosmetics/vegan-certification'
+      preLoaderRoute: typeof IndustriesCosmeticsVeganCertificationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/ivd_/eu-ivd-regulatory-compliance': {
@@ -8146,18 +8587,55 @@ const rootRouteChildren: RootRouteChildren = {
     IndustriesCosmeticsCaliforniaCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsCanadaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsCanadaResponsiblePersonRoute:
+    IndustriesCosmeticsCanadaResponsiblePersonRoute,
+  IndustriesCosmeticsChangeOfResponsiblePersonRoute:
+    IndustriesCosmeticsChangeOfResponsiblePersonRoute,
   IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsChinaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsCosmeticFormulaReviewRoute:
+    IndustriesCosmeticsCosmeticFormulaReviewRoute,
+  IndustriesCosmeticsCosmeticIngredientReviewRoute:
+    IndustriesCosmeticsCosmeticIngredientReviewRoute,
+  IndustriesCosmeticsCosmeticLabelReviewRoute:
+    IndustriesCosmeticsCosmeticLabelReviewRoute,
+  IndustriesCosmeticsCosmeticLaboratoryTestingRoute:
+    IndustriesCosmeticsCosmeticLaboratoryTestingRoute,
+  IndustriesCosmeticsCosmeticsCertificationsRoute:
+    IndustriesCosmeticsCosmeticsCertificationsRoute,
+  IndustriesCosmeticsCpsrSafetyAssessmentRoute:
+    IndustriesCosmeticsCpsrSafetyAssessmentRoute,
   IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsEuCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsEuResponsiblePersonRoute:
+    IndustriesCosmeticsEuResponsiblePersonRoute,
+  IndustriesCosmeticsFreeSalesCertificateRoute:
+    IndustriesCosmeticsFreeSalesCertificateRoute,
   IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsGccMiddleEastCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute:
+    IndustriesCosmeticsGlutenFreeAndSoyFreeCertificationsRoute,
+  IndustriesCosmeticsGmoFreeCertificationRoute:
+    IndustriesCosmeticsGmoFreeCertificationRoute,
   IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsIndiaCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsJapanCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute:
     IndustriesCosmeticsMocraComplianceUsaCosmeticsRoute,
+  IndustriesCosmeticsMocraUsAgentRoute: IndustriesCosmeticsMocraUsAgentRoute,
+  IndustriesCosmeticsNaturalAndOrganicCertificationsRoute:
+    IndustriesCosmeticsNaturalAndOrganicCertificationsRoute,
+  IndustriesCosmeticsPifAndProductNotificationsRoute:
+    IndustriesCosmeticsPifAndProductNotificationsRoute,
+  IndustriesCosmeticsReachForCosmeticsRoute:
+    IndustriesCosmeticsReachForCosmeticsRoute,
+  IndustriesCosmeticsRegulatoryDueDiligenceRoute:
+    IndustriesCosmeticsRegulatoryDueDiligenceRoute,
+  IndustriesCosmeticsResponsiblePersonRoute:
+    IndustriesCosmeticsResponsiblePersonRoute,
+  IndustriesCosmeticsSafetyDataSheetsRoute:
+    IndustriesCosmeticsSafetyDataSheetsRoute,
   IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsSouthAfricaCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsSouthKoreaCosmeticsRegulatoryComplianceRoute:
@@ -8166,8 +8644,12 @@ const rootRouteChildren: RootRouteChildren = {
     IndustriesCosmeticsTaiwanCosmeticsRegulatoryComplianceRoute,
   IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsUkCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsUkResponsiblePersonRoute:
+    IndustriesCosmeticsUkResponsiblePersonRoute,
   IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute:
     IndustriesCosmeticsUsaCosmeticsRegulatoryComplianceRoute,
+  IndustriesCosmeticsVeganCertificationRoute:
+    IndustriesCosmeticsVeganCertificationRoute,
   IndustriesIvdEuIvdRegulatoryComplianceRoute:
     IndustriesIvdEuIvdRegulatoryComplianceRoute,
   IndustriesIvdIndiaIvdRegulatoryComplianceRoute:

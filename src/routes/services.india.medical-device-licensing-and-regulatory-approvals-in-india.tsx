@@ -177,22 +177,22 @@ function MedicalDevicesIndiaPage() {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-white/10 pt-8">
-              <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#F5C754]">100%</div>
-                <div className="text-xs text-blue-200/70 mt-1">CDSCO Statutory Compliance</div>
+            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 border-t border-white/15 pt-8">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">100%</div>
+                <div className="text-xs font-semibold text-blue-100/85 mt-2">CDSCO Statutory Compliance</div>
               </div>
-              <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#F5C754]">Class A–D</div>
-                <div className="text-xs text-blue-200/70 mt-1">Full Scope Spectrum Coverage</div>
+              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">Class A–D</div>
+                <div className="text-xs font-semibold text-blue-100/85 mt-2">Full Scope Spectrum Coverage</div>
               </div>
-              <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#F5C754]">MDR 2017</div>
-                <div className="text-xs text-blue-200/70 mt-1">GSR Notified Rules Alignment</div>
+              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">MDR 2017</div>
+                <div className="text-xs font-semibold text-blue-100/85 mt-2">GSR Notified Rules Alignment</div>
               </div>
-              <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#F5C754]">AIR & Form 9</div>
-                <div className="text-xs text-blue-200/70 mt-1">In-Country Legal Representation</div>
+              <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C754]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-4xl font-black text-[#F5C754] leading-none">AIR & Form 9</div>
+                <div className="text-xs font-semibold text-blue-100/85 mt-2">In-Country Legal Representation</div>
               </div>
             </div>
           </div>

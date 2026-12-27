@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FormConsent } from "@/components/site/FormConsent";
 import { CountryCodeSelect } from "@/components/site/CountryCodeSelect";
+import { RegulatoryBenchmarkRibbon } from "@/components/site/ServicePageExtras";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   CheckCircle2,
@@ -1097,22 +1098,22 @@ function MedicalDeviceForImporterPage() {
                 With You Through Every Regulatory Milestone
               </h2>
             </div>
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 bg-navy text-white divide-x divide-y sm:divide-y-0 divide-white/10 rounded-md overflow-hidden">
-              <div className="p-4">
-                <div className="text-xl font-extrabold text-[#dca85b]">2018</div>
-                <div className="text-[11px] uppercase tracking-wider text-white/75">Experience Since</div>
+            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl border border-[#c29b57]/30 bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] p-4 sm:p-5 text-white shadow-lg">
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">2018</div>
+                <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-blue-100/85">Experience Since</div>
               </div>
-              <div className="p-4">
-                <div className="text-xl font-extrabold text-[#dca85b]">350+</div>
-                <div className="text-[11px] uppercase tracking-wider text-white/75">Projects Delivered</div>
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">350+</div>
+                <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-blue-100/85">Projects Delivered</div>
               </div>
-              <div className="p-4">
-                <div className="text-xl font-extrabold text-[#dca85b]">21+</div>
-                <div className="text-[11px] uppercase tracking-wider text-white/75">Global Clients</div>
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">21+</div>
+                <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-blue-100/85">Global Clients</div>
               </div>
-              <div className="p-4">
-                <div className="text-xl font-extrabold text-[#dca85b]">15+</div>
-                <div className="text-[11px] uppercase tracking-wider text-white/75">Countries Served</div>
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+                <div className="font-display text-3xl sm:text-[34px] font-black text-[#e7c985] leading-none">15+</div>
+                <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-blue-100/85">Countries Served</div>
               </div>
             </div>
           </div>
@@ -1198,6 +1199,8 @@ function MedicalDeviceForImporterPage() {
           </div>
         </div>
       </section>
+
+      <RegulatoryBenchmarkRibbon />
     </div>
   );
 }

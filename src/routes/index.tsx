@@ -931,11 +931,42 @@ function Index() {
                         ))}
                     </div>
 
-                    {/* Trusted By Tagline */}
-                    <div className="mt-10 sm:mt-12 text-center">
-                        <div className="inline-flex items-center gap-2.5 text-sm sm:text-base font-extrabold text-[#0b3a96] bg-gradient-to-r from-blue-50 via-slate-50 to-blue-50 px-8 py-3 rounded-full border border-gray-200 shadow-2xs">
-                            <ShieldCheck className="h-4 w-4 text-[#dca85b] shrink-0" />
-                            <span>Growing alongside leaders in healthcare, diagnostics and life sciences.</span>
+                    {/* Trusted By Marquee Ribbon (Continuous calm motion, pauses on hover) */}
+                    <div className="mt-10 sm:mt-12 space-y-5">
+                        <div className="marquee-pause-on-hover relative overflow-hidden rounded-2xl border border-[#dce4f0] bg-gradient-to-r from-[#f3f7fd] via-white to-[#fdf8ee] py-3.5 shadow-2xs">
+                            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#f3f7fd] to-transparent" />
+                            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#fdf8ee] to-transparent" />
+                            <div className="animate-marquee-slow items-center gap-6 px-4">
+                                {[...Array(2)].flatMap((_, loopIdx) =>
+                                    [
+                                        "CDSCO India · MDR 2017",
+                                        "US FDA · 510(k) & eSTAR",
+                                        "EU MDR 2017/745 & IVDR",
+                                        "UK MHRA & UKRP",
+                                        "Health Canada MDL / MDEL",
+                                        "Australia TGA ARTG",
+                                        "Brazil ANVISA",
+                                        "Saudi Arabia SFDA MDMA",
+                                        "ISO 13485 & MDSAP QMS",
+                                        "Global Cosmetics · EU CPNP & US MoCRA",
+                                    ].map((badge) => (
+                                        <span
+                                            key={`${loopIdx}-${badge}`}
+                                            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#dce4f0] bg-white px-4 py-1.5 text-xs font-extrabold text-[#0e2448] shadow-2xs"
+                                        >
+                                            <span className="h-2 w-2 rounded-full bg-[#c29b57]" />
+                                            <span>{badge}</span>
+                                        </span>
+                                    )),
+                                )}
+                            </div>
+                        </div>
+
+                        <div className="text-center">
+                            <div className="inline-flex items-center gap-2.5 text-sm sm:text-base font-extrabold text-[#0b3a96] bg-gradient-to-r from-blue-50 via-slate-50 to-blue-50 px-8 py-3 rounded-full border border-gray-200 shadow-2xs">
+                                <ShieldCheck className="h-4 w-4 text-[#dca85b] shrink-0" />
+                                <span>Growing alongside leaders in healthcare, diagnostics and life sciences.</span>
+                            </div>
                         </div>
                     </div>
                 </div>

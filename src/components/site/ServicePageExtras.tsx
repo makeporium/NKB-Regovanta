@@ -95,6 +95,72 @@ export function ServiceBreadcrumbs({ path }: { path: string }) {
   );
 }
 
+const BENCHMARK_PILLARS = [
+  { value: "2018", label: "Experience Since", sub: "Regulatory & Quality Practice" },
+  { value: "350+", label: "Projects Delivered", sub: "Filings, QMS & Testing" },
+  { value: "21+", label: "Global Clients", sub: "Devices, IVDs & Cosmetics" },
+  { value: "15+", label: "Countries Covered", sub: "India, US, EU, UK, CA, AU, GCC" },
+];
+
+const AUTHORITY_RIBBON = [
+  "CDSCO India · MDR 2017",
+  "US FDA · 510(k), De Novo & MoCRA",
+  "EU MDR 2017/745 & IVDR",
+  "UK MHRA & UKRP",
+  "Health Canada MDL / MDEL",
+  "Australia TGA ARTG",
+  "Brazil ANVISA",
+  "Saudi Arabia SFDA",
+  "ISO 13485 & MDSAP QMS",
+  "Global Cosmetics · EU CPNP & India COS-1/2",
+];
+
+/** Highlighted benchmark strip + continuous calm authority marquee used across service & India pages. */
+export function RegulatoryBenchmarkRibbon() {
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white border-t border-[#c29b57]/30 py-8 sm:py-10">
+      <div className="pointer-events-none absolute -top-20 left-1/4 h-56 w-56 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 right-1/4 h-56 w-56 rounded-full bg-[#c29b57]/15 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          {BENCHMARK_PILLARS.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-4.5 text-center backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+            >
+              <div className="font-display text-3xl sm:text-[36px] font-black tracking-tight text-white leading-none">
+                {item.value}
+              </div>
+              <div className="mt-2 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#e7c985]">
+                {item.label}
+              </div>
+              <div className="mt-0.5 text-[11px] font-medium text-blue-100/80">{item.sub}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="marquee-pause-on-hover relative overflow-hidden rounded-xl border border-white/12 bg-white/[0.04] py-2.5">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0a1d3c] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0f2c59] to-transparent" />
+          <div className="animate-marquee-slow items-center gap-5 px-4">
+            {[...Array(2)].flatMap((_, loopIdx) =>
+              AUTHORITY_RIBBON.map((tag) => (
+                <span
+                  key={`${loopIdx}-${tag}`}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1 text-[11px] font-bold text-blue-100/95"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#e7c985]" />
+                  <span>{tag}</span>
+                </span>
+              )),
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Related links block + inline enquiry form + missing Service JSON-LD. DEV-08, DEV-09 */
 export function ServiceRelatedAndForm({ path }: { path: string }) {
   const title = usePageTitle(path);
@@ -119,21 +185,42 @@ export function ServiceRelatedAndForm({ path }: { path: string }) {
           }}
         />
       )}
-      <section className="border-t border-border bg-surface py-10 lg:py-14" aria-labelledby="related-heading">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <RegulatoryBenchmarkRibbon />
+      <section
+        className="relative overflow-hidden border-t border-[#dce4f0] bg-gradient-to-br from-[#f3f7fd] via-[#f8fafd] to-[#fdf8ee] py-12 lg:py-16"
+        aria-labelledby="related-heading"
+      >
+        <div className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-[#c29b57]/10 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <h2 id="related-heading" className="text-xl font-extrabold text-navy">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="h-4 w-[3px] bg-[#c29b57]" aria-hidden="true" />
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#b48c46]">
+                Next Regulatory Pathways
+              </span>
+            </div>
+            <h2 id="related-heading" className="text-2xl sm:text-[26px] font-extrabold text-navy tracking-tight">
               Related services and guides
             </h2>
-            <ul className="mt-4 divide-y divide-border rounded-lg border border-border bg-white">
+            <ul className="mt-5 space-y-2.5">
               {related.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to as "/"} className="flex items-center justify-between gap-3 p-4 hover:bg-surface">
+                  <Link
+                    to={link.to as "/"}
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-[#dce4f0] bg-white p-4 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c29b57]/60 hover:bg-[#fafcff] hover:shadow-md"
+                  >
                     <span>
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-accent">{link.kind}</span>
-                      <span className="block text-sm font-semibold text-navy">{link.label}</span>
+                      <span className="block text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#b48c46]">
+                        {link.kind}
+                      </span>
+                      <span className="mt-0.5 block text-sm sm:text-[15px] font-bold text-navy group-hover:text-[#0b3a96] transition-colors">
+                        {link.label}
+                      </span>
                     </span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <ChevronRight
+                      className="h-4 w-4 shrink-0 text-[#c29b57] transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </li>
               ))}
@@ -141,9 +228,14 @@ export function ServiceRelatedAndForm({ path }: { path: string }) {
           </div>
 
           {!hasOwnForm && (
-            <div id="enquire" className="card-elevated p-6">
-              <h2 className="text-xl font-extrabold text-navy">Talk to a regulatory specialist</h2>
-              <p className="mb-5 mt-1 text-sm text-muted-foreground">
+            <div
+              id="enquire"
+              className="rounded-2xl border border-[#dce4f0] border-t-[3px] border-t-[#c29b57] bg-white p-6 sm:p-7 shadow-lg"
+            >
+              <h2 className="text-2xl sm:text-[26px] font-extrabold text-navy tracking-tight">
+                Talk to a regulatory specialist
+              </h2>
+              <p className="mb-5 mt-1.5 text-sm text-muted-foreground">
                 Tell us about your product and target market. We aim to reply within 24 business hours.
               </p>
               <EnquiryForm subject={`Service page enquiry: ${title}`} submitLabel="Send Enquiry" formName="service_page">

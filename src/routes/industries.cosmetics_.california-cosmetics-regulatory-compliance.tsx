@@ -256,6 +256,8 @@ const californiaData: CosmeticPageData = {
         "Requires non-confidential fragrance disclosure screening directly with perfume houses",
         "Protects true proprietary trade secrets when claiming eligible flavor/fragrance exemptions",
       ],
+      learnMoreTo: "/industries/cosmetics/mocra-compliance-usa-cosmetics",
+      learnMoreLabel: "Explore US MoCRA Compliance",
     },
     {
       id: "ca-ab496",
@@ -270,6 +272,8 @@ const californiaData: CosmeticPageData = {
         "Cross-harmonization with EU Annex II restrictions to reduce duplicate reformulations",
         "Clear supplier specification updates across packaging & bulk manufacturers",
       ],
+      learnMoreTo: "/industries/cosmetics/mocra-us-agent",
+      learnMoreLabel: "Explore US Agent Services",
     },
   ],
   serviceCards: [
@@ -277,16 +281,22 @@ const californiaData: CosmeticPageData = {
       title: "AB 2762, AB 2771 & AB 496 Screening",
       desc: "Line-by-line audit of cosmetic formulas against active California bans, PFAS prohibitions, and upcoming 2027 restricted substances.",
       deliverable: "California Chemical Prohibition Matrix",
+      learnMoreTo: "/industries/cosmetics/cosmetic-formula-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Proposition 65 Exposure Assessment",
       desc: "Quantitative safety evaluation of trace contaminants (Pb, As, DEA, 1,4-Dioxane, TiO2, Benzene) against OEHHA NSRL/MADL safe harbors.",
       deliverable: "Signed Prop 65 Risk & Defense Memo",
+      learnMoreTo: "/industries/cosmetics/cosmetic-ingredient-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "CDPH CSCP & SB 312 Filings",
       desc: "Screening of fragrance/flavor chemicals against 23 authoritative lists and electronic portal submission to the California Safe Cosmetics Program.",
       deliverable: "CSCP Submission & Disclosure Archive",
+      learnMoreTo: "/industries/cosmetics/mocra-compliance-usa-cosmetics",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "CARB VOC Compliance Check",
@@ -297,11 +307,15 @@ const californiaData: CosmeticPageData = {
       title: "Prop 65 E-Commerce & Pack Warnings",
       desc: "Exact compliant warning text, symbol formatting, and California checkout disclosure implementation for D2C and marketplaces.",
       deliverable: "Approved Prop 65 Warning Markup",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
     {
-      title: "Supplier PFAS & Impurity Audits",
-      desc: "Structured supplier attestation collection for PFAS-free claims and trace heavy-metal COA screening.",
+      title: "US Agent & Supplier PFAS Audits",
+      desc: "Structured supplier attestation collection for PFAS-free claims paired with official US Agent coordination.",
       deliverable: "Supplier Attestation Verification Pack",
+      learnMoreTo: "/industries/cosmetics/mocra-us-agent",
+      learnMoreLabel: "Learn more",
     },
   ],
   faqs: [

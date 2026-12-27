@@ -244,16 +244,22 @@ const taiwanData: CosmeticPageData = {
       title: "TFDA Formula & Positive List Screen",
       desc: "Audit against Taiwan's banned/restricted lists, UV filter maxima, preservatives, and heavy-metal specifications.",
       deliverable: "Taiwan Formula Compliance Report",
+      learnMoreTo: "/industries/cosmetics/cosmetic-formula-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Taiwan 16-Item PIF Assembly",
       desc: "Adapt existing EU/ASEAN CPSRs into TFDA-compliant PIF structures covering Phase 1, 2, and 3 portfolios.",
       deliverable: "Inspection-Ready Taiwan PIF File",
+      learnMoreTo: "/industries/cosmetics/pif-and-product-notifications",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Qualified Signatory Assessment",
       desc: "Coordinating toxicological safety sign-offs aligned with TFDA Cosmetic Safety Signatory requirements.",
       deliverable: "Signed Safety Assessor Dossier",
+      learnMoreTo: "/industries/cosmetics/cpsr-safety-assessment",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "TFDA Electronic Notification Prep",
@@ -264,11 +270,15 @@ const taiwanData: CosmeticPageData = {
       title: "Traditional Chinese Label Audit",
       desc: "Artwork verification covering Traditional Chinese mandatory clauses, shelf-life formatting, and INCI listings.",
       deliverable: "Annotated Taiwan Label Audit",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
     {
       title: "Taiwan Claims & Ads Scrub",
       desc: "Eliminating medical or high-fine prohibited keywords from cartons, pamphlets, and Shopee/Momo listings.",
       deliverable: "Compliant Claims Matrix",
+      learnMoreTo: "/industries/cosmetics/cosmetic-label-review",
+      learnMoreLabel: "Learn more",
     },
   ],
   labelHotspots: [

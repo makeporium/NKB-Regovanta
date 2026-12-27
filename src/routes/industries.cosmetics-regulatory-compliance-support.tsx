@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   AlertCircle,
@@ -317,95 +317,199 @@ const regionalDirectory: MarketDirectoryItem[] = [
   },
 ];
 
-const corePillars = [
+interface HubStageDeliverable {
+  title: string;
+  desc: string;
+  to?: string;
+  linkLabel?: string;
+  subLinks?: { label: string; to: string }[];
+}
+
+interface HubLifecycleStage {
+  icon: typeof FlaskConical;
+  tag: string;
+  title: string;
+  summary: string;
+  details: string;
+  ledBy: { label: string; to: string };
+  deliverables: HubStageDeliverable[];
+}
+
+const corePillars: HubLifecycleStage[] = [
   {
     icon: FlaskConical,
-    tag: "01. Formulation Intelligence",
-    title: "Global Formula Screening & INCI Verification",
+    tag: "01. Formulation Readiness",
+    title: "Confirm the formula can be sold where you plan to sell it",
     summary:
-      "Verify every raw material, fragrance component, preservative, colorant, and active concentration against target regional Annexes before scaling production.",
+      "Chemists and regulatory experts check every ingredient and concentration against target market rules before you invest in packaging or testing.",
     details:
-      "Launching a cosmetic formulation across multiple continents exposes brands to sharply conflicting ingredient restrictions. An antimicrobial preservative or UV filter accepted at 1% in one jurisdiction may be restricted to 0.5% or prohibited altogether elsewhere. Our regulatory chemists and toxicologists perform both rapid pre-launch feasibility checks and exhaustive quantitative INCI reviews covering CAS/EINECS identity, purity specifications, CMR exclusions, IFRA 51st Amendment conformity, nanomaterial status, and SVHC/PFAS restrictions.",
+      "Before committing to production runs, clinical studies, or carton prints, our regulatory chemists evaluate your full composition against country-specific bans, concentration caps, colorant rules, fragrance allergens, and EU REACH substance requirements.",
+    ledBy: { label: "Explore All Cosmetic Regulations", to: "/industries/cosmetics/all-international-cosmetic-markets" },
     deliverables: [
-      "Preliminary Red-Flag Formula Check across target countries",
-      "Full 100% Quantitative Formula Compliance Matrix",
-      "Restricted substance concentration & impurity cap checks",
-      "Alternative ingredient reformulation recommendations",
+      {
+        title: "Formula Review & Global Formula Check",
+        desc: "We check each ingredient and concentration against target market banned, restricted, and permitted lists, and generate your standardized INCI list.",
+        to: "/industries/cosmetics/cosmetic-formula-review",
+        linkLabel: "Learn more about Formula Review",
+      },
+      {
+        title: "Ingredient & Toxicology Review",
+        desc: "Deep toxicological profiling of individual raw materials, purity criteria, and SCCS/CIR data so issues are spotted before formulas lock.",
+        to: "/industries/cosmetics/cosmetic-ingredient-review",
+        linkLabel: "Learn more about Ingredient Review",
+      },
+      {
+        title: "Market-by-Market Restrictions Check",
+        desc: "Each jurisdiction maintains divergent Annex limits - we pinpoint exact adjustments needed for every export country.",
+      },
+      {
+        title: "REACH for Cosmetics",
+        desc: "Regulation (EC) 1907/2006 tonnage monitoring, June 2026 D4/D5/D6 siloxane limits, microplastics, and non-EU Only Representative coverage.",
+        to: "/industries/cosmetics/reach-for-cosmetics",
+        linkLabel: "Learn more about REACH for Cosmetics",
+      },
     ],
   },
   {
     icon: ShieldCheck,
-    tag: "02. Toxicological Sign-Off",
-    title: "Cosmetic Product Safety Reports (CPSR) & Safety Substantiation",
+    tag: "02. Safety & Testing",
+    title: "Show that the finished product is safe for consumers",
     summary:
-      "Scientifically defensible toxicological risk assessments signed by qualified safety assessors meeting EU/UK CPSR, ASEAN/Taiwan PIF, and US MoCRA standards.",
+      "Qualified toxicologists evaluate raw materials and finished formulas, compiling signed safety assessments supported by targeted laboratory studies.",
     details:
-      "Across Europe, the UK, Taiwan, ASEAN, and the United States under MoCRA Section 608, placing a product on the market without documented toxicological safety proof creates immediate recall exposure. We compile complete Product Information Files (PIF) alongside rigorous two-part Cosmetic Product Safety Reports: Part A assembling quantitative composition, physical-chemical properties, microbiological quality, impurities, traces, packaging migration, and normal/reasonably foreseeable exposure; and Part B delivering the signed Margin of Safety (MoS / NOAEL / SED) conclusion.",
+      "Consumer safety proof is the statutory anchor of global beauty compliance. Our toxicologists sign Part A and Part B Cosmetic Product Safety Reports (CPSRs) alongside US MoCRA Section 608 dossiers and coordinate accredited non-animal lab studies seamlessly.",
+    ledBy: { label: "Explore CPSR & Safety Assessment", to: "/industries/cosmetics/cpsr-safety-assessment" },
     deliverables: [
-      "EU & UK CPSR Part A (Data) and Part B (Signed Safety Conclusion)",
-      "US FDA MoCRA Section 608 Safety Substantiation Files",
-      "Toxicological profiles & Margin of Safety (MoS) calculations",
-      "Product Information File (PIF) compilation & version governance",
+      {
+        title: "CPSR & Safety Assessment",
+        desc: "Required for cosmetics marketed in the EU, UK, ASEAN, and Taiwan: Part A gathers technical data while Part B certifies safety and warnings.",
+        to: "/industries/cosmetics/cpsr-safety-assessment",
+        linkLabel: "Learn more about CPSR & Safety Assessment",
+      },
+      {
+        title: "Supporting Safety Documentation",
+        desc: "Raw-material SDS/TDS specifications, IFRA 51st Amendment certificates, exposure dosages (SED), and safety records organized cleanly for MoCRA and PIF audits.",
+      },
+      {
+        title: "Laboratory Testing Coordination",
+        desc: "Stability & container compatibility, ISO 11930 preservative challenge (PET), microbiological counts, efficacy, HRIPT patch & SPF testing.",
+        to: "/industries/cosmetics/cosmetic-laboratory-testing",
+        linkLabel: "Learn more about Laboratory Testing",
+      },
     ],
   },
   {
-    icon: Tag,
-    tag: "03. Artwork & Borderline Control",
-    title: "Label, Artwork & Marketing Claims Compliance",
+    icon: FileCheck2,
+    tag: "03. File, Label & Seals",
+    title: "Build the file and the label that authorities expect",
     summary:
-      "Prevent customs holds and advertising sanctions by auditing primary containers, outer cartons, mandatory symbols, local languages, and product claims.",
+      "We compile complete Product Information Files, validate primary/secondary artwork and claims, audit voluntary certifications, and draft SDSs where required.",
     details:
-      "Packaging mistakes and over-reaching marketing promises are the #1 trigger for port detentions, marketplace takedowns, and authority warnings. Our specialists audit primary and secondary artwork down to font-size ratios, nominal net-weight formatting, hourglass vs PAO durability icons, INCI sorting thresholds, allergen declarations, and mandatory Annex warnings. Equally important, we validate marketing copy against EU Commission Regulation No 655/2013 common criteria and FDA Cosmetic vs OTC Drug boundaries so 'anti-aging' or 'soothing' claims stay safely within cosmetic law.",
+      "Customs holds and retailer rejections routinely stem from incomplete labels, unsubstantiated claims, or disorganized technical files. We align packaging typography, local languages, voluntary clean-beauty seals, and hazard SDSs accurately.",
+    ledBy: { label: "Explore Cosmetics Certifications", to: "/industries/cosmetics/cosmetics-certifications" },
     deliverables: [
-      "Annotated Primary Bottle, Secondary Box & Leaflet audits",
-      "Multi-language statutory translations & localized warnings",
-      "6-Criteria EU Claims & US Cosmetic-vs-Drug boundary checks",
-      "Claim substantiation test recommendations",
+      {
+        title: "Product Information File (PIF)",
+        desc: "Structured Article 11 regulatory file uniting your formula, signed CPSR, GMP declaration, effect proofs, and animal-testing evidence for 10 years.",
+        to: "/industries/cosmetics/pif-and-product-notifications",
+        linkLabel: "Learn more about PIF & Notifications",
+      },
+      {
+        title: "Label & Claims Review",
+        desc: "Primary bottle, outer carton, and leaflet audits verifying INCI blocks, warnings, PAO, and substantiated claims under EU Reg 655/2013 & US FPLA.",
+        to: "/industries/cosmetics/cosmetic-label-review",
+        linkLabel: "Learn more about Label & Claims Review",
+      },
+      {
+        title: "Voluntary Cosmetics Certifications",
+        desc: "Document-based third-party verification backing clean-beauty pack badges without animal or sample testing.",
+        to: "/industries/cosmetics/cosmetics-certifications",
+        linkLabel: "Explore Certifications",
+        subLinks: [
+          { label: "Vegan", to: "/industries/cosmetics/vegan-certification" },
+          { label: "Natural & Organic", to: "/industries/cosmetics/natural-and-organic-certifications" },
+          { label: "GMO-Free", to: "/industries/cosmetics/gmo-free-certification" },
+          { label: "Gluten & Soy-Free", to: "/industries/cosmetics/gluten-free-and-soy-free-certifications" },
+        ],
+      },
+      {
+        title: "Safety Data Sheets (SDS)",
+        desc: "16-section CLP/GHS hazard documents & UFI/PCN filings for bulk ingredients, essential oils, candles, or chemical mixtures.",
+        to: "/industries/cosmetics/safety-data-sheets",
+        linkLabel: "Learn more about Safety Data Sheets",
+      },
     ],
   },
   {
     icon: Globe2,
-    tag: "04. Local Legal Accountability",
-    title: "Responsible Person (RP) & Local Agent Representation",
+    tag: "04. Notification & Representation",
+    title: "Complete notification and representation before launch",
     summary:
-      "Maintain independent regulatory continuity across the EU, Great Britain, the US, Canada, India, and international notification portals.",
+      "We manage electronic product notifications, act or coordinate as your local Responsible Person / Agent, and secure Free Sales Certificates for export.",
     details:
-      "Major cosmetic regulations prohibit overseas brands from placing finished goods on retail shelves without a legally accountable domestic representative. Depending on your expansion sequence, we act directly or coordinate vetted domestic representation for European Union Responsible Person (RP) mandates, UK Responsible Person duties in Great Britain, Canadian local contact & CNF filings, US Agent representation under MoCRA, and CDSCO Indian Authorized Agent representation - shielding your brand equity from commercial distributor lock-in.",
+      "Most markets prohibit placing cosmetics on retail shelves without pre-market notification and a locally accountable representative. Keep your proprietary formulas confidential while unlocking multi-distributor freedom.",
+    ledBy: { label: "Responsible Person Services", to: "/industries/cosmetics/responsible-person" },
     deliverables: [
-      "EU CPNP & UK SCPN mandatory pre-market notifications",
-      "India CDSCO SUGAM Form COS-1 / COS-2 registration",
-      "US FDA Cosmetics Direct FEI & SPL product listings",
-      "Competent authority query & post-market vigilance liaison",
-    ],
-  },
-  {
-    icon: Microscope,
-    tag: "05. Accredited Study Coordination",
-    title: "Laboratory Testing Strategy & Protocol Oversight",
-    summary:
-      "Plan cost-effective, audit-ready stability, compatibility, preservative challenge, microbiological, and dermatological clinical studies.",
-    details:
-      "Safety assessors and inspectors expect test evidence generated under recognized international protocols - without wasting budget on redundant assays. We determine which tests are strictly required for your formula category (anhydrous oil vs high-water emulsion, eye-area mascara vs rinse-off cleanser), coordinate reputable ISO 17025 accredited partner laboratories, review accelerated & real-time stability curves alongside container compatibility, evaluate ISO 11930 preservative efficacy challenge results, and review HRIPT patch, heavy-metal, and SPF/UVA clinical reports for dossier inclusion.",
-    deliverables: [
-      "Accelerated & Real-Time Stability and Packaging Compatibility Plans",
-      "ISO 11930 Preservative Efficacy (Challenge) & Microbiology scoping",
-      "HRIPT Clinical Dermatological & Ophthalmological test oversight",
-      "Heavy Metals (Pb, As, Cd, Hg, Sb) & 1,4-Dioxane impurity screening",
+      {
+        title: "Product Notifications (CPNP, SCPN & Regional Portals)",
+        desc: "Pre-market filings across EU CPNP, UK SCPN, Health Canada CNF, US FDA Cosmetics Direct, India SUGAM, and ASEAN/Taiwan authorities.",
+        to: "/industries/cosmetics/pif-and-product-notifications",
+        linkLabel: "Learn more about Product Notifications",
+      },
+      {
+        title: "Responsible Person & Local Agents",
+        desc: "Dedicated local legal representation shielding confidential formulas from commercial distributors across Europe, Great Britain, Canada & USA.",
+        to: "/industries/cosmetics/responsible-person",
+        linkLabel: "Responsible Person Hub",
+        subLinks: [
+          { label: "EU RP", to: "/industries/cosmetics/eu-responsible-person" },
+          { label: "UK RP", to: "/industries/cosmetics/uk-responsible-person" },
+          { label: "Canada RP", to: "/industries/cosmetics/canada-responsible-person" },
+          { label: "MoCRA US Agent", to: "/industries/cosmetics/mocra-us-agent" },
+        ],
+      },
+      {
+        title: "Free Sales Certificate (FSC)",
+        desc: "Official legalized export attestation required by Asia, Middle East, Africa, and Latin America customs authorities.",
+        to: "/industries/cosmetics/free-sales-certificate",
+        linkLabel: "Learn more about Free Sales Certificate",
+      },
+      {
+        title: "Local Registration in Asia & LATAM",
+        desc: "Coordinated Domestic Responsible Person (China NMPA), MAH (Japan MHLW), Responsible Seller (Korea MFDS) & Brazil/Andean filings.",
+      },
     ],
   },
   {
     icon: Award,
-    tag: "06. Clean Beauty & Documentary Audits",
-    title: "ISO 16128 Natural/Organic, Vegan & Clean-Claim Verification",
+    tag: "05. Ongoing Lifecycle & M&A",
+    title: "Stay compliant as regulations, formulas, and portfolios evolve",
     summary:
-      "Back up high-trust consumer positioning - Vegan, Natural Origin %, Gluten-Free, GMO-Free, and Allergen-Aware - with transparent raw-material audits.",
+      "We track emerging Annex bans and standards continuously, assess existing SKUs, transition legacy Responsible Persons, and conduct M&A due diligence.",
     details:
-      "Modern beauty buyers scrutinize sustainability and ethical claims closely, while regulators challenge unverified 'natural', 'clean', or 'vegan' badges as misleading advertising. Through rigorous raw-material supplier questionnaires and full supply-chain documentary verification, we compute exact ISO 16128 Natural Index and Natural Origin percentages, confirm absence of animal-derived ingredients (beeswax, carmine, lanolin, animal squalane), check cross-contamination controls for Vegan and Gluten-Free standards, and compile defensible documentary proof.",
+      "Cosmetic law shifts yearly across CMR Omnibus regulations, allergen expansions, PFAS rules, and state statutes. Stay ahead with structured lifecycle monitoring, smooth RP transfers, and buy/sell-side portfolio audits.",
+    ledBy: { label: "Change of Responsible Person", to: "/industries/cosmetics/change-of-responsible-person" },
     deliverables: [
-      "ISO 16128 Natural & Organic Origin Percentage calculations",
-      "Vegan & Animal-Origin-Free supply-chain documentary audits",
-      "GMO-Free & Gluten-Free ingredient verification dossiers",
-      "PFAS-Free & EU/US Expanded Fragrance Allergen audits",
+      {
+        title: "Continuous Regulatory Monitoring & Impact Reviews",
+        desc: "Automated ingredient restriction tracking (EU Omnibus, UK SAG-CS, Health Canada Hotlist, California Prop 65) flagging impacted SKUs early.",
+      },
+      {
+        title: "PIF & Packaging Update Governance",
+        desc: "Updating CPSRs, portal records, and artwork ahead of statutory transition deadlines without stranding active inventory.",
+      },
+      {
+        title: "Change of Responsible Person",
+        desc: "Pragmatic sample-based audit transferring active EU & UK notifications cleanly from distributors or legacy providers.",
+        to: "/industries/cosmetics/change-of-responsible-person",
+        linkLabel: "Learn more about Change of Responsible Person",
+      },
+      {
+        title: "Regulatory Due Diligence",
+        desc: "Decision-grade compliance and recall-risk audits supporting cosmetics brand acquisitions, mergers, or fundraising.",
+        to: "/industries/cosmetics/regulatory-due-diligence",
+        linkLabel: "Learn more about Regulatory Due Diligence",
+      },
     ],
   },
 ];
@@ -644,10 +748,149 @@ const FORM_SERVICE_OPTIONS = [
   "Full Multi-Country Turnkey Launch Package",
 ] as const;
 
+const SPOTLIGHT_REGIONS = [
+  {
+    id: "eu",
+    label: "European Union",
+    code: "eu",
+    pinX: 52,
+    pinY: 28,
+    summary:
+      "Regulation (EC) No 1223/2009 harmonizes cosmetic market access across 27 EU Member States plus EEA countries, requiring a signed CPSR, Product Information File, EU Responsible Person, and pre-market CPNP filing.",
+    pathway: [
+      "Formula screening & INCI compliance audit",
+      "Signed Cosmetic Product Safety Report (CPSR Part A & B)",
+      "Claims substantiation & multi-language artwork review",
+      "PIF compilation & pre-market CPNP portal notification",
+      "EU Responsible Person regulatory vigilance mandate",
+    ],
+    to: "/industries/cosmetics/eu-cosmetics-regulatory-compliance",
+    cta: "Explore EU Cosmetics Services",
+  },
+  {
+    id: "uk",
+    label: "United Kingdom",
+    code: "gb",
+    pinX: 47,
+    pinY: 25,
+    summary:
+      "Great Britain operates an independent post-Brexit cosmetics framework enforced by the OPSS, requiring a UK-established Responsible Person, UK-ready PIF/CPSR, English labelling, and SCPN notification before sale.",
+    pathway: [
+      "UK Annex II-VI ingredient & transitional check",
+      "UK-signed CPSR Part A & Part B dossier preparation",
+      "Great Britain English pack & address compliance",
+      "SCPN notification on the UK OPSS portal",
+      "Established UK Responsible Person governance",
+    ],
+    to: "/industries/cosmetics/uk-cosmetics-regulatory-compliance",
+    cta: "Explore UK Cosmetics Services",
+  },
+  {
+    id: "us",
+    label: "North America",
+    code: "us",
+    pinX: 22,
+    pinY: 36,
+    summary:
+      "Market access across the United States (FD&C Act & MoCRA), California state chemical laws (Prop 65 & CSCP), and Canada (Health Canada Cosmetic Notification & Hotlist screening) requires integrated scientific and labelling coordination.",
+    pathway: [
+      "US FDA MoCRA facility FEI & Cosmetics Direct product listing",
+      "Safety substantiation dossiers & California Prop 65 screening",
+      "OTC Drug vs Cosmetic claims verification (SPF, anti-acne)",
+      "Health Canada Hotlist check & CNF filing within 10 days",
+      "US FPLA & Canadian bilingual EN/FR artwork validation",
+    ],
+    to: "/industries/cosmetics/mocra-compliance-usa-cosmetics",
+    cta: "Explore North America Services",
+  },
+  {
+    id: "apac",
+    label: "Asia-Pacific",
+    code: "in",
+    pinX: 74,
+    pinY: 46,
+    summary:
+      "High-growth APAC cosmetics frameworks - spanning India CDSCO COS-1/2, China CSAR/NMPA, Japan PMD Act, South Korea MFDS, Taiwan TFDA PIF, ASEAN ACD, and Australia AICIS - combine registration gateways with country-specific ingredient lists.",
+    pathway: [
+      "Formula screening vs IECIC, Indian BIS, Korea & AICIS lists",
+      "India CDSCO SUGAM COS-1/COS-2 or domestic COS-8 licensing",
+      "China CSAR GMP/safety dossier or animal-testing exemption path",
+      "ASEAN country-level notifications (BPOM, HSA, NPRA, FDA)",
+      "Local importer, MAH, or Authorized Agent coordination",
+    ],
+    to: "/industries/cosmetics/india-cosmetics-regulatory-compliance",
+    cta: "Explore APAC & India Services",
+  },
+  {
+    id: "gcc",
+    label: "Middle East (GCC)",
+    code: "gcc",
+    pinX: 59,
+    pinY: 44,
+    summary:
+      "GCC member states rely on GSO 1943 technical regulations alongside country-specific pre-market registration portals including Saudi Arabia SFDA GHAD, Dubai Municipality Montaji, and UAE ECAS conformity checks.",
+    pathway: [
+      "GSO 1943 ingredient, heavy-metal & microbial compliance check",
+      "Bilingual Arabic/English artwork & halal alcohol screening",
+      "SFDA GHAD and Dubai Montaji dossier & CoA submissions",
+      "Conformity assessment & Certificate of Free Sale verification",
+      "Port clearance & regional distributor alignment",
+    ],
+    to: "/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance",
+    cta: "Explore GCC Cosmetics Services",
+  },
+  {
+    id: "latam",
+    label: "Latin America",
+    code: "br",
+    pinX: 33,
+    pinY: 66,
+    summary:
+      "Brazil (ANVISA RDC 907/2024 & Mercosur) and the Andean Community (Decision 833 NSO across Colombia, Peru, Ecuador, and Bolivia) distinguish Grade 1/notification cosmetics from regulated high-scrutiny Grade 2 categories.",
+    pathway: [
+      "ANVISA Grau 1 notification vs Grau 2 registration classification",
+      "Portuguese/Spanish label & mandatory risk-phrase localization",
+      "Clinical safety/efficacy substantiation for SPF & children lines",
+      "Brazil Registration Holder (BRH) & Andean NSO filings",
+      "Post-market cosmetovigilance & variation governance",
+    ],
+    to: "/industries/cosmetics/brazil-mercosur-cosmetics-regulatory-compliance",
+    cta: "Explore LATAM Cosmetics Services",
+  },
+  {
+    id: "za",
+    label: "South Africa",
+    code: "za",
+    pinX: 54,
+    pinY: 73,
+    summary:
+      "South Africa regulates cosmetics under the Foodstuffs, Cosmetics and Disinfectants Act alongside SANS 289 and SANS 1585 labelling and composition standards, enforcing strict therapeutic-claim boundaries with SAHPRA.",
+    pathway: [
+      "SANS 1585 formulation & Annex restriction verification",
+      "SANS 289 consumer labelling & local contact disclosures",
+      "Cosmetic vs SAHPRA scheduled medicine boundary defense",
+      "Microbiological stability & safety substantiation file review",
+      "Importer compliance alignment for South African customs",
+    ],
+    to: "/industries/cosmetics/south-africa-cosmetics-regulatory-compliance",
+    cta: "Explore South Africa Services",
+  },
+] as const;
+
 function CosmeticsHubPage() {
   const navigate = useNavigate();
   const [selectedRegion, setSelectedRegion] = useState<RegionKey>("All");
+  const [spotlightId, setSpotlightId] = useState<string>("eu");
   const [activePillarIdx, setActivePillarIdx] = useState(0);
+  const [pillarsPaused, setPillarsPaused] = useState(false);
+
+  useEffect(() => {
+    if (pillarsPaused) return;
+    const id = window.setInterval(() => {
+      setActivePillarIdx((prev) => (prev + 1) % corePillars.length);
+    }, 4800);
+    return () => window.clearInterval(id);
+  }, [pillarsPaused]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedMarkets, setSelectedMarkets] = useState<string[]>([
     "European Union (EU)",
@@ -753,7 +996,7 @@ function CosmeticsHubPage() {
           </div>
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-            <div className="lg:w-[56%] space-y-4">
+            <CosmeticReveal direction="left" className="lg:w-[56%] space-y-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#b48c46]">
                 Global Cosmetics Regulatory &amp; Compliance
               </p>
@@ -776,18 +1019,18 @@ function CosmeticsHubPage() {
                   data-track="cta"
                   className="group inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:bg-[#0a192f]"
                 >
-                  <span>Discuss Your Cosmetics Launch</span>
+                  <span>Discuss Your Project</span>
                   <ArrowRight className="h-4 w-4 text-[#d4b06a] transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
-                  href="#global-cosmetic-markets"
+                  href="#lifecycle-services"
                   className="group inline-flex items-center gap-2 rounded-md border border-[#0e2448]/25 bg-white px-5 py-2.5 text-sm font-bold text-[#0e2448] transition-colors duration-300 hover:border-[#0e2448]"
                 >
-                  <span>Explore 16+ Target Markets</span>
+                  <span>Explore Our Services</span>
                   <ArrowRight className="h-4 w-4 text-[#b48c46] transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
               </div>
-            </div>
+            </CosmeticReveal>
 
             {/* Mobile photography strip */}
             <div className="mt-6 overflow-hidden rounded-lg border border-[#dce4f0] lg:hidden">
@@ -898,6 +1141,154 @@ function CosmeticsHubPage() {
             </div>
           </CosmeticReveal>
 
+          {/* Interactive Global Cosmetics Region Switcher + Map (inspired by global compliance directory) */}
+          {(() => {
+            const activeSpot =
+              SPOTLIGHT_REGIONS.find((r) => r.id === spotlightId) ?? SPOTLIGHT_REGIONS[0];
+            return (
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                  {SPOTLIGHT_REGIONS.map((reg) => {
+                    const isSelected = reg.id === activeSpot.id;
+                    return (
+                      <button
+                        key={reg.id}
+                        type="button"
+                        onClick={() => setSpotlightId(reg.id)}
+                        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 ${
+                          isSelected
+                            ? "border-[#0e2448] bg-[#0e2448] text-white shadow-sm"
+                            : "border-[#dce4f0] bg-white text-[#0e2448] hover:border-[#c29b57] hover:bg-[#fdf9f0]"
+                        }`}
+                      >
+                        <span>{reg.label}</span>
+                        <ArrowRight
+                          className={`h-3.5 w-3.5 ${
+                            isSelected ? "text-[#d4b06a] rotate-90" : "text-[#94a3b8]"
+                          } transition-transform duration-200`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
+                  {/* Left: Interactive World Footprint Map */}
+                  <CosmeticReveal direction="left" className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-[#dce4f0] bg-white p-5 sm:p-7 flex flex-col justify-between shadow-xs">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#f0f4fa]">
+                      <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0e2448]">
+                        Global Cosmetics Regulatory Footprint
+                      </span>
+                      <span className="inline-flex items-center gap-3 text-[11px] font-semibold text-[#4f617a]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#c29b57]" /> Selected
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#cbd5e1]" /> Covered
+                        </span>
+                      </span>
+                    </div>
+
+                    <div className="relative my-4 h-[230px] sm:h-[290px] w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#f8fafd] via-white to-[#f3f6fb]">
+                      <img
+                        src={imgGlobalMapLight}
+                        alt="Interactive map of global cosmetics regulatory jurisdictions"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover opacity-55"
+                      />
+                      {SPOTLIGHT_REGIONS.map((pin) => {
+                        const isPinActive = pin.id === activeSpot.id;
+                        return (
+                          <button
+                            key={pin.id}
+                            type="button"
+                            onClick={() => setSpotlightId(pin.id)}
+                            aria-label={`Select ${pin.label}`}
+                            style={{ left: `${pin.pinX}%`, top: `${pin.pinY}%` }}
+                            className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+                          >
+                            {isPinActive && (
+                              <>
+                                <span className="absolute inset-0 -m-2.5 animate-ping rounded-full bg-[#c29b57]/45" />
+                                <span className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0e2448] px-3 py-1 text-[11px] font-bold text-[#e7c985] shadow-md border border-[#c29b57]/50">
+                                  {pin.label}
+                                </span>
+                              </>
+                            )}
+                            <span
+                              className={`relative block rounded-full border-2 transition-all duration-300 ${
+                                isPinActive
+                                  ? "h-4 w-4 border-white bg-[#c29b57] shadow-md scale-110"
+                                  : "h-3 w-3 border-white bg-[#64748b]/75 hover:bg-[#0e2448] hover:scale-125"
+                              }`}
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <p className="text-xs text-[#4f617a]">
+                      Select any region tab or map pin to inspect statutory market-entry steps before exploring individual country guides below.
+                    </p>
+                  </CosmeticReveal>
+
+                  {/* Right: Contrasting Deep Navy Regional Pathway Card */}
+                  <CosmeticReveal direction="right" delay={70} className="lg:col-span-5">
+                    <div
+                      key={activeSpot.id}
+                      className="cosmetic-panel-enter h-full rounded-2xl border border-[#c29b57]/35 bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] p-6 sm:p-7 text-white shadow-xl flex flex-col justify-between space-y-5"
+                    >
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <h3 className="font-display text-2xl sm:text-[26px] font-extrabold text-white leading-tight">
+                            {activeSpot.label}
+                          </h3>
+                          <RegionFlagBadge code={activeSpot.code} label={activeSpot.label} size="md" />
+                        </div>
+                        <p className="text-xs sm:text-[13.5px] leading-relaxed text-blue-100/90">
+                          {activeSpot.summary}
+                        </p>
+
+                        <div className="pt-2 space-y-2.5">
+                          <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#e7c985]">
+                            Typical Market Entry Pathway
+                          </p>
+                          <ol className="divide-y divide-white/12">
+                            {activeSpot.pathway.map((step, sIdx) => (
+                              <li key={step} className="flex items-center gap-3 py-2 text-xs sm:text-[13px] font-medium text-white/95">
+                                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-[10px] font-extrabold text-[#e7c985]">
+                                  {sIdx + 1}
+                                </span>
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      </div>
+
+                      <div className="pt-2 flex flex-wrap items-center gap-4">
+                        <Link
+                          to={activeSpot.to}
+                          className="group inline-flex items-center gap-2 rounded-lg bg-[#c29b57] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#07162e] transition-colors hover:bg-[#d4b06a]"
+                        >
+                          <span>{activeSpot.cta}</span>
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <a
+                          href="#enquire"
+                          className="text-xs font-bold text-white/85 underline underline-offset-4 hover:text-[#e7c985]"
+                        >
+                          Discuss project
+                        </a>
+                      </div>
+                    </div>
+                  </CosmeticReveal>
+                </div>
+              </div>
+            );
+          })()}
+
           {/* All regional groups remain rendered cleanly in SSR DOM; active filter controls visibility */}
           <div className="space-y-8">
             {(["Europe", "North America", "Asia-Pacific", "Other Regions"] as const).map((group) => {
@@ -1003,24 +1394,49 @@ function CosmeticsHubPage() {
         </div>
       </section>
 
-      {/* 4. Interactive 6 Core Service Pillars (Formula, Safety/CPSR, Labels, RP, Lab Testing, Clean Beauty) */}
-      <section className="py-10 lg:py-14 bg-white border-b border-[#e2e8f2]">
+      {/* 4. Interactive 5-Stage Lifecycle Showcase with Dedicated "Learn more" Links */}
+      <section id="lifecycle-services" className="py-10 lg:py-14 bg-white border-b border-[#e2e8f2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <CosmeticReveal className="max-w-3xl space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
-              Comprehensive Cosmetic Compliance Suite
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
-              Six Integrated Pillars Behind Every Compliant Product Launch
-            </h2>
-            <p className="text-sm leading-relaxed text-[#4f617a]">
-              Rather than splitting toxicological safety, label reviews, testing coordination, and legal representation across disconnected vendors, NKB Regovanta delivers one integrated regulatory workflow. Explore each service pillar below.
-            </p>
+          <CosmeticReveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-3xl space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
+                End-to-End Cosmetics Compliance Journey
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
+                Before Reaching the Shelf, Every Cosmetic Satisfies Science &amp; Regulation
+              </h2>
+              <p className="text-sm leading-relaxed text-[#4f617a]">
+                NKB Regovanta connects the entire cosmetic compliance path from initial formula screening and toxicology through PIFs, notifications, representation, and lifecycle updates. Select any stage below and click Learn more to explore dedicated service details.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
+              <span className="text-xs font-extrabold text-[#0e2448] tabular-nums">
+                0{activePillarIdx + 1} / 0{corePillars.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPillarsPaused((p) => !p)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#dce4f0] bg-[#fafbfd] px-3 py-1 text-[11px] font-bold text-[#0e2448] hover:border-[#c29b57]"
+              >
+                <span className={`h-2 w-2 rounded-full ${pillarsPaused ? "bg-[#94a3b8]" : "bg-[#c29b57] animate-pulse"}`} />
+                <span>{pillarsPaused ? "Manual" : "Auto-Showcase"}</span>
+              </button>
+            </div>
           </CosmeticReveal>
 
-          {/* Clean Hairline Pillar Selector Tabs */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5 divide-y divide-[#dce4f0] overflow-hidden rounded-lg border border-[#dce4f0] bg-white">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-[#ebf0f7]">
+            <div
+              className="cosmetic-beam-track h-full rounded-full bg-gradient-to-r from-[#0b3a96] via-[#0e2448] to-[#c29b57] transition-all duration-500 ease-out"
+              style={{ width: `${Math.round(((activePillarIdx + 1) / corePillars.length) * 100)}%` }}
+            />
+          </div>
+
+          <div
+            onMouseEnter={() => setPillarsPaused(true)}
+            onMouseLeave={() => setPillarsPaused(false)}
+            className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start"
+          >
+            <CosmeticReveal direction="left" className="lg:col-span-5 divide-y divide-[#dce4f0] overflow-hidden rounded-lg border border-[#dce4f0] bg-white">
               {corePillars.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 const active = activePillarIdx === idx;
@@ -1028,7 +1444,10 @@ function CosmeticsHubPage() {
                   <button
                     key={pillar.title}
                     type="button"
-                    onClick={() => setActivePillarIdx(idx)}
+                    onClick={() => {
+                      setPillarsPaused(true);
+                      setActivePillarIdx(idx);
+                    }}
                     className={`group flex w-full items-start gap-3.5 border-l-[3px] p-4 text-left transition-colors duration-200 ${
                       active
                         ? "border-l-[#0e2448] bg-[#f4f7fc] text-[#0e2448]"
@@ -1055,17 +1474,17 @@ function CosmeticsHubPage() {
                   </button>
                 );
               })}
-            </div>
+            </CosmeticReveal>
 
-            <div className="lg:col-span-7">
+            <CosmeticReveal direction="right" delay={70} className="lg:col-span-7">
               {corePillars.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 return (
                   <div
-                    key={pillar.title}
+                    key={`${pillar.title}-${activePillarIdx === idx ? "active" : "idle"}`}
                     className={
                       activePillarIdx === idx
-                        ? "block rounded-lg border border-[#dce4f0] bg-[#fafbfd] p-6 sm:p-8 space-y-5"
+                        ? "cosmetic-panel-enter block rounded-lg border border-[#dce4f0] border-t-[3px] border-t-[#c29b57] bg-[#fafbfd] p-6 sm:p-8 shadow-sm space-y-5"
                         : "hidden"
                     }
                   >
@@ -1090,37 +1509,182 @@ function CosmeticsHubPage() {
                       {pillar.details}
                     </p>
 
-                    <div className="space-y-2.5 pt-1">
+                    <div className="space-y-3 pt-1">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-[#0e2448]">
-                        Key Deliverables Included
+                        What NKB Regovanta Delivers (Click Learn More for Dedicated Service Pages)
                       </p>
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         {pillar.deliverables.map((d) => (
                           <div
-                            key={d}
-                            className="flex items-start gap-2 rounded border border-[#dce4f0] bg-white px-3 py-2.5 text-xs text-[#253a56]"
+                            key={d.title}
+                            className="flex flex-col justify-between rounded-lg border border-[#dce4f0] bg-white p-3.5 transition-all hover:border-[#c29b57]/60 hover:shadow-2xs"
                           >
-                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b48c46]" />
-                            <span>{d}</span>
+                            <div>
+                              <div className="flex items-start gap-2 text-xs font-extrabold text-[#0e2448]">
+                                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b48c46]" />
+                                <span>{d.title}</span>
+                              </div>
+                              <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#4f617a]">
+                                {d.desc}
+                              </p>
+                              {d.subLinks && d.subLinks.length > 0 && (
+                                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                                  {d.subLinks.map((sub) => (
+                                    <Link
+                                      key={sub.to}
+                                      to={sub.to}
+                                      className="rounded border border-[#dce4f0] bg-[#f4f7fc] px-2 py-0.5 text-[10.5px] font-bold text-[#0e2448] hover:border-[#0e2448] hover:bg-[#0e2448] hover:text-white transition-colors"
+                                    >
+                                      {sub.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                            {d.to && (
+                              <div className="mt-3 pt-2 border-t border-[#f0f4fa]">
+                                <Link
+                                  to={d.to}
+                                  className="inline-flex items-center gap-1 text-[11.5px] font-extrabold text-[#b48c46] hover:text-[#0e2448]"
+                                >
+                                  <span>{d.linkLabel || "Learn more"}</span>
+                                  <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
+                              </div>
+                            )}
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    <div className="pt-2">
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <Link
+                        to={pillar.ledBy.to}
+                        className="inline-flex items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0e2448] hover:border-[#0e2448] hover:bg-[#f4f7fc]"
+                      >
+                        <span>{pillar.ledBy.label}</span>
+                        <ArrowRight className="h-4 w-4 text-[#b48c46]" />
+                      </Link>
                       <a
                         href="#enquire"
                         className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0a192f]"
                       >
-                        <span>Request {pillar.title}</span>
+                        <span>Discuss This Stage</span>
                         <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
                       </a>
                     </div>
                   </div>
                 );
               })}
-            </div>
+            </CosmeticReveal>
           </div>
+        </div>
+      </section>
+
+      {/* 4B. Voluntary Cosmetics Certifications & RP Transition Band */}
+      <section className="py-10 lg:py-12 bg-[#f6f8fc] border-b border-[#e2e8f2]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <CosmeticReveal direction="left" className="max-w-2xl space-y-1.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b48c46]">
+                Clean Beauty &amp; Ethical Seals
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448]">
+                NKB Regovanta Cosmetics Certifications
+              </h2>
+              <p className="text-sm text-[#4f617a]">
+                Document-based third-party certifications backing clean-beauty claims with scientific criteria rather than unverified self-badges.
+              </p>
+            </CosmeticReveal>
+            <CosmeticReveal direction="right">
+              <Link
+                to="/industries/cosmetics/cosmetics-certifications"
+                className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0a192f]"
+              >
+                <span>Explore All Certifications</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#d4b06a]" />
+              </Link>
+            </CosmeticReveal>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: "Vegan Certification",
+                desc: "Confirms zero animal-derived ingredients (carmine, beeswax, lanolin), zero animal testing & clean GMP controls.",
+                to: "/industries/cosmetics/vegan-certification",
+              },
+              {
+                title: "Natural & Organic",
+                desc: "ISO 16128 calculations verifying >=90% natural origin (Natural) and >=95% certified organic natural share (Organic).",
+                to: "/industries/cosmetics/natural-and-organic-certifications",
+              },
+              {
+                title: "GMO-Free Certification",
+                desc: "Supplier traceability verification aligned with EC Reg 1829/2003 and Directive 2001/18.",
+                to: "/industries/cosmetics/gmo-free-certification",
+              },
+              {
+                title: "Gluten & Soy-Free",
+                desc: "Quantifies <20 ppm gluten and 100% absence of soy derivatives for lip, oral, and sensitive skin lines.",
+                to: "/industries/cosmetics/gluten-free-and-soy-free-certifications",
+              },
+            ].map((cert, idx) => (
+              <CosmeticReveal
+                key={cert.title}
+                direction={idx % 2 === 0 ? "left" : "right"}
+                delay={idx * 45}
+                className="h-full"
+              >
+                <Link
+                  to={cert.to}
+                  className="group flex h-full flex-col justify-between rounded-xl border border-[#dce4f0] border-t-[3px] border-t-[#c29b57] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-t-[#0e2448] hover:shadow-md"
+                >
+                  <div>
+                    <h3 className="font-display text-base font-extrabold text-[#0e2448] group-hover:text-[#0b3a96]">
+                      {cert.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#4f617a]">{cert.desc}</p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-[#b48c46]">
+                    <span>Learn more</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </CosmeticReveal>
+            ))}
+          </div>
+
+          {/* Looking for a New Responsible Person Banner */}
+          <CosmeticReveal className="rounded-2xl border border-[#0e2448]/20 bg-gradient-to-r from-[#07162e] via-[#0e264d] to-[#13366b] p-6 sm:p-8 text-white shadow-lg">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7 space-y-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">
+                  Responsible Person Transfer
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+                  Looking for a New Responsible Person? A Change Is Simpler Than You Think.
+                </h3>
+                <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                  Moving active cosmetic portfolios from a former distributor or legacy provider includes continuous regulatory watch on your active formulations without interrupting retail sales.
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex flex-col gap-3 sm:items-end">
+                <ul className="space-y-1.5 text-xs text-blue-100">
+                  <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-[#e7c985]" /> Sample-based audit of PIFs &amp; safety reports</li>
+                  <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-[#e7c985]" /> Smooth CPNP &amp; SCPN portal transfer takeover</li>
+                  <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-[#e7c985]" /> Practical timeline for packaging address updates</li>
+                </ul>
+                <Link
+                  to="/industries/cosmetics/change-of-responsible-person"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#c29b57] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#07162e] hover:bg-[#d4b06a]"
+                >
+                  <span>How to Change Your RP</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </CosmeticReveal>
         </div>
       </section>
 

@@ -16,10 +16,13 @@ export function PageHero({
   compact?: boolean;
 }) {
   return (
-    <section className="border-b border-border bg-surface">
+    <section className="border-b border-border bg-gradient-to-br from-white via-[#f5f8fd] to-[#fdf9f0]">
       <div className={`mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 ${compact ? "pt-4 pb-6 lg:pt-5 lg:pb-7" : "gap-8 pt-6 pb-10 lg:pt-8 lg:pb-12"}`}>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
+          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#b48c46]">
+            <span className="h-3.5 w-[3px] bg-[#c29b57]" aria-hidden="true" />
+            <span>{eyebrow}</span>
+          </p>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-5xl">
             {title}
           </h1>
@@ -49,11 +52,11 @@ export function SectionHeading({
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow && (
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#b48c46]">{eyebrow}</p>
       )}
-      <h2 className="mt-3 text-2xl font-extrabold text-navy sm:text-3xl">{title}</h2>
+      <h2 className="mt-2.5 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl leading-tight">{title}</h2>
       {description && (
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted-foreground">{description}</p>
       )}
     </div>
   );
@@ -108,15 +111,22 @@ export function CTABand({
 
 export function StatRow({ items }: { items: { value: string; label: string }[] }) {
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border lg:grid-cols-4">
-      {items.map((s) => (
-        <div key={s.label} className="bg-card px-6 py-8 text-center">
-          <div className="font-display text-3xl font-extrabold text-navy">{s.value}</div>
-          <div className="mt-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            {s.label}
+    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] p-5 sm:p-7 border border-[#c29b57]/30 shadow-lg">
+      <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
+        {items.map((s) => (
+          <div
+            key={s.label}
+            className="rounded-xl border border-white/15 bg-white/[0.06] px-5 py-6 text-center backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+          >
+            <div className="font-display text-3xl sm:text-[40px] font-black tracking-tight text-white leading-none">
+              {s.value}
+            </div>
+            <div className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#e7c985]">
+              {s.label}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

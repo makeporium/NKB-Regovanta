@@ -611,54 +611,46 @@ function About() {
                         {/* Connecting Line */}
                         <div className="absolute top-6 left-12 right-12 h-[1px] bg-border z-0 hidden sm:block"></div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 relative z-10 text-center">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 relative z-10 text-center">
 
                             {/* Step 1 */}
-                            <div className="flex flex-col items-center">
-                                <div className="h-12 w-12 rounded-full border border-navy/20 bg-white mb-4 flex items-center justify-center relative shadow-sm">
-                                    <div className="absolute inset-y-0 -right-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
-                                    <div className="absolute inset-y-0 -left-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
+                            <div className="flex flex-col items-center rounded-2xl border border-[#dce4f0] bg-gradient-to-b from-white to-[#f6f8fc] p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c29b57]/60 hover:shadow-md">
+                                <div className="h-12 w-12 rounded-full border-2 border-[#c29b57]/60 bg-white mb-4 flex items-center justify-center relative shadow-sm">
                                     <TrendingUp className="h-5 w-5 text-navy" />
                                 </div>
-                                <h3 className="font-bold text-navy text-[13px] mb-1">2018</h3>
-                                <p className="text-[11px] font-bold text-navy mb-2 uppercase tracking-wide">FOUNDATION</p>
-                                <p className="text-[11px] text-navy/70 leading-relaxed max-w-[150px]">Experience begins.</p>
+                                <h3 className="font-display font-black text-navy text-2xl sm:text-3xl mb-1">2018</h3>
+                                <p className="text-[11px] font-extrabold text-[#b48c46] mb-2 uppercase tracking-wider">FOUNDATION</p>
+                                <p className="text-xs text-navy/75 leading-relaxed max-w-[170px]">Experience begins.</p>
                             </div>
 
                             {/* Step 2 */}
-                            <div className="flex flex-col items-center">
-                                <div className="h-12 w-12 rounded-full border border-navy/20 bg-white mb-4 flex items-center justify-center relative shadow-sm">
-                                    <div className="absolute inset-y-0 -right-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
-                                    <div className="absolute inset-y-0 -left-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
+                            <div className="flex flex-col items-center rounded-2xl border border-[#dce4f0] bg-gradient-to-b from-white to-[#f6f8fc] p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c29b57]/60 hover:shadow-md">
+                                <div className="h-12 w-12 rounded-full border-2 border-[#c29b57]/60 bg-white mb-4 flex items-center justify-center relative shadow-sm">
                                     <Users className="h-5 w-5 text-navy" />
                                 </div>
-                                <h3 className="font-bold text-navy text-[13px] mb-1">2019–2025</h3>
-                                <p className="text-[11px] font-bold text-navy mb-2 uppercase tracking-wide">EXPANDING EXPERTISE</p>
-                                <p className="text-[11px] text-navy/70 leading-relaxed max-w-[150px]">Regulatory. Quality. Clinical. Scientific. Global market access.</p>
+                                <h3 className="font-display font-black text-navy text-2xl sm:text-3xl mb-1">2019–2025</h3>
+                                <p className="text-[11px] font-extrabold text-[#b48c46] mb-2 uppercase tracking-wider">EXPANDING EXPERTISE</p>
+                                <p className="text-xs text-navy/75 leading-relaxed max-w-[180px]">Regulatory. Quality. Clinical. Scientific. Global market access.</p>
                             </div>
 
                             {/* Step 3 */}
-                            <div className="flex flex-col items-center">
-                                <div className="h-12 w-12 rounded-full border border-navy/20 bg-white mb-4 flex items-center justify-center relative shadow-sm">
-                                    <div className="absolute inset-y-0 -right-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
-                                    <div className="absolute inset-y-0 -left-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
+                            <div className="flex flex-col items-center rounded-2xl border border-[#dce4f0] bg-gradient-to-b from-white to-[#f6f8fc] p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c29b57]/60 hover:shadow-md">
+                                <div className="h-12 w-12 rounded-full border-2 border-[#c29b57]/60 bg-white mb-4 flex items-center justify-center relative shadow-sm">
                                     <ShieldCheck className="h-5 w-5 text-navy" />
                                 </div>
-                                <h3 className="font-bold text-navy text-[13px] mb-1">2026</h3>
-                                <p className="text-[11px] font-bold text-navy mb-2 uppercase tracking-wide">NKB REGOVANTA</p>
-                                <p className="text-[11px] text-navy/70 leading-relaxed max-w-[150px]">One organization.<br />One vision.<br />One global perspective.</p>
+                                <h3 className="font-display font-black text-navy text-2xl sm:text-3xl mb-1">2026</h3>
+                                <p className="text-[11px] font-extrabold text-[#b48c46] mb-2 uppercase tracking-wider">NKB REGOVANTA</p>
+                                <p className="text-xs text-navy/75 leading-relaxed max-w-[170px]">One organization.<br />One vision.<br />One global perspective.</p>
                             </div>
 
                             {/* Step 4 */}
-                            <div className="flex flex-col items-center">
-                                <div className="h-12 w-12 rounded-full border border-navy bg-navy mb-4 flex items-center justify-center relative shadow-sm">
-                                    <div className="absolute inset-y-0 -right-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
-                                    <div className="absolute inset-y-0 -left-8 w-1/2 bg-white -z-10 hidden sm:block"></div>
-                                    <Globe2 className="h-5 w-5 text-white" />
+                            <div className="flex flex-col items-center rounded-2xl border border-[#c29b57]/40 bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white p-5 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+                                <div className="h-12 w-12 rounded-full border border-[#d4b06a] bg-white/10 mb-4 flex items-center justify-center relative shadow-sm">
+                                    <Globe2 className="h-5 w-5 text-[#e7c985]" />
                                 </div>
-                                <h3 className="font-bold text-navy text-[13px] mb-1">FUTURE</h3>
-                                <p className="text-[11px] font-bold text-navy mb-2 uppercase tracking-wide">FROM INDIA. FOR THE WORLD.</p>
-                                <p className="text-[11px] text-navy/70 leading-relaxed max-w-[150px]">Global growth.<br />Responsible innovation.<br />Meaningful impact.</p>
+                                <h3 className="font-display font-black text-white text-2xl sm:text-3xl mb-1">FUTURE</h3>
+                                <p className="text-[11px] font-extrabold text-[#e7c985] mb-2 uppercase tracking-wider">FROM INDIA. FOR THE WORLD.</p>
+                                <p className="text-xs text-blue-100/85 leading-relaxed max-w-[170px]">Global growth.<br />Responsible innovation.<br />Meaningful impact.</p>
                             </div>
 
                         </div>

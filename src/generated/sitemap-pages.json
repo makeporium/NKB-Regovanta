@@ -162,8 +162,48 @@
     "legacyRoutes": []
   },
   {
+    "route": "/industries/cosmetics/canada-responsible-person",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/canada-responsible-person",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/change-of-responsible-person",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/change-of-responsible-person",
+    "legacyRoutes": []
+  },
+  {
     "route": "/industries/cosmetics/china-cosmetics-regulatory-compliance",
     "canonical": "https://www.nkbregovanta.com/industries/cosmetics/china-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/cosmetic-formula-review",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/cosmetic-formula-review",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/cosmetic-ingredient-review",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/cosmetic-ingredient-review",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/cosmetic-label-review",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/cosmetic-label-review",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/cosmetic-laboratory-testing",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/cosmetic-laboratory-testing",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/cosmetics-certifications",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/cosmetics-certifications",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/cpsr-safety-assessment",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/cpsr-safety-assessment",
     "legacyRoutes": []
   },
   {
@@ -174,8 +214,28 @@
     ]
   },
   {
+    "route": "/industries/cosmetics/eu-responsible-person",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/eu-responsible-person",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/free-sales-certificate",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/free-sales-certificate",
+    "legacyRoutes": []
+  },
+  {
     "route": "/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance",
     "canonical": "https://www.nkbregovanta.com/industries/cosmetics/gcc-middle-east-cosmetics-regulatory-compliance",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/gluten-free-and-soy-free-certifications",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/gluten-free-and-soy-free-certifications",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/gmo-free-certification",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/gmo-free-certification",
     "legacyRoutes": []
   },
   {
@@ -210,6 +270,41 @@
     "legacyRoutes": []
   },
   {
+    "route": "/industries/cosmetics/mocra-us-agent",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/mocra-us-agent",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/natural-and-organic-certifications",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/natural-and-organic-certifications",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/pif-and-product-notifications",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/pif-and-product-notifications",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/reach-for-cosmetics",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/reach-for-cosmetics",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/regulatory-due-diligence",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/regulatory-due-diligence",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/responsible-person",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/responsible-person",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/industries/cosmetics/safety-data-sheets",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/safety-data-sheets",
+    "legacyRoutes": []
+  },
+  {
     "route": "/industries/cosmetics/south-africa-cosmetics-regulatory-compliance",
     "canonical": "https://www.nkbregovanta.com/industries/cosmetics/south-africa-cosmetics-regulatory-compliance",
     "legacyRoutes": []
@@ -232,11 +327,21 @@
     ]
   },
   {
+    "route": "/industries/cosmetics/uk-responsible-person",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/uk-responsible-person",
+    "legacyRoutes": []
+  },
+  {
     "route": "/industries/cosmetics/usa-cosmetics-regulatory-compliance",
     "canonical": "https://www.nkbregovanta.com/industries/cosmetics/usa-cosmetics-regulatory-compliance",
     "legacyRoutes": [
       "/industries/cosmetics/usa"
     ]
+  },
+  {
+    "route": "/industries/cosmetics/vegan-certification",
+    "canonical": "https://www.nkbregovanta.com/industries/cosmetics/vegan-certification",
+    "legacyRoutes": []
   },
   {
     "route": "/industries/ivd-regulatory-market-access-support",

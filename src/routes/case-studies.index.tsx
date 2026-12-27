@@ -197,32 +197,34 @@ function CaseStudies() {
       </section>
 
       {/* ── Footer Strip ── */}
-      <section className="bg-navy text-white py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 lg:gap-12 flex-1">
-            <div className="flex items-center gap-3">
-              <Users className="h-8 w-8 text-white/80" strokeWidth={1.5} />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] text-white border-t border-[#c29b57]/30 py-10 sm:py-12">
+        <div className="pointer-events-none absolute -top-20 left-1/4 h-56 w-56 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-56 w-56 rounded-full bg-[#c29b57]/15 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 w-full">
+            <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-4.5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+              <Users className="h-9 w-9 text-[#d4b06a] shrink-0" strokeWidth={1.6} />
               <div>
-                <div className="text-xl font-bold leading-none">100+</div>
-                <div className="text-[11px] text-white/70 mt-1 uppercase tracking-wide">Successful Projects</div>
+                <div className="font-display text-3xl sm:text-4xl font-black leading-none text-white">100+</div>
+                <div className="text-[11px] font-bold text-[#e7c985] mt-1.5 uppercase tracking-wider">Successful Projects</div>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="h-8 w-8 text-white/80" strokeWidth={1.5} />
+            <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-4.5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+              <ShieldCheck className="h-9 w-9 text-[#d4b06a] shrink-0" strokeWidth={1.6} />
               <div>
-                <div className="text-xl font-bold leading-none">100%</div>
-                <div className="text-[11px] text-white/70 mt-1 uppercase tracking-wide">Client Focused</div>
+                <div className="font-display text-3xl sm:text-4xl font-black leading-none text-white">100%</div>
+                <div className="text-[11px] font-bold text-[#e7c985] mt-1.5 uppercase tracking-wider">Client Focused</div>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <Globe2 className="h-8 w-8 text-white/80" strokeWidth={1.5} />
+            <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-4.5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]">
+              <Globe2 className="h-9 w-9 text-[#d4b06a] shrink-0" strokeWidth={1.6} />
               <div>
-                <div className="text-xl font-bold leading-none">Global</div>
-                <div className="text-[11px] text-white/70 mt-1 uppercase tracking-wide">Regulatory Expertise</div>
+                <div className="font-display text-3xl sm:text-4xl font-black leading-none text-white">Global</div>
+                <div className="text-[11px] font-bold text-[#e7c985] mt-1.5 uppercase tracking-wider">Regulatory Expertise</div>
               </div>
             </div>
           </div>
-          <Link to="/contact" className="shrink-0 bg-white text-navy font-bold text-[13px] px-8 py-3.5 rounded-sm hover:bg-white/90 transition-colors">
+          <Link to="/contact" className="shrink-0 rounded-xl bg-[#c29b57] text-[#07162e] font-extrabold text-sm px-8 py-4 hover:bg-[#d4b06a] transition-colors shadow-lg">
             Book a Consultation
           </Link>
         </div>
