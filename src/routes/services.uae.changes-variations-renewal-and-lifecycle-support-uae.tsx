@@ -1,67 +1,29 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { UaeSubpageLayout, type UaeSubpageData } from "@/components/site/UAESubpageLayout";
 
-export const Route = createFileRoute("/services/uae/changes-variations-renewal-and-lifecycle-support-uae")({
+export const Route = createFileRoute(
+  "/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+)({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex, follow" },
-      {
-        title: "MOHAP Changes & Renewals (UAE) | NKB Regovanta",
-      },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { title: "MOHAP Changes & Renewals (UAE) | NKB Regovanta" },
       {
         name: "description",
         content:
-          "MOHAP variation notifications and medical device renewals in UAE. Design changes, site transfers, renewals, and technical file updates.",
+          "MOHAP & EDE variation notifications and medical device renewals in UAE. Design changes, site transfers, renewals, and technical file updates.",
       },
       { property: "og:title", content: "MOHAP Changes & Renewals (UAE) | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "MOHAP variation notifications and medical device renewals in UAE. Design changes, site transfers, renewals, and technical file updates.",
+          "MOHAP & EDE variation notifications and medical device renewals in UAE. Design changes, site transfers, renewals, and technical file updates.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uae/changes-variations-renewal-and-lifecycle-support-uae" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,21 +31,31 @@ export const Route = createFileRoute("/services/uae/changes-variations-renewal-a
       {
         name: "twitter:description",
         content:
-          "MOHAP variation notifications and medical device renewals in UAE. Design changes, site transfers, renewals, and technical file updates.",
+          "MOHAP & EDE variation notifications and medical device renewals in UAE. Design changes, site transfers, renewals, and technical file updates.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uae/changes-variations-renewal-and-lifecycle-support-uae" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "MOHAP Medical Device Change Management (UAE)",
+          name: "MOHAP & EDE Medical Device Change Management (UAE)",
           areaServed: { "@type": "Country", name: "United Arab Emirates" },
-          description: "MOHAP post-registration change management for medical devices in the UAE - significant and non-significant changes, resubmission, and MOHAP change notifications.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "Post-registration change management, variation submissions, and 5-year renewals for medical devices in the UAE.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -91,16 +63,106 @@ export const Route = createFileRoute("/services/uae/changes-variations-renewal-a
   component: UAEChangeManagementPage,
 });
 
-function UAEChangeManagementPage() {
-  const triggers = [
+const PAGE_DATA: UaeSubpageData = {
+  heroVariant: "ivory-arch",
+  eyebrow: "Variations & Renewals",
+  h1: "Changes, Variations, Renewal & Lifecycle Support (UAE)",
+  heroSummary:
+    "Changes Should Be Assessed Before They Reach the UAE Market. Design, software, manufacturing, supplier, sterilization, labeling and intended-purpose changes can affect the evidence supporting the registered product and may require updates to product, company or local regulatory records.",
+  ctaLabel: "Assess a UAE Device Change",
+  overviewHeading:
+    "Proactive Variation Filing, EDE Transition & 5-Year Renewal Control",
+  overviewParagraphs: [
+    "Once a medical device or IVD achieves federal registration in the UAE, ongoing commercial supply depends on managing every modification before modified lots reach customs. Design updates, material changes, contract sterilizer transfers, new manufacturing sites, software revisions, bilingual IFU edits, and MAH/distributor updates can all trigger formal notifications or variation applications.",
+    "Under Federal Decree-Law No. (38) of 2024, manufacturers transitioning legacy MOHAP registrations into the Emirates Drug Establishment (EDE) framework must also monitor certificate validity dates, renewed Free Sale Certificates, ISO 13485 renewals, and 5-year product registration renewal deadlines carefully to avoid unexpected import stops.",
+    "NKB Regovanta provides continuous lifecycle governance. We triage proposed engineering and commercial changes upfront, prepare updated ISO 14971 risk and V&V bridging packages, compile electronic variations, reconcile site/certificate records, and execute timely 5-year renewals.",
+  ],
+  highlightTitle: "Protecting Uninterrupted UAE Supply",
+  highlightPoints: [
+    "Pre-shipment impact checks prevent customs holds caused by unapproved revisions.",
+    "Clear categorization of internal technical-file updates vs formal variations.",
+    "Synchronized certificate renewals covering FSC, ISO 13485, and local licenses.",
+    "Structured migration readiness from legacy MOHAP files into the EDE framework.",
+  ],
+  tableHeading: "Common UAE Post-Approval Changes & Regulatory Actions",
+  tableHeaders: ["Change Type", "Typical Trigger", "Required Regulatory Path"],
+  tableRows: [
+    {
+      col1: "Design / Material Edit",
+      col2: "Raw material swap, geometry change, energy specs",
+      col3: "Safety/performance impact check, bridging data, and variation assessment.",
+    },
+    {
+      col1: "Site / Sterilizer Transfer",
+      col2: "New manufacturing facility or sterilization vendor",
+      col3: "Updated ISO 13485 scope, validation evidence, and site record amendment.",
+    },
+    {
+      col1: "Software / AI Release",
+      col2: "Algorithm revision, UI workflow, security patch",
+      col3: "Build tracking, cybersecurity review, and significant vs minor filing.",
+    },
+    {
+      col1: "Labeling & Claims",
+      col2: "Updated IFU indications, warnings, or Arabic text",
+      col3: "Clinical claim check, artwork update, and variation/notification check.",
+    },
+    {
+      col1: "Corporate / MAH Changes",
+      col2: "Legal name, address, or authorized applicant switch",
+      col3: "Mandate/certificate updates, company record edits, and transfer planning.",
+    },
+    {
+      col1: "5-Year Renewal",
+      col2: "Approaching certificate expiry date",
+      col3: "Advance dossier audit, renewed FSC/QMS, and electronic renewal submission.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of UAE Lifecycle Management",
+  pillarsSubheading:
+    "Keeping authorized registrations, certificates, and commercial shipments synchronized as products evolve.",
+  pillars: [
+    {
+      title: "Pre-Change Impact Triage",
+      desc: "Assess planned engineering, supplier, software, or packaging edits before cutover reaches Emirates ports.",
+    },
+    {
+      title: "Notification vs Variation",
+      desc: "Route each change accurately between internal QMS records, administrative updates, and formal variations.",
+    },
+    {
+      title: "Bridging Evidence Build",
+      desc: "Update ISO 14971 risk files, V&V summaries, and biocompatibility or sterilization justifications cleanly.",
+    },
+    {
+      title: "Certificate Sync Control",
+      desc: "Maintain current Free Sale Certificates, CE DoCs, ISO 13485 scopes, and legalized corporate updates.",
+    },
+    {
+      title: "Artwork & Catalogue Sync",
+      desc: "Keep model lists, SKU codes, Arabic/English IFUs, and brochures fully aligned with active certificates.",
+    },
+    {
+      title: "5-Year Renewal Readiness",
+      desc: "Initiate renewal audits and electronic filings proactively ahead of expiration and EDE transition milestones.",
+    },
+  ],
+  triggers: [
     "Design, raw material, or engineering specification changes planned for a MOHAP-registered device",
     "Manufacturing site relocation, contract sterilizer change, or critical supplier change",
     "Releasing a software version update, algorithmic revision, or cybersecurity patch",
     "Updating product labeling, packaging artwork, or expanding clinical intended use claims",
     "A 5-year MOHAP medical equipment registration certificate renewal date is approaching",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Does the planned engineering change alter the established MOHAP risk classification or intended purpose?",
+    "Does the change require formal MOHAP pre-approval prior to commercial distribution in the UAE?",
+    "Do existing pre-clinical bench, biocompatibility, and sterilization test reports still represent the modified device?",
+    "Are changes to legal manufacturer corporate data or site addresses reflected across all certificates?",
+    "Is the registration renewal application initiated well in advance of the statutory certificate expiration deadline?",
+  ],
+  supportTitle: "Our Lifecycle Change Management Scope",
+  supportItems: [
     "Regulatory change impact assessment against MOHAP regulations and UAE guidance",
     "Change categorization and determination of notification vs formal variation requirements",
     "Technical file update strategy and verification/validation evidence gap closure",
@@ -112,106 +174,51 @@ function UAEChangeManagementPage() {
     "MOHAP product registration renewal planning, drafting, and electronic portal submission",
     "Marketing Authorization Holder mandate updates and commercial distributor amendments",
     "Post-market regulatory record and establishment license maintenance",
-  ];
+  ],
+  principleTitle: "Lifecycle Assessment Rule:",
+  principleText:
+    "We ask whether the change alters the regulatory basis on which classification, safety, performance or registration was established. That determines whether the action is a technical-file update, additional validation, local record change, renewal action or another regulatory submission.",
+  faqs: [
+    {
+      q: "Can minor product updates ship to the UAE without regulatory review?",
+      a: "Only after a documented change impact assessment confirms the edit does not affect classification, safety, performance, labeling, registered models, manufacturing site data, or certificate scopes.",
+    },
+    {
+      q: "How do legacy MOHAP registrations interact with the EDE transition?",
+      a: "Under Federal Decree-Law No. 38 of 2024, existing MOHAP portfolios migrate within structured federal transition periods toward the Emirates Drug Establishment framework while remaining subject to ongoing compliance.",
+    },
+    {
+      q: "What should be prepared ahead of a 5-year renewal?",
+      a: "Verify active local applicant licensing, current ISO 13485 certificates, authenticated Free Sale Certificates, accurate model lists, up-to-date bilingual IFUs, and any unreported lifecycle variations.",
+    },
+    {
+      q: "Does transferring production to a new factory trigger a formal filing?",
+      a: "Yes. Manufacturing site additions or relocations change the authorized certificate scope and require updated QMS certificates, validation records, and site registration amendments before importing from the new facility.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Registration & Dossier Strategy",
+      to: "/services/uae/mohap-medical-device-registration-and-dossier-strategy",
+    },
+    {
+      label: "Local Applicant & MAH Services",
+      to: "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+    },
+    {
+      label: "Labeling, IFU & Market Claims",
+      to: "/services/uae/labeling-ifu-packaging-and-market-claim-compliance-uae",
+    },
+    {
+      label: "SaMD, AI & Cybersecurity",
+      to: "/services/uae/samd-software-ai-and-cybersecurity-uae-mohap",
+    },
+  ],
+  bottomCtaTitle: "Manage UAE Variations and Registration Renewals with Confidence",
+  bottomCtaDesc:
+    "Our regulatory team evaluates device changes, compiles variation submissions, and manages 5-year renewals cleanly.",
+};
 
-  const challenges = [
-    "Does the planned engineering change alter the established MOHAP risk classification or intended purpose?",
-    "Does the change require formal MOHAP pre-approval prior to commercial distribution in the UAE?",
-    "Do existing pre-clinical bench, biocompatibility, and sterilization test reports still represent the modified device?",
-    "Are changes to legal manufacturer corporate data or site addresses reflected across all certificates?",
-    "Is the registration renewal application initiated well in advance of the statutory certificate expiration deadline?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uae-mohap-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UAE Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Variations &amp; Renewals
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Changes, Variations, Renewal &amp; Lifecycle Support (UAE)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Changes Should Be Assessed Before They Reach the UAE Market. Design, software, manufacturing, supplier, sterilization, labeling and intended-purpose changes can affect the evidence supporting the registered product and may require updates to product, company or local regulatory records.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Assess a UAE Device Change <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Lifecycle Change Management Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Lifecycle Assessment Rule:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We ask whether the change alters the regulatory basis on which classification, safety, performance or registration was established. That determines whether the action is a technical-file update, additional validation, local record change, renewal action or another regulatory submission.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Manage MOHAP Variations and Registration Renewals with Confidence"
-        description="Our regulatory team evaluates device changes, compiles variation submissions in the MOHAP portal, and manages 5-year renewals."
-      />
-    </>
-  );
+function UAEChangeManagementPage() {
+  return <UaeSubpageLayout data={PAGE_DATA} />;
 }

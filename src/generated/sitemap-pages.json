@@ -1632,6 +1632,102 @@
     ]
   },
   {
+    "route": "/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+    "canonical": "https://www.nkbregovanta.com/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+    "legacyRoutes": [
+      "/services/uae/change-management"
+    ]
+  },
+  {
+    "route": "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+    "canonical": "https://www.nkbregovanta.com/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+    "legacyRoutes": [
+      "/services/uae/ecas"
+    ]
+  },
+  {
+    "route": "/services/uae/ivd-registration-and-performance-evidence-uae",
+    "canonical": "https://www.nkbregovanta.com/services/uae/ivd-registration-and-performance-evidence-uae",
+    "legacyRoutes": [
+      "/services/uae/ivd"
+    ]
+  },
+  {
+    "route": "/services/uae/labeling-ifu-packaging-and-market-claim-compliance-uae",
+    "canonical": "https://www.nkbregovanta.com/services/uae/labeling-ifu-packaging-and-market-claim-compliance-uae",
+    "legacyRoutes": [
+      "/services/uae/labeling"
+    ]
+  },
+  {
+    "route": "/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness",
+    "canonical": "https://www.nkbregovanta.com/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness",
+    "legacyRoutes": [
+      "/services/uae/supply-chain"
+    ]
+  },
+  {
+    "route": "/services/uae/mohap-medical-device-registration-and-dossier-strategy",
+    "canonical": "https://www.nkbregovanta.com/services/uae/mohap-medical-device-registration-and-dossier-strategy",
+    "legacyRoutes": [
+      "/services/uae/mohap-registration"
+    ]
+  },
+  {
+    "route": "/services/uae/mohap-queries-deficiency-response-and-technical-review-support",
+    "canonical": "https://www.nkbregovanta.com/services/uae/mohap-queries-deficiency-response-and-technical-review-support",
+    "legacyRoutes": [
+      "/services/uae/mohap-queries"
+    ]
+  },
+  {
+    "route": "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae",
+    "canonical": "https://www.nkbregovanta.com/services/uae/post-market-monitoring-vigilance-and-field-actions-uae",
+    "legacyRoutes": [
+      "/services/uae/post-market"
+    ]
+  },
+  {
+    "route": "/services/uae/qms-inspection",
+    "canonical": "https://www.nkbregovanta.com/services/uae/qms-inspection",
+    "legacyRoutes": []
+  },
+  {
+    "route": "/services/uae/samd-software-ai-and-cybersecurity-uae-mohap",
+    "canonical": "https://www.nkbregovanta.com/services/uae/samd-software-ai-and-cybersecurity-uae-mohap",
+    "legacyRoutes": [
+      "/services/uae/software"
+    ]
+  },
+  {
+    "route": "/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap",
+    "canonical": "https://www.nkbregovanta.com/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap",
+    "legacyRoutes": [
+      "/services/uae/technical-documentation"
+    ]
+  },
+  {
+    "route": "/services/uae/testing-strategy-and-laboratory-coordination-uae",
+    "canonical": "https://www.nkbregovanta.com/services/uae/testing-strategy-and-laboratory-coordination-uae",
+    "legacyRoutes": [
+      "/services/uae/testing-strategy"
+    ]
+  },
+  {
+    "route": "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+    "canonical": "https://www.nkbregovanta.com/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+    "legacyRoutes": [
+      "/services/uae/local-applicant"
+    ]
+  },
+  {
+    "route": "/services/uae/uae-mohap-regulatory-strategy-and-product-classification",
+    "canonical": "https://www.nkbregovanta.com/services/uae/uae-mohap-regulatory-strategy-and-product-classification",
+    "legacyRoutes": [
+      "/services/uae/classification"
+    ]
+  },
+  {
     "route": "/services/uk-mhra-medical-device-registration-ukca",
     "canonical": "https://www.nkbregovanta.com/services/uk-mhra-medical-device-registration-ukca",
     "legacyRoutes": [

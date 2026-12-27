@@ -1,50 +1,12 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  Languages,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+  SaudiSubpageLayout,
+  type SaudiSubpageData,
+} from "@/components/site/SaudiSubpageLayout";
 
-export const Route = createFileRoute("/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda")({
+export const Route = createFileRoute(
+  "/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -57,17 +19,34 @@ export const Route = createFileRoute("/services/saudi-arabia/labeling-ifu-udi-an
           "Saudi FDA medical device & IVD labeling compliance: Arabic and English IFU review, Saudi-DI UDI database submission, and MDS-REQ 8 packaging approval.",
       },
       { property: "og:title", content: "SFDA Device Labeling & UDI Compliance | NKB Regovanta" },
-      { property: "og:description", content: "Saudi FDA medical device & IVD labeling compliance: Arabic and English IFU review, Saudi-DI UDI database submission, and MDS-REQ 8 packaging approval." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda" },
+      {
+        property: "og:description",
+        content:
+          "Saudi FDA medical device & IVD labeling compliance: Arabic and English IFU review, Saudi-DI UDI database submission, and MDS-REQ 8 packaging approval.",
+      },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "SFDA Device Labeling & UDI Compliance | NKB Regovanta" },
-      { name: "twitter:description", content: "Saudi FDA medical device & IVD labeling compliance: Arabic and English IFU review, Saudi-DI UDI database submission, and MDS-REQ 8 packaging approval." },
+      {
+        name: "twitter:description",
+        content:
+          "Saudi FDA medical device & IVD labeling compliance: Arabic and English IFU review, Saudi-DI UDI database submission, and MDS-REQ 8 packaging approval.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/saudi-arabia/labeling-ifu-udi-and-advertising-compliance-sfda",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -75,8 +54,13 @@ export const Route = createFileRoute("/services/saudi-arabia/labeling-ifu-udi-an
           "@type": "Service",
           name: "SFDA Medical Device Labeling Compliance (Saudi Arabia)",
           areaServed: { "@type": "Country", name: "Saudi Arabia" },
-          description: "Medical device labeling compliance consulting for the Saudi Arabia SFDA - Arabic language requirements, IFU review, and SFDA labeling standards.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "Medical device labeling compliance consulting for the Saudi Arabia SFDA - Arabic language requirements, IFU review, and SFDA labeling standards.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -84,15 +68,104 @@ export const Route = createFileRoute("/services/saudi-arabia/labeling-ifu-udi-an
   component: SaudiLabelingPage,
 });
 
-function SaudiLabelingPage() {
-  const triggers = [
+const PAGE_DATA: SaudiSubpageData = {
+  eyebrow: "MDS-REQ 8 & Saudi-DI UDI",
+  h1: "Labeling, IFU, UDI & Advertising Compliance (SFDA)",
+  heroSummary:
+    "The Saudi-Market Product Must Match the Authorized Regulatory Position. Labeling and Instructions for Use should remain consistent with the intended purpose, technical file, risk controls and marketing authorization. Saudi requirements may also affect language presentation, manufacturer and AR information, symbols, UDI and promotional claims.",
+  ctaLabel: "Review Your Saudi Labeling",
+  overviewHeading:
+    "Bilingual Arabic/English Labeling, Saudi-DI UDI & MDS-REQ 8 Advertising",
+  overviewParagraphs: [
+    "In Saudi Arabia, product labels, Instructions for Use (IFUs), electronic IFUs (e-IFUs), packaging hierarchies, and commercial promotional assets are directly audited against your approved MDMA dossier. Mismatched Authorized Representative details, missing Arabic text for lay-user products, inaccurate ISO 15223-1 symbols, or unsubstantiated Arabic marketing claims can halt customs clearance or trigger enforcement actions.",
+    "Beyond packaging artwork, SFDA enforces Unique Device Identification (Saudi-DI UDI) requirements linking physical GS1/HIBCC barcode carriers across every packaging level (unit of use, inner box, outer shipper) to electronic database records. Separately, MDS-REQ 8 governs medical device advertising and promotional campaigns, requiring claims to stay strictly inside authorized clinical indications.",
+    "NKB Regovanta audits physical and digital labeling from regulatory approval through commercial launch. We verify Arabic/English translation alignment, manufacturer and AR identifiers, symbol accuracy, Saudi-DI data records, e-IFU eligibility, and promotional brochure compliance under MDS-REQ 8.",
+  ],
+  highlightTitle: "High-Risk Labeling Errors to Prevent",
+  highlightPoints: [
+    "Missing Arabic IFU instructions where intended users include lay persons or home users.",
+    "Outdated or missing Saudi Authorized Representative name, address, or license reference.",
+    "Mismatches between physical UDI barcode packaging levels and Saudi-DI electronic records.",
+    "Promotional claims under MDS-REQ 8 extending beyond approved MDMA intended purpose.",
+  ],
+  tableHeading: "SFDA Labeling, UDI & Advertising Compliance Checklist",
+  tableHeaders: ["Compliance Layer", "Regulatory Requirement", "Verification Checkpoint"],
+  tableRows: [
+    {
+      col1: "Language & IFU",
+      col2: "Arabic & English alignment",
+      col3: "Lay-use/self-test requires Arabic; technical terminology matches clinical claims.",
+    },
+    {
+      col1: "Entity Identification",
+      col2: "Manufacturer & Saudi AR details",
+      col3: "Legal names, addresses, and AR identification match active GHAD records exactly.",
+    },
+    {
+      col1: "Symbols & Warnings",
+      col2: "ISO 15223-1 / ISO 14971 residual risks",
+      col3: "Sterility, single-use, storage temperature, humidity, and expiry symbols match reports.",
+    },
+    {
+      col1: "Saudi-DI UDI System",
+      col2: "GS1 / HIBCC barcode & database",
+      col3: "DI/PI structure and packaging hierarchy match physical carton and SFDA database.",
+    },
+    {
+      col1: "e-IFU Eligibility",
+      col2: "Electronic IFU hosting controls",
+      col3: "Eligible professional device category, version control, and reliable digital access.",
+    },
+    {
+      col1: "Advertising & Promo",
+      col2: "MDS-REQ 8",
+      col3: "Brochures, web claims, and event campaigns stay inside approved MDMA indications.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Saudi Labeling & UDI Readiness",
+  pillarsSubheading:
+    "Protecting customs clearance and commercial launches by keeping physical artwork, UDI data, and promotional messaging synchronized.",
+  pillars: [
+    {
+      title: "Dossier-to-Artwork Audit",
+      desc: "Cross-check every label field, warning, and clinical claim against the authorized MDMA technical file.",
+    },
+    {
+      title: "Bilingual Arabic/English Alignment",
+      desc: "Ensure Arabic wording accurately conveys indications, contraindications, dosage/use steps, and safety precautions.",
+    },
+    {
+      title: "AR & Symbol Verification",
+      desc: "Confirm manufacturer details, Saudi AR identifiers, and ISO 15223-1 symbols meet current Saudi presentation rules.",
+    },
+    {
+      title: "Saudi-DI UDI Data Alignment",
+      desc: "Validate barcode syntax (GS1/HIBCC), packaging level hierarchies, and electronic Saudi-DI database submissions.",
+    },
+    {
+      title: "e-IFU Hosting Compliance",
+      desc: "Assess eligibility for electronic IFUs and confirm revision tracking, download reliability, and paper-copy request workflows.",
+    },
+    {
+      title: "MDS-REQ 8 Ad Review",
+      desc: "Screen Arabic/English brochures, websites, and exhibition campaigns against promotional authorization boundaries.",
+    },
+  ],
+  triggers: [
     "Preparing Arabic and English product labels, packaging artwork, and IFUs for Saudi market launch",
     "Implementing physical and digital Unique Device Identification (Saudi-DI UDI) on product packaging",
     "Reviewing marketing, commercial advertising, or promotional campaign materials under MDS-REQ 8",
     "Updating manufacturer, legal Authorized Representative, or regulatory contact details on labeling",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Does the device require mandatory Arabic instructions for use based on its intended user (lay person vs professional)?",
+    "Are the Authorized Representative's legal name, establishment license number, and Saudi address displayed accurately?",
+    "Do Saudi-DI UDI records in the SFDA portal match the physical packaging hierarchy (unit of use, box, carton)?",
+    "Do promotional marketing claims in Arabic strictly reflect the clinical intended use authorized in the MDMA?",
+    "Are temperature, humidity, sterility, and expiration symbols completely aligned with study validation reports?",
+  ],
+  supportTitle: "Our Labeling & Advertising Scope",
+  supportItems: [
     "Product label and Instructions for Use (IFU) regulatory compliance review against SFDA standards",
     "Bilingual Arabic and English language alignment for professional and lay-user medical devices",
     "Legal manufacturer and Saudi Authorized Representative identification on primary/secondary packaging",
@@ -103,106 +176,51 @@ function SaudiLabelingPage() {
     "Electronic Instructions for Use (e-IFU) eligibility assessment and secure hosting compliance",
     "Medical device advertising, commercial brochure, and promotional campaign review under MDS-REQ 8",
     "Regulatory impact assessment for post-approval packaging revisions and artwork changes",
-  ];
+  ],
+  principleTitle: "Consistency Rule:",
+  principleText:
+    "We compare the label against the MDMA record, technical file and underlying evidence. A labeling change can become a regulatory change if it alters intended purpose, indication, performance claims or risk profile.",
+  faqs: [
+    {
+      q: "Is Arabic mandatory on all medical device labels and IFUs in Saudi Arabia?",
+      a: "Language requirements depend on intended user profile. Devices intended for lay persons, home use, or self-testing require clear Arabic labeling and IFUs; professional-use devices must still satisfy SFDA rules regarding bilingual presentation, warnings, and local AR details.",
+    },
+    {
+      q: "What is Saudi-DI UDI?",
+      a: "Saudi-DI is SFDA's Unique Device Identification database linking device identifiers (DIs) and production identifiers (PIs) across packaging levels to physical barcodes (GS1 or HIBCC) for traceability and vigilance.",
+    },
+    {
+      q: "What does MDS-REQ 8 regulate?",
+      a: "MDS-REQ 8 establishes SFDA requirements for medical device advertising and promotional materials, prohibiting unapproved clinical claims, misleading comparisons, or promotions inconsistent with the authorized MDMA.",
+    },
+    {
+      q: "When does a packaging or IFU edit require regulatory assessment?",
+      a: "Any edit affecting intended purpose, indications, contraindications, performance claims, storage conditions, or legal manufacturer/AR identity should be reviewed before printing to confirm whether a GHAD notification or variation is required.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "MDMA Application & Dossier Strategy",
+      to: "/services/saudi-arabia/mdma-application-and-technical-file-strategy",
+    },
+    {
+      label: "Changes, Renewal & Lifecycle",
+      to: "/services/saudi-arabia/changes-renewal-and-lifecycle-support-sfda",
+    },
+    {
+      label: "IVD Registration & Performance",
+      to: "/services/saudi-arabia/ivd-registration-and-performance-evidence-sfda",
+    },
+    {
+      label: "Saudi Authorized Representative",
+      to: "/services/saudi-arabia/authorized-representative",
+    },
+  ],
+  bottomCtaTitle: "Ensure Bilingual Arabic Labeling and Saudi-DI UDI Compliance",
+  bottomCtaDesc:
+    "Our regulatory team audits packaging artwork, translates clinical IFUs into Arabic, and manages Saudi-DI electronic submissions.",
+};
 
-  const challenges = [
-    "Does the device require mandatory Arabic instructions for use based on its intended user (lay person vs professional)?",
-    "Are the Authorized Representative's legal name, establishment license number, and Saudi address displayed accurately?",
-    "Do Saudi-DI UDI records in the SFDA portal match the physical packaging hierarchy (unit of use, box, carton)?",
-    "Do promotional marketing claims in Arabic strictly reflect the clinical intended use authorized in the MDMA?",
-    "Are temperature, humidity, sterility, and expiration symbols completely aligned with study validation reports?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/saudi-arabia-sfda-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Saudi Arabia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              MDS-REQ 8 &amp; Saudi-DI UDI
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Labeling, IFU, UDI &amp; Advertising Compliance (SFDA)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              The Saudi-Market Product Must Match the Authorized Regulatory Position. Labeling and Instructions for Use should remain consistent with the intended purpose, technical file, risk controls and marketing authorization. Saudi requirements may also affect language presentation, manufacturer and AR information, symbols, UDI and promotional claims.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Saudi Labeling <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Labeling &amp; Advertising Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Consistency Rule:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We compare the label against the MDMA record, technical file and underlying evidence. A labeling change can become a regulatory change if it alters intended purpose, indication, performance claims or risk profile.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Ensure Bilingual Arabic Labeling and Saudi-DI UDI Compliance"
-        description="Our regulatory team audits packaging artwork, translates clinical IFUs into Arabic, and manages Saudi-DI electronic submissions."
-      />
-    </>
-  );
+function SaudiLabelingPage() {
+  return <SaudiSubpageLayout data={PAGE_DATA} />;
 }

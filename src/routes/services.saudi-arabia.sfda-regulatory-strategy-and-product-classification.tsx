@@ -1,49 +1,12 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+  SaudiSubpageLayout,
+  type SaudiSubpageData,
+} from "@/components/site/SaudiSubpageLayout";
 
-export const Route = createFileRoute("/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification")({
+export const Route = createFileRoute(
+  "/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -56,17 +19,34 @@ export const Route = createFileRoute("/services/saudi-arabia/sfda-regulatory-str
           "SFDA risk classification for Medical Devices and IVDs in Saudi Arabia. Intended purpose justification, software SaMD rules, and MDMA evidence.",
       },
       { property: "og:title", content: "SFDA Device & IVD Classification | NKB Regovanta" },
-      { property: "og:description", content: "SFDA risk classification for Medical Devices and IVDs in Saudi Arabia. Intended purpose justification, software SaMD rules, and MDMA evidence." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification" },
+      {
+        property: "og:description",
+        content:
+          "SFDA risk classification for Medical Devices and IVDs in Saudi Arabia. Intended purpose justification, software SaMD rules, and MDMA evidence.",
+      },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "SFDA Device & IVD Classification | NKB Regovanta" },
-      { name: "twitter:description", content: "SFDA risk classification for Medical Devices and IVDs in Saudi Arabia. Intended purpose justification, software SaMD rules, and MDMA evidence." },
+      {
+        name: "twitter:description",
+        content:
+          "SFDA risk classification for Medical Devices and IVDs in Saudi Arabia. Intended purpose justification, software SaMD rules, and MDMA evidence.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/saudi-arabia/sfda-regulatory-strategy-and-product-classification",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -74,8 +54,13 @@ export const Route = createFileRoute("/services/saudi-arabia/sfda-regulatory-str
           "@type": "Service",
           name: "SFDA Medical Device Classification (Saudi Arabia)",
           areaServed: { "@type": "Country", name: "Saudi Arabia" },
-          description: "Medical device classification consulting under SFDA regulations in Saudi Arabia - risk-based class determination, GMDN coding, and classification queries.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "Medical device classification consulting under SFDA regulations in Saudi Arabia - risk-based class determination, GMDN coding, and classification queries.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -83,16 +68,95 @@ export const Route = createFileRoute("/services/saudi-arabia/sfda-regulatory-str
   component: SaudiClassificationPage,
 });
 
-function SaudiClassificationPage() {
-  const triggers = [
+const PAGE_DATA: SaudiSubpageData = {
+  eyebrow: "SFDA Risk Rules (Class A, B, C, D)",
+  h1: "SFDA Regulatory Strategy & Product Classification",
+  heroSummary:
+    "Classification Drives the Saudi Evidence and Authorization Route. Saudi Arabia uses a risk-based classification framework for medical devices. Devices other than IVDs are classified as Class A, B, C or D, with additional distinctions for certain Class A sterile, measuring and reusable surgical instruments. IVDs are also classified from Class A through Class D based on individual and public-health risk.",
+  ctaLabel: "Define Your SFDA Regulatory Pathway",
+  overviewHeading:
+    "Aligning Product Qualification, Risk Class & MDMA Evidence Strategy",
+  overviewParagraphs: [
+    "Every successful Saudi Food and Drug Authority (SFDA) submission begins with an accurate, defensible product classification. Under MDS-REQ 1 and SFDA classification guidance harmonized with IMDRF/GHTF principles, medical devices and in vitro diagnostics (IVDs) are separated into four escalating risk tiers - Class A, B, C, and D - based on intended purpose, invasiveness, duration of contact, active functions, and individual or public-health impact.",
+    "Manufacturers entering Saudi Arabia frequently assume an existing US FDA class or EU CE mark automatically determines their KSA risk tier. Differences in local classification rules, sterile/measuring/reusable surgical Class A subcategories, software-driven intended purposes, or regional marketing claims can shift a product into a higher tier, altering both technical file depth under Annex 3/Annex 4 and downstream QMS expectations.",
+    "NKB Regovanta evaluates product qualification, accessories, combination systems, and family grouping upfront. Rather than delivering an isolated class label, we produce a written rule-by-rule rationale tied directly to your MDMA submission route, technical documentation scope, testing plan, and post-market vigilance obligations.",
+  ],
+  highlightTitle: "What Accurate Classification Protects",
+  highlightPoints: [
+    "Prevents costly MDMA rejections caused by misclassified risk tiers or unsupported claims.",
+    "Distinguishes general Class A devices from sterile, measuring, and reusable surgical variants.",
+    "Addresses standalone Software as a Medical Device (SaMD) and embedded digital features.",
+    "Defines clean device family grouping rules before assembling GHAD portal dossiers.",
+  ],
+  tableHeading: "SFDA Risk Classification Framework Overview",
+  tableHeaders: ["Risk Class", "General Medical Device Profile", "IVD Risk Profile & Evidence Focus"],
+  tableRows: [
+    {
+      col1: "Class A",
+      col2: "Low-risk non-invasive devices; special scrutiny applies to sterile (s), measuring (m), or reusable surgical (r) subsets.",
+      col3: "Low individual and low public-health risk (e.g. general lab reagents, specimen receptacles).",
+    },
+    {
+      col1: "Class B",
+      col2: "Low-to-moderate risk invasive, active therapeutic/diagnostic, or short-term contact devices.",
+      col3: "Moderate individual risk and low public-health risk; standard analytical validation required.",
+    },
+    {
+      col1: "Class C",
+      col2: "Moderate-to-high risk long-term invasive, active monitoring, or critical energy-delivering devices.",
+      col3: "High individual risk and/or moderate public-health risk; robust analytical and clinical evidence.",
+    },
+    {
+      col1: "Class D",
+      col2: "Highest-risk implantable, life-sustaining, CNS/cardiovascular-contact, or animal/tissue-derived devices.",
+      col3: "High individual and high public-health risk (e.g. transmissible blood-screening assays).",
+    },
+  ],
+  pillarsHeading: "Six Pillars of SFDA Classification & Strategy",
+  pillarsSubheading:
+    "Turning intended medical purpose and regulatory rules into a clear, submission-ready authorization roadmap for Saudi Arabia.",
+  pillars: [
+    {
+      title: "Product Qualification Check",
+      desc: "Confirm whether borderline wellness, cosmetic, pharmaceutical, or combination products fall under SFDA medical device rules.",
+    },
+    {
+      title: "Intended Purpose Alignment",
+      desc: "Scrutinize IFU indications, promotional language, and clinical claims to keep wording consistent with the target risk class.",
+    },
+    {
+      title: "Rule-by-Rule Justification",
+      desc: "Document applicable SFDA classification rules for both non-IVD devices and IVDs, including Class A special attributes.",
+    },
+    {
+      title: "SaMD & Digital Screening",
+      desc: "Evaluate diagnostic, triage, and monitoring software algorithms separately from host hardware under applicable risk criteria.",
+    },
+    {
+      title: "Grouping & Family Architecture",
+      desc: "Structure accessories, consumables, kits, and model variants to optimize consolidated GHAD MDMA applications.",
+    },
+    {
+      title: "Evidence Roadmap Linkage",
+      desc: "Connect the final risk class directly to Annex 3 / Annex 4 technical files, testing standards, QMS, and AR scope.",
+    },
+  ],
+  triggers: [
     "Introducing a new medical device or IVD into the Kingdom of Saudi Arabia",
     "Intended clinical purpose or indications differ from existing US FDA or CE mark claims",
     "Uncertainty regarding whether a software algorithm constitutes a regulated SaMD or accessory",
     "Structuring a device family or system grouping for MDMA submission in the GHAD portal",
     "Evaluating whether an engineering change or software update alters the established SFDA risk class",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Does the intended medical purpose cleanly defend the assigned SFDA risk class?",
+    "Are sterile, measuring, or reusable surgical attributes properly identified for Class A devices?",
+    "Will an active diagnostic or therapeutic function trigger higher-risk Class C/D rules?",
+    "Does the overseas technical file directly support the Saudi configuration and claims?",
+    "Have all system components, accessories, and consumables been appropriately classified?",
+  ],
+  supportTitle: "Our Support Scope",
+  supportItems: [
     "Product qualification and Saudi regulatory-status assessment",
     "Intended purpose, clinical indication, and marketing claims review",
     "Class A, B, C, and D classification assessment for non-IVD medical devices",
@@ -102,106 +166,51 @@ function SaudiClassificationPage() {
     "Classification-rule justification documentation under SFDA guidelines",
     "Regulatory evidence roadmap connecting classification to MDMA technical file depth",
     "Assessment of whether a change in intended purpose or technology affects classification",
-  ];
+  ],
+  principleTitle: "Strategic Approach:",
+  principleText:
+    "We do not stop at assigning a class. We trace the classification into the technical documentation, level of evidence, QMS expectations, local regulatory structure and post-market controls that must follow.",
+  faqs: [
+    {
+      q: "Does SFDA always mirror EU MDR or US FDA device classification?",
+      a: "Not automatically. While SFDA aligns closely with IMDRF/GHTF risk-based principles, exact rule interpretations, Class A subcategories, and local intended-purpose claims must be verified specifically against SFDA classification guidance.",
+    },
+    {
+      q: "How are sterile, measuring, or reusable surgical Class A devices handled?",
+      a: "Even though they remain Class A, sterile (s), measuring (m), and reusable surgical (r) devices carry elevated conformity and documentation requirements compared to standard non-sterile, non-measuring Class A devices.",
+    },
+    {
+      q: "Can we submit a product family under one MDMA application?",
+      a: "Device grouping is permitted when models satisfy SFDA's criteria for common intended purpose, manufacturing source, risk class, and design characteristics. Proper grouping assessment avoids split submissions or mid-review rejections.",
+    },
+    {
+      q: "When should we perform an SFDA classification assessment for a new launch?",
+      a: "Before appointing distributors, commissioning new testing, or translating Arabic labeling. Early classification locks down your technical file scope, QMS documentation, and GHAD application strategy.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "MDMA Application & Dossier Strategy",
+      to: "/services/saudi-arabia/mdma-application-and-technical-file-strategy",
+    },
+    {
+      label: "Technical Documentation (MDS-REQ 1)",
+      to: "/services/saudi-arabia/technical-documentation-and-essential-principles-sfda",
+    },
+    {
+      label: "IVD Registration & Performance",
+      to: "/services/saudi-arabia/ivd-registration-and-performance-evidence-sfda",
+    },
+    {
+      label: "SaMD, AI & Cybersecurity",
+      to: "/services/saudi-arabia/samd-software-ai-and-cybersecurity-sfda",
+    },
+  ],
+  bottomCtaTitle: "Establish Your SFDA Risk Classification and Authorization Pathway",
+  bottomCtaDesc:
+    "Our Saudi regulatory consultants classify your medical devices, IVDs and SaMD under SFDA rules to build a compliant MDMA strategy.",
+};
 
-  const challenges = [
-    "Does the intended medical purpose cleanly defend the assigned SFDA risk class?",
-    "Are sterile, measuring, or reusable surgical attributes properly identified for Class A devices?",
-    "Will an active diagnostic or therapeutic function trigger higher-risk Class C/D rules?",
-    "Does the overseas technical file directly support the Saudi configuration and claims?",
-    "Have all system components, accessories, and consumables been appropriately classified?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/saudi-arabia-sfda-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Saudi Arabia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              SFDA Risk Rules (Class A, B, C, D)
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              SFDA Regulatory Strategy &amp; Product Classification
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Classification Drives the Saudi Evidence and Authorization Route. Saudi Arabia uses a risk-based classification framework for medical devices. Devices other than IVDs are classified as Class A, B, C or D, with additional distinctions for certain Class A sterile, measuring and reusable surgical instruments. IVDs are also classified from Class A through Class D based on individual and public-health risk.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Define Your SFDA Regulatory Pathway <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Support Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Strategic Approach:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We do not stop at assigning a class. We trace the classification into the technical documentation, level of evidence, QMS expectations, local regulatory structure and post-market controls that must follow.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish Your SFDA Risk Classification and Authorization Pathway"
-        description="Our Saudi regulatory consultants classify your medical devices, IVDs and SaMD under SFDA rules to build a compliant MDMA strategy."
-      />
-    </>
-  );
+function SaudiClassificationPage() {
+  return <SaudiSubpageLayout data={PAGE_DATA} />;
 }

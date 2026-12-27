@@ -27,6 +27,10 @@ import {
 } from "lucide-react";
 import ukHeroImg from "@/assets/uk-hero-visual.optimized.webp";
 import {
+  ClientFeedbackSpotlightBand,
+  EditorialStatsBand,
+} from "@/components/site/EditorialCredibilityBand";
+import {
   CosmeticReveal,
   InteractiveComplianceFlowchart,
   type FlowStage,
@@ -377,26 +381,34 @@ function UKMhraHubPage() {
         }}
       />
 
-      {/* 1. DISTINCT UK ROYAL SLATE HERO (No duplicate breadcrumb, no AI-slop pill) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0c1a33] via-[#172b52] to-[#243b6b] text-white">
-        <div className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-[#c29b57]/15 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <CosmeticReveal direction="left" className="lg:col-span-6 space-y-6">
+      {/* 1. DISTINCT UK FULL-BLEED PANORAMIC SCRIM HERO */}
+      <section className="relative overflow-hidden bg-[#081224] text-white">
+        <div className="absolute inset-0">
+          <img
+            src={ukHeroImg}
+            alt="UK MHRA Medical Device Registration and UKCA Market Access"
+            className="h-full w-full object-cover object-center opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081224] via-[#0d1e3b]/90 to-[#142c57]/60" />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#d4b06a] via-[#f3dca6] to-[#3b82f6]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <CosmeticReveal direction="left" className="lg:col-span-8 space-y-6">
               <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
-                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985]">
+                <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#e7c985]">
                   United Kingdom · MHRA &amp; UK MDR 2002
                 </span>
               </div>
 
               <h1
                 data-lock-h1
-                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.05rem] leading-[1.06] tracking-tight text-white"
+                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.2rem] leading-[1.05] tracking-tight text-white"
               >
                 UK MHRA Medical Device Registration &amp; UKCA Services
               </h1>
 
-              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-xl">
+              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
                 Navigate Great Britain market access with end-to-end support across MHRA Device Online Registration System (DORS) submissions, UK Responsible Person (UKRP) representation, technical documentation verification, CE-to-UKCA transition planning, and ongoing vigilance compliance.
               </p>
 
@@ -409,20 +421,24 @@ function UKMhraHubPage() {
                 </Link>
                 <a
                   href="#overview"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15 hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-all hover:bg-white/20 hover:-translate-y-0.5"
                 >
                   Understand UK MDR 2002 <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
                 </a>
               </div>
             </CosmeticReveal>
 
-            <CosmeticReveal direction="right" className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-2xl border border-[#d4b06a]/30 bg-white shadow-2xl">
-                <img
-                  src={ukHeroImg}
-                  alt="UK MHRA Medical Device Registration and UKCA Market Access"
-                  className="w-full h-[300px] sm:h-[380px] lg:h-[430px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
+            <CosmeticReveal direction="right" className="lg:col-span-4">
+              <div className="rounded-2xl border border-[#d4b06a]/40 bg-[#0b1a33]/80 p-6 backdrop-blur-md shadow-2xl space-y-3">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#f3dca6]">
+                  Great Britain &amp; Northern Ireland
+                </p>
+                <p className="font-display text-lg font-extrabold text-white">
+                  UKCA · CE Recognition · UKRP
+                </p>
+                <p className="text-xs sm:text-[13px] leading-relaxed text-blue-100/90">
+                  Regulation 40 representation, MHRA DORS device listing, and Post-Market Surveillance compliance under UK MDR 2002.
+                </p>
               </div>
             </CosmeticReveal>
           </div>
@@ -790,6 +806,27 @@ function UKMhraHubPage() {
           </div>
         </div>
       </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "12", label: "Dedicated UK MHRA & UKCA Service Pages" },
+          { valueMain: "2002", valueAccent: "", label: "UK MDR Regulatory Framework Coverage" },
+        ]}
+      />
+
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "My experience with NKB Regovanta has been positive, particularly in the area of EU IVDR requirements. Their team has been responsive and clear in explaining the regulatory expectations and documentation requirements. They bring a practical approach to IVDR projects and are easy to work with.",
+          author: "Mohd Farrukh Khan",
+          role: "Senior Manager",
+          company: "Genpact",
+          tag: "EU IVDR Compliance",
+        }}
+      />
 
       {/* 10. FINAL CTA */}
       <section className="bg-gradient-to-r from-[#0c1a33] via-[#172b52] to-[#243b6b] text-white py-14">

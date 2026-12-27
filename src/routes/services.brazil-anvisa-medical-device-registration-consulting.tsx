@@ -32,6 +32,10 @@ import {
 } from "@/components/site/CosmeticsRichElements";
 import brazilHeroImg from "@/assets/brazil-hero-rio.optimized.webp";
 import brazilMapGraphic from "@/assets/brazil-map-graphic.optimized.webp";
+import {
+  ClientFeedbackSpotlightBand,
+  EditorialStatsBand,
+} from "@/components/site/EditorialCredibilityBand";
 
 export const Route = createFileRoute(
   "/services/brazil-anvisa-medical-device-registration-consulting",
@@ -625,12 +629,13 @@ function BrazilHubPage() {
         }}
       />
 
-      {/* 1. EXECUTIVE MIDNIGHT NAVY HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#173c73] text-white">
+      {/* 1. DISTINCT BRAZIL FOREST-EMERALD & GOLD EDITORIAL HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#04241d] via-[#08382e] to-[#0f5143] text-white">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[#d4b06a]/8 -skew-x-12 translate-x-12" />
         <div className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-[#d4b06a]/15 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5">
+            <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5 border-l-4 border-[#d4b06a] pl-6">
               <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
                 <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f3dca6]">
                   Brazil - ANVISA &amp; BGMP Market Access
@@ -645,7 +650,7 @@ function BrazilHubPage() {
               <p className="text-base sm:text-lg font-bold text-[#f3dca6]">
                 Your Partner for Compliance, Registration and Sustainable Market Access in Brazil
               </p>
-              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
+              <p className="text-sm sm:text-base leading-relaxed text-emerald-50/90 max-w-2xl">
                 End-to-end regulatory, technical and compliance support for Medical Devices, IVDs, Software and Accessories to achieve ANVISA registration, BGMP certification and long-term compliance in Brazil.
               </p>
 
@@ -653,7 +658,7 @@ function BrazilHubPage() {
                 {heroChecklist.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-blue-50/95"
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-emerald-50/95"
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#d4b06a]" />
                     <span>{item}</span>
@@ -664,13 +669,13 @@ function BrazilHubPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#07162e] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#04241d] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
                 >
                   Discuss Your Brazil Strategy <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#brazil-services"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/20"
                 >
                   Our Brazil Services <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
                 </a>
@@ -678,12 +683,15 @@ function BrazilHubPage() {
             </CosmeticReveal>
 
             <CosmeticReveal direction="right" className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white shadow-2xl">
-                <img
-                  src={brazilHeroImg}
-                  alt="ANVISA Brazil Medical Device Registration Rio de Janeiro"
-                  className="w-full h-[280px] sm:h-[340px] lg:h-[380px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
+              <div className="relative">
+                <div className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl border-2 border-[#d4b06a]/45 bg-[#d4b06a]/10" />
+                <div className="relative overflow-hidden rounded-2xl border border-[#d4b06a]/45 bg-white shadow-2xl">
+                  <img
+                    src={brazilHeroImg}
+                    alt="ANVISA Brazil Medical Device Registration Rio de Janeiro"
+                    className="w-full h-[290px] sm:h-[360px] lg:h-[400px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
               </div>
             </CosmeticReveal>
           </div>
@@ -1178,6 +1186,28 @@ function BrazilHubPage() {
           </div>
         </div>
       </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        variant="tinted"
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "15", label: "Dedicated Brazil ANVISA & BGMP Service Pages" },
+          { valueMain: "I", valueAccent: "-IV", label: "Notificação, Registro & BGMP Readiness" },
+        ]}
+      />
+
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "NKB Regovanta has demonstrated strong regulatory and quality expertise, combined with a highly practical and responsive working style. Their structured approach to gap assessment, documentation, compliance readiness and regulatory strategy has helped us manage complex requirements with greater clarity and confidence.",
+          author: "Rolandas Ragaisis",
+          role: "Managing Director",
+          company: "UAB Vitacon LT",
+          tag: "Medical Devices & Quality",
+        }}
+      />
 
       {/* 8. CLOSING PARTNER CTA */}
       <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">

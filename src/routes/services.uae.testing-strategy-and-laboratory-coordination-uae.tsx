@@ -1,67 +1,29 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { UaeSubpageLayout, type UaeSubpageData } from "@/components/site/UAESubpageLayout";
 
-export const Route = createFileRoute("/services/uae/testing-strategy-and-laboratory-coordination-uae")({
+export const Route = createFileRoute(
+  "/services/uae/testing-strategy-and-laboratory-coordination-uae",
+)({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex, follow" },
-      {
-        title: "MOHAP Device Testing Strategy (UAE) | NKB Regovanta",
-      },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { title: "MOHAP Device Testing Strategy (UAE) | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Pre-clinical testing strategy for UAE MOHAP registration. ISO 10993 biocompatibility, IEC 60601 electrical safety, EMC, and lab coordination.",
+          "Pre-clinical testing strategy for UAE MOHAP & EDE registration. ISO 10993 biocompatibility, IEC 60601 electrical safety, EMC, and lab coordination.",
       },
       { property: "og:title", content: "MOHAP Device Testing Strategy (UAE) | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Pre-clinical testing strategy for UAE MOHAP registration. ISO 10993 biocompatibility, IEC 60601 electrical safety, EMC, and lab coordination.",
+          "Pre-clinical testing strategy for UAE MOHAP & EDE registration. ISO 10993 biocompatibility, IEC 60601 electrical safety, EMC, and lab coordination.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uae/testing-strategy-and-laboratory-coordination-uae" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uae/testing-strategy-and-laboratory-coordination-uae",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,21 +31,31 @@ export const Route = createFileRoute("/services/uae/testing-strategy-and-laborat
       {
         name: "twitter:description",
         content:
-          "Pre-clinical testing strategy for UAE MOHAP registration. ISO 10993 biocompatibility, IEC 60601 electrical safety, EMC, and lab coordination.",
+          "Pre-clinical testing strategy for UAE MOHAP & EDE registration. ISO 10993 biocompatibility, IEC 60601 electrical safety, EMC, and lab coordination.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uae/testing-strategy-and-laboratory-coordination-uae" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uae/testing-strategy-and-laboratory-coordination-uae",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "MOHAP Medical Device Testing Strategy (UAE)",
+          name: "MOHAP & EDE Medical Device Testing Strategy (UAE)",
           areaServed: { "@type": "Country", name: "United Arab Emirates" },
-          description: "Pre-clinical testing strategy and laboratory coordination for medical devices seeking MOHAP registration in the UAE - biocompatibility, electrical safety, and EMC.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "Pre-clinical testing strategy and laboratory coordination for medical devices seeking UAE registration - biocompatibility, electrical safety, and EMC.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -91,16 +63,106 @@ export const Route = createFileRoute("/services/uae/testing-strategy-and-laborat
   component: UAETestingStrategyPage,
 });
 
-function UAETestingStrategyPage() {
-  const triggers = [
+const PAGE_DATA: UaeSubpageData = {
+  heroVariant: "ivory-arch",
+  eyebrow: "Laboratory & Protocol Design",
+  h1: "Testing Strategy & Laboratory Coordination (UAE)",
+  heroSummary:
+    "Testing Should Be Designed Around the Regulatory Question. NKB Regovanta helps manufacturers determine what testing is required to support the UAE registration evidence package and whether existing global test reports can be leveraged. Where new testing is needed, we can coordinate with established laboratories and review protocols and reports from a regulatory perspective.",
+  ctaLabel: "Build Your UAE Testing Strategy",
+  overviewHeading:
+    "Evidence-Based Pre-Clinical Testing Aligned with UAE MOHAP & EDE Reviews",
+  overviewParagraphs: [
+    "Unplanned laboratory testing can inflate budgets without actually closing the compliance gap raised by federal reviewers. Before commissioning studies, manufacturers should verify whether existing EU, US, or international reports already cover the finished UAE device configuration, recognized consensus standards, and claimed indications.",
+    "Where gaps exist - whether in biocompatibility (ISO 10993), electrical safety and EMC (IEC 60601), sterilization, transit and shelf-life aging (ASTM/ISTA), software V&V (IEC 62304), cybersecurity, usability (IEC 62366-1), or physical sample/CoA requests - study protocols must specify justified worst-case models, batch identifiers, and clear acceptance criteria.",
+    "NKB Regovanta designs the regulatory test strategy, coordinates strictly with selected independent ILAC-accredited (ISO/IEC 17025) and GLP-compliant external laboratories, and audits final reports for integration into UAE registration and, where applicable, separate MOIAT/ECAS filings.",
+  ],
+  highlightTitle: "Smarter Testing Governance",
+  highlightPoints: [
+    "Audit existing international reports first to eliminate redundant testing.",
+    "Defend worst-case product selection across multi-model SKU families.",
+    "Coordinate with independent ILAC-accredited external labs (not represented as in-house).",
+    "Stage Certificates of Analysis (CoA) and samples when requested by reviewers.",
+  ],
+  tableHeading: "UAE Medical Device Testing Disciplines & Consensus Standards",
+  tableHeaders: ["Testing Discipline", "Key Consensus Standards", "Dossier Alignment Check"],
+  tableRows: [
+    {
+      col1: "Biocompatibility",
+      col2: "ISO 10993 series (incl. -17 / -18)",
+      col3: "BEP/BER endpoint selection, chemical characterization & contact duration.",
+    },
+    {
+      col1: "Electrical Safety & EMC",
+      col2: "IEC 60601-1 / -1-2 & particulars",
+      col3: "Voltage/frequency ratings, EMC immunity & MOIAT/ECAS overlap check.",
+    },
+    {
+      col1: "Sterilization & Packaging",
+      col2: "ISO 11135 / 11137 / 11607 / ASTM D4169",
+      col3: "Cycle validation, sterile barrier integrity, transit & aging reports.",
+    },
+    {
+      col1: "Software & Cybersecurity",
+      col2: "IEC 62304 / Security Testing",
+      col3: "Build traceability, SOUP controls & vulnerability assessment.",
+    },
+    {
+      col1: "Usability & Bench",
+      col2: "IEC 62366-1 / Product Standards",
+      col3: "Summative human factors, mechanical durability & brochure claims.",
+    },
+    {
+      col1: "Samples & CoA",
+      col2: "Batch-specific release records",
+      col3: "Lot/serial alignment and finished commercial artwork matching dossier.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Our UAE Testing Coordination",
+  pillarsSubheading:
+    "Making sure every study generates defensible, reviewer-ready data without wasted lab cycles.",
+  pillars: [
+    {
+      title: "Global Report Gap Audit",
+      desc: "Benchmark existing ISO, IEC, ASTM, and CLSI reports against current UAE expectations before commissioning work.",
+    },
+    {
+      title: "Worst-Case Modeling",
+      desc: "Establish engineering rationales proving selected test units represent full device families and configurations.",
+    },
+    {
+      title: "Protocol Quality Review",
+      desc: "Verify test methods, sample sizes, conditioning, and pass/fail criteria connect directly to design inputs.",
+    },
+    {
+      title: "External Lab Placement",
+      desc: "Coordinate scheduling and execution through selected ILAC-accredited and GLP-compliant external laboratories.",
+    },
+    {
+      title: "CoA & Sample Readiness",
+      desc: "Prepare batch Certificates of Analysis and representative physical samples when requested by UAE authorities.",
+    },
+    {
+      title: "Report Integration Audit",
+      desc: "Confirm exact model IDs, lot codes, software builds, and deviations are resolved before dossier upload.",
+    },
+  ],
+  triggers: [
     "Existing global test reports do not fully cover the specific product configurations intended for the UAE",
     "MOHAP or technical evaluators request additional pre-clinical safety, electrical, biological, or chemical test data",
     "A complex product family or modular system requires a scientifically justified worst-case testing model",
     "IVD analytical or clinical performance evaluation studies are required to substantiate diagnostic claims",
     "A raw material, manufacturing process, software version, or sterilization method change requires new test evidence",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Does the test protocol evaluate the actual finished commercial device or a scientifically justified worst case?",
+    "Are test acceptance criteria directly tied to design inputs, risk controls, and clinical safety thresholds?",
+    "Does the lab report clearly document exact model numbers, batch/lot identifiers, and software build versions?",
+    "Can the testing data bridge minor engineering variations between international and UAE product lines?",
+    "Will MOHAP evaluators be able to trace test results directly to the claims made in the product brochure and IFU?",
+  ],
+  supportTitle: "Testing Disciplines We Design & Coordinate",
+  supportItems: [
     "Testing gap assessment against MOHAP recognized standards and international consensus benchmarks",
     "Applicable standard and test method determination (ISO, IEC, ASTM, CLSI, Pharmacopoeia)",
     "Worst-case device and configuration rationale documentation",
@@ -118,106 +180,51 @@ function UAETestingStrategyPage() {
     "Usability and human factors testing (IEC 62366-1)",
     "MOHAP physical sample and Certificate of Analysis (CoA) readiness where requested",
     "Final laboratory test report regulatory review prior to MOHAP dossier integration",
-  ];
+  ],
+  principleTitle: "Regulatory Testing Rationale:",
+  principleText:
+    "At protocol level, we challenge the worst-case device, sample selection, applicable standard, test method, acceptance criteria, deviations and whether the resulting report actually supports the intended use and regulatory claim. We do not simply refer the manufacturer to a laboratory.",
+  faqs: [
+    {
+      q: "Does NKB Regovanta perform laboratory testing in-house?",
+      a: "No. Testing is performed by selected independent accredited external laboratories (such as ISO/IEC 17025 / ILAC-recognized or GLP facilities). We build the strategy, review protocols, coordinate placement, and verify final reports for submission readiness.",
+    },
+    {
+      q: "Can CB Scheme or IEC 60601 reports support both MOHAP/EDE and MOIAT/ECAS?",
+      a: "Where properly scoped and issued by recognized accredited laboratories, overlapping electrical safety reports can often support both frameworks - provided ratings, models, and local technical requirements align cleanly.",
+    },
+    {
+      q: "When might physical samples or a Certificate of Analysis be requested?",
+      a: "Depending on device category, risk class, or evaluator questions, UAE authorities may ask for physical commercial samples and batch-specific Certificates of Analysis to verify labeling, quality, or laboratory findings.",
+    },
+    {
+      q: "Can existing global reports cover a newly added model variant?",
+      a: "Potentially yes, if a documented worst-case engineering justification proves materials, contact profile, sterilization, and electrical/performance risks remain bounded by previously tested configurations.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Technical Documentation",
+      to: "/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap",
+    },
+    {
+      label: "MOIAT / ECAS Applicability",
+      to: "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+    },
+    {
+      label: "IVD Registration & Performance",
+      to: "/services/uae/ivd-registration-and-performance-evidence-uae",
+    },
+    {
+      label: "Queries & Deficiency Response",
+      to: "/services/uae/mohap-queries-deficiency-response-and-technical-review-support",
+    },
+  ],
+  bottomCtaTitle: "Structure Pre-Clinical Testing for UAE MOHAP / EDE Approval",
+  bottomCtaDesc:
+    "Our testing strategists define study protocols, justify worst-case testing rationale, and coordinate accredited external laboratories.",
+};
 
-  const challenges = [
-    "Does the test protocol evaluate the actual finished commercial device or a scientifically justified worst case?",
-    "Are test acceptance criteria directly tied to design inputs, risk controls, and clinical safety thresholds?",
-    "Does the lab report clearly document exact model numbers, batch/lot identifiers, and software build versions?",
-    "Can the testing data bridge minor engineering variations between international and UAE product lines?",
-    "Will MOHAP evaluators be able to trace test results directly to the claims made in the product brochure and IFU?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uae-mohap-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UAE Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Laboratory &amp; Protocol Design
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Testing Strategy &amp; Laboratory Coordination (UAE)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Testing Should Be Designed Around the Regulatory Question. NKB Regovanta helps manufacturers determine what testing is required to support the UAE registration evidence package and whether existing global test reports can be leveraged. Where new testing is needed, we can coordinate with established laboratories and review protocols and reports from a regulatory perspective.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Build Your UAE Testing Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Testing Disciplines We Design &amp; Coordinate</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Regulatory Testing Rationale:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                At protocol level, we challenge the worst-case device, sample selection, applicable standard, test method, acceptance criteria, deviations and whether the resulting report actually supports the intended use and regulatory claim. We do not simply refer the manufacturer to a laboratory.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Structure Pre-Clinical Testing for UAE MOHAP Approval"
-        description="Our testing strategists define study protocols, justify worst-case testing rationale, and manage accredited laboratories."
-      />
-    </>
-  );
+function UAETestingStrategyPage() {
+  return <UaeSubpageLayout data={PAGE_DATA} />;
 }

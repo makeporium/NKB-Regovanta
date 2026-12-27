@@ -58,67 +58,264 @@ export interface CountrySubpageData {
 
 export function CountrySubpageLayout({ data }: { data: CountrySubpageData }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const back = data.backTo.toLowerCase();
+  const isEu = back.includes("eu-mdr");
+  const isUk = back.includes("uk-mhra");
+  const isCanada = back.includes("canada");
+  const isAustralia = back.includes("australia");
 
   return (
     <>
-      {/* 1. Executive Dark Navy Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white">
-        <div className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-[#c29b57]/15 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <Link
-            to={data.backTo}
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-xs sm:text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> {data.backLabel}
-          </Link>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5">
+      {/* 1. COUNTRY-SPECIFIC HERO ARCHITECTURE */}
+      {isEu ? (
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#ffffff] via-[#eef4fc] to-[#dde9f8] border-b border-[#c5d6ee]">
+          <div className="pointer-events-none absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#0e3a8a] via-[#2563eb] to-[#d4b06a]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <Link
+              to={data.backTo}
+              className="inline-flex items-center gap-2 text-[#0e2448]/70 hover:text-[#0e2448] transition-colors mb-6 text-xs sm:text-sm font-semibold"
+            >
+              <ArrowLeft className="h-4 w-4" /> {data.backLabel}
+            </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5 border-l-4 border-[#1d4ed8] pl-6">
+                <div className="inline-block border-b-2 border-[#d4b06a] pb-1">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                    {data.eyebrow}
+                  </span>
+                </div>
+                <h1 data-lock-h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.07] tracking-tight text-[#07162e]">
+                  {data.h1}
+                </h1>
+                <p className="text-sm sm:text-base leading-relaxed text-[#1e3556] max-w-2xl">
+                  {data.heroSummary}
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition-all hover:bg-[#1d4ed8] hover:-translate-y-0.5"
+                  >
+                    <Send className="h-4 w-4 text-[#d4b06a]" /> {data.ctaLabel}
+                  </Link>
+                  <a
+                    href="#overview"
+                    className="inline-flex items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white px-6 py-3.5 text-sm font-bold text-[#0e2448] transition-all hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
+                  >
+                    View Requirements <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </CosmeticReveal>
+              <CosmeticReveal direction="right" className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-[#bfd3f0] bg-white shadow-xl">
+                  <img
+                    src={data.heroImage}
+                    alt={data.heroImageAlt}
+                    className="w-full h-[260px] sm:h-[320px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+              </CosmeticReveal>
+            </div>
+          </div>
+        </section>
+      ) : isUk ? (
+        <section className="relative overflow-hidden bg-[#081224] text-white">
+          <div className="absolute inset-0">
+            <img
+              src={data.heroImage}
+              alt={data.heroImageAlt}
+              className="h-full w-full object-cover object-center opacity-30"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#081224] via-[#0e1f3e]/92 to-[#162f5c]/65" />
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#d4b06a] via-[#f3dca6] to-[#3b82f6]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-18">
+            <Link
+              to={data.backTo}
+              className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-xs sm:text-sm font-semibold"
+            >
+              <ArrowLeft className="h-4 w-4" /> {data.backLabel}
+            </Link>
+            <CosmeticReveal direction="left" className="max-w-3xl space-y-5">
               <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
-                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985]">
+                <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#e7c985]">
                   {data.eyebrow}
                 </span>
               </div>
-
-              <h1
-                data-lock-h1
-                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.95rem] leading-[1.07] tracking-tight text-white"
-              >
+              <h1 data-lock-h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3rem] leading-[1.06] tracking-tight text-white">
                 {data.h1}
               </h1>
-
               <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
                 {data.heroSummary}
               </p>
-
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#07162e] shadow-md transition-all hover:bg-[#e1c07d] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#081224] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
                 >
                   <Send className="h-4 w-4" /> {data.ctaLabel}
                 </Link>
                 <a
                   href="#overview"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-all hover:bg-white/20"
                 >
                   View Requirements <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
                 </a>
               </div>
             </CosmeticReveal>
-
-            <CosmeticReveal direction="right" className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#d4b06a]/30 bg-white shadow-2xl">
+          </div>
+        </section>
+      ) : isCanada ? (
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#fafbfc] via-[#f1f4f9] to-[#e7edf6] border-b border-[#cbd6e6]">
+          <div className="pointer-events-none absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#9e1b32] via-[#d4b06a] to-[#0e2448]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <Link
+              to={data.backTo}
+              className="inline-flex items-center gap-2 text-[#0e2448]/70 hover:text-[#9e1b32] transition-colors mb-6 text-xs sm:text-sm font-semibold"
+            >
+              <ArrowLeft className="h-4 w-4" /> {data.backLabel}
+            </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <CosmeticReveal direction="left" className="lg:col-span-5 order-2 lg:order-1">
+                <div className="relative">
+                  <div className="absolute -top-3 -left-3 h-full w-full rounded-2xl border-2 border-[#9e1b32]/25 bg-[#9e1b32]/5" />
+                  <div className="relative overflow-hidden rounded-2xl border border-[#cbd6e6] bg-white shadow-xl">
+                    <img
+                      src={data.heroImage}
+                      alt={data.heroImageAlt}
+                      className="w-full h-[260px] sm:h-[320px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+              </CosmeticReveal>
+              <CosmeticReveal direction="right" className="lg:col-span-7 order-1 lg:order-2 space-y-5 border-l-4 border-[#9e1b32] pl-6">
+                <div className="inline-block border-b-2 border-[#d4b06a] pb-1">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9e1b32]">
+                    {data.eyebrow}
+                  </span>
+                </div>
+                <h1 data-lock-h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.07] tracking-tight text-[#07162e]">
+                  {data.h1}
+                </h1>
+                <p className="text-sm sm:text-base leading-relaxed text-[#1e3556] max-w-2xl">
+                  {data.heroSummary}
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition-all hover:bg-[#9e1b32] hover:-translate-y-0.5"
+                  >
+                    <Send className="h-4 w-4 text-[#d4b06a]" /> {data.ctaLabel}
+                  </Link>
+                  <a
+                    href="#overview"
+                    className="inline-flex items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white px-6 py-3.5 text-sm font-bold text-[#0e2448] transition-all hover:border-[#9e1b32] hover:text-[#9e1b32]"
+                  >
+                    View Requirements <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </CosmeticReveal>
+            </div>
+          </div>
+        </section>
+      ) : isAustralia ? (
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#051d30] via-[#09344c] to-[#0a5260] text-white">
+          <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-72 w-[34rem] rounded-full bg-[#38bdf8]/12 blur-3xl" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-0">
+            <Link
+              to={data.backTo}
+              className="inline-flex items-center gap-2 text-cyan-100/80 hover:text-white transition-colors mb-6 text-xs sm:text-sm font-semibold"
+            >
+              <ArrowLeft className="h-4 w-4" /> {data.backLabel}
+            </Link>
+            <CosmeticReveal direction="up" className="max-w-4xl mx-auto text-center space-y-5">
+              <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
+                <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f3dca6]">
+                  {data.eyebrow}
+                </span>
+              </div>
+              <h1 data-lock-h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.95rem] leading-[1.07] tracking-tight text-white">
+                {data.h1}
+              </h1>
+              <p className="text-sm sm:text-base leading-relaxed text-cyan-50/90 max-w-3xl mx-auto">
+                {data.heroSummary}
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#051d30] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
+                >
+                  <Send className="h-4 w-4" /> {data.ctaLabel}
+                </Link>
+                <a
+                  href="#overview"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/20"
+                >
+                  View Requirements <ArrowRight className="h-4 w-4 text-[#f3dca6]" />
+                </a>
+              </div>
+            </CosmeticReveal>
+            <CosmeticReveal direction="up" className="mt-8 max-w-4xl mx-auto">
+              <div className="overflow-hidden rounded-t-2xl border-x border-t border-[#d4b06a]/45 bg-white shadow-2xl">
                 <img
                   src={data.heroImage}
                   alt={data.heroImageAlt}
-                  className="w-full h-[260px] sm:h-[320px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  className="w-full h-[180px] sm:h-[240px] object-cover object-center"
                 />
               </div>
             </CosmeticReveal>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white">
+          <div className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-[#c29b57]/15 blur-3xl" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <Link
+              to={data.backTo}
+              className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-xs sm:text-sm font-semibold"
+            >
+              <ArrowLeft className="h-4 w-4" /> {data.backLabel}
+            </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5">
+                <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985]">
+                    {data.eyebrow}
+                  </span>
+                </div>
+                <h1 data-lock-h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.95rem] leading-[1.07] tracking-tight text-white">
+                  {data.h1}
+                </h1>
+                <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
+                  {data.heroSummary}
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#07162e] shadow-md transition-all hover:bg-[#e1c07d] hover:-translate-y-0.5"
+                  >
+                    <Send className="h-4 w-4" /> {data.ctaLabel}
+                  </Link>
+                  <a
+                    href="#overview"
+                    className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15"
+                  >
+                    View Requirements <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
+                  </a>
+                </div>
+              </CosmeticReveal>
+              <CosmeticReveal direction="right" className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-[#d4b06a]/30 bg-white shadow-2xl">
+                  <img
+                    src={data.heroImage}
+                    alt={data.heroImageAlt}
+                    className="w-full h-[260px] sm:h-[320px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+              </CosmeticReveal>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2. Overview + Highlight Card */}
       <section id="overview" className="py-14 lg:py-16 bg-white">

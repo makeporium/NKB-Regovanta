@@ -50,19 +50,20 @@ export function BrazilSubpageLayout({ data }: { data: BrazilSubpageData }) {
 
   return (
     <>
-      {/* 1. Executive Midnight Navy Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#173c73] text-white">
+      {/* 1. DISTINCT BRAZIL FOREST-EMERALD & GOLD EDITORIAL HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#04241d] via-[#08382e] to-[#0f5143] text-white">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[#d4b06a]/8 -skew-x-12 translate-x-12" />
         <div className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-[#d4b06a]/15 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <Link
             to="/services/brazil-anvisa-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-xs sm:text-sm font-semibold"
+            className="inline-flex items-center gap-2 text-emerald-100/80 hover:text-white transition-colors mb-6 text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Brazil ANVISA Hub
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5">
+            <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5 border-l-4 border-[#d4b06a] pl-6">
               <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
                 <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f3dca6]">
                   {data.eyebrow}
@@ -76,20 +77,20 @@ export function BrazilSubpageLayout({ data }: { data: BrazilSubpageData }) {
                 {data.h1}
               </h1>
 
-              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
+              <p className="text-sm sm:text-base leading-relaxed text-emerald-50/90 max-w-2xl">
                 {data.heroSummary}
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#07162e] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#04241d] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
                 >
                   <Send className="h-4 w-4" /> {data.ctaLabel}
                 </Link>
                 <a
                   href="#overview"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/20"
                 >
                   View Requirements <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
                 </a>
@@ -97,12 +98,15 @@ export function BrazilSubpageLayout({ data }: { data: BrazilSubpageData }) {
             </CosmeticReveal>
 
             <CosmeticReveal direction="right" className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white shadow-2xl">
-                <img
-                  src={brazilHeroImg}
-                  alt={data.h1}
-                  className="w-full h-[260px] sm:h-[320px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
+              <div className="relative">
+                <div className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl border-2 border-[#d4b06a]/45 bg-[#d4b06a]/10" />
+                <div className="relative overflow-hidden rounded-2xl border border-[#d4b06a]/45 bg-white shadow-2xl">
+                  <img
+                    src={brazilHeroImg}
+                    alt={data.h1}
+                    className="w-full h-[260px] sm:h-[320px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
               </div>
             </CosmeticReveal>
           </div>

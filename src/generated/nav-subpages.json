@@ -587,7 +587,64 @@
       "label": "SFDA Variations & MDMA Renewal Support"
     }
   ],
-  "/services/uae/": [],
+  "/services/uae/": [
+    {
+      "to": "/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+      "label": "MOHAP Changes & Renewals (UAE)"
+    },
+    {
+      "to": "/services/uae/uae-mohap-regulatory-strategy-and-product-classification",
+      "label": "MOHAP Device Classification (UAE)"
+    },
+    {
+      "to": "/services/uae/labeling-ifu-packaging-and-market-claim-compliance-uae",
+      "label": "MOHAP Device Labeling & IFU (UAE)"
+    },
+    {
+      "to": "/services/uae/testing-strategy-and-laboratory-coordination-uae",
+      "label": "MOHAP Device Testing Strategy (UAE)"
+    },
+    {
+      "to": "/services/uae/ivd-registration-and-performance-evidence-uae",
+      "label": "MOHAP IVD Registration Services (UAE)"
+    },
+    {
+      "to": "/services/uae/mohap-medical-device-registration-and-dossier-strategy",
+      "label": "MOHAP Medical Device Registration (UAE)"
+    },
+    {
+      "to": "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae",
+      "label": "MOHAP Post-Market & Vigilance (UAE)"
+    },
+    {
+      "to": "/services/uae/qms-inspection",
+      "label": "MOHAP QMS & Inspection Readiness (UAE)"
+    },
+    {
+      "to": "/services/uae/mohap-queries-deficiency-response-and-technical-review-support",
+      "label": "MOHAP Queries & Deficiency Response (UAE)"
+    },
+    {
+      "to": "/services/uae/samd-software-ai-and-cybersecurity-uae-mohap",
+      "label": "MOHAP SaMD & AI Software (UAE)"
+    },
+    {
+      "to": "/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap",
+      "label": "MOHAP Technical Documentation (UAE)"
+    },
+    {
+      "to": "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+      "label": "UAE Local Applicant & MAH Services"
+    },
+    {
+      "to": "/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness",
+      "label": "UAE Medical Warehouse & Supply Chain"
+    },
+    {
+      "to": "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+      "label": "UAE MOIAT ECAS Certification"
+    }
+  ],
   "/services/new-zealand/": [
     {
       "to": "/services/new-zealand/labelling-ifu-and-advertising-compliance-new-zealand",

@@ -1,67 +1,29 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { UaeSubpageLayout, type UaeSubpageData } from "@/components/site/UAESubpageLayout";
 
-export const Route = createFileRoute("/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface")({
+export const Route = createFileRoute(
+  "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+)({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex, follow" },
-      {
-        title: "UAE Local Applicant & MAH Services | NKB Regovanta",
-      },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { title: "UAE Local Applicant & MAH Services | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Licensed UAE medical warehouse and marketing office representation for MOHAP registration. MAH setup, regulatory agreements, and lifecycle governance.",
+          "Licensed UAE medical warehouse and marketing office representation for MOHAP / EDE registration. MAH setup, regulatory agreements, and lifecycle governance.",
       },
       { property: "og:title", content: "UAE Local Applicant & MAH Services | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Licensed UAE medical warehouse and marketing office representation for MOHAP registration. MAH setup, regulatory agreements, and lifecycle governance.",
+          "Licensed UAE medical warehouse and marketing office representation for MOHAP / EDE registration. MAH setup, regulatory agreements, and lifecycle governance.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,21 +31,31 @@ export const Route = createFileRoute("/services/uae/uae-local-applicant-marketin
       {
         name: "twitter:description",
         content:
-          "Licensed UAE medical warehouse and marketing office representation for MOHAP registration. MAH setup, regulatory agreements, and lifecycle governance.",
+          "Licensed UAE medical warehouse and marketing office representation for MOHAP / EDE registration. MAH setup, regulatory agreements, and lifecycle governance.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "MOHAP Local Authorized Applicant Services (UAE)",
+          name: "UAE Local Authorized Applicant & MAH Services",
           areaServed: { "@type": "Country", name: "United Arab Emirates" },
-          description: "MOHAP Local Authorized Applicant (LAA) services for medical device market access in the UAE - legal representation, registration filing, and license management.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "UAE Local Authorized Applicant and MAH services for medical device market access under MOHAP and Emirates Drug Establishment regulations.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -91,15 +63,95 @@ export const Route = createFileRoute("/services/uae/uae-local-applicant-marketin
   component: UAELocalApplicantPage,
 });
 
-function UAELocalApplicantPage() {
-  const triggers = [
+const PAGE_DATA: UaeSubpageData = {
+  heroVariant: "sapphire-split",
+  eyebrow: "Licensed UAE Representation",
+  h1: "UAE Local Applicant, Marketing Authorization Holder & Regulatory Interface",
+  heroSummary:
+    "Local Representation Is a Regulatory Control Point - Not Only an Address. MOHAP requires the Marketing Authorization Holder company and product manufacturing sites to be registered before product registration, and the applicant for medical-equipment registration must be an appropriately licensed medical warehouse or marketing office. This makes the local regulatory interface central to both submission and lifecycle compliance.",
+  ctaLabel: "Strengthen Your UAE Local Regulatory Interface",
+  overviewHeading:
+    "Independent MAH Governance & Multi-Distributor Flexibility in the UAE",
+  overviewParagraphs: [
+    "International manufacturers without a licensed healthcare establishment in the UAE cannot submit product registrations directly. Federal rules require both the Marketing Authorization Holder (MAH) and manufacturing site(s) to be registered, while the local applicant filing the product dossier must be a licensed medical warehouse or marketing office authorized to interface with MOHAP and the Emirates Drug Establishment (EDE).",
+    "Significantly, Federal Decree-Law No. (38) of 2024 reinforces supply-chain security by enabling manufacturers to structure multiple authorized distribution channels rather than locking registrations to a single exclusive commercial agent. Separating regulatory ownership from commercial distribution preserves your IP, dossier control, and negotiation flexibility.",
+    "NKB Regovanta helps overseas manufacturers evaluate, qualify, and govern licensed UAE local applicants. We draft clear authorization and quality agreements, coordinate MAH and site registrations, manage official correspondence and vigilance escalation, and support clean transfers when commercial partnerships evolve.",
+  ],
+  highlightTitle: "Protecting Your UAE Regulatory Control",
+  highlightPoints: [
+    "Decouple federal registration governance from exclusive single-distributor contracts.",
+    "Confirm active UAE medical warehouse or marketing office licensing scope.",
+    "Formalize technical file access, change notification, and vigilance SLA clauses.",
+    "Enable multiple authorized importers under Decree-Law No. 38 of 2024 principles.",
+  ],
+  tableHeading: "UAE Local Representation Roles & Accountabilities",
+  tableHeaders: ["Stakeholder Role", "Primary Regulatory Function", "Key Control Requirement"],
+  tableRows: [
+    {
+      col1: "Legal Manufacturer",
+      col2: "Design, QMS, technical file, safety & change ownership",
+      col3: "Provides timely updates on design changes, recalls, and certificate renewals.",
+    },
+    {
+      col1: "Marketing Auth. Holder (MAH)",
+      col2: "Holds company & site registration records federally",
+      col3: "Registered corporate details matching FSC, DoC, and manufacturing site lists.",
+    },
+    {
+      col1: "Local Applicant / Office",
+      col2: "Submits filings and manages authority correspondence",
+      col3: "Active UAE medical warehouse or marketing office license covering device scope.",
+    },
+    {
+      col1: "Commercial Distributors",
+      col2: "Importation, warehousing, hospital supply & complaints",
+      col3: "Bound by quality agreements for batch traceability and incident escalation.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Compliant UAE Local Representation",
+  pillarsSubheading:
+    "Structuring a resilient local interface that defends your product approvals, IP, and commercial agility across all Emirates.",
+  pillars: [
+    {
+      title: "Applicant Qualification",
+      desc: "Verify licensing scope, operating status, and technical capability before appointing a medical warehouse or marketing office.",
+    },
+    {
+      title: "MAH & Site Registration",
+      desc: "Complete federal company registration and manufacturing facility onboarding prior to product dossier submission.",
+    },
+    {
+      title: "Agreement & IP Protection",
+      desc: "Structure written mandate and quality agreements defining confidentiality, SLA timing, and termination/transfer rights.",
+    },
+    {
+      title: "Authority Liaison Hub",
+      desc: "Track official notifications, technical review questions, inspection notices, and renewal windows cleanly.",
+    },
+    {
+      title: "Vigilance & Recall Interface",
+      desc: "Connect global QA teams directly with local complaint intake, adverse event reporting, and FSCA execution.",
+    },
+    {
+      title: "Agent Transition Planning",
+      desc: "Manage orderly documentation handover and certificate transfers whenever commercial distribution models change.",
+    },
+  ],
+  triggers: [
     "A foreign manufacturer without a commercial presence in the UAE requires an authorized local applicant",
     "Selecting and qualifying a licensed medical warehouse or marketing office to submit MOHAP registrations",
     "Establishing regulatory governance between the overseas manufacturer, MAH, and local distributors",
     "Restructuring or transferring MOHAP product registrations between commercial agents in the UAE",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Does the local applicant hold an active MOHAP license for a medical warehouse or marketing office?",
+    "Does the regulatory agreement protect manufacturer IP while fulfilling statutory reporting duties?",
+    "Can the local applicant produce technical files immediately upon official MOHAP inspector request?",
+    "How quickly must the manufacturer notify the local applicant of design changes, safety alerts, or global recalls?",
+    "Are commercial distributor arrangements kept distinct from regulatory registration ownership?",
+  ],
+  supportTitle: "Our Local MAH & Representation Scope",
+  supportItems: [
     "Local applicant / Marketing Authorization Holder (MAH) eligibility and readiness assessment",
     "MOHAP company registration and manufacturing-site registration coordination",
     "Licensed medical warehouse and marketing office operating scope review",
@@ -110,106 +162,51 @@ function UAELocalApplicantPage() {
     "Lifecycle variation, regulatory amendment, and 5-year registration renewal communication",
     "Control of local product records, manufacturer data, and commercial importation permissions",
     "Regulatory handover and transfer planning when commercial distribution arrangements change",
-  ];
+  ],
+  principleTitle: "Governance Philosophy:",
+  principleText:
+    "We establish who owns each regulatory action, what information must be available locally, how quickly safety or change information must flow, and how local records remain synchronized with the manufacturer's controlled technical documentation.",
+  faqs: [
+    {
+      q: "Who can act as the local applicant for UAE medical device registration?",
+      a: "The applicant must be an appropriately licensed UAE medical warehouse or marketing office registered inside the federal authority portal alongside the MAH company and manufacturing site.",
+    },
+    {
+      q: "Can manufacturers appoint more than one distributor in the UAE?",
+      a: "Federal Decree-Law No. 38 of 2024 promotes supply-chain flexibility by allowing multiple authorized distribution channels rather than confining products to one exclusive agent, provided licensing and quality agreements stay aligned.",
+    },
+    {
+      q: "Why avoid giving full dossier control to a single sales distributor?",
+      a: "If commercial terms change or sales underperform, tied registrations can stall market supply. Clear separation of regulatory governance and contractual transfer rights protects long-term market continuity.",
+    },
+    {
+      q: "What obligations persist after product approval is granted?",
+      a: "Ongoing duties include receiving authority notices, forwarding adverse events and complaints, supporting FSCAs or recalls, keeping licenses current, maintaining records, and coordinating variations and 5-year renewals.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Medical Warehouse & Supply Chain",
+      to: "/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness",
+    },
+    {
+      label: "Registration & Dossier Strategy",
+      to: "/services/uae/mohap-medical-device-registration-and-dossier-strategy",
+    },
+    {
+      label: "Post-Market Vigilance & FSCA",
+      to: "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae",
+    },
+    {
+      label: "Changes, Variations & Renewals",
+      to: "/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+    },
+  ],
+  bottomCtaTitle: "Establish Independent UAE Local Applicant & MAH Governance",
+  bottomCtaDesc:
+    "Our specialists coordinate licensed medical warehouse interfaces, manage federal communications, and safeguard product registrations.",
+};
 
-  const challenges = [
-    "Does the local applicant hold an active MOHAP license for a medical warehouse or marketing office?",
-    "Does the regulatory agreement protect manufacturer IP while fulfilling statutory reporting duties?",
-    "Can the local applicant produce technical files immediately upon official MOHAP inspector request?",
-    "How quickly must the manufacturer notify the local applicant of design changes, safety alerts, or global recalls?",
-    "Are commercial distributor arrangements kept distinct from regulatory registration ownership?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uae-mohap-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UAE Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Licensed UAE Representation
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              UAE Local Applicant, Marketing Authorization Holder &amp; Regulatory Interface
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Local Representation Is a Regulatory Control Point - Not Only an Address. MOHAP requires the Marketing Authorization Holder company and product manufacturing sites to be registered before product registration, and the applicant for medical-equipment registration must be an appropriately licensed medical warehouse or marketing office. This makes the local regulatory interface central to both submission and lifecycle compliance.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Strengthen Your UAE Local Regulatory Interface <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Local MAH &amp; Representation Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Governance Philosophy:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We establish who owns each regulatory action, what information must be available locally, how quickly safety or change information must flow, and how local records remain synchronized with the manufacturer's controlled technical documentation.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish Independent UAE Local Applicant & MAH Governance"
-        description="Our In-Kingdom specialists coordinate licensed medical warehouse interfaces, manage MOHAP communications, and safeguard product registrations."
-      />
-    </>
-  );
+function UAELocalApplicantPage() {
+  return <UaeSubpageLayout data={PAGE_DATA} />;
 }

@@ -1,46 +1,42 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  AlertTriangle,
   ArrowRight,
   Award,
   BookOpen,
   Building2,
   CheckCircle2,
-  ChevronRight,
+  ChevronDown,
   ExternalLink,
-  Factory,
   FileCheck2,
   FileText,
   FlaskConical,
-  Globe2,
-  HelpCircle,
-  Layers,
+  Languages,
   Monitor,
-  Package,
   RefreshCw,
+  Scale,
   Search,
-  Shield,
+  Send,
+  ShieldAlert,
   ShieldCheck,
-  Stethoscope,
   Syringe,
   Target,
   TrendingUp,
-  Truck,
   UserCheck,
   Users,
-  Activity,
-  AlertTriangle,
-  Scale,
-  Languages,
-  Clock,
-  Landmark,
-  Network,
-  ShieldAlert,
-  Handshake,
-  Check,
-  FileCode,
 } from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
-import uaeHeroImg from "@/assets/uae-hero-clean.optimized.webp";
+import {
+  CosmeticReveal,
+  InteractiveComplianceFlowchart,
+  type FlowStage,
+} from "@/components/site/CosmeticsRichElements";
+import uaeSkylineImg from "@/assets/uae-hero-dubai.optimized.webp";
+import uaeCleanImg from "@/assets/uae-hero-clean.optimized.webp";
+import {
+  ClientFeedbackSpotlightBand,
+  EditorialStatsBand,
+} from "@/components/site/EditorialCredibilityBand";
 
 export const Route = createFileRoute("/services/uae-mohap-medical-device-registration-consulting")({
   head: () => ({
@@ -51,31 +47,63 @@ export const Route = createFileRoute("/services/uae-mohap-medical-device-registr
       {
         name: "description",
         content:
-          "Expert UAE MOHAP medical device consulting: classification, MAH interface, technical file compilation, and post-market vigilance in the Emirates.",
+          "Expert UAE MOHAP & Emirates Drug Establishment (EDE) medical device consulting: classification, MAH interface, technical file compilation, and post-market vigilance.",
       },
       { property: "og:title", content: "UAE MOHAP Medical Device Consultant | NKB Regovanta" },
-      { property: "og:description", content: "Expert UAE MOHAP medical device consulting: classification, MAH interface, technical file compilation, and post-market vigilance in the Emirates." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uae-mohap-medical-device-registration-consulting" },
+      {
+        property: "og:description",
+        content:
+          "Expert UAE MOHAP & Emirates Drug Establishment (EDE) medical device consulting: classification, MAH interface, technical file compilation, and post-market vigilance.",
+      },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uae-mohap-medical-device-registration-consulting",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "UAE MOHAP Medical Device Consultant | NKB Regovanta" },
-      { name: "twitter:description", content: "Expert UAE MOHAP medical device consulting: classification, MAH interface, technical file compilation, and post-market vigilance in the Emirates." },
+      {
+        name: "twitter:description",
+        content:
+          "Expert UAE MOHAP & Emirates Drug Establishment (EDE) medical device consulting: classification, MAH interface, technical file compilation, and post-market vigilance.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uae-mohap-medical-device-registration-consulting" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uae-mohap-medical-device-registration-consulting",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "UAE MOHAP & EDE Medical Device Regulatory Consulting",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
+          serviceType: "MOHAP & EDE Medical Device Registration & Market Access Consulting",
+          description:
+            "Comprehensive UAE MOHAP and Emirates Drug Establishment (EDE) regulatory consulting for Medical Devices and IVDs including classification, technical files, and local representation.",
+          areaServed: "United Arab Emirates",
+        }),
+      },
+    ],
   }),
   component: UAEHubPage,
 });
 
-/* ─────────────────────────────────────────────────────────────
-   DATA DEFINITIONS MATCHING MOCKUP & COMPREHENSIVE TEXT
-───────────────────────────────────────────────────────────── */
-
 const heroChecklist = [
-  "MOHAP Regulatory Strategy & Classification",
+  "MOHAP / EDE Regulatory Strategy & Classification",
   "Testing Strategy & Laboratory Coordination",
-  "MOHAP Medical Device Registration & Dossier",
+  "Medical Device Registration & Dossier Strategy",
   "IVD Registration & Performance Evidence",
   "UAE Local Applicant & MAH Coordination",
   "Post-Market Monitoring, Vigilance & Field Actions",
@@ -87,87 +115,115 @@ const trustBarItems = [
   {
     icon: Target,
     title: "End-to-End Support",
-    desc: "From classification to registration & post-market vigilance",
+    desc: "From classification to registration and post-market vigilance",
   },
   {
     icon: FileCheck2,
-    title: "MOHAP Portal Expertise",
-    desc: "Specialized in MOHAP electronic services & dossier filings",
+    title: "MOHAP & EDE Portal Expertise",
+    desc: "Specialized in UAE electronic services and dossier filings",
   },
   {
     icon: UserCheck,
     title: "Local Presence in UAE",
-    desc: "Licensed medical warehouse & marketing office interface",
+    desc: "Licensed medical warehouse and marketing office interface",
   },
   {
     icon: TrendingUp,
     title: "Structured Market Access",
-    desc: "Proven submission pathways for seamless market entry",
+    desc: "Proven submission pathways for seamless UAE market entry",
   },
   {
     icon: Award,
     title: "Compliance You Can Trust",
-    desc: "Strict adherence to UAE federal health regulations",
+    desc: "Strict adherence to Federal Decree-Law No. 38 of 2024",
   },
 ];
 
 const quickNavItems = [
-  { title: "Regulatory Strategy", to: "/services/uae/uae-mohap-regulatory-strategy-and-product-classification", icon: Target },
-  { title: "MOHAP Dossier Submission", to: "/services/uae/mohap-medical-device-registration-and-dossier-strategy", icon: FileText },
-  { title: "Local MAH & AR Services", to: "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface", icon: Users },
-  { title: "Technical Documentation", to: "/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap", icon: BookOpen },
-  { title: "Testing & Laboratory", to: "/services/uae/testing-strategy-and-laboratory-coordination-uae", icon: FlaskConical },
-  { title: "Post-Market Compliance", to: "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae", icon: ShieldCheck },
-  { title: "Change & Lifecycle", to: "/services/uae/changes-variations-renewal-and-lifecycle-support-uae", icon: RefreshCw },
-  { title: "MOIAT / ECAS Assessment", to: "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable", icon: Award },
-];
-
-const services13 = [
   {
-    num: "1",
-    id: "sec-1",
+    title: "Regulatory Strategy",
     to: "/services/uae/uae-mohap-regulatory-strategy-and-product-classification",
     icon: Target,
-    title: "1. Regulatory Strategy\n& Classification",
+  },
+  {
+    title: "Registration & Dossier",
+    to: "/services/uae/mohap-medical-device-registration-and-dossier-strategy",
+    icon: FileText,
+  },
+  {
+    title: "Local MAH & AR",
+    to: "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+    icon: Users,
+  },
+  {
+    title: "Technical Files",
+    to: "/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap",
+    icon: BookOpen,
+  },
+  {
+    title: "Testing & Labs",
+    to: "/services/uae/testing-strategy-and-laboratory-coordination-uae",
+    icon: FlaskConical,
+  },
+  {
+    title: "Post-Market Vigilance",
+    to: "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Changes & Renewals",
+    to: "/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
+    icon: RefreshCw,
+  },
+  {
+    title: "MOIAT / ECAS",
+    to: "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+    icon: Award,
+  },
+];
+
+const services14 = [
+  {
+    num: "01",
+    to: "/services/uae/uae-mohap-regulatory-strategy-and-product-classification",
+    icon: Target,
+    title: "Regulatory Strategy & Classification",
     bullets: [
       "Product classification (Class I, II, III, IV) based on risk",
       "Identification of applicable guidance and technical requirements",
-      "Regulatory roadmap with timelines and deliverables",
-      "Gap assessment & MOHAP classification letter application",
+      "Regulatory roadmap with deliverables and evidence mapping",
+      "Gap assessment & official classification letter application",
     ],
   },
   {
-    num: "2",
-    id: "sec-2",
+    num: "02",
     to: "/services/uae/mohap-medical-device-registration-and-dossier-strategy",
     icon: FileText,
-    title: "2. MOHAP Registration\n& Dossier Strategy",
+    title: "MOHAP / EDE Registration & Dossier Strategy",
     bullets: [
-      "MOHAP account setup & product profile creation",
+      "Portal account setup & product profile creation",
       "Online application data entry & administrative filing",
-      "Dossier compilation, free-sale certificate & CE review",
-      "Technical committee tracking, queries & approval",
+      "Dossier compilation, Free Sale Certificate & CE review",
+      "Technical committee tracking, queries & approval handover",
     ],
   },
   {
-    num: "3",
-    id: "sec-3",
+    num: "03",
     to: "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
     icon: Users,
-    title: "3. Local Applicant (MAH)\n& Representation",
+    title: "Local Applicant (MAH) & Representation",
     bullets: [
       "Licensed medical warehouse / marketing office interface",
-      "Submission, follow-up & tracking with MOHAP",
+      "Submission, follow-up & tracking with federal authorities",
       "Receipt of official communications & technical queries",
       "Liaison during technical review, renewals & transfers",
     ],
   },
   {
-    num: "4",
-    id: "sec-4",
+    num: "04",
     to: "/services/uae/technical-documentation-and-safety-performance-evidence-uae-mohap",
     icon: BookOpen,
-    title: "4. Technical Documentation\n& Review",
+    title: "Technical Documentation & Review",
     bullets: [
       "Device description, intended use & specifications",
       "Design & manufacturing information review",
@@ -176,24 +232,22 @@ const services13 = [
     ],
   },
   {
-    num: "5",
-    id: "sec-5",
+    num: "05",
     to: "/services/uae/testing-strategy-and-laboratory-coordination-uae",
     icon: FlaskConical,
-    title: "5. Testing Strategy &\nLaboratory Coordination",
+    title: "Testing Strategy & Laboratory Coordination",
     bullets: [
       "Test plan based on risk & device classification",
       "Electrical safety, EMC, performance & reliability",
       "Biocompatibility & sterilization validation review",
-      "MOHAP sample & Certificate of Analysis readiness",
+      "Sample & Certificate of Analysis readiness where requested",
     ],
   },
   {
-    num: "6",
-    id: "sec-6",
+    num: "06",
     to: "/services/uae/ivd-registration-and-performance-evidence-uae",
     icon: Syringe,
-    title: "6. IVD Registration &\nPerformance Evidence",
+    title: "IVD Registration & Performance Evidence",
     bullets: [
       "IVD classification (Class I, II, III, IV) by risk rules",
       "Analytical & clinical performance evidence review",
@@ -202,119 +256,241 @@ const services13 = [
     ],
   },
   {
-    num: "7",
-    id: "sec-7",
+    num: "07",
     to: "/services/uae/samd-software-ai-and-cybersecurity-uae-mohap",
     icon: Monitor,
-    title: "7. SaMD / Software /\nAI & Cybersecurity",
+    title: "SaMD, Software, AI & Cybersecurity",
     bullets: [
-      "SaMD classification & MOHAP submission strategy",
-      "Software life cycle documentation (IEC 62304)",
+      "SaMD classification & federal submission strategy",
+      "Software lifecycle documentation (IEC 62304)",
       "Cybersecurity risk management & data protection",
       "AI/ML algorithmic transparency & clinical validation",
     ],
   },
   {
-    num: "8",
-    id: "sec-8",
+    num: "08",
     to: "/services/uae/labeling-ifu-packaging-and-market-claim-compliance-uae",
     icon: Languages,
-    title: "8. Labeling, IFU, UDI &\nAdvertising Compliance",
+    title: "Labeling, IFU, UDI & Market Claims",
     bullets: [
-      "Arabic & English labeling / IFU preparation",
-      "UDI registration & database submission readiness",
-      "Packaging compliance & symbol standardisation",
-      "Advertising & promotional material review",
+      "Arabic & English labeling and IFU preparation",
+      "UDI barcode verification & database readiness",
+      "Packaging compliance & symbol standardization",
+      "Advertising & promotional brochure review",
     ],
   },
   {
-    num: "9",
-    id: "sec-9",
+    num: "09",
     to: "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae",
     icon: ShieldCheck,
-    title: "9. Post-Market Surveillance,\nVigilance & FSCA",
+    title: "Post-Market Surveillance, Vigilance & FSCA",
     bullets: [
       "PMS plan development & complaint triage",
-      "Adverse event reporting to MOHAP pharmacovigilance",
+      "Adverse event reporting to UAE vigilance channels",
       "Field Safety Corrective Actions (FSCA) & recall support",
-      "Trend analysis & annual PMS reporting",
+      "Trend analysis & periodic PMS reporting",
     ],
   },
   {
     num: "10",
-    id: "sec-10",
     to: "/services/uae/qms-inspection",
     icon: Search,
-    title: "10. Inspection & QMS\nReadiness",
+    title: "QMS & Establishment Inspection Readiness",
     bullets: [
       "Pre-audit gap assessment & mock inspections",
-      "QMS readiness (ISO 13485 / GHTF guidelines)",
+      "QMS readiness (ISO 13485 & UAE GDP guidelines)",
       "Internal audit & medical warehouse review support",
-      "Supplier & CAPA audit readiness & close-out",
+      "Supplier & CAPA audit readiness and close-out",
     ],
   },
   {
     num: "11",
-    id: "sec-11",
     to: "/services/uae/changes-variations-renewal-and-lifecycle-support-uae",
     icon: RefreshCw,
-    title: "11. Change, Variation &\nRenewal Support",
+    title: "Changes, Variations & Renewal Support",
     bullets: [
       "Change classification & regulatory impact assessment",
-      "Variation submission in MOHAP electronic system",
-      "Product registration & license renewal planning",
+      "Variation submission in UAE electronic system",
+      "5-year product registration renewal planning",
       "Technical file update & lifecycle maintenance",
     ],
   },
   {
     num: "12",
-    id: "sec-12",
     to: "/services/uae/mohap-queries-deficiency-response-and-technical-review-support",
     icon: AlertTriangle,
-    title: "12. Queries, Deficiency\nResponse & Review Support",
+    title: "Queries, Deficiency Response & Review Support",
     bullets: [
-      "Handling MOHAP inquiries & deficiency requests",
-      "Technical rebuttal & evidence drafting",
+      "Handling federal inquiries & deficiency requests",
+      "Technical rebuttal & scientific evidence drafting",
       "Technical review committee liaison support",
-      "Document re-submission & time-bound closure",
+      "Document re-submission & structured closure",
     ],
   },
   {
     num: "13",
-    id: "sec-13",
     to: "/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness",
     icon: Building2,
-    title: "13. Medical Warehouse &\nLocal Supply Chain",
+    title: "Medical Warehouse & Local Supply Chain",
     bullets: [
       "Licensed medical warehouse & marketing office review",
-      "Local site registration & MOHAP operating scope",
+      "Local site registration & federal operating scope",
       "Storage, distribution & traceability governance",
       "Commercial launch readiness & handover",
     ],
   },
+  {
+    num: "14",
+    to: "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+    icon: Award,
+    title: "ECAS / MOIAT Conformity Assessment",
+    bullets: [
+      "Separate MOIAT applicability screening for electronics",
+      "Low Voltage, RoHS & wireless standard review",
+      "ISO/IEC 17025 & CB Scheme test-report readiness",
+      "Certificate of Conformity (CoC) customs alignment",
+    ],
+  },
 ];
 
-const processSteps = [
-  { step: "1", title: "Strategy & Classification", desc: "Confirm product status, intended purpose, classification and UAE market route." },
-  { step: "2", title: "Local Applicant Setup", desc: "Establish licensed medical warehouse / MAH and manufacturing site registration." },
-  { step: "3", title: "Dossier Prep & Submission", desc: "Compile technical file, certificates, FSC, and submit via MOHAP portal." },
-  { step: "4", title: "MOHAP Review & Queries", desc: "Respond to technical committee questions, sample requests, and evidence gaps." },
-  { step: "5", title: "Approval & Registration", desc: "Receive official MOHAP Medical Equipment Registration Certificate." },
-  { step: "6", title: "Post-Market & Lifecycle", desc: "Maintain vigilance, PMS, variations, renewals, and supply-chain controls." },
+const uaeFlowStages: FlowStage[] = [
+  {
+    step: "01",
+    title: "Strategy & Classification",
+    shortDesc: "Status & Risk Class",
+    typicalTiming: "Stage 01",
+    owner: "Regulatory Strategy Lead",
+    detail:
+      "Confirm medical device qualification, intended purpose, risk class (I-IV), and whether separate MOIAT/ECAS screening is needed before filing.",
+    deliverables: [
+      "Product qualification memo",
+      "Risk class & grouping matrix",
+      "Official classification letter submission",
+    ],
+    learnMoreTo: "/services/uae/uae-mohap-regulatory-strategy-and-product-classification",
+    learnMoreLabel: "Explore Classification",
+  },
+  {
+    step: "02",
+    title: "Local Applicant Setup",
+    shortDesc: "MAH & Site Licensing",
+    typicalTiming: "Stage 02",
+    owner: "UAE Local Interface",
+    detail:
+      "Verify the Marketing Authorization Holder (MAH), manufacturing site registration, and licensed medical warehouse or marketing office permissions.",
+    deliverables: [
+      "MAH company & site registration",
+      "Authorized agreement alignment",
+      "Warehouse operating-scope check",
+    ],
+    learnMoreTo: "/services/uae/uae-local-applicant-marketing-authorization-holder-and-regulatory-interface",
+    learnMoreLabel: "Explore MAH Setup",
+  },
+  {
+    step: "03",
+    title: "Dossier Prep & Filing",
+    shortDesc: "Electronic Submission",
+    typicalTiming: "Stage 03",
+    owner: "Technical Documentation Team",
+    detail:
+      "Compile technical files, authenticated Free Sale Certificates, CE/FDA reference approvals, ISO 13485 certificates, and bilingual artwork for electronic submission.",
+    deliverables: [
+      "Cross-checked registration dossier",
+      "FSC & QMS certificate package",
+      "Arabic / English labels & brochures",
+    ],
+    learnMoreTo: "/services/uae/mohap-medical-device-registration-and-dossier-strategy",
+    learnMoreLabel: "Explore Dossier Strategy",
+  },
+  {
+    step: "04",
+    title: "Review & Queries",
+    shortDesc: "Committee Response",
+    typicalTiming: "Stage 04",
+    owner: "Regulatory Affairs Lead",
+    detail:
+      "Address federal technical evaluation committee inquiries, sample or CoA requests, and supplementary safety/efficacy clarifications cleanly.",
+    deliverables: [
+      "Root-cause query response dossier",
+      "Sample & CoA coordination",
+      "Reconciled redline attachments",
+    ],
+    learnMoreTo: "/services/uae/mohap-queries-deficiency-response-and-technical-review-support",
+    learnMoreLabel: "Explore Query Response",
+  },
+  {
+    step: "05",
+    title: "Registration Issuance",
+    shortDesc: "Market Authorization",
+    typicalTiming: "Stage 05",
+    owner: "Federal Authority",
+    detail:
+      "Receive official UAE Medical Equipment Registration Certificate enabling legal customs clearance, importation, and commercial supply across all Emirates.",
+    deliverables: [
+      "Active Registration Certificate",
+      "Verified model & catalogue listing",
+      "Customs clearance readiness pack",
+    ],
+    learnMoreTo: "/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness",
+    learnMoreLabel: "Explore Supply Chain",
+  },
+  {
+    step: "06",
+    title: "Post-Market & Lifecycle",
+    shortDesc: "Vigilance & Renewals",
+    typicalTiming: "Stage 06",
+    owner: "PMS & QA Governance",
+    detail:
+      "Maintain ongoing complaint triage, adverse event reporting, FSCA readiness, pre-change variation checks, and 5-year registration renewals.",
+    deliverables: [
+      "PMS & vigilance escalation SOPs",
+      "Variation impact assessments",
+      "5-year renewal dossier control",
+    ],
+    learnMoreTo: "/services/uae/post-market-monitoring-vigilance-and-field-actions-uae",
+    learnMoreLabel: "Explore Vigilance",
+  },
+];
+
+const riskTiers = [
+  {
+    cls: "Class I",
+    level: "Low Risk",
+    desc: "Non-invasive general medical devices and basic lab consumables; still requires federal qualification, listing/registration verification, and clean labeling.",
+  },
+  {
+    cls: "Class II",
+    level: "Low-Moderate Risk",
+    desc: "Invasive short-term, measuring, sterile, or active devices requiring ISO 13485 QMS, conformity declarations, and verified test/performance evidence.",
+  },
+  {
+    cls: "Class III",
+    level: "Moderate-High Risk",
+    desc: "Long-term invasive, active therapeutic, or high-impact diagnostic devices requiring robust clinical evaluation, risk controls, and technical review.",
+  },
+  {
+    cls: "Class IV",
+    level: "Highest Risk",
+    desc: "Critical implantable, life-sustaining, or high-public-health-risk products facing comprehensive safety, clinical efficacy, and post-market scrutiny.",
+  },
 ];
 
 const faqs = [
   {
-    q: "Is ECAS the system used to register medical devices with MOHAP?",
-    a: "No. MOHAP medical-equipment registration is a separate federal health-regulatory service. ECAS is a MOIAT conformity-assessment scheme for products subject to UAE technical regulations. ECAS may be separately relevant to some products or electrical components, but it is not the MOHAP medical-device registration portal.",
+    q: "What is the role of the Emirates Drug Establishment (EDE) versus MOHAP for medical devices?",
+    a: "Under Federal Decree-Law No. (38) of 2024 (effective January 2, 2025), federal regulatory authority for medical products, medical devices, and IVDs transitioned from the Ministry of Health and Prevention (MOHAP) to the Emirates Drug Establishment (EDE). Existing legacy MOHAP registrations continue transitioning into the unified federal framework while local health authorities (DHA and DoH) regulate healthcare facilities and clinicians rather than issuing device marketing approvals.",
   },
   {
-    q: "Do medical devices need a MOHAP classification before registration?",
-    a: "MOHAP offers a formal product-classification service that determines whether a product requires MOHAP registration and identifies the applicable classification/category. It is particularly useful where regulatory status, claims, accessories or borderline characteristics need formal clarification.",
+    q: "Is ECAS the system used to register medical devices with MOHAP / EDE?",
+    a: "No. Federal medical-equipment registration is a separate health-regulatory service. ECAS is a MOIAT conformity-assessment scheme for products subject to UAE technical regulations. ECAS may be separately relevant to some products or electrical components, but it is not the federal medical-device registration portal.",
+  },
+  {
+    q: "Do medical devices need a formal classification before registration?",
+    a: "The federal product-classification service determines whether a product requires medical-device registration and identifies the applicable classification/category. It is particularly useful where regulatory status, claims, accessories, or borderline characteristics need formal clarification.",
   },
   {
     q: "Who can submit a medical-equipment registration application in the UAE?",
-    a: "MOHAP requires the Marketing Authorization Holder company and manufacturing site to be registered before product registration, and the applicant for medical-equipment registration must be an appropriately licensed medical warehouse or marketing office in the UAE.",
+    a: "The Marketing Authorization Holder company and manufacturing site must be registered before product registration, and the applicant for medical-equipment registration must be an appropriately licensed medical warehouse or marketing office in the UAE.",
   },
   {
     q: "What evidence is typically important for UAE medical-device registration?",
@@ -322,15 +498,15 @@ const faqs = [
   },
   {
     q: "Can existing CE or FDA evidence be used for UAE registration?",
-    a: "Yes. Existing international certification and technical evidence are highly valuable and MOHAP documentation specifically references evidence such as CE (EU MDR/IVDR), US FDA 510(k), and PMA depending on classification. The evidence must cover the exact device, manufacturer, and models submitted.",
+    a: "Yes. Existing international certification and technical evidence are highly valuable and UAE regulatory documentation specifically references evidence such as CE (EU MDR/IVDR), US FDA 510(k), and PMA depending on classification. The evidence must cover the exact device, manufacturer, and models submitted.",
   },
   {
-    q: "Can MOHAP request samples or laboratory analysis?",
-    a: "Yes. MOHAP service documentation indicates that physical product samples, Certificate of Analysis (CoA), and laboratory analysis may be requested depending on the medical equipment type and risk class.",
+    q: "Can the UAE authority request samples or laboratory analysis?",
+    a: "Yes. Service documentation indicates that physical product samples, Certificate of Analysis (CoA), and laboratory analysis may be requested depending on the medical equipment type and risk class.",
   },
   {
     q: "Can NKB Regovanta coordinate laboratory testing for the UAE?",
-    a: "Yes. We define the regulatory testing gap, coordinate with established accredited laboratories where testing is required, review protocols, and ensure the resulting reports support the UAE technical dossier.",
+    a: "Yes. We define the regulatory testing gap, coordinate with established accredited external laboratories where testing is required, review protocols, and ensure the resulting reports support the UAE technical dossier.",
   },
   {
     q: "How should software or AI-based devices (SaMD) be approached in the UAE?",
@@ -338,489 +514,137 @@ const faqs = [
   },
   {
     q: "What happens when a device changes after UAE registration?",
-    a: "The change should be assessed before implementation. Design, software, manufacturing, supplier, labeling, intended-purpose and certificate changes may require technical file updates, variation submissions, or registration amendments with MOHAP.",
+    a: "The change should be assessed before implementation. Design, software, manufacturing, supplier, labeling, intended-purpose, and certificate changes may require technical file updates, variation submissions, or registration amendments.",
   },
   {
     q: "Does registration end the compliance obligation?",
-    a: "No. Registered devices remain subject to post-marketing monitoring, customer complaint triage, adverse incident reporting to MOHAP, maintenance of local establishment licenses, and 5-year registration renewals.",
+    a: "No. Registered devices remain subject to post-marketing monitoring, customer complaint triage, adverse incident reporting, maintenance of local establishment licenses, and 5-year registration renewals.",
   },
 ];
 
 function UAEHubPage() {
-  return (
-    <div className="bg-white min-h-screen text-slate-800">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "name": "UAE MOHAP Medical Device Regulatory Consulting",
-            "provider": {
-              "@type": "Organization",
-              "name": "NKB Regovanta",
-              "url": "https://www.nkbregovanta.com"
-            },
-            "serviceType": "MOHAP Medical Device Registration & Market Access Consulting",
-            "description": "Comprehensive UAE MOHAP regulatory consulting for Medical Devices and IVDs including classification, technical files, and local representation.",
-            "areaServed": "United Arab Emirates"
-          })
-        }}
-      />
-      {/* ══════════════════════════════════════════════════════════════════
-          1. HERO SECTION (Matching Picture Mockup with Dubai Graphic)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="relative bg-white pt-8 pb-12 border-b border-gray-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7">
-              <h1 data-lock-h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
+  return (
+    <div className="bg-white min-h-screen text-[#16263d]">
+      {/* ══════════════════════════════════════════════════════════════════
+          1. DRAMATIC FULL-BLEED OBSIDIAN-SAPPHIRE DUBAI SKYLINE HERO
+             (Unique layout distinct from USA, EU, UK, Canada, Aus, Brazil, KSA)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden bg-[#040d1b] text-white">
+        <div className="absolute inset-0">
+          <img
+            src={uaeSkylineImg}
+            alt="UAE Dubai Skyline MOHAP and Emirates Drug Establishment Medical Device Registration"
+            className="h-full w-full object-cover object-right opacity-45"
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#040d1b] via-[#061830]/92 to-[#062b3d]/55" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#040d1b] to-transparent" />
+        </div>
+        <div className="pointer-events-none absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-[#d4b06a] via-[#f3dca6] to-[#0b7261]" />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-12 lg:pt-20 lg:pb-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <CosmeticReveal direction="left" className="lg:col-span-8 space-y-5">
+              <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
+                <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f3dca6]">
+                  United Arab Emirates · MOHAP &amp; Emirates Drug Establishment (EDE)
+                </span>
+              </div>
+
+              <h1
+                data-lock-h1
+                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.15rem] leading-[1.06] tracking-tight text-white"
+              >
                 UAE MOHAP Medical Device Registration &amp; Market Access
               </h1>
-              <p className="text-[14.5px] sm:text-[16px] font-bold text-[#0b7261] mb-3">
-                Your Partner for Successful Market Access in UAE
-              </p>
-              <p className="text-[12.5px] sm:text-[13px] text-gray-600 font-medium leading-relaxed mb-6 max-w-2xl">
-                We help medical device, IVD and software manufacturers achieve MOHAP registration and market access with the right strategy, robust documentation and regulatory expertise for a faster and smoother entry in the UAE.
+
+              <p className="text-base sm:text-lg font-bold text-[#6ee7b7]">
+                Your Partner for Successful Market Access in the Emirates
               </p>
 
-              {/* 8 Checkmarks (2 columns of 4) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 mb-7">
+              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
+                We help medical device, IVD, and software manufacturers navigate federal registration under Federal Decree-Law No. 38 of 2024 (MOHAP transitioning to the Emirates Drug Establishment) with defensible strategy, robust technical documentation, and licensed local representation across the UAE.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-1 max-w-2xl">
                 {heroChecklist.map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-[11.5px] sm:text-[12px] text-gray-700 font-medium">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#0b7261] shrink-0" />
+                  <div
+                    key={item}
+                    className="flex items-center gap-2 text-xs sm:text-[13px] font-medium text-blue-50/95"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#d4b06a]" />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
 
-              {/* 2 Buttons */}
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap gap-3.5 pt-3">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[12.5px] font-bold px-5 py-2.5 rounded-md transition-all shadow-xs"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#040d1b] shadow-lg transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
                 >
-                  Discuss Your UAE Strategy <ArrowRight className="h-3.5 w-3.5" />
+                  <Send className="h-4 w-4" /> Discuss Your UAE Strategy
                 </Link>
                 <a
-                  href="#sec-1"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 border border-gray-300 text-navy text-[12.5px] font-bold px-5 py-2.5 rounded-md transition-all"
+                  href="#uae-services"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-all hover:bg-white/20"
                 >
-                  Our UAE Services <ArrowRight className="h-3.5 w-3.5" />
+                  Explore 14 UAE Services <ArrowRight className="h-4 w-4 text-[#f3dca6]" />
                 </a>
               </div>
-            </div>
+            </CosmeticReveal>
 
-            {/* Right Dubai Graphic with Flag, MOHAP Emblem, and Laptop */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[460px] rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 bg-white">
-                <img
-                  width={1792}
-                  height={1195}
-                  src={uaeHeroImg}
-                  alt="MOHAP Medical Device Registration UAE Dubai Burj Khalifa Flag and ECAS"
-                  className="w-full h-auto object-cover rounded-xl"
-                  loading="eager"
-                />
+            <CosmeticReveal direction="right" className="lg:col-span-4">
+              <div className="rounded-2xl border border-[#d4b06a]/45 bg-[#07182d]/80 p-6 backdrop-blur-md shadow-2xl space-y-4">
+                <div className="flex items-center justify-between border-b border-white/15 pb-3">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#f3dca6]">
+                    Federal Law Update
+                  </span>
+                  <Scale className="h-4.5 w-4.5 text-[#d4b06a]" />
+                </div>
+                <p className="font-display text-lg font-extrabold text-white leading-snug">
+                  Federal Decree-Law No. 38 of 2024
+                </p>
+                <p className="text-xs sm:text-[13px] leading-relaxed text-blue-100/90">
+                  Effective January 2, 2025, medical device and IVD regulatory oversight shifted from MOHAP to the{" "}
+                  <strong className="text-white">Emirates Drug Establishment (EDE)</strong> across all Emirates, including Free Zones.
+                </p>
+                <a
+                  href="https://www.ede.gov.ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6ee7b7] hover:text-white transition-colors"
+                >
+                  ede.gov.ae <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
-            </div>
+            </CosmeticReveal>
           </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
-          2. TRUST STATS BAR (5 Circular Badges - Matching Picture Mockup)
+          2. 5-ITEM STRENGTHS STRIP
       ══════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] border-y border-[#c29b57]/30 py-6 sm:py-7 text-white">
-        <div className="pointer-events-none absolute -top-20 left-1/4 h-48 w-48 rounded-full bg-[#3b82f6]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-48 w-48 rounded-full bg-[#c29b57]/15 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#071b2d] via-[#0b2a40] to-[#0a4a42] border-y border-[#d4b06a]/35 py-7 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {trustBarItems.map((item) => (
               <div
                 key={item.title}
-                className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
+                className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/60 hover:bg-white/[0.1]"
               >
-                <div className="w-9 h-9 rounded-xl border border-[#d4b06a]/35 bg-white/10 flex items-center justify-center shrink-0 text-[#d4b06a]">
+                <div className="w-9 h-9 rounded-xl border border-[#d4b06a]/40 bg-white/10 flex items-center justify-center shrink-0 text-[#f3dca6]">
                   <item.icon className="h-4.5 w-4.5" strokeWidth={2} />
                 </div>
                 <div>
-                  <p className="font-display text-sm sm:text-[15px] font-black text-white leading-snug">{item.title}</p>
-                  <p className="text-[11px] font-medium text-blue-100/80 leading-snug mt-1">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          3. UAE REGULATORY ARCHITECTURE CALLOUT BOX (MOHAP vs MOIAT / ECAS)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-8 bg-slate-50 border-b border-gray-200/80">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="p-6 rounded-2xl bg-white border border-gray-200 shadow-sm">
-            <h3 className="text-center text-sm sm:text-base font-extrabold text-navy tracking-wide uppercase mb-5">
-              UAE Regulatory Architecture
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Left: MOHAP MEDICAL DEVICE ROUTE */}
-              <div className="p-5 rounded-xl border-2 border-[#0b7261]/80 bg-teal-50/30">
-                <h4 className="text-xs sm:text-[13px] font-extrabold text-[#0b7261] uppercase tracking-wider mb-3">
-                  MOHAP Medical Device Route
-                </h4>
-                <ul className="space-y-2 text-xs text-navy/85 font-medium">
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0b7261] shrink-0 mt-1.5" />
-                    <span>Product classification letter</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0b7261] shrink-0 mt-1.5" />
-                    <span>Medical equipment registration</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0b7261] shrink-0 mt-1.5" />
-                    <span>Licensed medical warehouse / marketing office</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0b7261] shrink-0 mt-1.5" />
-                    <span>Technical, safety &amp; efficacy evidence</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0b7261] shrink-0 mt-1.5" />
-                    <span>Post-market monitoring</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Right: MOIAT / ECAS - WHERE APPLICABLE */}
-              <div className="p-5 rounded-xl border-2 border-amber-500/80 bg-amber-50/30">
-                <h4 className="text-xs sm:text-[13px] font-extrabold text-amber-700 uppercase tracking-wider mb-3">
-                  MOIAT / ECAS - Where Applicable
-                </h4>
-                <ul className="space-y-2 text-xs text-navy/85 font-medium">
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0 mt-1.5" />
-                    <span>Separate UAE conformity-assessment program</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0 mt-1.5" />
-                    <span>Applies to products subject to MOIAT technical regulations</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0 mt-1.5" />
-                    <span>Not the MOHAP medical-device registration portal</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0 mt-1.5" />
-                    <span>Assess applicability by product and component</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0 mt-1.5" />
-                    <span>Can require accredited test evidence</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <p className="text-center text-[11px] text-gray-500 italic mt-4">
-              MOHAP registration and MOIAT/ECAS are separate regulatory systems; ECAS should be assessed only where separately applicable.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          4. CORE UAE MOHAP & ECAS REGULATORY SERVICES (Quick Navigation Bar)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="bg-white border-b border-gray-200/80 py-5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-4">
-            <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider">
-              Our Core UAE MOHAP &amp; Regulatory Services
-            </h3>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 text-center">
-            {quickNavItems.map((item, idx) => (
-              <Link
-                key={idx}
-                to={item.to}
-                className="p-2.5 rounded-xl bg-slate-50 border border-gray-200/90 hover:border-teal-400 hover:shadow-2xs transition-all flex flex-col items-center justify-center group"
-              >
-                <item.icon className="h-4 w-4 text-[#0b7261] mb-1.5 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold text-navy leading-tight">{item.title}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          5. 13 SERVICE CARDS GRID (Matching Picture Mockup)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-12 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-[26px] font-extrabold text-navy tracking-tight">
-              Complete UAE MOHAP Regulatory Services Suite
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {services13.map((card) => (
-              <div
-                key={card.num}
-                className="flex flex-col justify-between p-4 rounded-xl border border-gray-200/90 bg-white hover:shadow-md hover:border-teal-300 transition-all duration-200 shadow-2xs group"
-              >
-                <div>
-                  <div className="w-8 h-8 rounded-full border border-gray-300 bg-slate-50 flex items-center justify-center mb-2.5 text-navy shadow-2xs">
-                    <card.icon className="h-4 w-4 text-[#0b7261]" strokeWidth={2} />
-                  </div>
-                  <h3 className="text-xs font-extrabold text-navy leading-snug whitespace-pre-line mb-2.5">
-                    {card.title}
-                  </h3>
-                  <ul className="space-y-1 text-[10.5px] text-gray-600 font-medium leading-tight mb-3">
-                    {card.bullets.map((b, idx) => (
-                      <li key={idx} className="flex items-start gap-1">
-                        <span className="text-gray-400 font-bold">•</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-2.5 mt-2.5 border-t border-gray-100">
-                  <Link
-                    to={card.to}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0b7261] hover:text-[#095c4e] group-hover:translate-x-0.5 transition-transform"
-                  >
-                    Learn more <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          6. PROCESS FLOW (6 Steps - Matching Picture Mockup)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-10 bg-slate-50 border-t border-b border-gray-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <h3 className="text-center text-lg sm:text-xl font-extrabold text-navy mb-6">
-            Our End-to-End MOHAP Registration Process
-          </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-            {processSteps.map((step, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200 text-center shadow-2xs flex flex-col items-center">
-                <div className="w-8 h-8 rounded-full bg-navy text-[#f5c754] flex items-center justify-center text-xs font-bold mb-2.5">
-                  {step.step}
-                </div>
-                <h4 className="text-[11.5px] font-extrabold text-navy mb-1">{step.title}</h4>
-                <p className="text-[10px] text-gray-500 leading-tight">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          7. WHY CHOOSE NKB (Dark Navy Card) + READY TO ENTER (Green Card)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-10 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Left: Why Choose NKB Regovanta for UAE? */}
-            <div className="lg:col-span-6 p-6 rounded-2xl bg-[#051833] text-white shadow-xl flex flex-col justify-between">
-              <div>
-                <h3 className="text-lg font-extrabold text-white mb-4">
-                  Why Choose NKB Regovanta for UAE?
-                </h3>
-                <div className="space-y-2.5">
-                  {[
-                    "Deep expertise in MOHAP regulations & classification",
-                    "Clear distinction between MOHAP and MOIAT/ECAS requirements",
-                    "Strong local presence through licensed UAE partners",
-                    "Proven track record for MD, IVD, SaMD & AI devices",
-                    "End-to-end regulatory & post-market compliance support",
-                  ].map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-white/90">
-                      <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Ready to Enter the UAE Market? */}
-            <div className="lg:col-span-6 p-6 rounded-2xl bg-gradient-to-br from-emerald-800 to-[#0b7261] text-white shadow-xl flex flex-col justify-between">
-              <div>
-                <h3 className="text-lg font-extrabold text-white mb-2">
-                  Ready to Enter the UAE Market?
-                </h3>
-                <p className="text-xs text-white/90 mb-5 leading-relaxed">
-                  Partner with NKB Regovanta for seamless MOHAP registration, local applicant coordination, and market success.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-navy text-xs font-bold px-5 py-2.5 rounded-md transition-all shadow-xs"
-                >
-                  Contact Our UAE Experts Today! <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          8. DEEP-DIVE REGULATORY MODULES (Full Text Sections 1 to 13)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-14 bg-slate-50/70 border-t border-gray-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-3">
-              Comprehensive UAE MOHAP Regulatory &amp; Market Access
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium">
-              Explore our in-depth methodologies, strategic frameworks, and regulatory decision pathways for the United Arab Emirates.
-            </p>
-          </div>
-
-          {/* Section 1: Classification */}
-          <div id="sec-1" className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Module 01
-            </div>
-            <h3 className="text-xl font-extrabold text-navy mb-3">
-              1. Regulatory Strategy &amp; Product Classification
-            </h3>
-            <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              Classification Should Establish the Entire UAE Regulatory Route. The UAE pathway should begin with product qualification, intended purpose and the regulatory status of the product - not with a registration form. MOHAP's classification service can determine whether a product requires MOHAP registration and provides a formal classification outcome based on the information submitted.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Classification Elements</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Product qualification and regulatory-status assessment</li>
-                  <li>• Intended purpose, indication, claims and user-population review</li>
-                  <li>• Class I, II, III and IV classification assessment for medical equipment</li>
-                  <li>• Assessment of accessories, kits, systems and model families</li>
-                  <li>• Software / SaMD regulatory-status assessment</li>
-                </ul>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Our Support Scope</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Review of country-of-origin and reference-country regulatory status</li>
-                  <li>• Product catalogue, labels, leaflet and product-information readiness</li>
-                  <li>• Assessment of whether MOHAP registration is required</li>
-                  <li>• Assessment of whether another UAE authority may be relevant</li>
-                  <li>• Regulatory roadmap from classification through market entry</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold text-navy">Classification Principle:</p>
-                <p className="text-xs text-navy/80 font-medium">
-                  We do not treat classification as a label. We use it to determine evidence depth, registration route, local applicant requirements, technical documentation, testing, labeling and post-market obligations.
-                </p>
-              </div>
-              <Link
-                to="/services/uae/uae-mohap-regulatory-strategy-and-product-classification"
-                className="inline-flex items-center gap-1.5 bg-[#0b7261] hover:bg-[#095c4e] text-white text-xs font-bold px-4 py-2 rounded-md transition-all shrink-0 shadow-2xs"
-              >
-                Define Your UAE Regulatory Pathway →
-              </Link>
-            </div>
-          </div>
-
-          {/* Section 2: Registration */}
-          <div id="sec-2" className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Module 02
-            </div>
-            <h3 className="text-xl font-extrabold text-navy mb-3">
-              2. MOHAP Medical Device Registration &amp; Dossier Strategy
-            </h3>
-            <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              Registration Must Be Built Around a Consistent Regulatory Evidence Package. MOHAP registration enables medical equipment to be imported and traded in the UAE when the applicable conditions are met. A strong application depends on consistency between the local applicant, manufacturing site, product family, intended purpose, classification, country-of-origin evidence, conformity documentation, technical evidence and labeling.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Dossier Compilation</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Registration-readiness and route assessment</li>
-                  <li>• Application-form and administrative-data preparation</li>
-                  <li>• Manufacturer and manufacturing-site information review</li>
-                  <li>• Valid free-sale / registration certificate strategy</li>
-                  <li>• Country-of-origin and reference-market evidence review</li>
-                </ul>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Submission &amp; Defense</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• CE Declaration of Conformity and QMS certificate review</li>
-                  <li>• Product description, models, sizes, accessories and catalogue preparation</li>
-                  <li>• Safety and efficacy evidence strategy for higher-risk devices</li>
-                  <li>• Sample / certificate-of-analysis readiness where requested</li>
-                  <li>• MOHAP technical query and resubmission support</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold text-navy">Data Consistency Rule:</p>
-                <p className="text-xs text-navy/80 font-medium">
-                  We cross-check every major data point before submission: manufacturer name, product name, model list, intended purpose, classification, certificate scope, labels and technical evidence.
-                </p>
-              </div>
-              <Link
-                to="/services/uae/mohap-medical-device-registration-and-dossier-strategy"
-                className="inline-flex items-center gap-1.5 bg-[#0b7261] hover:bg-[#095c4e] text-white text-xs font-bold px-4 py-2 rounded-md transition-all shrink-0 shadow-2xs"
-              >
-                Prepare Your MOHAP Registration →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          9. FREQUENTLY ASKED QUESTIONS (10 Comprehensive FAQs)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-14 bg-white border-t border-gray-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-3">
-              Frequently Asked Questions (MOHAP &amp; UAE)
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium">
-              Key questions manufacturers ask when registering medical devices, IVDs and SaMD in the United Arab Emirates.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="p-5 rounded-2xl bg-slate-50 border border-gray-200/90 shadow-2xs flex flex-col justify-between">
-                <div>
-                  <h3 className="text-xs sm:text-sm font-extrabold text-navy mb-2 flex items-start gap-2">
-                    <HelpCircle className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span>{faq.q}</span>
-                  </h3>
-                  <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                    {faq.a}
+                  <p className="font-display text-sm sm:text-[15px] font-black text-white leading-snug">
+                    {item.title}
+                  </p>
+                  <p className="text-[11.5px] font-medium text-blue-100/85 leading-snug mt-1">
+                    {item.desc}
                   </p>
                 </div>
               </div>
@@ -830,12 +654,546 @@ function UAEHubPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
+          3. ABOUT MOHAP & EDE, LEGAL FRAMEWORK, OBLIGATIONS & WHY CHOOSE
+             (Placed UP TOP right after strengths strip - zero duplicates!)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="py-14 lg:py-16 bg-[#f4f7fc] border-b border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <CosmeticReveal direction="up" className="max-w-3xl">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+              UAE Regulatory Foundation
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-3">
+              United Arab Emirates Medical Device Regulatory Framework
+            </h2>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#16263d]">
+              Essential federal requirements every manufacturer should understand before appointing a local Marketing Authorization Holder, compiling an electronic dossier, or distributing devices in the UAE.
+            </p>
+          </CosmeticReveal>
+
+          {/* Row 1: About MOHAP & EDE + Mandatory Entry Pillars */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <CosmeticReveal direction="left" className="lg:col-span-7">
+              <div className="h-full rounded-2xl border border-[#1d355e] bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13386b] text-white p-7 sm:p-8 shadow-lg space-y-4">
+                <span className="inline-block border-b-2 border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#f3dca6]">
+                  Regulatory Authority
+                </span>
+                <h3 className="font-display text-2xl font-extrabold">
+                  About MOHAP &amp; Emirates Drug Establishment (EDE)
+                </h3>
+                <p className="text-sm sm:text-[15px] leading-relaxed text-blue-100/95">
+                  Under <strong>Federal Decree-Law No. (38) of 2024</strong> Governing Medical Products, Pharmacists and Pharmaceutical Establishments (effective January 2, 2025), federal oversight of medical devices, equipment, and In Vitro Diagnostics (IVDs) transitioned from the <strong>Ministry of Health and Prevention (MOHAP)</strong> to the newly empowered <strong>Emirates Drug Establishment (EDE)</strong>.
+                </p>
+                <p className="text-sm sm:text-[15px] leading-relaxed text-blue-100/90">
+                  The EDE operates as the single federal authority evaluating, classifying, and registering medical devices nationwide, including all Free Zones. Emirate-level authorities such as the <strong>Department of Health (DoH Abu Dhabi)</strong> and <strong>Dubai Health Authority (DHA)</strong> regulate healthcare facilities and clinicians, but do not issue federal device marketing approvals.
+                </p>
+                <div className="flex flex-wrap gap-5 pt-2">
+                  <a
+                    href="https://www.ede.gov.ae"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#f3dca6] hover:text-white transition-colors"
+                  >
+                    ede.gov.ae <ExternalLink className="h-4 w-4" />
+                  </a>
+                  <a
+                    href="https://mohap.gov.ae"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-200 hover:text-white transition-colors"
+                  >
+                    mohap.gov.ae <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="right" className="lg:col-span-5">
+              <div className="h-full rounded-2xl border border-[#c2d2e6] bg-white p-7 sm:p-8 shadow-sm space-y-4">
+                <span className="inline-block border-b-2 border-[#0b7261] pb-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0b7261]">
+                  Market Entry Prerequisites
+                </span>
+                <h3 className="font-display text-xl font-extrabold text-[#0e2448]">
+                  Core Access Pillars
+                </h3>
+                <ul className="space-y-3 text-sm text-[#16263d]">
+                  {[
+                    "Mandatory federal classification and medical device registration before import or sale.",
+                    "Registered Marketing Authorization Holder (MAH) and manufacturing site records.",
+                    "Licensed UAE medical warehouse or marketing office acting as local applicant.",
+                    "Reference-market approvals (CE MDR/IVDR, US FDA 510(k)/PMA) and ISO 13485 QMS.",
+                    "Anti-monopoly flexibility supporting multiple authorized importers under Decree-Law No. 38/2024.",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#0b7261] mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </CosmeticReveal>
+          </div>
+
+          {/* Row 2: Legal Framework, Post-Market Obligations & MOHAP vs ECAS */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <div className="rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-6 sm:p-7 shadow-xs space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.15em] text-[#0e2448]">
+                <Scale className="h-4 w-4 text-[#b48c46]" /> Legal Framework
+              </div>
+              <h3 className="font-display text-lg font-extrabold text-[#0e2448]">
+                Key UAE Medical Device Laws
+              </h3>
+              <ul className="space-y-2 text-sm text-[#16263d]">
+                <li>• Federal Decree-Law No. 38 of 2024 (EDE Transition)</li>
+                <li>• Medical Product &amp; Device Registration Rules</li>
+                <li>• Expanded SaMD, AI &amp; Wearable Definitions</li>
+                <li>• UAE Good Distribution Practice (GDP) Controls</li>
+                <li>• 5-Year Registration Renewal &amp; Variation Rules</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-[#c2d2e6] bg-white p-6 sm:p-7 shadow-xs space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.15em] text-[#0b7261]">
+                <ShieldCheck className="h-4 w-4" /> Lifecycle Duties
+              </div>
+              <h3 className="font-display text-lg font-extrabold text-[#0e2448]">
+                Post-Market &amp; Warehouse Obligations
+              </h3>
+              <ul className="space-y-2 text-sm text-[#16263d]">
+                <li>• Active Post-Market Surveillance (PMS) &amp; complaints</li>
+                <li>• Adverse incident &amp; vigilance reporting</li>
+                <li>• Bilingual Arabic/English Field Safety Notices (FSN)</li>
+                <li>• Temperature-mapped licensed warehouse traceability</li>
+                <li>• Timely notifications for design or site changes</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border-2 border-[#d4b06a]/55 bg-gradient-to-br from-[#fffaf0] to-[#f8edd4] p-6 sm:p-7 shadow-xs space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.15em] text-[#8c641e]">
+                <ShieldAlert className="h-4 w-4" /> Separate Authority
+              </div>
+              <h3 className="font-display text-lg font-extrabold text-[#0e2448]">
+                MOHAP / EDE vs. MOIAT / ECAS
+              </h3>
+              <p className="text-sm leading-relaxed text-[#16263d]">
+                <strong>MOHAP / EDE</strong> governs federal medical device safety and market authorization. <strong>MOIAT / ECAS</strong> is a separate industrial conformity program for regulated electrical, RoHS, or wireless modules - assessed only where separately applicable.
+              </p>
+              <Link
+                to="/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#8c641e] hover:text-[#0e2448] transition-colors"
+              >
+                Assess ECAS Applicability <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Row 3: Why Choose NKB Regovanta + Ready to Enter UAE */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 rounded-2xl border border-[#1d355e] bg-[#07162e] text-white p-7 sm:p-8 shadow-lg space-y-5">
+              <span className="inline-block border-b-2 border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#f3dca6]">
+                Senior UAE Advisory
+              </span>
+              <h3 className="font-display text-2xl font-extrabold">
+                Why Choose NKB Regovanta for UAE?
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {[
+                  "Deep expertise in MOHAP & EDE regulations and classification",
+                  "Clear distinction between federal device rules and MOIAT/ECAS",
+                  "Strong local presence through licensed UAE partners",
+                  "Proven support across MD, IVD, SaMD & AI devices",
+                  "End-to-end regulatory & post-market compliance support",
+                  "Multi-distributor ready governance under Decree-Law No. 38/2024",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/[0.06] p-3.5 text-sm text-blue-50"
+                  >
+                    <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#d4b06a] mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-[#cbd6e6] bg-white shadow-lg flex flex-col">
+              <div className="h-44 overflow-hidden">
+                <img
+                  src={uaeCleanImg}
+                  alt="UAE MOHAP EDE Medical Device Registration Advisory"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="p-7 flex-1 flex flex-col justify-between bg-gradient-to-br from-[#0b5c4e] to-[#083c34] text-white">
+                <div className="space-y-2">
+                  <h3 className="font-display text-xl font-extrabold">
+                    Ready to Enter the UAE Market?
+                  </h3>
+                  <p className="text-sm text-emerald-50/90 leading-relaxed">
+                    Partner with NKB Regovanta for structured MOHAP / EDE registration, local applicant coordination, and sustainable Emirates market access.
+                  </p>
+                </div>
+                <Link
+                  to="/contact"
+                  className="mt-5 inline-flex w-fit items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3 text-sm font-extrabold text-[#061121] hover:bg-[#e7c985] transition-colors shadow-md"
+                >
+                  Talk to Our UAE Experts <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          4. QUICK NAVIGATION BAR (8 Core UAE Pathways)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="bg-white border-b border-[#d6e0ee] py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-xs font-extrabold uppercase tracking-[0.2em] text-[#0e2448] mb-5">
+            Our Core UAE MOHAP &amp; EDE Regulatory Services
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            {quickNavItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="group flex flex-col items-center justify-center rounded-xl border border-[#c2d2e6] bg-[#f8fafd] p-3.5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a] hover:bg-white hover:shadow-md"
+              >
+                <div className="w-9 h-9 rounded-lg bg-[#0e2448] text-[#f3dca6] flex items-center justify-center mb-2 transition-transform group-hover:scale-105">
+                  <item.icon className="h-4 w-4" />
+                </div>
+                <span className="text-[11px] font-bold text-[#0e2448] leading-tight">
+                  {item.title}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          5. COMPLETE 14 UAE REGULATORY SERVICES SUITE (Spacious 3-Col Grid)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section id="uae-services" className="py-14 lg:py-16 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <CosmeticReveal direction="up" className="text-center max-w-3xl mx-auto">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+              Complete Service Portfolio
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-3">
+              Complete UAE MOHAP &amp; EDE Regulatory Services Suite
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#16263d]">
+              Explore dedicated landing pages for every stage of UAE device registration, representation, testing, conformity, and lifecycle compliance.
+            </p>
+          </CosmeticReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services14.map((card) => (
+              <div
+                key={card.num}
+                className="group flex flex-col justify-between rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f5f8fd] to-[#eaf1fa] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#d4b06a] hover:shadow-lg"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#0e2448] text-[#f3dca6] flex items-center justify-center shadow-xs">
+                      <card.icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-xs font-extrabold tracking-widest text-[#8c641e]">
+                      {card.num}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-lg font-extrabold text-[#0e2448] mb-3 leading-snug">
+                    {card.title}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-[#16263d] mb-5">
+                    {card.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0b7261] mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  to={card.to}
+                  className="inline-flex items-center justify-between border-t border-[#cbd6e6] pt-3.5 text-sm font-extrabold text-[#0e2448] group-hover:text-[#0b7261] transition-colors"
+                >
+                  <span>Learn more</span>
+                  <ArrowRight className="h-4 w-4 text-[#d4b06a] transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          6. INTERACTIVE 6-STAGE UAE REGISTRATION WORKFLOW
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="py-14 lg:py-16 bg-[#f4f7fc] border-y border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <InteractiveComplianceFlowchart
+            eyebrow="Interactive Process"
+            heading="End-to-End UAE Device Registration Workflow"
+            subheading="Click any stage below to inspect responsibilities, authority milestones, and key documentation deliverables."
+            stages={uaeFlowStages}
+          />
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          7. RISK CLASSIFICATION CARDS (Class I - IV)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="py-14 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <CosmeticReveal direction="up" className="max-w-3xl">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#a67c2e]">
+              Risk-Based Framework
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-2">
+              UAE Medical Device Risk Classes (I - IV)
+            </h2>
+          </CosmeticReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {riskTiers.map((tier) => (
+              <div
+                key={tier.cls}
+                className="rounded-2xl border border-[#c2d2e6] bg-[#f8fafd] p-6 space-y-2.5 shadow-xs hover:border-[#d4b06a] transition-colors"
+              >
+                <span className="inline-block rounded-md bg-[#0e2448] px-3 py-1 text-xs font-extrabold text-[#f3dca6]">
+                  {tier.level}
+                </span>
+                <h3 className="font-display text-2xl font-black text-[#0e2448]">{tier.cls}</h3>
+                <p className="text-sm text-[#16263d] leading-relaxed">{tier.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          8. DEEP-DIVE REGULATORY MODULES (Preserving Modules 01 & 02)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="py-14 lg:py-16 bg-[#f4f7fc] border-y border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <CosmeticReveal direction="up" className="text-center max-w-3xl mx-auto">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+              Technical Deep Dives
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-3">
+              Strategic Regulatory Modules for the UAE
+            </h2>
+          </CosmeticReveal>
+
+          <div className="rounded-2xl border border-[#c2d2e6] bg-white p-7 sm:p-9 shadow-sm space-y-6">
+            <div>
+              <span className="inline-block border-b-2 border-[#0b7261] pb-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#0b7261] mb-2">
+                Module 01
+              </span>
+              <h3 className="font-display text-2xl font-extrabold text-[#0e2448] mb-2">
+                1. Regulatory Strategy &amp; Product Classification
+              </h3>
+              <p className="text-sm sm:text-base text-[#16263d] leading-relaxed">
+                Classification Should Establish the Entire UAE Regulatory Route. The UAE pathway should begin with product qualification, intended purpose, and the regulatory status of the product - not with a registration form. Formal classification determines whether registration is required and establishes the applicable category outcome.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-xl border border-[#cbd6e6] bg-[#f8fafd] p-5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0e2448] mb-3">
+                  Classification Elements
+                </h4>
+                <ul className="space-y-2 text-sm text-[#16263d]">
+                  <li>• Product qualification and regulatory-status assessment</li>
+                  <li>• Intended purpose, indication, claims and user-population review</li>
+                  <li>• Class I, II, III and IV classification assessment for medical equipment</li>
+                  <li>• Assessment of accessories, kits, systems and model families</li>
+                  <li>• Software / SaMD regulatory-status assessment</li>
+                </ul>
+              </div>
+              <div className="rounded-xl border border-[#cbd6e6] bg-[#f8fafd] p-5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0e2448] mb-3">
+                  Our Support Scope
+                </h4>
+                <ul className="space-y-2 text-sm text-[#16263d]">
+                  <li>• Review of country-of-origin and reference-country regulatory status</li>
+                  <li>• Product catalogue, labels, leaflet and product-information readiness</li>
+                  <li>• Assessment of whether MOHAP / EDE registration is required</li>
+                  <li>• Assessment of whether another UAE authority may be relevant</li>
+                  <li>• Regulatory roadmap from classification through market entry</li>
+                </ul>
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#1d355e] bg-[#0e2448] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#f3dca6]">
+                  Classification Principle
+                </p>
+                <p className="text-sm text-blue-100/95 mt-1">
+                  We do not treat classification as a label. We use it to determine evidence depth, registration route, local applicant requirements, technical documentation, testing, labeling, and post-market obligations.
+                </p>
+              </div>
+              <Link
+                to="/services/uae/uae-mohap-regulatory-strategy-and-product-classification"
+                className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-5 py-2.5 text-sm font-extrabold text-[#07162e] shrink-0 hover:bg-[#e7c985] transition-colors"
+              >
+                Define UAE Pathway <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#c2d2e6] bg-white p-7 sm:p-9 shadow-sm space-y-6">
+            <div>
+              <span className="inline-block border-b-2 border-[#0b7261] pb-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#0b7261] mb-2">
+                Module 02
+              </span>
+              <h3 className="font-display text-2xl font-extrabold text-[#0e2448] mb-2">
+                2. MOHAP / EDE Medical Device Registration &amp; Dossier Strategy
+              </h3>
+              <p className="text-sm sm:text-base text-[#16263d] leading-relaxed">
+                Registration Must Be Built Around a Consistent Regulatory Evidence Package. A strong application depends on consistency between the local applicant, manufacturing site, product family, intended purpose, classification, country-of-origin evidence, conformity documentation, technical evidence, and labeling.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-xl border border-[#cbd6e6] bg-[#f8fafd] p-5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0e2448] mb-3">
+                  Dossier Compilation
+                </h4>
+                <ul className="space-y-2 text-sm text-[#16263d]">
+                  <li>• Registration-readiness and route assessment</li>
+                  <li>• Application-form and administrative-data preparation</li>
+                  <li>• Manufacturer and manufacturing-site information review</li>
+                  <li>• Valid free-sale / registration certificate strategy</li>
+                  <li>• Country-of-origin and reference-market evidence review</li>
+                </ul>
+              </div>
+              <div className="rounded-xl border border-[#cbd6e6] bg-[#f8fafd] p-5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0e2448] mb-3">
+                  Submission &amp; Defense
+                </h4>
+                <ul className="space-y-2 text-sm text-[#16263d]">
+                  <li>• CE Declaration of Conformity and QMS certificate review</li>
+                  <li>• Product description, models, sizes, accessories and catalogue preparation</li>
+                  <li>• Safety and efficacy evidence strategy for higher-risk devices</li>
+                  <li>• Sample / certificate-of-analysis readiness where requested</li>
+                  <li>• Technical query and resubmission support</li>
+                </ul>
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#1d355e] bg-[#0e2448] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#f3dca6]">
+                  Data Consistency Rule
+                </p>
+                <p className="text-sm text-blue-100/95 mt-1">
+                  We cross-check every major data point before submission: manufacturer name, product name, model list, intended purpose, classification, certificate scope, labels, and technical evidence.
+                </p>
+              </div>
+              <Link
+                to="/services/uae/mohap-medical-device-registration-and-dossier-strategy"
+                className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-5 py-2.5 text-sm font-extrabold text-[#07162e] shrink-0 hover:bg-[#e7c985] transition-colors"
+              >
+                Prepare UAE Dossier <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          9. INTERACTIVE FAQ ACCORDION (11 Comprehensive FAQs)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="py-14 lg:py-16 bg-white">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <CosmeticReveal direction="up" className="text-center">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+              Common Questions
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-3">
+              Frequently Asked Questions (MOHAP, EDE &amp; UAE)
+            </h2>
+          </CosmeticReveal>
+
+          <div className="space-y-3">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.q}
+                  className="rounded-xl border border-[#c2d2e6] bg-[#f8fafd] overflow-hidden shadow-xs"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left bg-white"
+                  >
+                    <span className="font-display text-sm sm:text-base font-extrabold text-[#0e2448]">
+                      {faq.q}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-[#b48c46] transition-transform duration-300 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-5 pt-2 text-sm sm:text-[15px] leading-relaxed text-[#16263d] border-t border-[#e6edf6]">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        variant="tinted"
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "14", label: "Dedicated UAE MOHAP / EDE Service Pages" },
+          { valueMain: "I", valueAccent: "-IV", label: "Device, IVD, SaMD & MOIAT/ECAS Scope" },
+        ]}
+      />
+
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "My experience with NKB Regovanta has been positive, particularly in the area of EU IVDR requirements. Their team has been responsive and clear in explaining the regulatory expectations and documentation requirements. They bring a practical approach to IVDR projects and are easy to work with.",
+          author: "Mohd Farrukh Khan",
+          role: "Senior Manager",
+          company: "Genpact",
+          tag: "Healthcare & Life Sciences Regulatory",
+        }}
+      />
+
+      {/* ══════════════════════════════════════════════════════════════════
           10. CLOSING PARTNER CTA
       ══════════════════════════════════════════════════════════════════ */}
-      <CTABand
-        title="Your Regulatory Partner for UAE Market Access"
-        description="Whether you are determining whether MOHAP registration is required, classifying a new device, preparing a medical-equipment registration file, coordinating testing, entering through a licensed UAE applicant, responding to MOHAP questions or maintaining an existing portfolio, NKB Regovanta supports the complete UAE regulatory lifecycle."
-      />
+      <section className="bg-gradient-to-r from-[#040d1b] via-[#0c2544] to-[#0b5c4e] text-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
+              Your Regulatory Partner for UAE Market Access
+            </h2>
+            <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+              Whether you are classifying a new device, registering under Federal Decree-Law No. 38 of 2024 (MOHAP / EDE), coordinating testing, entering through a licensed UAE applicant, resolving committee queries, or maintaining an existing portfolio, NKB Regovanta supports the complete UAE regulatory lifecycle.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-7 py-3.5 text-sm font-extrabold text-[#040d1b] hover:bg-[#e7c985] transition-colors shrink-0 shadow-md"
+          >
+            Schedule UAE Consultation <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

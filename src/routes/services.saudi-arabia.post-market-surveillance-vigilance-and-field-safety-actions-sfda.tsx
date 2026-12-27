@@ -1,49 +1,12 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+  SaudiSubpageLayout,
+  type SaudiSubpageData,
+} from "@/components/site/SaudiSubpageLayout";
 
-export const Route = createFileRoute("/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda")({
+export const Route = createFileRoute(
+  "/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -55,17 +18,27 @@ export const Route = createFileRoute("/services/saudi-arabia/post-market-surveil
         content:
           "SFDA post-market surveillance (PMS) and vigilance in Saudi Arabia. Adverse incident reporting, FSCAs, safety notices, and periodic safety updates.",
       },
-      { property: "og:title", content: "SFDA Post-Market Surveillance & Vigilance | NKB Regovanta" },
+      {
+        property: "og:title",
+        content: "SFDA Post-Market Surveillance & Vigilance | NKB Regovanta",
+      },
       {
         property: "og:description",
         content:
           "SFDA post-market surveillance (PMS) and vigilance in Saudi Arabia. Adverse incident reporting, FSCAs, safety notices, and periodic safety updates.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "SFDA Post-Market Surveillance & Vigilance | NKB Regovanta" },
+      {
+        name: "twitter:title",
+        content: "SFDA Post-Market Surveillance & Vigilance | NKB Regovanta",
+      },
       {
         name: "twitter:description",
         content:
@@ -73,8 +46,13 @@ export const Route = createFileRoute("/services/saudi-arabia/post-market-surveil
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -82,8 +60,13 @@ export const Route = createFileRoute("/services/saudi-arabia/post-market-surveil
           "@type": "Service",
           name: "SFDA Post-Market Surveillance and Vigilance (Saudi Arabia)",
           areaServed: { "@type": "Country", name: "Saudi Arabia" },
-          description: "Post-market surveillance and vigilance consulting for medical devices in Saudi Arabia - SFDA adverse event reporting, field safety corrective actions, and PMS planning.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "Post-market surveillance and vigilance consulting for medical devices in Saudi Arabia - SFDA adverse event reporting, field safety corrective actions, and PMS planning.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -91,15 +74,104 @@ export const Route = createFileRoute("/services/saudi-arabia/post-market-surveil
   component: SaudiPostMarketPage,
 });
 
-function SaudiPostMarketPage() {
-  const triggers = [
+const PAGE_DATA: SaudiSubpageData = {
+  eyebrow: "SFDA Vigilance & FSCA",
+  h1: "Post-Market Surveillance, Vigilance & Field Safety Actions (SFDA)",
+  heroSummary:
+    "MDMA Approval Creates Ongoing Safety and Surveillance Obligations. SFDA regulates the complete device lifecycle, including post-market surveillance, incident management, safety signals and field actions. Manufacturers and their Saudi regulatory interfaces must have processes to identify, investigate, assess and communicate safety issues after commercialization.",
+  ctaLabel: "Strengthen Your Saudi Post-Market System",
+  overviewHeading:
+    "Ongoing PMS, NCMDR Vigilance Reporting & Field Safety Action Governance",
+  overviewParagraphs: [
+    "Obtaining an MDMA authorization initiates continuous safety monitoring obligations throughout the device's commercial life in Saudi Arabia. Manufacturers, Saudi Authorized Representatives (ARs), importers, and distributors must operate coordinated post-market surveillance (PMS), complaint triage, and adverse event escalation processes aligned with SFDA rules and the National Center for Medical Devices Reporting (NCMDR).",
+    "When serious malfunctions, patient injuries, public-health threats, or global Field Safety Corrective Actions (FSCAs) occur, regulatory teams must rapidly determine whether Saudi-distributed batches are affected, lodge structured electronic vigilance notifications, issue bilingual Arabic/English Field Safety Notices (FSNs), and document product quarantine, recovery, or corrective modifications.",
+    "NKB Regovanta establishes practical closed-loop PMS systems connecting global quality teams with local Saudi partners. We formalize complaint-to-CAPA SOPs, draft Periodic Safety Update Reports (PSURs) and PMCF documentation, execute FSCA and recall communications, and feed real-world safety findings straight back into ISO 14971 risk files and labeling.",
+  ],
+  highlightTitle: "Core Saudi Vigilance Controls",
+  highlightPoints: [
+    "Direct NCMDR electronic adverse incident and safety-signal escalation protocols.",
+    "Clear communication matrices binding manufacturers, ARs, importers, and hospitals.",
+    "Bilingual Arabic/English Field Safety Notices (FSNs) with complete lot traceability.",
+    "Closed-loop updates feeding post-market signals into ISO 14971 risk files and IFUs.",
+  ],
+  tableHeading: "SFDA Post-Market & Vigilance Lifecycle Workstreams",
+  tableHeaders: ["PMS / Vigilance Element", "Primary Stakeholder", "Required Documentation Output"],
+  tableRows: [
+    {
+      col1: "Complaint Intake & Triage",
+      col2: "Distributor / AR / Manufacturer",
+      col3: "Logged complaint record, severity assessment, and reportability screening rationale.",
+    },
+    {
+      col1: "NCMDR Incident Reporting",
+      col2: "Authorized Representative & QA",
+      col3: "Initial, follow-up, and final electronic adverse event reports filed with SFDA.",
+    },
+    {
+      col1: "Root-Cause & CAPA",
+      col2: "Legal Manufacturer Engineering",
+      col3: "Failure analysis, trend evaluation, containment actions, and CAPA effectiveness checks.",
+    },
+    {
+      col1: "FSCA & Product Recalls",
+      col2: "AR, Importers & Healthcare Sites",
+      col3: "Affected batch/serial reconciliation, quarantine logs, and closure verification.",
+    },
+    {
+      col1: "Field Safety Notices (FSN)",
+      col2: "Regulatory Affairs & AR",
+      col3: "Bilingual Arabic/English FSN approved for customer distribution and confirmation tracking.",
+    },
+    {
+      col1: "PSUR & PMCF Loops",
+      col2: "Clinical & Risk Management Teams",
+      col3: "Updated benefit-risk assessments, CER/PER refreshes, and revised IFU warnings.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Saudi Post-Market Surveillance",
+  pillarsSubheading:
+    "Transforming statutory vigilance duties into a disciplined, audit-ready safety feedback system across Saudi Arabia.",
+  pillars: [
+    {
+      title: "PMS System Architecture",
+      desc: "Build written SOPs defining surveillance inputs, trend thresholds, and regulatory ownership across KSA operations.",
+    },
+    {
+      title: "Rapid Incident Triage",
+      desc: "Screen local and global complaints objectively for SFDA reportability and escalation priority.",
+    },
+    {
+      title: "NCMDR Filing Coordination",
+      desc: "Prepare accurate initial, supplemental, and final electronic notifications through authorized SFDA channels.",
+    },
+    {
+      title: "FSCA & Recall Readiness",
+      desc: "Coordinate batch traceability, physical quarantine, distributor alerts, and reconciliation records.",
+    },
+    {
+      title: "Bilingual FSN Authoring",
+      desc: "Draft clear Arabic and English Field Safety Notices explaining risk, affected lots, and immediate user actions.",
+    },
+    {
+      title: "Risk & Technical File Feedback",
+      desc: "Ensure field learnings drive updated ISO 14971 risk controls, CAPAs, PSURs, and labeling revisions.",
+    },
+  ],
+  triggers: [
     "Medical devices or IVDs are actively commercialized in Saudi Arabia requiring statutory post-market oversight",
     "A serious adverse event, patient injury, or technical malfunction occurs within the Kingdom or overseas",
     "A global Field Safety Corrective Action (FSCA), product recall, or customer safety notice affects Saudi inventory",
     "SFDA issues a post-market safety inquiry or requests root-cause investigation records",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Is the incident reportable to the SFDA within statutory time limits (e.g. 2 days for public health threats, 10 days for death/serious injury)?",
+    "Does a global corrective action or recall notice apply to devices distributed in the Saudi market?",
+    "Are investigation conclusions substantiated by objective pre-clinical or failure analysis data?",
+    "Has the device risk management file been updated with newly detected post-market failure modes?",
+    "Are field action communications and affected batch/serial traceability completely documented for the SFDA?",
+  ],
+  supportTitle: "Our Post-Market & Vigilance Support Scope",
+  supportItems: [
     "Post-Market Surveillance (PMS) system and procedure setup aligned with SFDA regulations",
     "Customer complaint intake, triage, and adverse event reportability assessment",
     "Direct electronic incident reporting to the SFDA National Pharmacovigilance and Device Center",
@@ -111,106 +183,51 @@ function SaudiPostMarketPage() {
     "Global safety signal evaluation and risk assessment for the Saudi patient population",
     "Risk management file and labeling updates following post-market safety findings",
     "Coordination with local commercial importers, distributors, and healthcare facilities",
-  ];
+  ],
+  principleTitle: "Lifecycle Data Loop:",
+  principleText:
+    "We connect Complaint / Incident -> Investigation -> Risk -> CAPA -> FSCA / Reporting -> Technical File / Labeling Update. This allows post-market data to feed the lifecycle evidence rather than sit outside it.",
+  faqs: [
+    {
+      q: "What is NCMDR in Saudi Arabia?",
+      a: "The National Center for Medical Devices Reporting (NCMDR) is SFDA's dedicated vigilance framework for receiving, evaluating, and managing adverse events, malfunctions, safety alerts, and Field Safety Corrective Actions involving medical devices.",
+    },
+    {
+      q: "Do global recalls outside Saudi Arabia require local assessment?",
+      a: "Yes. Manufacturers and ARs must determine whether the affected lots, models, or software builds were imported into or distributed within Saudi Arabia, and document the applicability rationale or initiate local notification if impacted.",
+    },
+    {
+      q: "Must Field Safety Notices (FSNs) be provided in Arabic?",
+      a: "Yes. Bilingual Arabic and English Field Safety Notices ensure Saudi healthcare professionals, biomedical engineers, and end users clearly understand affected identifiers, clinical risks, and required corrective steps.",
+    },
+    {
+      q: "How do post-market findings connect back to the MDMA technical file?",
+      a: "Confirmed failure modes, trend signals, and CAPAs must be evaluated inside the ISO 14971 risk management file, PSUR/PMCF documentation, and IFU warnings to keep the authorized technical file accurate throughout commercialization.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Saudi Authorized Representative",
+      to: "/services/saudi-arabia/authorized-representative",
+    },
+    {
+      label: "SFDA Inspection & QMS Readiness",
+      to: "/services/saudi-arabia/sfda-inspection-and-quality-system-readiness",
+    },
+    {
+      label: "Changes, Renewal & Lifecycle",
+      to: "/services/saudi-arabia/changes-renewal-and-lifecycle-support-sfda",
+    },
+    {
+      label: "Establishment Licensing (MDS-REQ 9)",
+      to: "/services/saudi-arabia/medical-device-establishment-licensing-and-local-supply-chain",
+    },
+  ],
+  bottomCtaTitle: "Maintain Rigorous SFDA Post-Market Vigilance and Recall Preparedness",
+  bottomCtaDesc:
+    "Our vigilance specialists evaluate incident reportability, lodge SFDA notifications, and coordinate Field Safety Corrective Actions.",
+};
 
-  const challenges = [
-    "Is the incident reportable to the SFDA within statutory time limits (e.g. 2 days for public health threats, 10 days for death/serious injury)?",
-    "Does a global corrective action or recall notice apply to devices distributed in the Saudi market?",
-    "Are investigation conclusions substantiated by objective pre-clinical or failure analysis data?",
-    "Has the device risk management file been updated with newly detected post-market failure modes?",
-    "Are field action communications and affected batch/serial traceability completely documented for the SFDA?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/saudi-arabia-sfda-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Saudi Arabia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              SFDA Vigilance &amp; FSCA
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Post-Market Surveillance, Vigilance &amp; Field Safety Actions (SFDA)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              MDMA Approval Creates Ongoing Safety and Surveillance Obligations. SFDA regulates the complete device lifecycle, including post-market surveillance, incident management, safety signals and field actions. Manufacturers and their Saudi regulatory interfaces must have processes to identify, investigate, assess and communicate safety issues after commercialization.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Strengthen Your Saudi Post-Market System <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Post-Market &amp; Vigilance Support Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Lifecycle Data Loop:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We connect Complaint / Incident -&gt; Investigation -&gt; Risk -&gt; CAPA -&gt; FSCA / Reporting -&gt; Technical File / Labeling Update. This allows post-market data to feed the lifecycle evidence rather than sit outside it.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Maintain Rigorous SFDA Post-Market Vigilance and Recall Preparedness"
-        description="Our vigilance specialists evaluate incident reportability, lodge SFDA notifications, and coordinate Field Safety Corrective Actions."
-      />
-    </>
-  );
+function SaudiPostMarketPage() {
+  return <SaudiSubpageLayout data={PAGE_DATA} />;
 }

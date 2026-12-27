@@ -35,6 +35,10 @@ import {
   InteractiveComplianceFlowchart,
   type FlowStage,
 } from "@/components/site/CosmeticsRichElements";
+import {
+  ClientFeedbackSpotlightBand,
+  EditorialStatsBand,
+} from "@/components/site/EditorialCredibilityBand";
 import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 import australiaMapImg from "@/assets/australia-map-graphic.optimized.webp";
 import australiaCleanImg from "@/assets/australia-hero-clean.optimized.webp";
@@ -487,55 +491,53 @@ function AustraliaTgaHubPage() {
         }}
       />
 
-      {/* 1. DISTINCT AUSTRALIA TGA HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white">
-        <div className="pointer-events-none absolute -top-20 right-1/3 h-72 w-72 rounded-full bg-[#c29b57]/15 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <CosmeticReveal direction="left" className="lg:col-span-6 space-y-6">
-              <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
-                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985]">
-                  Australia · TGA &amp; ARTG Market Access
-                </span>
-              </div>
+      {/* 1. DISTINCT AUSTRALIA OCEANIC DEEP-TEAL CENTERED SHOWCASE HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#051d30] via-[#09344c] to-[#0a5260] text-white">
+        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-80 w-[38rem] rounded-full bg-[#38bdf8]/12 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-0">
+          <CosmeticReveal direction="up" className="max-w-4xl mx-auto text-center space-y-5">
+            <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
+              <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f3dca6]">
+                Australia · TGA &amp; ARTG Market Access
+              </span>
+            </div>
 
-              <h1
-                data-lock-h1
-                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.05rem] leading-[1.06] tracking-tight text-white"
+            <h1
+              data-lock-h1
+              className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.2rem] leading-[1.06] tracking-tight text-white"
+            >
+              Australia TGA Medical Device Registration &amp; ARTG Consulting
+            </h1>
+
+            <p className="text-sm sm:text-base leading-relaxed text-cyan-50/90 max-w-3xl mx-auto">
+              End-to-end Australian market access under the Therapeutic Goods Act 1989 and TG (Medical Devices) Regulations 2002 - covering risk classification, Australian Sponsor governance, Manufacturer Evidence leveraging, ARTG inclusion, Essential Principles, AusUDID, and post-market vigilance.
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-3.5 pt-2">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#051d30] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
               >
-                Australia TGA Medical Device Registration &amp; ARTG Consulting
-              </h1>
+                <Send className="h-4 w-4" /> Speak to Our TGA Experts
+              </Link>
+              <a
+                href="#scope"
+                className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-all hover:bg-white/20 hover:-translate-y-0.5"
+              >
+                Explore ARTG Pathways <ArrowRight className="h-4 w-4 text-[#f3dca6]" />
+              </a>
+            </div>
+          </CosmeticReveal>
 
-              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-xl">
-                End-to-end Australian market access under the Therapeutic Goods Act 1989 and TG (Medical Devices) Regulations 2002 - covering risk classification, Australian Sponsor governance, Manufacturer Evidence leveraging, ARTG inclusion, Essential Principles, AusUDID, and post-market vigilance.
-              </p>
-
-              <div className="flex flex-wrap gap-3 pt-1">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#07162e] shadow-md transition-all hover:bg-[#e1c07d] hover:-translate-y-0.5"
-                >
-                  <Send className="h-4 w-4" /> Speak to Our TGA Experts
-                </Link>
-                <a
-                  href="#scope"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15 hover:-translate-y-0.5"
-                >
-                  Explore ARTG Pathways <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
-                </a>
-              </div>
-            </CosmeticReveal>
-
-            <CosmeticReveal direction="right" className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-2xl border border-[#d4b06a]/30 bg-white shadow-2xl">
-                <img
-                  src={australiaHeroImg}
-                  alt="Australia TGA Medical Device Registration and ARTG Inclusion"
-                  className="w-full h-[300px] sm:h-[380px] lg:h-[430px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
-            </CosmeticReveal>
-          </div>
+          <CosmeticReveal direction="up" className="mt-10 max-w-5xl mx-auto">
+            <div className="relative overflow-hidden rounded-t-2xl border-x border-t border-[#d4b06a]/45 bg-white shadow-2xl">
+              <img
+                src={australiaHeroImg}
+                alt="Australia TGA Medical Device Registration and ARTG Inclusion"
+                className="w-full h-[220px] sm:h-[300px] lg:h-[340px] object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+              />
+            </div>
+          </CosmeticReveal>
         </div>
       </section>
 
@@ -1292,6 +1294,27 @@ function AustraliaTgaHubPage() {
           </div>
         </div>
       </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "17", label: "Dedicated Australia TGA & ARTG Service Pages" },
+          { valueMain: "1", valueAccent: "-4", label: "All Medical Device & IVD Risk Classes" },
+        ]}
+      />
+
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "What stands out about NKB Regovanta is their structured and solution-oriented approach to regulatory challenges. They bring clarity to complex requirements, maintain strong attention to compliance detail, and work with a high level of ownership and responsiveness throughout the engagement.",
+          author: "N. Chandra Shekhar",
+          role: "Executive Vice President",
+          company: "Kusum Healthcare Pvt Ltd",
+          tag: "Regulatory Strategy",
+        }}
+      />
 
       {/* 10. FINAL CTA */}
       <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">

@@ -1,47 +1,8 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+  SaudiSubpageLayout,
+  type SaudiSubpageData,
+} from "@/components/site/SaudiSubpageLayout";
 
 export const Route = createFileRoute("/services/saudi-arabia/authorized-representative")({
   head: () => ({
@@ -56,17 +17,33 @@ export const Route = createFileRoute("/services/saudi-arabia/authorized-represen
           "Licensed Saudi Authorized Representative (AR) representation for medical device and IVD manufacturers. GHAD portal, vigilance, and SFDA liaison.",
       },
       { property: "og:title", content: "Saudi AR Services & SFDA Compliance | NKB Regovanta" },
-      { property: "og:description", content: "Licensed Saudi Authorized Representative (AR) representation for medical device and IVD manufacturers. GHAD portal, vigilance, and SFDA liaison." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/saudi-arabia/authorized-representative" },
+      {
+        property: "og:description",
+        content:
+          "Licensed Saudi Authorized Representative (AR) representation for medical device and IVD manufacturers. GHAD portal, vigilance, and SFDA liaison.",
+      },
+      {
+        property: "og:url",
+        content: "https://www.nkbregovanta.com/services/saudi-arabia/authorized-representative",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Saudi AR Services & SFDA Compliance | NKB Regovanta" },
-      { name: "twitter:description", content: "Licensed Saudi Authorized Representative (AR) representation for medical device and IVD manufacturers. GHAD portal, vigilance, and SFDA liaison." },
+      {
+        name: "twitter:description",
+        content:
+          "Licensed Saudi Authorized Representative (AR) representation for medical device and IVD manufacturers. GHAD portal, vigilance, and SFDA liaison.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/saudi-arabia/authorized-representative" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/saudi-arabia/authorized-representative",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -74,8 +51,13 @@ export const Route = createFileRoute("/services/saudi-arabia/authorized-represen
           "@type": "Service",
           name: "SFDA Authorized Representative and Local License Holder (Saudi Arabia)",
           areaServed: { "@type": "Country", name: "Saudi Arabia" },
-          description: "SFDA Authorized Representative and Local License Holder (LLH) services for medical device market access in Saudi Arabia.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "SFDA Authorized Representative and Local License Holder (LLH) services for medical device market access in Saudi Arabia.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -83,15 +65,104 @@ export const Route = createFileRoute("/services/saudi-arabia/authorized-represen
   component: SaudiARPage,
 });
 
-function SaudiARPage() {
-  const triggers = [
+const PAGE_DATA: SaudiSubpageData = {
+  eyebrow: "In-Kingdom Legal Representation",
+  h1: "Saudi Authorized Representative (AR) Services",
+  heroSummary:
+    "The Authorized Representative Is a Regulatory Governance Role. For manufacturers established outside the Kingdom, the Saudi regulatory pathway requires a locally established Authorized Representative to represent the manufacturer in relation to the Medical Devices Law and its Implementing Regulation. The AR role should be treated as an ongoing regulatory interface, not as an address-only service.",
+  ctaLabel: "Strengthen Your Saudi AR Governance",
+  overviewHeading:
+    "Independent SFDA Legal Representation Under the Medical Devices Law",
+  overviewParagraphs: [
+    "Under the Saudi Arabia Medical Devices Law and its Implementing Regulation, foreign manufacturers cannot submit Medical Devices Marketing Authorization (MDMA) applications or liaise directly with the Saudi Food and Drug Authority (SFDA). Instead, every overseas manufacturer must appoint a licensed, Saudi-established Authorized Representative (AR) holding valid activity permissions under MDS-REQ 9 before placing medical devices or IVDs on the Kingdom's market.",
+    "The Authorized Representative serves as the manufacturer's accountable legal counterpart inside Saudi Arabia across the full device lifecycle. This spans executing a notarized or Apostille/embassy-attested written mandate, managing electronic filings inside the unified GHAD portal, maintaining rapid access to technical documentation for inspection readiness, and escalating post-market vigilance events or Field Safety Corrective Actions (FSCAs) to the National Center for Medical Devices Reporting (NCMDR).",
+    "Separating regulatory stewardship from commercial distribution protects manufacturers from lock-in and compliance blind spots. An independent AR allows you to appoint or change local distributors and importers freely without surrendering control of your MDMA authorizations, device dossiers, or direct SFDA communication records.",
+  ],
+  highlightTitle: "Why Independent AR Governance Matters",
+  highlightPoints: [
+    "Foreign manufacturers must hold an active SFDA-licensed AR mandate prior to GHAD submission.",
+    "Written AR agreements require formal legalization (Apostille or embassy attestation) covering product scope.",
+    "Independent AR representation lets you retain MDMA ownership across multiple commercial distributors.",
+    "Rapid NCMDR escalation and technical file access remain continuously audit-ready for SFDA inspectors.",
+  ],
+  tableHeading: "Saudi Authorized Representative Mandate & Responsibilities",
+  tableHeaders: ["AR Obligation Area", "Regulatory Basis", "Operational Accountability"],
+  tableRows: [
+    {
+      col1: "Mandate & Legal Agreement",
+      col2: "Medical Devices Law & MDS-REQ 9",
+      col3: "Legalized written agreement specifying covered device categories, manufacturer details, and statutory duties.",
+    },
+    {
+      col1: "GHAD Portal Representation",
+      col2: "Unified Electronic System (GHAD)",
+      col3: "Account administration, MDMA submissions, fee coordination, deficiency tracking, and authorization upkeep.",
+    },
+    {
+      col1: "Establishment Licensing",
+      col2: "MDS-REQ 9",
+      col3: "Maintaining an active Saudi AR establishment license aligned with every marketed device risk category.",
+    },
+    {
+      col1: "Technical File Access",
+      col2: "MDS-REQ 1 & MDS-REQ 10",
+      col3: "Secure retention protocols ensuring complete technical and clinical evidence is available upon SFDA request.",
+    },
+    {
+      col1: "Vigilance & NCMDR Reporting",
+      col2: "Post-Market Surveillance Rules",
+      col3: "Complaint intake, incident triage, adverse event notification, FSCA coordination, and recall tracking.",
+    },
+    {
+      col1: "Changes & Commercial Separation",
+      col2: "Lifecycle & Supply-Chain Controls",
+      col3: "Managing variations, site updates, labeling revisions, and distributor governance without risking license control.",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Compliant Saudi AR Representation",
+  pillarsSubheading:
+    "How NKB Regovanta structures independent, audit-ready Authorized Representative governance in the Kingdom of Saudi Arabia.",
+  pillars: [
+    {
+      title: "Independent License Holding",
+      desc: "Keep regulatory ownership separated from sales channels so you can scale or replace distributors without transferring MDMA files.",
+    },
+    {
+      title: "Legalized Mandate Setup",
+      desc: "Draft and verify manufacturer-AR agreements aligned with SFDA product scopes, manufacturing sites, and attestation requirements.",
+    },
+    {
+      title: "GHAD System Stewardship",
+      desc: "Direct portal administration covering initial authorizations, pending evaluator queries, renewals, and corporate record changes.",
+    },
+    {
+      title: "MDS-REQ 9 Scope Alignment",
+      desc: "Confirm the AR establishment license actively covers every medical device, IVD, and risk class inside your Saudi portfolio.",
+    },
+    {
+      title: "Inspection & Dossier Readiness",
+      desc: "Establish controlled access to technical documentation, ISO 13485 certificates, and Arabic/English IFUs before SFDA visits.",
+    },
+    {
+      title: "Vigilance & FSCA Escalation",
+      desc: "Operate defined escalation workflows connecting global quality teams with NCMDR reporting and local healthcare facilities.",
+    },
+  ],
+  triggers: [
     "A manufacturer established outside the Kingdom of Saudi Arabia requires legal representation under the Medical Devices Law",
     "Appointing an independent Saudi Authorized Representative to maintain control over registrations rather than commercial distributors",
     "Transitioning representation to a compliant, licensed Authorized Representative with full GHAD portal capability",
     "Establishing robust post-market vigilance, complaint escalation, and field safety corrective action (FSCA) governance",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Is the Authorized Representative agreement structured to protect manufacturer IP while fulfilling statutory obligations?",
+    "Can the AR provide immediate access to technical files and clinical data upon official SFDA inspection request?",
+    "How quickly does the manufacturer notify the AR of design modifications, adverse events, or global field safety notices?",
+    "Are commercial distributors and local importers operating cleanly under the AR's regulatory umbrella?",
+    "Does the AR hold an active, valid establishment license for all relevant medical device categories in the Kingdom?",
+  ],
+  supportTitle: "Our Saudi AR Support Scope",
+  supportItems: [
     "Authorized Representative selection, qualification, and onboarding support in the Kingdom",
     "Manufacturer-AR mandate and legal agreement drafting in accordance with SFDA regulations",
     "Alignment of device categories, product listings, and legal manufacturer corporate data",
@@ -103,106 +174,51 @@ function SaudiARPage() {
     "Field Safety Corrective Action (FSCA) and recall communication governance",
     "Change-notification protocols and regulatory variation management",
     "Record-retention and supply chain traceability interface maintenance",
-  ];
+  ],
+  principleTitle: "Governance Model:",
+  principleText:
+    "We establish who must know what, by when, and which records must be available in Saudi Arabia when SFDA asks for evidence. That governance becomes critical during vigilance, inspections, recalls and significant changes.",
+  faqs: [
+    {
+      q: "Can a foreign manufacturer apply directly to SFDA without an Authorized Representative?",
+      a: "No. Under the Medical Devices Law and its Implementing Regulation, overseas manufacturers without a legal presence in Saudi Arabia must appoint a licensed, KSA-established Authorized Representative to represent them in GHAD and interface with SFDA.",
+    },
+    {
+      q: "Should we appoint our commercial distributor as our Saudi Authorized Representative?",
+      a: "Appointing a commercial distributor often creates commercial lock-in and reduces direct control over regulatory files. Using an independent AR keeps your regulatory communications, technical file security, and distributor flexibility intact.",
+    },
+    {
+      q: "Can a manufacturer switch to a new Authorized Representative later?",
+      a: "Yes. Transitions require formal termination/transfer documentation, updated mandate agreements properly attested for SFDA, GHAD record updates, and revised labeling identifying the new AR where applicable.",
+    },
+    {
+      q: "What obligations does the AR hold after MDMA approval is granted?",
+      a: "Post-approval responsibilities include complaint handling, NCMDR incident and vigilance reporting, FSCA and recall coordination, maintaining current establishment licensing, notifying SFDA of changes, and keeping technical documentation accessible for inspection.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Establishment Licensing (MDS-REQ 9)",
+      to: "/services/saudi-arabia/medical-device-establishment-licensing-and-local-supply-chain",
+    },
+    {
+      label: "MDMA Application & Dossier Strategy",
+      to: "/services/saudi-arabia/mdma-application-and-technical-file-strategy",
+    },
+    {
+      label: "Post-Market Vigilance & FSCA",
+      to: "/services/saudi-arabia/post-market-surveillance-vigilance-and-field-safety-actions-sfda",
+    },
+    {
+      label: "SFDA Inspection & QMS Readiness",
+      to: "/services/saudi-arabia/sfda-inspection-and-quality-system-readiness",
+    },
+  ],
+  bottomCtaTitle: "Appoint a Licensed Saudi Authorized Representative",
+  bottomCtaDesc:
+    "Our In-Kingdom regulatory team provides independent Authorized Representative services, manages GHAD filings, and maintains complete regulatory governance.",
+};
 
-  const challenges = [
-    "Is the Authorized Representative agreement structured to protect manufacturer IP while fulfilling statutory obligations?",
-    "Can the AR provide immediate access to technical files and clinical data upon official SFDA inspection request?",
-    "How quickly does the manufacturer notify the AR of design modifications, adverse events, or global field safety notices?",
-    "Are commercial distributors and local importers operating cleanly under the AR's regulatory umbrella?",
-    "Does the AR hold an active, valid establishment license for all relevant medical device categories in the Kingdom?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/saudi-arabia-sfda-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Saudi Arabia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              In-Kingdom Legal Representation
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Saudi Authorized Representative (AR) Services
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              The Authorized Representative Is a Regulatory Governance Role. For manufacturers established outside the Kingdom, the Saudi regulatory pathway requires a locally established Authorized Representative to represent the manufacturer in relation to the Medical Devices Law and its Implementing Regulation. The AR role should be treated as an ongoing regulatory interface, not as an address-only service.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Strengthen Your Saudi AR Governance <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Saudi AR Support Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Governance Model:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We establish who must know what, by when, and which records must be available in Saudi Arabia when SFDA asks for evidence. That governance becomes critical during vigilance, inspections, recalls and significant changes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Appoint a Licensed Saudi Authorized Representative"
-        description="Our In-Kingdom regulatory team provides independent Authorized Representative services, manages GHAD filings, and maintains complete regulatory governance."
-      />
-    </>
-  );
+function SaudiARPage() {
+  return <SaudiSubpageLayout data={PAGE_DATA} />;
 }

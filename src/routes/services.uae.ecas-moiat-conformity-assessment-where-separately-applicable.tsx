@@ -1,55 +1,13 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { UaeSubpageLayout, type UaeSubpageData } from "@/components/site/UAESubpageLayout";
 
-export const Route = createFileRoute("/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable")({
+export const Route = createFileRoute(
+  "/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+)({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex, follow" },
-      {
-        title: "UAE MOIAT ECAS Certification | NKB Regovanta",
-      },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { title: "UAE MOIAT ECAS Certification | NKB Regovanta" },
       {
         name: "description",
         content:
@@ -61,7 +19,11 @@ export const Route = createFileRoute("/services/uae/ecas-moiat-conformity-assess
         content:
           "UAE MOIAT ECAS conformity assessment for medical device electrical modules, power units, and wireless systems. Certificate of Conformity (CoC) guidance.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -73,17 +35,27 @@ export const Route = createFileRoute("/services/uae/ecas-moiat-conformity-assess
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable" }],
-        scripts: [
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uae/ecas-moiat-conformity-assessment-where-separately-applicable",
+      },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "MOHAP ECAS Online Portal Filing (UAE)",
+          name: "UAE MOIAT / ECAS Conformity Assessment (Where Separately Applicable)",
           areaServed: { "@type": "Country", name: "United Arab Emirates" },
-          description: "MOHAP ECAS (Emirates Conformity Assessment Scheme) online portal filing and registration support for medical devices in the UAE.",
-          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
+          description:
+            "MOIAT ECAS (Emirates Conformity Assessment Scheme) applicability screening and Certificate of Conformity support where separately applicable to regulated electrical or RoHS components.",
+          provider: {
+            "@type": "Organization",
+            name: "NKB Regovanta",
+            url: "https://www.nkbregovanta.com",
+          },
         }),
       },
     ],
@@ -91,15 +63,100 @@ export const Route = createFileRoute("/services/uae/ecas-moiat-conformity-assess
   component: UAEECASPage,
 });
 
-function UAEECASPage() {
-  const triggers = [
+const PAGE_DATA: UaeSubpageData = {
+  heroVariant: "ivory-arch",
+  eyebrow: "MOIAT Conformity Assessment",
+  h1: "ECAS / MOIAT Conformity Assessment (Where Separately Applicable)",
+  heroSummary:
+    "ECAS is the Emirates Conformity Assessment Scheme administered through the UAE Ministry of Industry and Advanced Technology (MOIAT). It is a separate conformity-certification route for products subject to MOIAT technical regulations; it is not the MOHAP medical-device registration portal. For a medical-device project, NKB Regovanta screens whether ECAS is separately relevant and aligns documentation so MOIAT and MOHAP pathways never contradict.",
+  ctaLabel: "Assess ECAS / MOIAT Applicability",
+  overviewHeading:
+    "Distinguishing MOIAT / ECAS Conformity From MOHAP / EDE Device Registration",
+  overviewParagraphs: [
+    "One of the most frequent regulatory misunderstandings when entering the UAE is assuming ECAS (Emirates Conformity Assessment Scheme) registers medical devices. It does not. Federal medical device authorization sits with MOHAP / Emirates Drug Establishment (EDE) under Federal Decree-Law No. (38) of 2024, whereas ECAS is administered by the Ministry of Industry and Advanced Technology (MOIAT) for products governed by UAE industrial technical regulations.",
+    "For medical technology manufacturers, ECAS may become separately relevant when importing regulated accessories or sub-assemblies such as external power adapters, low-voltage electrical units, RoHS-scoped electronics, energy-efficiency appliances, or wireless modules that also interact with TDRA telecom approvals.",
+    "NKB Regovanta performs clear applicability screening before you spend time on unnecessary certifications. Where ECAS truly applies, we align ISO/IEC 17025 and IECEE CB Scheme reports with your medical technical file, coordinate CoC submissions through licensed UAE trade entities, and resolve customs inquiries cleanly.",
+  ],
+  highlightTitle: "Preventing Authority Confusion",
+  highlightPoints: [
+    "ECAS is administered by MOIAT - NOT the MOHAP / EDE device registration system.",
+    "Screen finished equipment vs power supplies, RoHS items, and wireless modules.",
+    "Reuse recognized ISO/IEC 17025 and CB Scheme reports wherever aligned.",
+    "Keep electrical ratings and model numbers identical across both regulatory tracks.",
+  ],
+  tableHeading: "MOHAP / EDE vs. MOIAT / ECAS Comparison Matrix",
+  tableHeaders: ["Regulatory Dimension", "MOHAP / EDE Route", "MOIAT / ECAS Route"],
+  tableRows: [
+    {
+      col1: "Governing Authority",
+      col2: "MOHAP / Emirates Drug Establishment (EDE)",
+      col3: "Ministry of Industry & Advanced Technology (MOIAT)",
+    },
+    {
+      col1: "Primary Mandate",
+      col2: "Safety, efficacy & performance of medical devices & IVDs",
+      col3: "Technical regulation conformity (LVD, RoHS, electrical, efficiency)",
+    },
+    {
+      col1: "Medical Device Scope",
+      col2: "All regulated Class I-IV devices, IVDs & SaMD",
+      col3: "Only where product or sub-component falls under MOIAT rules",
+    },
+    {
+      col1: "Core Evidence",
+      col2: "FSC, CE/FDA reference, ISO 13485, CER, Arabic IFU",
+      col3: "ISO/IEC 17025 / CB Scheme test reports, RoHS declarations, CoC",
+    },
+    {
+      col1: "Customs Impact",
+      col2: "Mandatory device registration for import clearance",
+      col3: "Prevents holds on regulated electrical adapters or accessories",
+    },
+  ],
+  pillarsHeading: "Six Pillars of Our MOIAT / ECAS Advisory",
+  pillarsSubheading:
+    "Avoiding unnecessary certificates while closing genuine conformity obligations cleanly at UAE ports.",
+  pillars: [
+    {
+      title: "HS Code & Scope Screening",
+      desc: "Confirm whether the finished medical device or only external electrical accessories trigger MOIAT technical rules.",
+    },
+    {
+      title: "Standard Alignment Check",
+      desc: "Evaluate applicable Low Voltage (LVD), RoHS, energy efficiency, and wireless/TDRA interfaces.",
+    },
+    {
+      title: "CB & 17025 Report Audit",
+      desc: "Check accreditation status and edition currency of IECEE CB Scheme and ILAC-recognized laboratory reports.",
+    },
+    {
+      title: "Dual-Track Harmonization",
+      desc: "Ensure voltage, frequency, wattage, and model codes match identically across MOHAP/EDE and MOIAT filings.",
+    },
+    {
+      title: "CoC Filing Coordination",
+      desc: "Support Certificate of Conformity applications via the licensed UAE trade entity where required.",
+    },
+    {
+      title: "Customs Hold Resolution",
+      desc: "Respond rapidly to border queries clarifying medical device exemptions or separate ECAS applicability.",
+    },
+  ],
+  triggers: [
     "A medical device or accessory includes electrical, low-voltage (LVD), or wireless radio components regulated by MOIAT",
     "Screening whether finished equipment or accessories require separate ECAS Certificate of Conformity (CoC)",
     "Addressing UAE customs inquiries regarding MOIAT / ECAS compliance for imported medical electronics",
     "Harmonizing accredited laboratory test reports between MOHAP registration files and MOIAT requirements",
-  ];
-
-  const supportItems = [
+  ],
+  challenges: [
+    "Is ECAS applicable to the finished medical device or only to specific power adapters and electrical sub-components?",
+    "Do test reports originate from ILAC-accredited or IECEE CB Scheme laboratories recognized by MOIAT?",
+    "Is there total consistency between product ratings on the ECAS application, MOHAP file, and device labels?",
+    "Does the local UAE trade entity have the appropriate commercial license activities for ECAS issuance?",
+    "Is the ECAS Certificate of Conformity kept active to prevent shipment holds at UAE customs ports?",
+  ],
+  supportTitle: "Our MOIAT / ECAS Advisory Scope",
+  supportItems: [
     "ECAS / MOIAT technical regulation applicability screening for medical products and electrical modules",
     "Product-scope and mandatory standard review (Low Voltage, RoHS, Energy Efficiency, Wireless / TDRA)",
     "Accredited ISO/IEC 17025 laboratory test-report readiness and CB Scheme certificate review",
@@ -108,106 +165,51 @@ function UAEECASPage() {
     "Alignment of MOIAT conformity evidence with MOHAP medical equipment technical files",
     "ECAS annual renewal planning and regulatory lifecycle maintenance",
     "Resolution of UAE customs and border inspection queries regarding ECAS certification",
-  ];
+  ],
+  principleTitle: "Distinction Clarification:",
+  principleText:
+    "MOHAP medical equipment registration and MOIAT/ECAS are separate regulatory systems. We ensure that electrical safety, EMC, and wireless evidence submitted to MOIAT are completely aligned with the medical device technical file submitted to MOHAP.",
+  faqs: [
+    {
+      q: "Is ECAS used to register medical devices in the UAE?",
+      a: "No. Medical devices are registered federally with MOHAP / Emirates Drug Establishment (EDE). ECAS is a separate MOIAT conformity-assessment program assessed only when specific electrical, RoHS, or regulated accessories fall under MOIAT technical regulations.",
+    },
+    {
+      q: "When might a medical device project still encounter ECAS?",
+      a: "Typically when external power adapters, chargers, general electrical accessories, RoHS-scoped components, or consumer-adjacent devices fall inside mandatory MOIAT HS-code technical regulations.",
+    },
+    {
+      q: "What about wireless medical devices using Bluetooth or Wi-Fi?",
+      a: "Wireless connectivity modules may trigger separate telecom type-approval considerations (TDRA) alongside federal medical device registration. Check radio specifications upfront before importing.",
+    },
+    {
+      q: "Can existing IEC 60601 or CB Scheme reports be reused?",
+      a: "Often yes as technical evidence, provided they come from recognized accredited laboratories and match the exact product ratings and model numbers listed on the device label and federal file.",
+    },
+  ],
+  relatedLinks: [
+    {
+      label: "Regulatory Strategy & Classification",
+      to: "/services/uae/uae-mohap-regulatory-strategy-and-product-classification",
+    },
+    {
+      label: "Testing Strategy & Lab Coordination",
+      to: "/services/uae/testing-strategy-and-laboratory-coordination-uae",
+    },
+    {
+      label: "SaMD, AI & Cybersecurity",
+      to: "/services/uae/samd-software-ai-and-cybersecurity-uae-mohap",
+    },
+    {
+      label: "Medical Warehouse & Supply Chain",
+      to: "/services/uae/medical-warehouse-local-supply-chain-and-commercial-readiness",
+    },
+  ],
+  bottomCtaTitle: "Screen and Secure MOIAT / ECAS Conformity for Regulated Components",
+  bottomCtaDesc:
+    "Our UAE conformity engineers assess ECAS applicability, review CB Scheme reports, and coordinate Certificates of Conformity.",
+};
 
-  const challenges = [
-    "Is ECAS applicable to the finished medical device or only to specific power adapters and electrical sub-components?",
-    "Do test reports originate from ILAC-accredited or IECEE CB Scheme laboratories recognized by MOIAT?",
-    "Is there total consistency between product ratings on the ECAS application, MOHAP file, and device labels?",
-    "Does the local UAE trade entity have the appropriate commercial license activities for ECAS issuance?",
-    "Is the ECAS Certificate of Conformity kept active to prevent shipment holds at UAE customs ports?",
-  ];
-
-  return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-amber-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uae-mohap-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UAE Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider mb-4 border border-amber-200">
-              MOIAT Conformity Assessment
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              ECAS / MOIAT Conformity Assessment (Where Separately Applicable)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              ECAS is the Emirates Conformity Assessment Scheme administered through the UAE Ministry of Industry and Advanced Technology (MOIAT). It is a separate conformity-certification route for products subject to MOIAT technical regulations; it is not the MOHAP medical-device registration portal. For a medical-device project, NKB Regovanta screens whether ECAS is separately relevant and aligns documentation so MOIAT and MOHAP pathways never contradict.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Assess ECAS / MOIAT Applicability <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our MOIAT / ECAS Advisory Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 mt-6">
-              <p className="text-xs font-bold text-navy">Distinction Clarification:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                MOHAP medical equipment registration and MOIAT/ECAS are separate regulatory systems. We ensure that electrical safety, EMC, and wireless evidence submitted to MOIAT are completely aligned with the medical device technical file submitted to MOHAP.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Screen and Secure MOIAT / ECAS Conformity for Regulated Components"
-        description="Our UAE conformity engineers assess ECAS applicability, review CB Scheme reports, and obtain Certificates of Conformity."
-      />
-    </>
-  );
+function UAEECASPage() {
+  return <UaeSubpageLayout data={PAGE_DATA} />;
 }

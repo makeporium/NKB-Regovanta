@@ -33,6 +33,10 @@ import {
 } from "@/components/site/CosmeticsRichElements";
 import canadaHero3dImg from "@/assets/canada-hero-clean.optimized.webp";
 import canadaMapShieldImg from "@/assets/canada-map-shield.optimized.webp";
+import {
+  ClientFeedbackSpotlightBand,
+  EditorialStatsBand,
+} from "@/components/site/EditorialCredibilityBand";
 import canadaMdsapLogoImg from "@/assets/canada-mdsap-logo.optimized.webp";
 
 export const Route = createFileRoute(
@@ -377,52 +381,56 @@ function HealthCanadaPage() {
         }}
       />
 
-      {/* 1. DISTINCT HEALTH CANADA HERO (Crisp Navy/Slate with Gold Bar, No AI-Slop Pill) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white">
-        <div className="pointer-events-none absolute -top-20 left-1/3 h-72 w-72 rounded-full bg-[#c29b57]/15 blur-3xl" />
+      {/* 1. DISTINCT CANADA LIGHT EDITORIAL FLIPPED SPLIT HERO (Image LEFT, Content RIGHT) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#fafbfc] via-[#f1f4f9] to-[#e7edf6] border-b border-[#cbd6e6]">
+        <div className="pointer-events-none absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-[#9e1b32] via-[#d4b06a] to-[#0e2448]" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-[#9e1b32]/8 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <CosmeticReveal direction="left" className="lg:col-span-6 space-y-6">
+            <CosmeticReveal direction="left" className="lg:col-span-5 order-2 lg:order-1">
+              <div className="relative">
+                <div className="absolute -top-3 -left-3 h-full w-full rounded-2xl border-2 border-[#9e1b32]/25 bg-[#9e1b32]/5" />
+                <div className="relative overflow-hidden rounded-2xl border border-[#cbd6e6] bg-white shadow-2xl">
+                  <img
+                    src={canadaHero3dImg}
+                    alt="Health Canada Medical Device Licensing, MDL, MDEL and MDSAP Compliance"
+                    className="w-full h-[300px] sm:h-[370px] lg:h-[420px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="right" className="lg:col-span-7 order-1 lg:order-2 space-y-6 border-l-4 border-[#9e1b32] pl-6 sm:pl-8">
               <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
-                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985]">
+                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9e1b32]">
                   Canada · Health Canada &amp; SOR/98-282
                 </span>
               </div>
 
               <h1
                 data-lock-h1
-                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.05rem] leading-[1.06] tracking-tight text-white"
+                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.05rem] leading-[1.06] tracking-tight text-[#07162e]"
               >
                 Health Canada Medical Device Licensing &amp; MDSAP Consulting
               </h1>
 
-              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-xl">
+              <p className="text-sm sm:text-base leading-relaxed text-[#1e3556] max-w-2xl">
                 End-to-end Canadian market access under the Medical Devices Regulations (SOR/98-282) - covering product classification, MDL &amp; MDEL licensing, MDSAP Canada certification, bilingual EN/FR labelling, testing coordination, and ongoing post-market compliance.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#07162e] shadow-md transition-all hover:bg-[#e1c07d] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition-all hover:bg-[#9e1b32] hover:-translate-y-0.5"
                 >
-                  <Send className="h-4 w-4" /> Speak to Our Canada Experts
+                  <Send className="h-4 w-4 text-[#d4b06a]" /> Speak to Our Canada Experts
                 </Link>
                 <a
                   href="#scope"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15 hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#0e2448]/30 bg-white px-6 py-3.5 text-sm font-bold text-[#0e2448] transition-all hover:border-[#9e1b32] hover:text-[#9e1b32] hover:-translate-y-0.5"
                 >
-                  Explore Pathways <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
+                  Explore Pathways <ArrowRight className="h-4 w-4" />
                 </a>
-              </div>
-            </CosmeticReveal>
-
-            <CosmeticReveal direction="right" className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-2xl border border-[#d4b06a]/30 bg-white shadow-2xl">
-                <img
-                  src={canadaHero3dImg}
-                  alt="Health Canada Medical Device Licensing, MDL, MDEL and MDSAP Compliance"
-                  className="w-full h-[300px] sm:h-[380px] lg:h-[430px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
               </div>
             </CosmeticReveal>
           </div>
@@ -906,6 +914,28 @@ function HealthCanadaPage() {
           </div>
         </div>
       </section>
+
+      <EditorialStatsBand
+        heading="Experience Matters. Why Companies Trust NKB Regovanta."
+        variant="tinted"
+        stats={[
+          { valueMain: "20", valueAccent: "+", label: "Years of Cumulative Senior Regulatory Team Experience" },
+          { valueMain: "100", valueAccent: "%", label: "Medical Device, IVD & Compliance Focused" },
+          { valueMain: "15", label: "Dedicated Health Canada & MDSAP Service Pages" },
+          { valueMain: "I", valueAccent: "-IV", label: "MDL, MDEL & Bilingual EN/FR Coverage" },
+        ]}
+      />
+
+      <ClientFeedbackSpotlightBand
+        data={{
+          quote:
+            "I worked with NKB Regovanta in connection with regulatory consultancy support for medical device projects. The team was approachable and willing to work through the details with the project team. Their inputs were useful in understanding the regulatory aspects and planning the next steps.",
+          author: "Parag Giri",
+          role: "Senior Project Manager",
+          company: "Wipro",
+          tag: "Medical Device Strategy",
+        }}
+      />
 
       {/* 10. FINAL CTA */}
       <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">
