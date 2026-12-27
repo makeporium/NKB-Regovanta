@@ -78,13 +78,6 @@ function AuditComplianceService() {
     <>
       <section className="bg-gradient-to-r from-white via-blue-50/60 to-blue-200/80 overflow-hidden pb-4 pt-0">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-          <div className="flex items-center gap-2 text-[11px] text-navy/60 font-semibold mb-4">
-            <Link to="/services" className="hover:text-navy transition-colors">
-              Services
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Audit & Compliance Support</span>
-          </div>
           <h1 data-lock-h1 className="font-display font-extrabold leading-[1.05] text-navy" style={{ fontSize: "clamp(32px, 4vw, 52px)" }}>
             Audit & Compliance Support
           </h1>

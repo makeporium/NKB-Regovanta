@@ -1,59 +1,18 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute("/services/australia/australia-tga-samd-ai-and-cybersecurity-support")({
+export const Route = createFileRoute(
+  "/services/australia/australia-tga-samd-ai-and-cybersecurity-support",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Australia TGA SaMD & AI Consultant | NKB Regovanta",
-      },
+      { title: "Australia TGA SaMD & AI Consultant | NKB Regovanta" },
       {
         name: "description",
         content:
-          "TGA SaMD consulting: exclusions, IEC 62304 lifecycle, cybersecurity risk management, and AI/ML clinical evidence in Australia.",
+          "TGA SaMD consulting: software exclusions and exemptions, Schedule 2 classification, IEC 62304 lifecycle, cybersecurity risk management, SBOM, and AI/ML clinical evidence in Australia.",
       },
       { property: "og:title", content: "Australia TGA SaMD & AI Consultant | NKB Regovanta" },
       {
@@ -73,7 +32,12 @@ export const Route = createFileRoute("/services/australia/australia-tga-samd-ai-
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/australia-tga-samd-ai-and-cybersecurity-support" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/australia/australia-tga-samd-ai-and-cybersecurity-support",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -81,7 +45,8 @@ export const Route = createFileRoute("/services/australia/australia-tga-samd-ai-
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Australia TGA SaMD, AI & Cybersecurity Consulting",
-          description: "Software as a Medical Device qualification, IEC 62304 lifecycle compliance, and cybersecurity risk management in Australia.",
+          description:
+            "Software as a Medical Device qualification, IEC 62304 lifecycle compliance, and cybersecurity risk management in Australia.",
           provider: {
             "@type": "Organization",
             name: "NKB Regovanta",
@@ -99,130 +64,113 @@ export const Route = createFileRoute("/services/australia/australia-tga-samd-ai-
 });
 
 function AustraliaSoftwarePage() {
-  const triggers = [
-    "New SaMD, digital health platform, or medical mobile application launch",
-    "AI / machine-learning algorithms with diagnostic or therapeutic medical purposes",
-    "Software update or algorithmic modification that may change clinical function or risk profile",
-    "Connected medical device with cloud infrastructure and cybersecurity exposure",
-    "Software previously classified as non-device or wellness tool in another jurisdiction",
-    "Integration of third-party software, open-source libraries, or SOUP into a medical device",
-  ];
-
-  const supportItems = [
-    "Software regulatory-status assessment (Therapeutic Goods Medical Devices Regulations)",
-    "Intended purpose, clinical algorithm, and marketing claims review",
-    "Classification rules application for software-based medical devices",
-    "Exclusion and exemption assessment under Australian digital health reforms",
-    "Essential Principles evidence strategy for software",
-    "IEC 62304-oriented lifecycle documentation review (architecture, unit, integration, system testing)",
-    "Software risk management and hazard analysis (ISO 14971)",
-    "Cybersecurity risk management, threat modelling, and SBOM documentation",
-    "System architecture, cloud interfaces, and data-flow documentation",
-    "SOUP / third-party software controls and vulnerability tracking",
-    "Software verification and validation (V&V) test report review",
-    "Clinical and analytical performance evidence for software-driven diagnostic claims",
-    "UDI implications for downloadable and cloud-hosted software",
-    "Software change control, patch management, and lifecycle versioning strategy",
-  ];
-
-  const challenges = [
-    "Clinical claims added through routine software sprint releases without regulatory impact assessment",
-    "Cybersecurity treated separately from patient safety and device risk management",
-    "Software Bill of Materials (SBOM) disconnected from QMS configuration control",
-    "Verification and validation testing performed on non-production-equivalent build environments",
-    "Machine learning / AI model parameter adjustments implemented without assessing ARTG, labelling, or evidence impact",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/australia-tga-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              SaMD, AI &amp; Cybersecurity
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Australia TGA SaMD, AI &amp; Cybersecurity Support
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Australian software regulation begins with regulatory-status assessment. Some software meets the medical-device definition and requires ARTG inclusion; other software may be excluded or exempt. For regulated software, the intended medical function drives classification, evidence and lifecycle obligations.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Australian Software Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Support Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                Does the software change alter the intended medical function, performance claim or risk profile in a way that affects classification, evidence or the ARTG basis?
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Authorize Your Digital Health and SaMD Innovation in Australia"
-        description="Our software regulatory engineers structure IEC 62304 lifecycles, prepare cybersecurity threat files, and assess TGA software exemptions."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia - Digital Health, SaMD & AI",
+        h1: "Australia TGA SaMD, AI & Cybersecurity Support",
+        heroSummary:
+          "Australian software regulation begins with regulatory-status assessment. Some digital tools meet the medical-device definition and require ARTG inclusion, while specific software categories are excluded or exempt. For regulated software, intended medical purpose drives classification, Essential Principles evidence, cybersecurity, and change-control obligations.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "Australia TGA SaMD AI and Cybersecurity Consulting",
+        ctaLabel: "Review Your Software Strategy",
+        overviewHeading: "Engineering Compliant Software, AI/ML & Connected Devices",
+        overviewParagraphs: [
+          "Australia applies dedicated Schedule 2 classification rules for software-based medical devices alongside specific exclusions for consumer wellness, administrative systems, and certain clinical decision tools. Products classified as non-devices overseas may still trigger ARTG regulation in Australia.",
+          "Once in scope, TGA expects integrated IEC 62304 lifecycle documentation, ISO 14971 safety risk analysis, threat modelling, a controlled Software Bill of Materials (SBOM), and disciplined change control so routine sprint releases or AI model updates never silently alter regulatory classification or clinical claims.",
+        ],
+        highlightTitle: "Digital Health Gaps We Challenge Early",
+        highlightPoints: [
+          "Clinical claims introduced during agile releases without regulatory impact review",
+          "Cybersecurity treated separately from patient safety and ISO 14971 risk files",
+          "SBOM and open-source/SOUP libraries missing QMS configuration control",
+          "AI/ML model retraining executed without assessing ARTG or labelling impact",
+        ],
+        pillarsHeading: "SaMD, AI & Cybersecurity Services",
+        pillarsSubheading:
+          "Practical regulatory engineering for standalone apps, cloud AI, and connected hardware.",
+        pillars: [
+          {
+            title: "Regulatory Status & Exclusions",
+            desc: "Assess medical-device qualification, intended purpose, marketing claims, and Australian software exclusion/exemption rules.",
+          },
+          {
+            title: "Software Classification Rules",
+            desc: "Apply dedicated Schedule 2 rules based on diagnosis, therapy, monitoring, and clinician vs patient-facing decision support.",
+          },
+          {
+            title: "IEC 62304 Lifecycle & V&V",
+            desc: "Structure architecture, unit, integration, and system verification documentation aligned with final production-equivalent builds.",
+          },
+          {
+            title: "Cybersecurity, Threat Modelling & SBOM",
+            desc: "Integrate threat modelling, vulnerability monitoring, cloud data-flow diagrams, and SOUP controls into your Essential Principles file.",
+          },
+          {
+            title: "AI/ML Clinical Evidence Strategy",
+            desc: "Align algorithm performance validation, dataset representativeness, drift controls, and clinical claims for diagnostic or predictive AI.",
+          },
+          {
+            title: "UDI & Release Change Control",
+            desc: "Define versioning, patch management, downloadable/cloud software UDI strategy, and ARTG change-impact gates.",
+          },
+        ],
+        tableHeading: "Key Triggers for SaMD Regulatory Review",
+        tableHeaders: ["Software Event", "Regulatory Question", "Recommended Action"],
+        tableRows: [
+          {
+            col1: "New SaMD / mobile medical app launch",
+            col2: "Regulated device vs excluded/exempt tool?",
+            col3: "Status memo, class check & ARTG plan",
+          },
+          {
+            col1: "AI / ML diagnostic or triage algorithm",
+            col2: "Does intended claim drive clinical decisions?",
+            col3: "Performance validation & EP evidence file",
+          },
+          {
+            col1: "Cloud-connected medical device",
+            col2: "What cyber risks affect patient safety?",
+            col3: "Threat model, SBOM & patch governance",
+          },
+          {
+            col1: "Sprint release or model parameter change",
+            col2: "Alters intended function or risk profile?",
+            col3: "Change-control review & ARTG delta check",
+          },
+        ],
+        checklistHeading: "SaMD & Cybersecurity Deliverables",
+        checklistItems: [
+          "Written TGA software qualification, exclusion, and exemption memo",
+          "Schedule 2 software-based device classification rationale",
+          "IEC 62304 lifecycle and V&V traceability review",
+          "ISO 14971 hazard analysis integrated with cybersecurity threat modelling",
+          "Controlled SBOM and SOUP vulnerability governance checklist",
+          "Software release change-control SOP and AusUDID readiness review",
+        ],
+        faqs: [
+          {
+            q: "Is every clinical decision support app regulated by TGA?",
+            a: "No. Certain software categories are excluded or exempt under Australian digital health reforms, depending on whether the user can independently review the basis of the recommendation and whether it performs autonomous diagnosis or therapy.",
+          },
+          {
+            q: "How does TGA view cybersecurity in Essential Principles compliance?",
+            a: "Cybersecurity is treated as a patient-safety requirement. Threat modelling, secure architecture, SBOM tracking, vulnerability management, and patch procedures must link directly to Essential Principles and risk management.",
+          },
+          {
+            q: "Do software updates require a new ARTG entry?",
+            a: "Routine bug fixes typically do not, but updates that change the intended medical function, performance claim, algorithm logic, or risk classification must be assessed for ARTG variation or new application requirements.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Device & IVD Classification", to: "/services/australia/tga-medical-device-and-ivd-classification" },
+          { label: "Essential Principles & Tech File", to: "/services/australia/tga-technical-documentation-and-essential-principles" },
+          { label: "Labelling, IFU & AusUDID", to: "/services/australia/australian-labelling-ifu-and-ausudid-compliance" },
+          { label: "ARTG Variations & Changes", to: "/services/australia/tga-artg-variations-and-significant-change-support" },
+        ],
+      }}
+    />
   );
 }

@@ -1,97 +1,45 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  ShieldCheck,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/health-canada-medical-device-and-ivd-classification")({
+export const Route = createFileRoute(
+  "/services/canada/health-canada-medical-device-and-ivd-classification",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Health Canada Device Classification | NKB Regovanta",
-      },
+      { title: "Health Canada Device & IVD Classification | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Health Canada risk classification for medical devices and IVDs under SOR/98-282 Schedule 1. Class I, II, III, and IV licensing determination.",
+          "Health Canada risk classification for medical devices and IVDs under SOR/98-282 Schedule 1. Determine Class I, II, III, or IV status and your exact MDL, MDEL, and MDSAP route.",
       },
-      { property: "og:title", content: "Health Canada Device Classification | NKB Regovanta" },
+      { property: "og:title", content: "Health Canada Device & IVD Classification | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Health Canada risk classification for medical devices and IVDs under SOR/98-282 Schedule 1. Class I, II, III, and IV licensing determination.",
+          "Definitive device and IVD risk classification under Schedule 1 of Canada's Medical Devices Regulations.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-and-ivd-classification" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-and-ivd-classification",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Health Canada Device Classification | NKB Regovanta" },
+      { name: "twitter:title", content: "Health Canada Device & IVD Classification | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Health Canada risk classification for medical devices and IVDs under SOR/98-282 Schedule 1. Class I, II, III, and IV licensing determination.",
+          "Definitive device and IVD risk classification under Schedule 1 of Canada's Medical Devices Regulations.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-and-ivd-classification" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Health Canada Medical Device & IVD Classification",
-          description: "Definitive device qualification and classification under Schedule 1 of the Canadian Medical Devices Regulations.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "Canada",
-          },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-and-ivd-classification",
       },
     ],
   }),
@@ -99,127 +47,96 @@ export const Route = createFileRoute("/services/canada/health-canada-medical-dev
 });
 
 function CanadaClassificationPage() {
-  const approaches = [
-    "Confirm whether the product meets the Canadian definition of a medical device or IVD.",
-    "Review intended use, indications, target population and user environment.",
-    "Apply the non-IVD or IVD classification rules under Schedule 1 of the Medical Devices Regulations.",
-    "Assess invasiveness, duration of contact, active functions, energy transfer, monitoring functions and consequences of device failure for non-IVDs.",
-    "For IVDs, assess the analyte, intended purpose, testing context, donor/transfusion implications, disease significance and consequences of an incorrect result.",
-    "Determine Class I, II, III or IV and the resulting MDL/MDEL/MDSAP route.",
-    "Identify applicable standards, labelling requirements and evidence expectations.",
-  ];
-
-  const nonIvdFactors = [
-    "Degree of invasiveness (non-invasive, invasive via body orifice, surgically invasive)",
-    "Duration of contact (transient <60 min, short term up to 30 days, long term >30 days)",
-    "Active functions and energy delivery (thermal, electrical, ionizing radiation)",
-    "Monitoring of vital physiological parameters and automated diagnostic feedback",
-    "Biological impact, central circulatory system contact, central nervous system contact",
-    "Consequences of device failure or malfunction on patient safety",
-  ];
-
-  const ivdFactors = [
-    "Analyte detected and biological/clinical significance",
-    "Intended purpose (screening, diagnosis, monitoring, prognosis, staging)",
-    "Testing context: laboratory professional vs. Point-of-Care (PoC) / Near-patient vs. Self-testing",
-    "Public health implications (blood donor screening, critical infectious diseases)",
-    "Consequences of false positive or false negative results on patient management",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985] mb-5">
-              SOR/98-282 Schedule 1 Rules
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-white leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Health Canada Medical Device &amp; IVD Classification
-            </h1>
-            <p className="text-base leading-relaxed text-blue-100/90 font-normal mb-8 max-w-2xl">
-              Classification is the first regulatory decision because it determines the licensing route, submission depth, quality-system expectations and the level of evidence Health Canada will review.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#d4b06a] hover:bg-[#e1c07d] text-[#07162e] text-sm font-extrabold px-6 py-3.5 rounded-md transition-all shadow-md"
-              >
-                Define Your Health Canada Pathway <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* How NKB Approaches Classification */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mb-4">How NKB Approaches Classification</h2>
-            <p className="text-sm sm:text-base text-[#16263d] font-medium leading-relaxed mb-8">
-              We begin with the device definition and intended use rather than selecting a class based on a superficially similar product. We assess the regulatory characteristics that drive classification and document the rationale so the downstream licensing strategy is built on a defensible basis.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
-              {approaches.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-sm font-semibold text-[#16263d] leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Non-IVD */}
-              <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-2xs">
-                <h3 className="font-display text-lg font-extrabold text-[#0e2448] mb-4">Non-IVD Classification Drivers (Schedule 1 Part 1)</h3>
-                <ul className="space-y-2.5 text-sm text-[#16263d] font-medium">
-                  {nonIvdFactors.map((f, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#0b3a96] shrink-0 mt-0.5" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* IVD */}
-              <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-2xs">
-                <h3 className="font-display text-lg font-extrabold text-[#0e2448] mb-4">IVD Classification Drivers (Schedule 1 Part 2)</h3>
-                <ul className="space-y-2.5 text-sm text-[#16263d] font-medium">
-                  {ivdFactors.map((f, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#e03131] shrink-0 mt-0.5" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#07162e] to-[#13386f] border border-[#c29b57]/50 text-white shadow-md mt-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e7c985]">Expert Focus:</p>
-              <p className="text-sm sm:text-base text-blue-50 font-medium leading-relaxed mt-2">
-                The question is not simply “What class is this device?” It is “What regulatory obligations are triggered by this classification, and what evidence will Health Canada expect for this risk profile?”
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Determine Your Health Canada Risk Classification"
-        description="Our Canadian regulatory specialists establish the formal classification rationale and map your pathway to market."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Hub",
+        eyebrow: "Canada · SOR/98-282 Schedule 1 Rules",
+        h1: "Health Canada Medical Device & IVD Classification",
+        heroSummary:
+          "Classification is the foundational regulatory decision in Canada - determining whether you need an MDEL or MDL, whether MDSAP certification applies, and the depth of scientific, clinical, and testing evidence Health Canada expects.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Health Canada Medical Device and IVD Classification",
+        ctaLabel: "Define Your Canada Pathway",
+        overviewHeading: "Defensible Classification Built on Intended Use & Rules",
+        overviewParagraphs: [
+          "We begin with the statutory definition and exact intended use rather than guessing based on a superficially similar product. Applying Schedule 1 Part 1 (non-IVDs) or Part 2 (IVDs) of the Medical Devices Regulations (SOR/98-282) establishes a documented, audit-ready rationale.",
+          "The real strategic question is not simply 'What class is this device?' - it is 'What regulatory obligations, QMS rules, labelling standards, and clinical evidence does this classification trigger for Health Canada?'",
+        ],
+        highlightTitle: "Core Classification Drivers",
+        highlightPoints: [
+          "Non-IVDs: invasiveness, contact duration, active energy & vital monitoring",
+          "IVDs: analyte risk, public health impact & self-test/PoC context",
+          "Borderline review vs drugs, biologics, cosmetics, or consumer goods",
+          "Highest applicable rule always governs final Class I-IV status",
+        ],
+        pillarsHeading: "Classification Assessment Services",
+        pillarsSubheading:
+          "Rule-by-rule evaluation translating Schedule 1 criteria into clear Canadian licensing roadmaps.",
+        pillars: [
+          {
+            title: "Product Definition & Qualification",
+            desc: "Confirm whether your product meets the Food and Drugs Act definition of a medical device, IVD, or software as a medical device.",
+          },
+          {
+            title: "Schedule 1 Part 1 (Non-IVD Rules)",
+            desc: "Evaluate Rules 1-16 covering invasiveness, contact duration, energy transfer, implants, and CNS/circulatory contact.",
+          },
+          {
+            title: "Schedule 1 Part 2 (IVD Rules)",
+            desc: "Evaluate analyte clinical risk, donor/transfusion screening, infectious disease severity, and point-of-care vs self-testing.",
+          },
+          {
+            title: "Device Grouping & System Families",
+            desc: "Structure logical device groups, families, kits, and systems to avoid unnecessary duplicate MDL application fees.",
+          },
+          {
+            title: "MDL / MDEL / MDSAP Mapping",
+            desc: "Link final risk classification directly to establishment licensing, device licensing, and MDSAP audit obligations.",
+          },
+          {
+            title: "Written Rationale & Liaison Support",
+            desc: "Deliver signed classification memos and support formal Health Canada classification inquiry letters for borderline cases.",
+          },
+        ],
+        tableHeading: "Health Canada Risk Class Summary (SOR/98-282)",
+        tableHeaders: ["Risk Class", "Risk Profile", "Licensing & QMS Requirement"],
+        tableRows: [
+          { col1: "Class I", col2: "Low risk", col3: "MDEL (if importing/distributing or selling directly)" },
+          { col1: "Class II", col2: "Low-moderate risk", col3: "MDL + Valid MDSAP Certificate" },
+          { col1: "Class III", col2: "Moderate-high risk", col3: "MDL + MDSAP + Detailed Evidence Summary" },
+          { col1: "Class IV", col2: "High risk", col3: "MDL + MDSAP + Full Clinical & Pre-Clinical Review" },
+        ],
+        checklistHeading: "Classification Memo Checklist",
+        checklistItems: [
+          "Exact intended use, indications, user group & care environment",
+          "Rule-by-rule Schedule 1 Part 1 or Part 2 evaluation matrix",
+          "Highest-risk governing rule identification & rationale",
+          "Applicable MDL vs MDEL and MDSAP compliance obligations",
+          "Recommended device family grouping & bilingual labelling triggers",
+        ],
+        faqs: [
+          {
+            q: "Is Health Canada classification always identical to US FDA or EU MDR?",
+            a: "No. While conceptually similar, Schedule 1 rules in Canada can assign a different risk class than FDA product codes or EU Annex VIII rules.",
+          },
+          {
+            q: "Do all Class I devices bypass Health Canada completely?",
+            a: "No. Most Class I manufacturers, importers, and distributors selling in Canada require an MDEL and must maintain complaint and recall SOPs.",
+          },
+          {
+            q: "Can changing marketing claims alter our device's risk class?",
+            a: "Yes. Adding diagnostic, screening, monitoring, or higher-risk clinical claims can elevate a device into a higher class requiring MDSAP and full MDL review.",
+          },
+        ],
+        relatedLinks: [
+          { label: "MDL Application Support", to: "/services/canada/health-canada-medical-device-licence-mdl-application" },
+          { label: "MDEL Establishment Licensing", to: "/services/canada/health-canada-medical-device-establishment-licence-mdel" },
+          { label: "Canada IVD Strategy", to: "/services/canada/health-canada-ivd-registration-and-performance-strategy" },
+          { label: "MDSAP Canada Readiness", to: "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness" },
+        ],
+      }}
+    />
   );
 }

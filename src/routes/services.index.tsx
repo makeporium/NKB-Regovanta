@@ -510,8 +510,8 @@ const navbarServiceColumns: {
                     fit: "contain",
                 },
                 {
-                    title: "Technical Documentation & DHF",
-                    desc: "End-to-end technical documentation (DMF, PMF, STED, eSTAR, GSPR, CER, PER, BEP/BER) and ISO 14971 risk management files.",
+                    title: "Design History File (DHF) & Design Documentation Services for Medical Devices",
+                    desc: "End-to-end DHF and technical documentation (DMF, PMF, STED, eSTAR, GSPR, CER, PER, BEP/BER) and ISO 14971 risk management files.",
                     to: "/services/medical-device-technical-documentation-consulting",
                     image: imgDocs,
                     alt: "Medical device technical documentation and design history file writing",
@@ -845,10 +845,10 @@ function ServicesOverview() {
                                             key={pillar.label}
                                             href={pillar.href}
                                             onClick={(e) => scrollToSection(e, pillar.href)}
-                                            className={`group flex flex-col items-center justify-center rounded-xl border border-white/25 bg-[#0e2448]/75 px-2.5 py-3.5 text-center text-white backdrop-blur-md shadow-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#c29b57]/80 hover:bg-[#0e2448]/95 hover:shadow-lg ${idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                                            className={`group flex flex-col items-center justify-center rounded-xl border border-[#d4b06a]/55 bg-gradient-to-br from-[#123a78] via-[#0d2a5c] to-[#091d42] px-2.5 py-3.5 text-center text-white shadow-lg shadow-[#091d42]/25 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#f0d592] hover:from-[#174891] hover:to-[#0d2a5c] hover:shadow-xl ${idx === 4 ? "col-span-2 sm:col-span-1" : ""
                                                 }`}
                                         >
-                                            <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#c29b57]/60 bg-[#081730]/85 text-[#e1c07d] transition-colors duration-500 group-hover:border-[#e6c57a]">
+                                            <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#e6c57a]/70 bg-[#c29b57]/20 text-[#f2d68d] transition-colors duration-500 group-hover:border-[#f7e2a8] group-hover:bg-[#c29b57]/30">
                                                 <Icon className="h-4 w-4" />
                                             </div>
                                             <span className="text-[11px] font-bold leading-tight">{pillar.label}</span>

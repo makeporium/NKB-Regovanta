@@ -1,112 +1,100 @@
-﻿import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowLeft, CheckCircle2 } from 'lucide-react'
-import { CTABand } from '@/components/site/Bits'
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute('/services/australia/tga-conformity-assessment-support')({
+export const Route = createFileRoute(
+  "/services/australia/tga-conformity-assessment-support",
+)({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex, follow" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "TGA Conformity Assessment Support | NKB Regovanta" },
       {
         name: "description",
         content:
-          "TGA conformity assessment consulting: MDSAP audit pathways, technical documentation preparation, body selection, and Australian market access.",
+          "Direct Australia TGA Conformity Assessment application consulting for high-risk medical devices and IVDs: QMS procedures, design examination dossiers, and audit defense.",
       },
       { property: "og:title", content: "TGA Conformity Assessment Support | NKB Regovanta" },
-      {
-        property: "og:description",
-        content:
-          "TGA conformity assessment consulting: MDSAP audit pathways, technical documentation preparation, body selection, and Australian market access.",
-      },
+      { property: "og:description", content: "Direct TGA Conformity Assessment dossier compilation, QMS alignment, and deficiency defense." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/australia/tga-conformity-assessment-support" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "TGA Conformity Assessment Support | NKB Regovanta" },
-      {
-        name: "twitter:description",
-        content:
-          "TGA conformity assessment consulting: MDSAP audit pathways, technical documentation preparation, body selection, and Australian market access.",
-      },
+      { name: "twitter:description", content: "Direct TGA Conformity Assessment dossier compilation, QMS alignment, and deficiency defense." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [
-      { rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/tga-conformity-assessment-support" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "TGA Conformity Assessment Support",
-          description: "MDSAP pathways, technical documentation preparation, and conformity assessment body selection for Australia.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "AdministrativeArea",
-            name: "Australia",
-          },
-        }),
-      },
-    ],
+    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/tga-conformity-assessment-support" }],
   }),
-  component: ServicePage,
-})
+  component: TgaConformityAssessmentPage,
+});
 
-function ServicePage() {
+function TgaConformityAssessmentPage() {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative py-16 bg-navy text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-20 bg-[url('/assets/brain/australia_hero_1786397449843.webp')] bg-cover bg-center" />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <Link to="/services/australia-tga-medical-device-registration-consulting" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors mb-6 text-sm font-medium">
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Services
-          </Link>
-          <div className="max-w-3xl">
-            <h1 data-lock-h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">TGA Conformity Assessment Support</h1>
-            <p className="text-lg text-white/80 leading-relaxed">
-              Navigate the complexities of the Australia regulatory landscape with our comprehensive Conformity Assessment Support support.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Content Section */}
-      <section className="py-16 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-2xl font-bold text-navy mb-6">Overview & Compliance</h2>
-              <p className="text-gray-700 leading-relaxed mb-6">
-                The regulatory authority in Australia maintains strict requirements for Conformity Assessment Support. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Australia market.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  "Comprehensive regulatory strategy and pathway determination.",
-                  "Meticulous preparation, review, and submission of all required documentation.",
-                  "Ongoing liaison and communication with the regulatory agency.",
-                  "Post-submission support and proactive compliance monitoring."
-                ].map((item, i) => (
-                  <li key={i} className="flex gap-3 items-start">
-                    <CheckCircle2 className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
-                    <span className="text-gray-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <img src="/assets/brain/australia_compliance_1786397463255.webp" alt="Australia TGA Conformity Assessment and Manufacturer Evidence - NKB Regovanta" loading="lazy" decoding="async" className="rounded-2xl shadow-lg border border-gray-100" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand title="Ready to secure your approval?" description="Consult our Australia regulatory experts" />
-    </>
-  )
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia · TGA Conformity Assessment",
+        h1: "TGA Conformity Assessment Certificate Support",
+        heroSummary:
+          "When Comparable Overseas Regulator (COR) approvals are unavailable or direct TGA certification is required (such as certain Class III, AIMD, medicinal-substance, or Class 4 IVD products), NKB Regovanta compiles complete TGA Conformity Assessment dossiers.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "Australia TGA Conformity Assessment Support",
+        ctaLabel: "Discuss Conformity Assessment",
+        overviewHeading: "Direct Certification Under TG (MD) Regulations 2002",
+        overviewParagraphs: [
+          "While many overseas manufacturers leverage EU MDR/IVDR, MDSAP, FDA, or Health Canada evidence, certain high-risk or novel devices - including devices incorporating medicinal substances, tissues of animal/microbial origin, or Class 4 IVDs lacking accepted COR certificates - must undergo direct TGA Conformity Assessment.",
+          "Our regulatory engineers and quality specialists assemble structured QMS and Design Examination dossiers addressing Schedule 1 Essential Principles, Schedule 3 procedures, ISO 13485 conformity, and clinical/analytical performance expectations.",
+        ],
+        highlightTitle: "When Direct TGA Assessment Applies",
+        highlightPoints: [
+          "No qualifying Comparable Overseas Regulator certificate exists",
+          "Class III / AIMD devices requiring TGA Design Examination",
+          "Devices containing medicinal substances or biological tissues",
+          "Novel Class 4 IVDs or specialized high-risk technologies",
+        ],
+        pillarsHeading: "Conformity Assessment Services",
+        pillarsSubheading:
+          "End-to-end support from pre-submission scoping through TGA certificate issuance and surveillance.",
+        pillars: [
+          { title: "Route & COR Eligibility Check", desc: "Verify whether an overseas approval qualifies as Manufacturer Evidence or direct TGA assessment is required." },
+          { title: "Schedule 3 Procedure Selection", desc: "Select the right conformity assessment procedure (Full QMS, Design Exam, Production QA, or Type Exam)." },
+          { title: "Design Examination Dossier", desc: "Compile structured device specs, ISO 14971 risk files, biocompatibility, V&V, and clinical evidence." },
+          { title: "QMS & ISO 13485 Alignment", desc: "Align manufacturing quality procedures, supplier controls, and PMS obligations with TGA audit expectations." },
+          { title: "Pre-Submission Meeting Prep", desc: "Draft briefing packages and targeted regulatory questions for pre-submission engagements with TGA." },
+          { title: "Assessment Query & RFI Defense", desc: "Respond cleanly to TGA assessor questions, deficiency notices, and surveillance audit findings." },
+        ],
+        checklistHeading: "Conformity Assessment Readiness Checklist",
+        checklistItems: [
+          "Confirmed device risk class & Schedule 3 assessment procedure",
+          "Completed Essential Principles checklist mapped to evidence files",
+          "Current ISO 13485 QMS documentation covering Australian duties",
+          "V&V, sterilization, stability & biocompatibility test reports",
+          "Clinical evaluation (CER) or IVD performance evaluation evidence",
+          "Draft Australian Declaration of Conformity & EP 13 labelling",
+        ],
+        faqs: [
+          {
+            q: "Is direct TGA Conformity Assessment needed if we have EU MDR CE marking?",
+            a: "In many cases no - valid EU MDR/IVDR certificates from designated Notified Bodies can be accepted as Manufacturer Evidence, subject to TGA exclusions and application audit rules.",
+          },
+          {
+            q: "What is a TGA Design Examination?",
+            a: "An in-depth evaluation of technical documentation, safety, risk, and clinical evidence required for highest-risk Class III and AIMD devices under Full Quality Assurance.",
+          },
+          {
+            q: "Do TGA Conformity Assessment certificates require ongoing surveillance?",
+            a: "Yes. Certified manufacturers undergo periodic QMS surveillance audits and must notify TGA of substantial device or site changes.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Manufacturer Evidence", to: "/services/australia/tga-manufacturer-evidence-and-conformity-assessment" },
+          { label: "Essential Principles & Tech Docs", to: "/services/australia/tga-technical-documentation-and-essential-principles" },
+          { label: "Audit Defense & RFI Support", to: "/services/australia/tga-application-audit-defense-and-rfi-support" },
+          { label: "Clinical Evidence Strategy", to: "/services/australia/tga-clinical-evidence-and-benefit-risk-strategy" },
+        ],
+      }}
+    />
+  );
 }

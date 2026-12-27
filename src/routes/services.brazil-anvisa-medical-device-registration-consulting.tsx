@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -5,73 +6,82 @@ import {
   BookOpen,
   Building2,
   CheckCircle2,
-  ChevronRight,
+  ChevronDown,
+  Clock,
   ExternalLink,
-  Factory,
   FileCheck2,
   FileText,
   FlaskConical,
-  Globe2,
-  HelpCircle,
+  Languages,
   Layers,
   Monitor,
-  Package,
   RefreshCw,
   Search,
   Shield,
+  ShieldAlert,
   ShieldCheck,
-  Stethoscope,
   Syringe,
   Target,
-  TrendingUp,
-  Truck,
   UserCheck,
   Users,
-  Activity,
-  AlertTriangle,
-  Scale,
-  Languages,
-  Clock,
-  Landmark,
-  Network,
-  ShieldAlert,
-  Handshake,
-  Check,
-  FileCode,
 } from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import {
+  CosmeticReveal,
+  InteractiveComplianceFlowchart,
+  type FlowStage,
+} from "@/components/site/CosmeticsRichElements";
 import brazilHeroImg from "@/assets/brazil-hero-rio.optimized.webp";
 import brazilMapGraphic from "@/assets/brazil-map-graphic.optimized.webp";
 
-export const Route = createFileRoute("/services/brazil-anvisa-medical-device-registration-consulting")({
+export const Route = createFileRoute(
+  "/services/brazil-anvisa-medical-device-registration-consulting",
+)({
   head: () => ({
     meta: [
-      {
-        title: "ANVISA Brazil Medical Device Consultant | NKB Regovanta",
-      },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { title: "ANVISA Brazil Medical Device Consultant | NKB Regovanta" },
       {
         name: "description",
         content:
           "Expert ANVISA Brazil regulatory consulting: Notificação, Registro, BGMP RDC 665/2022, Brazil Registration Holder (BRH), and CBPF certification.",
       },
-      { property: "og:title", content: "ANVISA Brazil Medical Device Consultant | NKB Regovanta" },
-      { property: "og:description", content: "Expert ANVISA Brazil regulatory consulting: Notificação, Registro, BGMP RDC 665/2022, Brazil Registration Holder (BRH), and CBPF certification." },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/brazil-anvisa-medical-device-registration-consulting" },
+      {
+        property: "og:title",
+        content: "ANVISA Brazil Medical Device Consultant | NKB Regovanta",
+      },
+      {
+        property: "og:description",
+        content:
+          "Expert ANVISA Brazil regulatory consulting: Notificação, Registro, BGMP RDC 665/2022, Brazil Registration Holder (BRH), and CBPF certification.",
+      },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/brazil-anvisa-medical-device-registration-consulting",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "ANVISA Brazil Medical Device Consultant | NKB Regovanta" },
-      { name: "twitter:description", content: "Expert ANVISA Brazil regulatory consulting: Notificação, Registro, BGMP RDC 665/2022, Brazil Registration Holder (BRH), and CBPF certification." },
+      {
+        name: "twitter:title",
+        content: "ANVISA Brazil Medical Device Consultant | NKB Regovanta",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Expert ANVISA Brazil regulatory consulting: Notificação, Registro, BGMP RDC 665/2022, Brazil Registration Holder (BRH), and CBPF certification.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/brazil-anvisa-medical-device-registration-consulting" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/brazil-anvisa-medical-device-registration-consulting",
+      },
+    ],
   }),
   component: BrazilHubPage,
 });
-
-/* ─────────────────────────────────────────────────────────────
-   DATA DEFINITIONS MATCHING MOCKUP & COMPREHENSIVE TEXT
-───────────────────────────────────────────────────────────── */
 
 const heroChecklist = [
   "ANVISA Regulatory Strategy & Classification",
@@ -114,11 +124,10 @@ const trustBarItems = [
 
 const services12 = [
   {
-    num: "1",
-    id: "sec-1",
+    num: "01",
     to: "/services/brazil/anvisa-medical-device-and-ivd-classification-brazil",
     icon: Target,
-    title: "1. ANVISA Regulatory\nStrategy & Classification",
+    title: "1. ANVISA Regulatory Strategy & Classification",
     bullets: [
       "Determine correct risk class (Classes I, II, III, IV)",
       "GMDN term validation & technical name",
@@ -127,11 +136,10 @@ const services12 = [
     ],
   },
   {
-    num: "2",
-    id: "sec-2",
+    num: "02",
     to: "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
     icon: FileText,
-    title: "2. Product Registration\n(Cadastro) & Notificação",
+    title: "2. Product Registration (Cadastro) & Notificação",
     bullets: [
       "Dossier preparation & submission via Solicita",
       "Cadastro (for Classes II, III, IV) & Notificação (Class I)",
@@ -140,11 +148,10 @@ const services12 = [
     ],
   },
   {
-    num: "3",
-    id: "sec-3",
+    num: "03",
     to: "/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022",
     icon: ShieldCheck,
-    title: "3. BGMP Compliance\n& Certification",
+    title: "3. BGMP Compliance & Certification",
     bullets: [
       "BGMP implementation (RDC 665/2022)",
       "Internal audits & gap assessments",
@@ -153,11 +160,10 @@ const services12 = [
     ],
   },
   {
-    num: "4",
-    id: "sec-4",
+    num: "04",
     to: "/services/brazil/anvisa-technical-dossier-and-safety-performance-evidence",
     icon: BookOpen,
-    title: "4. Technical Documentation\n& Brazilian Compliance",
+    title: "4. Technical Documentation & Brazilian Compliance",
     bullets: [
       "Technical file preparation as per RDC 751/2022 & 848/2024",
       "Essential Principles checklist mapping",
@@ -166,11 +172,10 @@ const services12 = [
     ],
   },
   {
-    num: "5",
-    id: "sec-5",
+    num: "05",
     to: "/services/brazil/anvisa-testing-strategy-and-laboratory-coordination",
     icon: FlaskConical,
-    title: "5. Testing Strategy &\nLaboratory Coordination",
+    title: "5. Testing Strategy & Laboratory Coordination",
     bullets: [
       "Define testing plan based on risk & intended use",
       "Coordination with ANVISA-recognized labs in Brazil",
@@ -179,11 +184,10 @@ const services12 = [
     ],
   },
   {
-    num: "6",
-    id: "sec-6",
+    num: "06",
     to: "/services/brazil/anvisa-exigencia-and-inspection-response-strategy",
     icon: Search,
-    title: "6. ANVISA Application\nAudit & Support",
+    title: "6. ANVISA Application Audit & Support",
     bullets: [
       "Application dossier review before submission",
       "Mock audit & gap remediation",
@@ -192,11 +196,10 @@ const services12 = [
     ],
   },
   {
-    num: "7",
-    id: "sec-7",
+    num: "07",
     to: "/services/brazil/anvisa-ivd-registration-and-performance-evidence-rdc-830-2023",
     icon: Syringe,
-    title: "7. IVD Registration &\nPerformance Evidence",
+    title: "7. IVD Registration & Performance Evidence",
     bullets: [
       "IVD classification (Classes I to IV under RDC 830/2023)",
       "Analytical performance studies",
@@ -205,11 +208,10 @@ const services12 = [
     ],
   },
   {
-    num: "8",
-    id: "sec-8",
+    num: "08",
     to: "/services/brazil/anvisa-samd-software-ai-and-cybersecurity-regulatory-consulting",
     icon: Monitor,
-    title: "8. SaMD / Software /\nAI & Cybersecurity",
+    title: "8. SaMD / Software / AI & Cybersecurity",
     bullets: [
       "Software classification (RDC 657/2022)",
       "IEC 62304 & ISO 14971 compliance",
@@ -218,11 +220,10 @@ const services12 = [
     ],
   },
   {
-    num: "9",
-    id: "sec-9",
+    num: "09",
     to: "/services/brazil/anvisa-portuguese-labeling-udi-and-siud-compliance",
     icon: Languages,
-    title: "9. Labelling, IFU &\nAdvertising Compliance",
+    title: "9. Labelling, IFU & Advertising Compliance",
     bullets: [
       "Portuguese labelling as per RDC 751/2022",
       "IFU in Portuguese & e-labelling",
@@ -232,10 +233,9 @@ const services12 = [
   },
   {
     num: "10",
-    id: "sec-10",
     to: "/services/brazil/anvisa-tecnovigilancia-and-post-market-surveillance",
     icon: RefreshCw,
-    title: "10. Post-Market Surveillance,\nVigilance & Tecnovigilância",
+    title: "10. Post-Market Surveillance, Vigilance & Tecnovigilância",
     bullets: [
       "TECNOVIGILÂNCIA system registration & reporting",
       "Incident reporting (Formulário de Tecnovigilância)",
@@ -245,10 +245,9 @@ const services12 = [
   },
   {
     num: "11",
-    id: "sec-11",
     to: "/services/brazil/anvisa-changes-variations-and-revalidacao-support",
     icon: Layers,
-    title: "11. Change Management\n& Variations",
+    title: "11. Change Management & Variations",
     bullets: [
       "Assess impact of changes on registration",
       "Prepare & submit change notifications",
@@ -258,10 +257,9 @@ const services12 = [
   },
   {
     num: "12",
-    id: "sec-12",
     to: "/services/brazil/brazil-registration-holder-brh-and-anvisa-interface",
     icon: Building2,
-    title: "12. Importer & Legal\nRepresentative Services",
+    title: "12. Importer & Legal Representative Services",
     bullets: [
       "Appointing Importer in Brazil (BRH)",
       "Local legal representative coordination",
@@ -271,15 +269,292 @@ const services12 = [
   },
 ];
 
-const processSteps = [
-  { step: "1", title: "Strategy & Qualification", desc: "Confirm product status, intended purpose, classification and Brazilian route." },
-  { step: "2", title: "Documentation Prep", desc: "Compile technical file, Essential Principles mapping, and Portuguese translations." },
-  { step: "3", title: "Testing & Evidence", desc: "Review safety/performance evidence, BGMP needs, and laboratory gaps." },
-  { step: "4", title: "Dossier & Submission", desc: "Compile notification/registration content and submit via Solicita." },
-  { step: "5", title: "ANVISA Review", desc: "Manage technical questions, exigências, and preliminary queries." },
-  { step: "6", title: "Response & Approval", desc: "Formulate rigorous technical responses leading to deferimento." },
-  { step: "7", title: "BGMP Certification", desc: "Manage CBPF certification and inspection readiness where applicable." },
-  { step: "8", title: "Post-Market & PMS", desc: "Maintain labeling, SIUD UDI, tecnovigilância, and change control." },
+const brazilWorkflowStages: FlowStage[] = [
+  {
+    step: "01",
+    title: "Strategy & Qualification",
+    shortDesc: "Confirm status & risk class",
+    owner: "ANVISA Strategy Team",
+    typicalTiming: "",
+    detail: "Confirm product status, intended purpose, classification and Brazilian route.",
+    deliverables: [
+      "Risk class & technical name assessment",
+      "Notificação vs Registro route determination",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-medical-device-and-ivd-classification-brazil",
+    learnMoreLabel: "Learn more about ANVISA Classification",
+  },
+  {
+    step: "02",
+    title: "Documentation Prep",
+    shortDesc: "Dossier & Portuguese files",
+    owner: "Technical Dossier Team",
+    typicalTiming: "",
+    detail: "Compile technical file, Essential Principles mapping, and Portuguese translations.",
+    deliverables: [
+      "RDC 751/2022 & 848/2024 dossier mapping",
+      "Portuguese IFU & labeling review",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-technical-dossier-and-safety-performance-evidence",
+    learnMoreLabel: "Learn more about Technical Dossier",
+  },
+  {
+    step: "03",
+    title: "Testing & Evidence",
+    shortDesc: "Safety, BGMP & lab gaps",
+    owner: "Testing Coordination Team",
+    typicalTiming: "",
+    detail: "Review safety/performance evidence, BGMP needs, and laboratory gaps.",
+    deliverables: [
+      "ANVISA-recognized lab test plan",
+      "Test report compliance assessment",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-testing-strategy-and-laboratory-coordination",
+    learnMoreLabel: "Learn more about Testing Strategy",
+  },
+  {
+    step: "04",
+    title: "Dossier & Submission",
+    shortDesc: "Submit via Solicita portal",
+    owner: "Submission Specialists",
+    typicalTiming: "",
+    detail: "Compile notification/registration content and submit via Solicita.",
+    deliverables: [
+      "Solicita petition compilation",
+      "BRH & legal manufacturer alignment",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
+    learnMoreLabel: "Learn more about Notification & Registration",
+  },
+  {
+    step: "05",
+    title: "ANVISA Review",
+    shortDesc: "Technical query tracking",
+    owner: "Regulatory Liaison Team",
+    typicalTiming: "",
+    detail: "Manage technical questions, exigências, and preliminary queries.",
+    deliverables: [
+      "Query & exigência tracking",
+      "Regulatory deficiency review",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-exigencia-and-inspection-response-strategy",
+    learnMoreLabel: "Learn more about Exigência Responses",
+  },
+  {
+    step: "06",
+    title: "Response & Approval",
+    shortDesc: "Technical reply to deferimento",
+    owner: "Senior Response Leads",
+    typicalTiming: "",
+    detail: "Formulate rigorous technical responses leading to deferimento.",
+    deliverables: [
+      "Structured technical justification package",
+      "Follow-up until final deferimento",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-exigencia-and-inspection-response-strategy",
+    learnMoreLabel: "Learn more about Inspection & Query Strategy",
+  },
+  {
+    step: "07",
+    title: "BGMP Certification",
+    shortDesc: "CBPF & inspection readiness",
+    owner: "BGMP Quality Specialists",
+    typicalTiming: "",
+    detail: "Manage CBPF certification and inspection readiness where applicable.",
+    deliverables: [
+      "RDC 665/2022 gap assessment",
+      "CBPF & MDSAP leverage review",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022",
+    learnMoreLabel: "Learn more about BGMP & CBPF",
+  },
+  {
+    step: "08",
+    title: "Post-Market & PMS",
+    shortDesc: "SIUD, vigilance & changes",
+    owner: "Post-Market Compliance Team",
+    typicalTiming: "",
+    detail: "Maintain labeling, SIUD UDI, tecnovigilância, and change control.",
+    deliverables: [
+      "Tecnovigilância & FSCA workflows",
+      "SIUD UDI & change notifications",
+    ],
+    learnMoreTo: "/services/brazil/anvisa-tecnovigilancia-and-post-market-surveillance",
+    learnMoreLabel: "Learn more about Tecnovigilância",
+  },
+];
+
+const riskPathways = [
+  {
+    cls: "Class I",
+    risk: "(Low Risk)",
+    pathway: "Notificação (Simplified)",
+    accent: "border-t-[#0b7261]",
+    badge: "bg-[#e6f4f1] text-[#0b7261]",
+    bullets: [
+      "No pre-market technical review of full dossier",
+      "Technical evidence maintained & available",
+      "Exempt from pre-market audit",
+    ],
+  },
+  {
+    cls: "Class II",
+    risk: "(Moderate Risk)",
+    pathway: "Cadastro (Full Review)",
+    accent: "border-t-[#1d4f91]",
+    badge: "bg-[#e8f0fb] text-[#1d4f91]",
+    bullets: [
+      "Notification / Cadastro pathway",
+      "Dossier maintenance & post-market oversight",
+      "May be subject to pre-market audit",
+    ],
+  },
+  {
+    cls: "Class III",
+    risk: "(High Risk)",
+    pathway: "Cadastro (Full Review + Audit Likely)",
+    accent: "border-t-[#b4832c]",
+    badge: "bg-[#fcf3e1] text-[#8c641e]",
+    bullets: [
+      "ANVISA technical review of dossier",
+      "BGMP / CBPF applies to manufacturing sites",
+      "Subject to pre-market audit (on-site)",
+    ],
+  },
+  {
+    cls: "Class IV",
+    risk: "(Highest Risk)",
+    pathway: "Cadastro (Full Review + Audit Mandatory)",
+    accent: "border-t-[#0e2448]",
+    badge: "bg-[#e6ebf4] text-[#0e2448]",
+    bullets: [
+      "Highest scrutiny on technical file & clinical data",
+      "BGMP / CBPF mandatory for manufacturing sites",
+      "Subject to pre-market audit (on-site)",
+    ],
+  },
+];
+
+const modules = [
+  {
+    id: "sec-1",
+    badge: "Module 01",
+    title: "1. ANVISA Regulatory Strategy & Product Classification",
+    desc: "Correct classification is the foundation of the Brazilian submission. Under RDC 751/2022, medical devices are classified from Class I to IV according to risk. The classification determines whether the product follows notification or registration, the level of evidence expected, BGMP implications and the way changes will be controlled after market entry.",
+    leftTitle: "When This Is Needed",
+    leftItems: [
+      "A new device or IVD is being introduced in Brazil",
+      "The intended use or claims differ from an existing global registration",
+      "The manufacturer is uncertain whether the product is a medical device, accessory, SaMD or IVD",
+      "A product family needs to be grouped appropriately for Brazilian regularization",
+      "An existing classification may be affected by a design, software or intended-use change",
+    ],
+    rightTitle: "Our Support Includes",
+    rightItems: [
+      "Product qualification and regulatory status assessment",
+      "Intended purpose, indications and claims review",
+      "Class I-IV classification under RDC 751/2022",
+      "IVD classification under RDC 830/2023",
+      "Accessory and system/family considerations",
+      "Brazilian technical-name and grouping strategy",
+      "Notification versus registration pathway assessment",
+      "Initial BGMP/CBPF applicability assessment",
+    ],
+    calloutTitle: "What We Challenge Before Submission:",
+    calloutText:
+      "Does the intended use support the proposed risk class, and does the Brazilian technical name align with the device actually being marketed?",
+    ctaTo: "/services/brazil/anvisa-medical-device-and-ivd-classification-brazil",
+    ctaLabel: "Define Your ANVISA Regulatory Pathway",
+  },
+  {
+    id: "sec-2",
+    badge: "Module 02",
+    title: "2. ANVISA Notification & Registration",
+    desc: "ANVISA uses different pre-market routes according to risk. Class I and II devices generally follow notification, while Class III and IV devices require registration and technical review. The submission must be consistent across the application form, legal manufacturer, Brazilian holder, intended use, models, technical name, classification, labeling and supporting evidence.",
+    leftTitle: "When This Is Needed",
+    leftItems: [
+      "Launching a Class I-IV medical device in Brazil",
+      "Transferring or restructuring a product portfolio under a Brazilian registration holder",
+      "Adding models, configurations or family members",
+      "Moving from an older Brazilian authorization structure to the current regulatory framework",
+    ],
+    rightTitle: "Our Support Includes",
+    rightItems: [
+      "Notification strategy for Class I and II devices",
+      "Registration strategy for Class III and IV devices",
+      "Application and petition planning in Solicita",
+      "Technical dossier compilation (RDC 751/2022)",
+      "Legal manufacturer and Brazilian holder data alignment",
+      "Declarations and authorization documentation",
+      "Labeling/IFU package review & translation strategy",
+      "ANVISA technical query and exigência response support",
+    ],
+    calloutTitle: "What We Challenge Before Submission:",
+    calloutText:
+      "Is the selected petition code correct, and do the model list and commercial configurations match the technical dossier?",
+    ctaTo: "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
+    ctaLabel: "Prepare Your ANVISA Submission",
+  },
+  {
+    id: "sec-3",
+    badge: "Module 03",
+    title: "3. Brazil Registration Holder & Local Regulatory Interface",
+    desc: "Foreign manufacturers require a legally established Brazilian entity to hold the ANVISA notification or registration and interface with the Agency. The local holder is more than an address: it is central to submissions, changes, importation coordination, post-market reporting, field actions and access to the technical documentation that supports the product.",
+    leftTitle: "Our Support Includes",
+    leftItems: [
+      "Brazilian holder readiness assessment",
+      "Manufacturer-holder quality and regulatory interface",
+      "Authorization documentation and power-of-attorney coordination",
+      "AFE and activity-scope alignment checks",
+      "Technical documentation access expectations",
+      "Complaint and adverse-event escalation process",
+      "Field-action and recall communication pathway",
+      "Change-notification governance & import support",
+    ],
+    rightTitle: "What We Challenge Before Submission",
+    rightItems: [
+      "Who owns the master regulatory data and approved Brazilian labeling?",
+      "How quickly must the manufacturer notify the holder of design, supplier, site or software changes?",
+      "Can the holder access investigation and safety information when ANVISA requests it?",
+      "Are complaint, vigilance and field-action responsibilities contractually clear?",
+      "Does the holder identity match the labeling and ANVISA records?",
+    ],
+    calloutTitle: "Senior Regulatory Question:",
+    calloutText:
+      "Can the holder access the information and decisions needed to meet ANVISA obligations throughout the complete product lifecycle?",
+    ctaTo: "/services/brazil/brazil-registration-holder-brh-and-anvisa-interface",
+    ctaLabel: "Discuss Brazil Registration Holder Support",
+  },
+  {
+    id: "sec-4",
+    badge: "Module 04",
+    title: "4. BGMP / CBPF Compliance & ANVISA Inspection Readiness",
+    desc: "Brazilian Good Manufacturing Practice expectations for medical devices and IVDs are consolidated in RDC 665/2022. For manufacturers of Class III and IV devices, ANVISA CBPF certification is governed by RDC 687/2022 and related administrative requirements. The regulatory issue is not simply whether the manufacturer holds ISO 13485 certification; ANVISA expects evidence that the applicable Brazilian GMP requirements are effectively implemented.",
+    leftTitle: "Our Support Includes",
+    leftItems: [
+      "RDC 665/2022 gap assessment",
+      "ISO 13485-to-Brazil GMP mapping",
+      "Design control and design history review",
+      "Risk-management integration & supplier controls",
+      "CAPA, complaint and nonconformity systems",
+      "Process validation and special-process controls",
+      "Mock inspection and evidence-room preparation",
+      "MDSAP certificate/audit scope leverage for ANVISA",
+    ],
+    rightTitle: "What We Challenge Before Submission",
+    rightItems: [
+      "Can the company demonstrate implementation through records, not only SOPs?",
+      "Are design changes linked to risk management and verification/validation?",
+      "Are supplier controls commensurate with component/process risk?",
+      "Are complaints feeding CAPA and risk evaluation?",
+      "Can manufacturing sites explain outsourced processes and critical suppliers consistently?",
+    ],
+    calloutTitle: "MDSAP Consideration:",
+    calloutText:
+      "Where MDSAP evidence is relevant to ANVISA certification strategy, we assess how the available audit/certificate scope can be leveraged and whether any Brazil-specific gaps remain.",
+    ctaTo: "/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022",
+    ctaLabel: "Prepare for BGMP / CBPF Review",
+  },
 ];
 
 const faqs = [
@@ -326,682 +601,603 @@ const faqs = [
 ];
 
 function BrazilHubPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
-    <div className="bg-white min-h-screen text-slate-800">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            "name": "ANVISA Brazil Medical Device Regulatory Consulting",
-            "provider": {
+            name: "ANVISA Brazil Medical Device Regulatory Consulting",
+            provider: {
               "@type": "Organization",
-              "name": "NKB Regovanta",
-              "url": "https://www.nkbregovanta.com"
+              name: "NKB Regovanta",
+              url: "https://www.nkbregovanta.com",
             },
-            "serviceType": "ANVISA Medical Device Registration & BGMP Consulting",
-            "description": "Comprehensive ANVISA consulting for Medical Devices and IVDs: Notificação, Registro, BGMP, and Brazil Registration Holder services.",
-            "areaServed": "Brazil"
-          })
+            serviceType: "ANVISA Medical Device Registration & BGMP Consulting",
+            description:
+              "Comprehensive ANVISA consulting for Medical Devices and IVDs: Notificação, Registro, BGMP, and Brazil Registration Holder services.",
+            areaServed: "Brazil",
+          }),
         }}
       />
-      {/* ══════════════════════════════════════════════════════════════════
-          1. HERO SECTION (Matching Picture Mockup with Rio Graphic)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="relative bg-white pt-8 pb-12 border-b border-gray-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7">
-              <h1 data-lock-h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#051833] tracking-tight leading-[1.12] mb-2">
+      {/* 1. EXECUTIVE MIDNIGHT NAVY HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#173c73] text-white">
+        <div className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-[#d4b06a]/15 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <CosmeticReveal direction="left" className="lg:col-span-7 space-y-5">
+              <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5">
+                <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f3dca6]">
+                  Brazil - ANVISA &amp; BGMP Market Access
+                </span>
+              </div>
+              <h1
+                data-lock-h1
+                className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.95rem] leading-[1.08] tracking-tight text-white"
+              >
                 ANVISA Brazil Medical Device Registration &amp; BGMP Services
               </h1>
-              <p className="text-[14.5px] sm:text-[16px] font-bold text-[#0b7261] mb-3">
+              <p className="text-base sm:text-lg font-bold text-[#f3dca6]">
                 Your Partner for Compliance, Registration and Sustainable Market Access in Brazil
               </p>
-              <p className="text-[12.5px] sm:text-[13px] text-gray-600 font-medium leading-relaxed mb-6 max-w-2xl">
+              <p className="text-sm sm:text-base leading-relaxed text-blue-100/90 max-w-2xl">
                 End-to-end regulatory, technical and compliance support for Medical Devices, IVDs, Software and Accessories to achieve ANVISA registration, BGMP certification and long-term compliance in Brazil.
               </p>
 
-              {/* 8 Checkmarks (2 columns of 4) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 mb-7">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-1">
                 {heroChecklist.map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-[11.5px] sm:text-[12px] text-gray-700 font-medium">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#0b7261] shrink-0" />
+                  <div
+                    key={item}
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-blue-50/95"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#d4b06a]" />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
 
-              {/* 2 Buttons */}
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[12.5px] font-bold px-5 py-2.5 rounded-md transition-all shadow-xs"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-6 py-3.5 text-sm font-extrabold text-[#07162e] shadow-md transition-all hover:bg-[#e7c985] hover:-translate-y-0.5"
                 >
-                  Discuss Your Brazil Strategy <ArrowRight className="h-3.5 w-3.5" />
+                  Discuss Your Brazil Strategy <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href="#sec-1"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 border border-gray-300 text-navy text-[12.5px] font-bold px-5 py-2.5 rounded-md transition-all"
+                  href="#brazil-services"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/15"
                 >
-                  Our Brazil Services <ArrowRight className="h-3.5 w-3.5" />
+                  Our Brazil Services <ArrowRight className="h-4 w-4 text-[#d4b06a]" />
                 </a>
               </div>
-            </div>
+            </CosmeticReveal>
 
-            {/* Right Rio Graphic with Flag and ANVISA Booklet */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[430px] rounded-2xl overflow-hidden shadow-md border border-gray-200/80">
-                <img width={368} height={240}
+            <CosmeticReveal direction="right" className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#d4b06a]/35 bg-white shadow-2xl">
+                <img
                   src={brazilHeroImg}
                   alt="ANVISA Brazil Medical Device Registration Rio de Janeiro"
-                  className="w-full h-auto object-cover rounded-xl"
+                  className="w-full h-[280px] sm:h-[340px] lg:h-[380px] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
-            </div>
+            </CosmeticReveal>
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          2. TRUST STATS BAR (5 Items with Circular Icons - Matching Picture)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0e264d] to-[#13366b] border-y border-[#c29b57]/30 py-6 sm:py-7 text-white">
-        <div className="pointer-events-none absolute -top-20 left-1/4 h-48 w-48 rounded-full bg-[#3b82f6]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-48 w-48 rounded-full bg-[#c29b57]/15 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-            {trustBarItems.map((item) => (
-              <div
-                key={item.title}
-                className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a]/50 hover:bg-white/[0.1]"
-              >
-                <div className="w-9 h-9 rounded-xl border border-[#d4b06a]/35 bg-white/10 flex items-center justify-center shrink-0 text-[#d4b06a]">
-                  <item.icon className="h-4.5 w-4.5" strokeWidth={2} />
-                </div>
-                <div>
-                  <p className="font-display text-sm sm:text-[15px] font-black text-white leading-snug">{item.title}</p>
-                  <p className="text-[11px] font-medium text-blue-100/80 leading-snug mt-1">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          3. OUR BRAZIL REGULATORY SERVICES (12 Cards Grid - Matching Picture)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-12 bg-white">
+      {/* 2. 5-ITEM STRENGTHS GRID */}
+      <section className="bg-white border-b border-[#d6e0ee] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-[26px] font-extrabold text-navy tracking-tight">
-              Our Brazil Regulatory Services
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {trustBarItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group flex flex-col gap-3 rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4b06a] hover:shadow-md"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0e2448] text-[#f3dca6] transition-colors group-hover:bg-[#16386e]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="font-display text-[15px] font-extrabold leading-snug text-[#0e2448]">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#16263d]">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 2B. ANVISA OVERVIEW, OBLIGATIONS, WHY CHOOSE & READY CTA (UP TOP) */}
+      <section id="anvisa-overview" className="py-14 lg:py-16 bg-gradient-to-b from-[#eef4fc] via-[#f6f9fd] to-white border-b border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <CosmeticReveal direction="up" className="max-w-3xl">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+              Brazil Regulatory Reference
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-3">
+              Key Frameworks, Obligations &amp; Timelines
             </h2>
-          </div>
+          </CosmeticReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-            {services12.map((card) => (
-              <div
-                key={card.num}
-                className="flex flex-col justify-between p-3.5 rounded-xl border border-gray-200/90 bg-white hover:shadow-md hover:border-teal-300 transition-all duration-200 shadow-2xs group"
-              >
-                <div>
-                  <div className="w-7 h-7 rounded-full border border-gray-300 bg-slate-50 flex items-center justify-center mb-2.5 text-navy shadow-2xs">
-                    <card.icon className="h-3.5 w-3.5 text-navy/80" strokeWidth={2} />
-                  </div>
-                  <h3 className="text-[11px] font-extrabold text-navy leading-snug whitespace-pre-line mb-2">
-                    {card.title}
-                  </h3>
-                  <ul className="space-y-1 text-[10px] text-gray-600 font-medium leading-tight">
-                    {card.bullets.map((b, idx) => (
-                      <li key={idx} className="flex items-start gap-1">
-                        <span className="text-gray-400 font-bold">•</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-2.5 mt-2.5 border-t border-gray-100">
-                  <Link
-                    to={card.to}
-                    className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#0b7261] hover:text-[#095c4e] group-hover:translate-x-0.5 transition-transform"
-                  >
-                    Learn more <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          4. PROCESS FLOW & REGISTRATION PATHWAYS (Matching Picture Mockup)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-10 bg-slate-50 border-t border-b border-gray-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* Top: 8-Step Process */}
-          <div>
-            <h3 className="text-center text-lg sm:text-xl font-extrabold text-navy mb-6">
-              Our End-to-End Brazil Regulatory Process
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-              {processSteps.map((step, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                  <div className="w-7 h-7 mx-auto rounded-full bg-navy text-[#f5c754] flex items-center justify-center text-xs font-bold mb-2">
-                    {step.step}
-                  </div>
-                  <h4 className="text-[11px] font-extrabold text-navy mb-1">{step.title}</h4>
-                  <p className="text-[9.5px] text-gray-500 leading-tight">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom: Pathways Table (4 columns) */}
-          <div>
-            <h3 className="text-center text-lg sm:text-xl font-extrabold text-navy mb-6">
-              ANVISA Registration Pathways by Risk Class
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs">
-                <span className="text-[10px] font-extrabold text-[#0b7261] uppercase tracking-wider block mb-1">
-                  Class I
-                </span>
-                <p className="text-xs font-bold text-navy mb-1">(Low Risk)</p>
-                <p className="text-[11px] font-extrabold text-navy mb-2">Notificação (Simplified)</p>
-                <ul className="text-[10.5px] text-gray-600 space-y-1">
-                  <li>• No pre-market technical review of full dossier</li>
-                  <li>• Technical evidence maintained &amp; available</li>
-                  <li>• Exempt from pre-market audit</li>
-                </ul>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs">
-                <span className="text-[10px] font-extrabold text-[#0b7261] uppercase tracking-wider block mb-1">
-                  Class II
-                </span>
-                <p className="text-xs font-bold text-navy mb-1">(Moderate Risk)</p>
-                <p className="text-[11px] font-extrabold text-navy mb-2">Cadastro (Full Review)</p>
-                <ul className="text-[10.5px] text-gray-600 space-y-1">
-                  <li>• Notification / Cadastro pathway</li>
-                  <li>• Dossier maintenance &amp; post-market oversight</li>
-                  <li>• May be subject to pre-market audit</li>
-                </ul>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs">
-                <span className="text-[10px] font-extrabold text-[#0b7261] uppercase tracking-wider block mb-1">
-                  Class III
-                </span>
-                <p className="text-xs font-bold text-navy mb-1">(High Risk)</p>
-                <p className="text-[11px] font-extrabold text-navy mb-2">Cadastro (Full Review + Audit Likely)</p>
-                <ul className="text-[10.5px] text-gray-600 space-y-1">
-                  <li>• ANVISA technical review of dossier</li>
-                  <li>• BGMP / CBPF applies to manufacturing sites</li>
-                  <li>• Subject to pre-market audit (on-site)</li>
-                </ul>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs">
-                <span className="text-[10px] font-extrabold text-[#0b7261] uppercase tracking-wider block mb-1">
-                  Class IV
-                </span>
-                <p className="text-xs font-bold text-navy mb-1">(Highest Risk)</p>
-                <p className="text-[11px] font-extrabold text-navy mb-2">Cadastro (Full Review + Audit Mandatory)</p>
-                <ul className="text-[10.5px] text-gray-600 space-y-1">
-                  <li>• Highest scrutiny on technical file &amp; clinical data</li>
-                  <li>• BGMP / CBPF mandatory for manufacturing sites</li>
-                  <li>• Subject to pre-market audit (on-site)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          5. 5-COLUMN INFO BAR (Matching Picture Mockup)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-8 bg-white border-b border-gray-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {/* 1. About ANVISA */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200">
-              <h4 className="text-[11px] font-extrabold text-navy mb-1.5">About ANVISA</h4>
-              <p className="text-[10px] text-gray-600 leading-snug mb-2">
-                ANVISA (Agência Nacional de Vigilância Sanitária) is the Brazilian Health Regulatory Authority responsible for regulating medical devices, IVDs and related products to ensure safety, efficacy and quality.
-              </p>
-              <a
-                href="https://www.gov.br/anvisa/pt-br"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0b7261] hover:underline"
-              >
-                gov.br/anvisa <ExternalLink className="h-2.5 w-2.5" />
-              </a>
-            </div>
-
-            {/* 2. BGMP Legal Framework */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200">
-              <h4 className="text-[11px] font-extrabold text-navy mb-1.5">BGMP Legal Framework</h4>
-              <ul className="text-[10px] text-gray-600 space-y-1">
-                <li>• RDC 665/2022 - Medical Device GMP</li>
-                <li>• RDC 751/2022 - Medical Device Framework</li>
-                <li>• RDC 687/2022 - CBPF Certification</li>
-                <li>• RDC 848/2024 - Safety &amp; Performance</li>
-                <li>• RDC 830/2023 - IVD Framework</li>
-              </ul>
-            </div>
-
-            {/* 3. Post-Market Obligations */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200">
-              <h4 className="text-[11px] font-extrabold text-navy mb-1.5">Post-Market Obligations</h4>
-              <ul className="text-[10px] text-gray-600 space-y-1">
-                <li>• Maintain TECNOVIGILÂNCIA system</li>
-                <li>• Serious incidents: Immediate reporting</li>
-                <li>• Other incidents: Up to 10 working days</li>
-                <li>• Annual reports &amp; trend analysis</li>
-                <li>• Recall &amp; FSCA execution support</li>
-              </ul>
-            </div>
-
-            {/* 4. Key Timelines */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200">
-              <h4 className="text-[11px] font-extrabold text-navy mb-2">Key Timelines (Indicative)</h4>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-md bg-[#0b7261] text-white flex items-center justify-center text-[10px] font-bold shrink-0">
-                    10
-                  </div>
-                  <p className="text-[9.5px] text-gray-600 leading-tight">
-                    <strong>Respond to Exigências:</strong> Up to 10-30 working days
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-md bg-[#051833] text-white flex items-center justify-center text-[10px] font-bold shrink-0">
-                    60
-                  </div>
-                  <p className="text-[9.5px] text-gray-600 leading-tight">
-                    <strong>ANVISA Review:</strong> Up to 60-90 working days
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 5. ANVISA Audits */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200">
-              <h4 className="text-[11px] font-extrabold text-navy mb-1.5">ANVISA Audits</h4>
-              <p className="text-[10px] text-gray-600 leading-snug">
-                For Classes III &amp; IV, ANVISA conducts pre-market audits. BGMP audit is required for Class III &amp; IV and for foreign manufacturers without BGMP/MDSAP certification.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          6. WHY CHOOSE NKB (Dark Navy Box) + READY TO BRING (Map Card)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-10 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Row 1: About ANVISA + Key Timelines */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Left: Why Choose NKB Regovanta for Brazil? */}
-            <div className="lg:col-span-6 p-6 rounded-2xl bg-[#051833] text-white shadow-xl flex flex-col justify-between">
-              <div>
-                <h3 className="text-lg font-extrabold text-white mb-4">
+            <CosmeticReveal direction="left" className="lg:col-span-7">
+              <div className="h-full rounded-2xl border border-[#1d355e] bg-gradient-to-br from-[#0a1d3d] via-[#0e2750] to-[#16386e] text-white p-7 sm:p-9 shadow-lg flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <span className="inline-block border-b border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#f3dca6]">
+                    Brazilian Health Authority
+                  </span>
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                    About ANVISA
+                  </h3>
+                  <p className="text-base sm:text-[17px] leading-relaxed text-blue-100/95">
+                    ANVISA (Agência Nacional de Vigilância Sanitária) is the Brazilian Health Regulatory Authority responsible for regulating medical devices, IVDs and related products to ensure safety, efficacy and quality.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-white/15">
+                  <a
+                    href="https://www.gov.br/anvisa/pt-br"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#d4b06a] px-5 py-2.5 text-sm font-extrabold text-[#07162e] hover:bg-[#e7c985] transition-colors"
+                  >
+                    gov.br/anvisa <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="right" className="lg:col-span-5">
+              <div className="h-full rounded-2xl border-2 border-[#c29b57]/55 bg-white p-7 sm:p-8 shadow-md flex flex-col justify-between gap-5">
+                <div>
+                  <span className="inline-block border-b-2 border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#a67c2e]">
+                    Indicative Windows
+                  </span>
+                  <h3 className="font-display text-2xl font-extrabold text-[#0e2448] mt-2">
+                    Key Timelines (Indicative)
+                  </h3>
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4 rounded-xl border border-[#b7cae2] bg-gradient-to-r from-[#eef4fc] to-[#f8fafd] p-4">
+                    <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#0b7261] font-display text-2xl font-black text-white shadow-sm">
+                      10
+                    </span>
+                    <p className="text-sm text-[#16263d]">
+                      <strong className="text-[#0e2448]">Respond to Exigências:</strong> Up to 10-30 working days
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4 rounded-xl border border-[#b7cae2] bg-gradient-to-r from-[#eef4fc] to-[#f8fafd] p-4">
+                    <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#0e2448] font-display text-2xl font-black text-[#f3dca6] shadow-sm">
+                      60
+                    </span>
+                    <p className="text-sm text-[#16263d]">
+                      <strong className="text-[#0e2448]">ANVISA Review:</strong> Up to 60-90 working days
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </CosmeticReveal>
+          </div>
+
+          {/* Row 2: BGMP Legal Framework, Post-Market Obligations, ANVISA Audits */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <CosmeticReveal direction="left">
+              <div className="h-full rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-7 shadow-sm">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#0e2448] text-[#d4b06a]">
+                  <BookOpen className="h-5 w-5" />
+                </div>
+                <h3 className="font-display text-xl font-extrabold text-[#0e2448] mb-4">
+                  BGMP Legal Framework
+                </h3>
+                <ul className="space-y-2.5 text-sm sm:text-[15px] text-[#16263d]">
+                  {[
+                    "RDC 665/2022 - Medical Device GMP",
+                    "RDC 751/2022 - Medical Device Framework",
+                    "RDC 687/2022 - CBPF Certification",
+                    "RDC 848/2024 - Safety & Performance",
+                    "RDC 830/2023 - IVD Framework",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#0b7261] mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="up">
+              <div className="h-full rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-7 shadow-sm">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#0e2448] text-[#d4b06a]">
+                  <RefreshCw className="h-5 w-5" />
+                </div>
+                <h3 className="font-display text-xl font-extrabold text-[#0e2448] mb-4">
+                  Post-Market Obligations
+                </h3>
+                <ul className="space-y-2.5 text-sm sm:text-[15px] text-[#16263d]">
+                  {[
+                    "Maintain TECNOVIGILÂNCIA system",
+                    "Serious incidents: Immediate reporting",
+                    "Other incidents: Up to 10 working days",
+                    "Annual reports & trend analysis",
+                    "Recall & FSCA execution support",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#0b7261] mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="right">
+              <div className="h-full rounded-2xl border-2 border-[#d4b06a]/65 bg-gradient-to-br from-[#fffaf0] to-[#f9efd8] p-7 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#8c641e] text-white">
+                    <ShieldAlert className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-display text-xl font-extrabold text-[#0e2448] mb-3">
+                    ANVISA Audits
+                  </h3>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#16263d]">
+                    For Classes III &amp; IV, ANVISA conducts pre-market audits. BGMP audit is required for Class III &amp; IV and for foreign manufacturers without BGMP/MDSAP certification.
+                  </p>
+                </div>
+                <Link
+                  to="/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[#0e2448] hover:text-[#a67c2e] transition-colors"
+                >
+                  BGMP &amp; Audit Readiness <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </CosmeticReveal>
+          </div>
+
+          {/* Row 3: Why Choose NKB Regovanta for Brazil? + Ready to Bring Your Device to Brazil? */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+            <CosmeticReveal direction="left" className="lg:col-span-6">
+              <div className="h-full rounded-2xl border border-[#1d355e] bg-[#0e2448] text-white p-7 sm:p-9 shadow-lg">
+                <h3 className="font-display text-2xl font-extrabold text-white mb-5">
                   Why Choose NKB Regovanta for Brazil?
                 </h3>
-                <div className="space-y-2.5">
+                <ul className="space-y-3.5 text-sm sm:text-[15px] text-blue-50/95">
                   {[
                     "Deep and current knowledge of ANVISA regulations & processes",
                     "Proven track record of successful ANVISA approvals & BGMP certifications",
                     "Strong network of ANVISA-recognized labs & local partners in Brazil",
                     "Practical, risk-based and business-focused approach",
                     "End-to-end support from strategy to post-market compliance",
-                  ].map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-white/90">
-                      <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#d4b06a] mt-0.5" />
                       <span>{item}</span>
-                    </div>
+                    </li>
                   ))}
+                </ul>
+              </div>
+            </CosmeticReveal>
+
+            <CosmeticReveal direction="right" className="lg:col-span-6">
+              <div className="h-full rounded-2xl border-2 border-[#c29b57]/55 bg-white p-7 sm:p-9 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div className="space-y-4 max-w-sm">
+                  <h3 className="font-display text-2xl font-extrabold text-[#0e2448]">
+                    Ready to Bring Your Device to Brazil?
+                  </h3>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#16263d]">
+                    Partner with our Brazil regulatory experts to achieve ANVISA registration, BGMP certification and sustainable market access.
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#0e2448] px-6 py-3 text-sm font-extrabold text-[#f3dca6] hover:bg-[#16386e] transition-colors shadow-sm"
+                  >
+                    Talk to Our Brazil Experts <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+                <div className="w-40 sm:w-48 shrink-0">
+                  <img
+                    src={brazilMapGraphic}
+                    alt="Brazil ANVISA Medical Device Registration and Brazilian Registration Holder Support - NKB Regovanta"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
               </div>
-            </div>
-
-            {/* Right: Ready to Bring Your Device to Brazil? (Green CTA card with Map) */}
-            <div className="lg:col-span-6 p-6 rounded-2xl bg-slate-50 border border-gray-200 shadow-md flex items-center justify-between overflow-hidden relative">
-              <div className="max-w-xs z-10">
-                <h3 className="text-lg font-extrabold text-navy mb-2">
-                  Ready to Bring Your Device to Brazil?
-                </h3>
-                <p className="text-xs text-gray-600 mb-4 leading-relaxed">
-                  Partner with our Brazil regulatory experts to achieve ANVISA registration, BGMP certification and sustainable market access.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-xs font-bold px-4 py-2 rounded-md transition-all shadow-xs"
-                >
-                  Talk to Our Brazil Experts <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-
-              {/* Map Graphic */}
-              <div className="w-36 sm:w-44 shrink-0 opacity-90">
-                <img width={123} height={118}
-                  src={brazilMapGraphic}
-                  alt="Brazil ANVISA Medical Device Registration and Brazilian Registration Holder Support - NKB Regovanta" loading="lazy" decoding="async"
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-            </div>
+            </CosmeticReveal>
           </div>
 
           {/* 4 Bottom Value Badges */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-gray-100 text-center">
-            <div className="flex flex-col items-center">
-              <UserCheck className="h-5 w-5 text-[#0b7261] mb-1.5" />
-              <p className="text-[11px] font-extrabold text-navy">Regulatory Experts</p>
-              <p className="text-[9.5px] text-gray-500">20+ Years of Experience</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <ShieldCheck className="h-5 w-5 text-[#0b7261] mb-1.5" />
-              <p className="text-[11px] font-extrabold text-navy">Trusted by Medical Device</p>
-              <p className="text-[9.5px] text-gray-500">IVD &amp; SaaS Companies</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <Clock className="h-5 w-5 text-[#0b7261] mb-1.5" />
-              <p className="text-[11px] font-extrabold text-navy">High Quality. On Time.</p>
-              <p className="text-[9.5px] text-gray-500">Every Time.</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <Award className="h-5 w-5 text-[#0b7261] mb-1.5" />
-              <p className="text-[11px] font-extrabold text-navy">Committed to Your</p>
-              <p className="text-[9.5px] text-gray-500">Success in Brazil</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          7. DEEP-DIVE REGULATORY MODULES (Full Text Sections 1 to 12)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-14 bg-slate-50/70 border-t border-gray-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-3">
-              Comprehensive ANVISA Regulatory &amp; BGMP Compliance
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium">
-              Explore our in-depth methodologies, strategic frameworks, and regulatory decision pathways for the Brazilian market.
-            </p>
-          </div>
-
-          {/* Section 1: Classification */}
-          <div id="sec-1" className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Module 01
-            </div>
-            <h3 className="text-xl font-extrabold text-navy mb-3">
-              1. ANVISA Regulatory Strategy &amp; Product Classification
-            </h3>
-            <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              Correct classification is the foundation of the Brazilian submission. Under RDC 751/2022, medical devices are classified from Class I to IV according to risk. The classification determines whether the product follows notification or registration, the level of evidence expected, BGMP implications and the way changes will be controlled after market entry.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">When This Is Needed</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• A new device or IVD is being introduced in Brazil</li>
-                  <li>• The intended use or claims differ from an existing global registration</li>
-                  <li>• The manufacturer is uncertain whether the product is a medical device, accessory, SaMD or IVD</li>
-                  <li>• A product family needs to be grouped appropriately for Brazilian regularization</li>
-                  <li>• An existing classification may be affected by a design, software or intended-use change</li>
-                </ul>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Our Support Includes</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Product qualification and regulatory status assessment</li>
-                  <li>• Intended purpose, indications and claims review</li>
-                  <li>• Class I-IV classification under RDC 751/2022</li>
-                  <li>• IVD classification under RDC 830/2023</li>
-                  <li>• Accessory and system/family considerations</li>
-                  <li>• Brazilian technical-name and grouping strategy</li>
-                  <li>• Notification versus registration pathway assessment</li>
-                  <li>• Initial BGMP/CBPF applicability assessment</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold text-navy">What We Challenge Before Submission:</p>
-                <p className="text-xs text-navy/80 font-medium">
-                  Does the intended use support the proposed risk class, and does the Brazilian technical name align with the device actually being marketed?
-                </p>
-              </div>
-              <Link
-                to="/services/brazil/anvisa-medical-device-and-ivd-classification-brazil"
-                className="inline-flex items-center gap-1.5 bg-[#0b7261] hover:bg-[#095c4e] text-white text-xs font-bold px-4 py-2 rounded-md transition-all shrink-0 shadow-2xs"
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+            {[
+              { icon: UserCheck, title: "Regulatory Experts", sub: "20+ Years of Experience" },
+              { icon: ShieldCheck, title: "Trusted by Medical Device", sub: "IVD & SaaS Companies" },
+              { icon: Clock, title: "High Quality. On Time.", sub: "Every Time." },
+              { icon: Award, title: "Committed to Your", sub: "Success in Brazil" },
+            ].map((b) => (
+              <div
+                key={b.title}
+                className="rounded-2xl border border-[#c2d2e6] bg-white p-5 text-center flex flex-col items-center shadow-xs"
               >
-                Define Your ANVISA Regulatory Pathway →
-              </Link>
-            </div>
-          </div>
-
-          {/* Section 2: Notification & Registration */}
-          <div id="sec-2" className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Module 02
-            </div>
-            <h3 className="text-xl font-extrabold text-navy mb-3">
-              2. ANVISA Notification &amp; Registration
-            </h3>
-            <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              ANVISA uses different pre-market routes according to risk. Class I and II devices generally follow notification, while Class III and IV devices require registration and technical review. The submission must be consistent across the application form, legal manufacturer, Brazilian holder, intended use, models, technical name, classification, labeling and supporting evidence.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">When This Is Needed</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Launching a Class I-IV medical device in Brazil</li>
-                  <li>• Transferring or restructuring a product portfolio under a Brazilian registration holder</li>
-                  <li>• Adding models, configurations or family members</li>
-                  <li>• Moving from an older Brazilian authorization structure to the current regulatory framework</li>
-                </ul>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Our Support Includes</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Notification strategy for Class I and II devices</li>
-                  <li>• Registration strategy for Class III and IV devices</li>
-                  <li>• Application and petition planning in Solicita</li>
-                  <li>• Technical dossier compilation (RDC 751/2022)</li>
-                  <li>• Legal manufacturer and Brazilian holder data alignment</li>
-                  <li>• Declarations and authorization documentation</li>
-                  <li>• Labeling/IFU package review &amp; translation strategy</li>
-                  <li>• ANVISA technical query and exigência response support</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold text-navy">What We Challenge Before Submission:</p>
-                <p className="text-xs text-navy/80 font-medium">
-                  Is the selected petition code correct, and do the model list and commercial configurations match the technical dossier?
-                </p>
-              </div>
-              <Link
-                to="/services/brazil/anvisa-notification-and-registration-cadastro-and-registro"
-                className="inline-flex items-center gap-1.5 bg-[#0b7261] hover:bg-[#095c4e] text-white text-xs font-bold px-4 py-2 rounded-md transition-all shrink-0 shadow-2xs"
-              >
-                Prepare Your ANVISA Submission →
-              </Link>
-            </div>
-          </div>
-
-          {/* Section 3: Brazil Registration Holder */}
-          <div id="sec-3" className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Module 03
-            </div>
-            <h3 className="text-xl font-extrabold text-navy mb-3">
-              3. Brazil Registration Holder &amp; Local Regulatory Interface
-            </h3>
-            <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              Foreign manufacturers require a legally established Brazilian entity to hold the ANVISA notification or registration and interface with the Agency. The local holder is more than an address: it is central to submissions, changes, importation coordination, post-market reporting, field actions and access to the technical documentation that supports the product.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Our Support Includes</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Brazilian holder readiness assessment</li>
-                  <li>• Manufacturer-holder quality and regulatory interface</li>
-                  <li>• Authorization documentation and power-of-attorney coordination</li>
-                  <li>• AFE and activity-scope alignment checks</li>
-                  <li>• Technical documentation access expectations</li>
-                  <li>• Complaint and adverse-event escalation process</li>
-                  <li>• Field-action and recall communication pathway</li>
-                  <li>• Change-notification governance &amp; import support</li>
-                </ul>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">What We Challenge Before Submission</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Who owns the master regulatory data and approved Brazilian labeling?</li>
-                  <li>• How quickly must the manufacturer notify the holder of design, supplier, site or software changes?</li>
-                  <li>• Can the holder access investigation and safety information when ANVISA requests it?</li>
-                  <li>• Are complaint, vigilance and field-action responsibilities contractually clear?</li>
-                  <li>• Does the holder identity match the labeling and ANVISA records?</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
-                <p className="text-xs text-navy/80 font-medium">
-                  Can the holder access the information and decisions needed to meet ANVISA obligations throughout the complete product lifecycle?
-                </p>
-              </div>
-              <Link
-                to="/services/brazil/brazil-registration-holder-brh-and-anvisa-interface"
-                className="inline-flex items-center gap-1.5 bg-[#0b7261] hover:bg-[#095c4e] text-white text-xs font-bold px-4 py-2 rounded-md transition-all shrink-0 shadow-2xs"
-              >
-                Discuss Brazil Registration Holder Support →
-              </Link>
-            </div>
-          </div>
-
-          {/* Section 4: BGMP / CBPF */}
-          <div id="sec-4" className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Module 04
-            </div>
-            <h3 className="text-xl font-extrabold text-navy mb-3">
-              4. BGMP / CBPF Compliance &amp; ANVISA Inspection Readiness
-            </h3>
-            <p className="text-xs sm:text-[13px] text-gray-700 font-medium leading-relaxed mb-6">
-              Brazilian Good Manufacturing Practice expectations for medical devices and IVDs are consolidated in RDC 665/2022. For manufacturers of Class III and IV devices, ANVISA CBPF certification is governed by RDC 687/2022 and related administrative requirements. The regulatory issue is not simply whether the manufacturer holds ISO 13485 certification; ANVISA expects evidence that the applicable Brazilian GMP requirements are effectively implemented.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">Our Support Includes</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• RDC 665/2022 gap assessment</li>
-                  <li>• ISO 13485-to-Brazil GMP mapping</li>
-                  <li>• Design control and design history review</li>
-                  <li>• Risk-management integration &amp; supplier controls</li>
-                  <li>• CAPA, complaint and nonconformity systems</li>
-                  <li>• Process validation and special-process controls</li>
-                  <li>• Mock inspection and evidence-room preparation</li>
-                  <li>• MDSAP certificate/audit scope leverage for ANVISA</li>
-                </ul>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-gray-200">
-                <h4 className="text-xs font-bold text-navy mb-3 uppercase tracking-wider">What We Challenge Before Submission</h4>
-                <ul className="space-y-1.5 text-xs text-gray-600">
-                  <li>• Can the company demonstrate implementation through records, not only SOPs?</li>
-                  <li>• Are design changes linked to risk management and verification/validation?</li>
-                  <li>• Are supplier controls commensurate with component/process risk?</li>
-                  <li>• Are complaints feeding CAPA and risk evaluation?</li>
-                  <li>• Can manufacturing sites explain outsourced processes and critical suppliers consistently?</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold text-navy">MDSAP Consideration:</p>
-                <p className="text-xs text-navy/80 font-medium">
-                  Where MDSAP evidence is relevant to ANVISA certification strategy, we assess how the available audit/certificate scope can be leveraged and whether any Brazil-specific gaps remain.
-                </p>
-              </div>
-              <Link
-                to="/services/brazil/anvisa-bgmp-and-cbpf-compliance-rdc-665-2022"
-                className="inline-flex items-center gap-1.5 bg-[#0b7261] hover:bg-[#095c4e] text-white text-xs font-bold px-4 py-2 rounded-md transition-all shrink-0 shadow-2xs"
-              >
-                Prepare for BGMP / CBPF Review →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          8. FREQUENTLY ASKED QUESTIONS (10 Comprehensive FAQs)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-14 bg-white border-t border-gray-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-3">
-              Frequently Asked Questions (ANVISA &amp; Brazil)
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium">
-              Key questions manufacturers ask when registering medical devices, IVDs and SaMD in Brazil.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="p-5 rounded-2xl bg-slate-50 border border-gray-200/90 shadow-2xs flex flex-col justify-between">
-                <div>
-                  <h3 className="text-xs sm:text-sm font-extrabold text-navy mb-2 flex items-start gap-2">
-                    <HelpCircle className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span>{faq.q}</span>
-                  </h3>
-                  <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                    {faq.a}
-                  </p>
-                </div>
+                <b.icon className="h-6 w-6 text-[#a67c2e] mb-2" />
+                <p className="text-sm font-extrabold text-[#0e2448]">{b.title}</p>
+                <p className="text-xs text-[#3e516b] mt-0.5">{b.sub}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          9. CLOSING PARTNER CTA
-      ══════════════════════════════════════════════════════════════════ */}
-      <CTABand
-        title="Your Regulatory Partner for Brazil Market Access"
-        description="Whether you are classifying a new device, appointing a Brazilian registration holder, preparing an ANVISA notification or registration, closing BGMP gaps, coordinating testing, responding to an ANVISA question or managing post-market changes, NKB Regovanta supports the complete Brazilian regulatory lifecycle."
-      />
-    </div>
+      {/* 3. ALL 12 BRAZIL REGULATORY SERVICES */}
+      <section id="brazil-services" className="py-14 lg:py-16 bg-[#f4f7fc] border-b border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <CosmeticReveal direction="up" className="text-center max-w-3xl mx-auto">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+              Complete Service Portfolio
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-3">
+              Our Brazil Regulatory Services
+            </h2>
+          </CosmeticReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {services12.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.num}
+                  className="group flex flex-col justify-between rounded-2xl border border-[#c2d2e6] bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#d4b06a] hover:shadow-lg"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0e2448] text-[#f3dca6]">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="font-display text-lg font-black text-[#c2d2e6] group-hover:text-[#d4b06a] transition-colors">
+                        {card.num}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-lg font-extrabold leading-snug text-[#0e2448] mb-3">
+                      {card.title}
+                    </h3>
+                    <ul className="space-y-2 text-sm text-[#16263d]">
+                      {card.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0b7261] mt-0.5" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 mt-5 border-t border-[#e6edf6]">
+                    <Link
+                      to={card.to}
+                      className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0e2448] group-hover:text-[#a67c2e] transition-colors"
+                    >
+                      Learn more <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. INTERACTIVE 8-STAGE PROCESS */}
+      <section className="py-14 lg:py-16 bg-white border-b border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <InteractiveComplianceFlowchart
+            eyebrow="End-to-End Methodology"
+            heading="Our End-to-End Brazil Regulatory Process"
+            subheading="Select any stage below to review the step scope, deliverables, and linked ANVISA service page."
+            stages={brazilWorkflowStages}
+          />
+
+          {/* ANVISA Registration Pathways by Risk Class */}
+          <div className="space-y-6">
+            <CosmeticReveal direction="up" className="text-center max-w-3xl mx-auto">
+              <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+                RDC 751/2022 Risk Tiers
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e2448] mt-3">
+                ANVISA Registration Pathways by Risk Class
+              </h2>
+            </CosmeticReveal>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {riskPathways.map((rp) => (
+                <div
+                  key={rp.cls}
+                  className={`rounded-2xl border border-[#c2d2e6] border-t-4 ${rp.accent} bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-6 shadow-xs flex flex-col`}
+                >
+                  <span
+                    className={`inline-flex self-start rounded-md px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider ${rp.badge}`}
+                  >
+                    {rp.cls}
+                  </span>
+                  <p className="mt-2 text-xs font-bold text-[#3e516b]">{rp.risk}</p>
+                  <h3 className="mt-2 font-display text-base font-extrabold text-[#0e2448] mb-3">
+                    {rp.pathway}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-[#16263d]">
+                    {rp.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0b7261] mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. DEEP-DIVE REGULATORY MODULES (Original Full Modules 01-04) */}
+      <section className="py-14 lg:py-16 bg-[#f4f7fc] border-b border-[#d6e0ee]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <CosmeticReveal direction="up" className="text-center max-w-3xl mx-auto">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+              In-Depth Methodologies
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-3">
+              Comprehensive ANVISA Regulatory &amp; BGMP Compliance
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-[#16263d] leading-relaxed">
+              Explore our in-depth methodologies, strategic frameworks, and regulatory decision pathways for the Brazilian market.
+            </p>
+          </CosmeticReveal>
+
+          {modules.map((mod) => (
+            <div
+              key={mod.id}
+              id={mod.id}
+              className="rounded-3xl border border-[#c2d2e6] bg-white p-7 sm:p-9 shadow-sm"
+            >
+              <span className="inline-block border-b-2 border-[#d4b06a] pb-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#a67c2e] mb-3">
+                {mod.badge}
+              </span>
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e2448] mb-3">
+                {mod.title}
+              </h3>
+              <p className="text-sm sm:text-[15px] text-[#16263d] leading-relaxed mb-6">
+                {mod.desc}
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-6">
+                  <h4 className="text-xs font-extrabold text-[#0e2448] mb-3 uppercase tracking-wider">
+                    {mod.leftTitle}
+                  </h4>
+                  <ul className="space-y-2 text-sm text-[#16263d]">
+                    {mod.leftItems.map((it) => (
+                      <li key={it} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0b7261] mt-0.5" />
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-[#c2d2e6] bg-gradient-to-br from-[#f3f7fd] to-[#e6eef9] p-6">
+                  <h4 className="text-xs font-extrabold text-[#0e2448] mb-3 uppercase tracking-wider">
+                    {mod.rightTitle}
+                  </h4>
+                  <ul className="space-y-2 text-sm text-[#16263d]">
+                    {mod.rightItems.map((it) => (
+                      <li key={it} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0e2448] mt-0.5" />
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#1d355e] bg-[#0e2448] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#f3dca6] mb-1">
+                    {mod.calloutTitle}
+                  </p>
+                  <p className="text-sm text-blue-100/95 leading-relaxed">
+                    {mod.calloutText}
+                  </p>
+                </div>
+                <Link
+                  to={mod.ctaTo}
+                  className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-5 py-2.5 text-sm font-extrabold text-[#07162e] hover:bg-[#e7c985] transition-colors shrink-0"
+                >
+                  {mod.ctaLabel} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. FAQs (All 10 Original FAQs Verbatim) */}
+      <section className="py-14 lg:py-16 bg-white border-b border-[#d6e0ee]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <CosmeticReveal direction="up" className="text-center">
+            <span className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0e2448]">
+              ANVISA Guide
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0e2448] mt-3">
+              Frequently Asked Questions (ANVISA &amp; Brazil)
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#16263d]">
+              Key questions manufacturers ask when registering medical devices, IVDs and SaMD in Brazil.
+            </p>
+          </CosmeticReveal>
+
+          <div className="space-y-3">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.q}
+                  className="rounded-xl border border-[#c2d2e6] bg-[#f8fafd] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left"
+                  >
+                    <span className="font-display text-sm sm:text-base font-extrabold text-[#0e2448]">
+                      {faq.q}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-[#b48c46] transition-transform duration-300 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-5 pt-1 text-sm sm:text-[15px] leading-relaxed text-[#16263d] border-t border-[#e6edf6] bg-white">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. CLOSING PARTNER CTA */}
+      <section className="bg-gradient-to-r from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
+              Your Regulatory Partner for Brazil Market Access
+            </h2>
+            <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+              Whether you are classifying a new device, appointing a Brazilian registration holder, preparing an ANVISA notification or registration, closing BGMP gaps, coordinating testing, responding to an ANVISA question or managing post-market changes, NKB Regovanta supports the complete Brazilian regulatory lifecycle.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 rounded-md bg-[#d4b06a] px-7 py-3.5 text-sm font-extrabold text-[#07162e] hover:bg-[#e7c985] transition-colors shrink-0 shadow-md"
+          >
+            Schedule Brazil Consultation <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

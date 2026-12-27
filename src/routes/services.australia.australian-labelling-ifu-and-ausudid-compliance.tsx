@@ -1,56 +1,14 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  Languages,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute("/services/australia/australian-labelling-ifu-and-ausudid-compliance")({
+export const Route = createFileRoute(
+  "/services/australia/australian-labelling-ifu-and-ausudid-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "TGA Labelling & AusUDID Compliance | NKB Regovanta",
-      },
+      { title: "TGA Labelling & AusUDID Compliance | NKB Regovanta" },
       {
         name: "description",
         content:
@@ -74,7 +32,12 @@ export const Route = createFileRoute("/services/australia/australian-labelling-i
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/australian-labelling-ifu-and-ausudid-compliance" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/australia/australian-labelling-ifu-and-ausudid-compliance",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -82,7 +45,8 @@ export const Route = createFileRoute("/services/australia/australian-labelling-i
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Australian Medical Device Labelling & AusUDID Compliance",
-          description: "Essential Principle 13 compliance, artwork audit, and AusUDID database management in Australia.",
+          description:
+            "Essential Principle 13 compliance, artwork audit, and AusUDID database management in Australia.",
           provider: {
             "@type": "Organization",
             name: "NKB Regovanta",
@@ -100,130 +64,113 @@ export const Route = createFileRoute("/services/australia/australian-labelling-i
 });
 
 function AustraliaLabelingPage() {
-  const triggers = [
-    "New Australian market launch or commercial relabelling",
-    "Class III or Class IIb device now subject to mandatory Australian UDI requirements",
-    "Preparing Class IIa, Class Is or IVD portfolios for subsequent UDI rollout phases",
-    "Changing indications, clinical claims, warnings, packaging configurations or catalogue numbers",
-    "Creating, uploading, and managing machine-readable records in the AusUDID database",
-    "Using US FDA or EU MDR UDI identifiers and verifying Australian acceptance criteria",
-  ];
-
-  const supportItems = [
-    "Label and Instructions for Use (IFU) regulatory compliance review (Essential Principle 13)",
-    "Australian Sponsor and legal manufacturer identification requirements",
-    "Intended purpose, clinical indications, and claim alignment with ARTG entry",
-    "Contraindications, warnings, precautions, and residual risk statements",
-    "Sterile barrier, measuring device, and implantable-device specific labelling",
-    "IVD label specifications, performance parameters, and analytical limitations",
-    "Electronic IFU (e-labelling) and software interface labelling considerations",
-    "Direct-to-consumer and professional healthcare advertising review under the TGA Advertising Code",
-    "Australian UDI applicability, barcode formats (GS1, HIBCC), and phased compliance timelines",
-    "UDI-DI / packaging hierarchy strategy (unit of use, primary, secondary, shipper)",
-    "AusUDID data compilation, validation, and electronic submission",
-    "Assessment of UDI triggers following engineering or labelling modifications",
-    "Consent-to-Supply strategy and application for temporary UDI non-compliances where eligible",
-    "Harmonization across Label, IFU, ARTG entry, Declaration of Conformity, and AusUDID",
-  ];
-
-  const challenges = [
-    "UDI carrier assigned to the incorrect packaging level",
-    "AusUDID metadata inconsistent with ARTG inclusion or physical packaging labels",
-    "Catalogue or model modification implemented without triggering a required new UDI-DI",
-    "EU or US UDI formats carried forward without confirming Australian data attribute rules",
-    "Marketing and web advertising claims broader than the approved ARTG intended purpose",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/australia-tga-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              EP 13 &amp; AusUDID System
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Australian Labelling, IFU &amp; AusUDID Compliance
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Australian labelling must remain consistent with the intended purpose, technical evidence, Manufacturer Evidence and ARTG inclusion. Australia is also implementing UDI on a phased basis, with mandatory requirements already commencing for higher-risk devices from 1 July 2026.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Australian Labelling &amp; UDI Readiness <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Support Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                If the device changes, which data objects must change together - label, UDI-DI, AusUDID, ARTG, Declaration of Conformity and technical documentation?
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Audit Your Packaging and Implement Australian UDI Compliance"
-        description="Our labelling team reviews Essential Principle 13 compliance, structures AusUDID entries, and audits marketing claims."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia - Essential Principle 13 & AusUDID",
+        h1: "Australian Labelling, IFU & AusUDID Compliance",
+        heroSummary:
+          "Australian medical device labelling must stay strictly aligned with intended purpose, technical evidence, Manufacturer Evidence, and the active ARTG inclusion. With Australia rolling out phased Unique Device Identification (AusUDID), packaging artwork, digital metadata, and advertising claims must be governed as one controlled system.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "Australian Medical Device Labelling IFU and AusUDID Compliance",
+        ctaLabel: "Review Labelling & UDI Readiness",
+        overviewHeading: "Synchronising Artwork, IFU, ARTG & AusUDID Data",
+        overviewParagraphs: [
+          "Under Essential Principle 13, every label, Instructions for Use (IFU), electronic IFU, and software interface must clearly identify the legal manufacturer and Australian Sponsor, reflect validated indications and warnings, and remain accurate under the TGA Advertising Code.",
+          "Whenever a product changes, our core governance test checks which linked records must move together: physical label, UDI-DI barcode carrier, AusUDID submission, ARTG entry, Declaration of Conformity, and underlying technical documentation.",
+        ],
+        highlightTitle: "Labelling & UDI Gaps We Catch Early",
+        highlightPoints: [
+          "UDI carriers placed on the wrong packaging hierarchy level",
+          "AusUDID metadata conflicting with ARTG entries or carton artwork",
+          "EU or US UDI identifiers reused without verifying Australian data attributes",
+          "Web or brochure claims exceeding the approved ARTG intended purpose",
+        ],
+        pillarsHeading: "Labelling, Advertising & AusUDID Services",
+        pillarsSubheading:
+          "Complete Essential Principle 13 artwork audits and structured AusUDID data readiness.",
+        pillars: [
+          {
+            title: "EP 13 Label & IFU Review",
+            desc: "Audit primary labels, cartons, IFUs, warnings, contraindications, sterile/measuring marks, and Sponsor details.",
+          },
+          {
+            title: "IVD & Software e-Labelling",
+            desc: "Verify IVD analytical limitations, storage/stability statements, electronic IFU access, and software UI labelling.",
+          },
+          {
+            title: "TGA Advertising Code Review",
+            desc: "Screen professional healthcare and direct-to-consumer marketing claims against ARTG intended purpose boundaries.",
+          },
+          {
+            title: "UDI & Packaging Hierarchy",
+            desc: "Map GS1/HIBCC carriers and UDI-DI assignment across unit-of-use, primary, secondary, and shipper levels.",
+          },
+          {
+            title: "AusUDID Compilation & Filing",
+            desc: "Prepare, validate, and submit machine-readable records for Australia's AusUDID database and Consent-to-Supply requests.",
+          },
+          {
+            title: "Change-Trigger Harmonization",
+            desc: "Assess when catalogue, design, or label updates trigger a new UDI-DI and synchronize all regulatory records.",
+          },
+        ],
+        tableHeading: "Key Triggers for Labelling & AusUDID Support",
+        tableHeaders: ["Scenario", "Compliance Requirement", "Key Verification Output"],
+        tableRows: [
+          {
+            col1: "New Australian market launch",
+            col2: "Essential Principle 13 & Sponsor label check",
+            col3: "Marked-up artwork & IFU audit report",
+          },
+          {
+            col1: "Phased AusUDID onboarding",
+            col2: "GS1/HIBCC verification & database entry",
+            col3: "Validated AusUDID attribute sheet",
+          },
+          {
+            col1: "Reusing EU MDR or US FDA UDI",
+            col2: "Crosswalk against Australian data rules",
+            col3: "Gap checklist & remediation actions",
+          },
+          {
+            col1: "Indication, claim, or warning update",
+            col2: "ARTG, DoC, label & Advertising Code check",
+            col3: "Synchronized regulatory change log",
+          },
+        ],
+        checklistHeading: "Labelling & AusUDID Audit Checklist",
+        checklistItems: [
+          "Legal manufacturer and Australian Sponsor name/address correctly displayed",
+          "Intended purpose, indications, and claims matched verbatim to ARTG scope",
+          "Contraindications, precautions, symbols, and residual risk warnings verified",
+          "Promotional and website claims screened under the TGA Advertising Code",
+          "UDI barcode format (GS1/HIBCC) and packaging hierarchy validated",
+          "AusUDID attributes reconciled with labels, IFU, ARTG, and Declaration of Conformity",
+        ],
+        faqs: [
+          {
+            q: "Must the Australian Sponsor's details appear on the device?",
+            a: "Yes. Under Essential Principle 13, the Australian Sponsor's name and address must be supplied with the device (typically on the label, packaging, or an accompanying leaflet/over-label as permitted).",
+          },
+          {
+            q: "Can existing EU or US UDI barcodes be used in Australia?",
+            a: "Often the same GS1 or HIBCC barcode carrier can be leveraged, but manufacturers must verify that Australian-specific AusUDID data attributes and ARTG links are accurately submitted.",
+          },
+          {
+            q: "What if a device is temporarily non-compliant with labelling or UDI rules?",
+            a: "Where eligible, manufacturers and Sponsors may assess a Consent-to-Supply application with TGA rather than supplying non-compliant stock.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Essential Principles & Tech File", to: "/services/australia/tga-technical-documentation-and-essential-principles" },
+          { label: "ARTG Variations & Changes", to: "/services/australia/tga-artg-variations-and-significant-change-support" },
+          { label: "SaMD, AI & Cybersecurity", to: "/services/australia/australia-tga-samd-ai-and-cybersecurity-support" },
+          { label: "Australian Sponsor Services", to: "/services/australia/tga-australian-sponsor-services-and-governance" },
+        ],
+      }}
+    />
   );
 }

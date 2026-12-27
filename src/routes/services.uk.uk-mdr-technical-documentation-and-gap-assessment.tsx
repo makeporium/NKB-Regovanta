@@ -1,267 +1,135 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  FileText,
-  ArrowRight,
-  FileCheck,
-  Search,
-  ShieldCheck,
-  AlertTriangle,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import ukHeroImg from "@/assets/uk-hero-visual.optimized.webp";
 
-export const Route = createFileRoute("/services/uk/uk-mdr-technical-documentation-and-gap-assessment")({
+export const Route = createFileRoute(
+  "/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "UK MDR Technical Documentation | NKB Regovanta" },
+      { title: "UK MDR 2002 Technical Documentation & Gap Assessment | NKB Regovanta" },
       {
         name: "description",
-        content: "UK MDR 2002 technical documentation compilation, Essential Requirements mapping, clinical evaluation, and technical gap assessments for UKCA marking.",
+        content:
+          "Build and audit UK MDR 2002 Technical Documentation for UKCA marking and MHRA inspections: Essential Requirements, ISO 14971 risk files, clinical evidence, and gap remediation.",
       },
-      { property: "og:title", content: "UK MDR Technical Documentation | NKB Regovanta" },
+      { property: "og:title", content: "UK MDR 2002 Technical Documentation & Gap Assessment | NKB Regovanta" },
       {
         property: "og:description",
-        content: "UK MDR 2002 technical documentation compilation, Essential Requirements mapping, clinical evaluation, and technical gap assessments for UKCA marking.",
+        content:
+          "Audit-ready Technical Files and gap remediation aligned with UK MDR 2002, designated standards, and MHRA expectations.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uk/uk-mdr-technical-documentation-and-gap-assessment" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
+      },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "UK MDR Technical Documentation | NKB Regovanta" },
-      { name: "twitter:description", content: "UK MDR 2002 technical documentation compilation, Essential Requirements mapping, clinical evaluation, and technical gap assessments for UKCA marking." },
+      { name: "twitter:title", content: "UK MDR 2002 Technical Documentation & Gap Assessment | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Audit-ready Technical Files and gap remediation aligned with UK MDR 2002 and MHRA expectations.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uk/uk-mdr-technical-documentation-and-gap-assessment" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
+      },
+    ],
   }),
-  component: UKTechnicalFilePage,
+  component: UkTechDocsPage,
 });
 
-function UKTechnicalFilePage() {
-  const reviewScope = [
-    "Device description, variants, specifications and intended clinical purpose",
-    "Classification rationale against UK MDR 2002 Annex IX rules",
-    "Design and manufacturing process validation information",
-    "Essential Requirements / GSPR conformity evidence mapping",
-    "ISO 14971 risk management file and benefit-risk analysis",
-    "Clinical evaluation report (CER) or IVD performance evidence",
-    "Design verification and validation (V&V) data packages",
-    "ISO 10993 biocompatibility & chemical characterization",
-    "Sterilization validation and microbiological safety evidence",
-    "Packaging validation, transport simulation and shelf-life studies",
-    "IEC 60601-1 electrical safety and electromagnetic compatibility (EMC)",
-    "IEC 62304 software development lifecycle and verification",
-    "Cybersecurity documentation and vulnerability assessment",
-    "IEC 62366 usability engineering / human factors validation",
-    "Labeling, Instructions for Use (IFU) and UKCA / UKRP mark placement",
-    "Post-market surveillance (PMS) plan and PMSR / PSUR procedures",
-    "Vigilance, serious incident reporting and FSCA standard operating procedures",
-    "Change-control records and engineering change justifications",
-  ];
-
-  const storySteps = [
-    { num: "01", label: "Intended Purpose" },
-    { num: "02", label: "Classification" },
-    { num: "03", label: "Risk Analysis" },
-    { num: "04", label: "Requirements" },
-    { num: "05", label: "V&V Testing" },
-    { num: "06", label: "Clinical / PER Evidence" },
-    { num: "07", label: "Labeling & IFU" },
-    { num: "08", label: "PMS Feedback" },
-  ];
-
-  const gapOutputs = [
-    "Critical regulatory nonconformity and compliance vulnerabilities",
-    "Missing or insufficient technical and analytical testing evidence",
-    "Internal document inconsistencies across engineering and regulatory files",
-    "Outdated standards, harmonized references or obsolete test methods",
-    "Weak traceability linkages between risk controls and test verification",
-    "Clinical or IVD performance evidence sufficiency gaps",
-    "Labeling, claims and Instructions for Use mismatches",
-    "Post-market surveillance procedure and reporting gaps",
-    "Prioritized, time-bound remediation roadmap for UKCA / Approved Body submission",
-  ];
-
+function UkTechDocsPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "UK MDR Technical Documentation & Gap Assessment",
-              url: "https://www.nkbregovanta.com/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
-              description:
-                "Comprehensive technical file compilation, Essential Requirements checklist mapping, and gap remediation under the UK Medical Devices Regulations 2002.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "United Kingdom", item: "https://www.nkbregovanta.com/services/uk-mhra-medical-device-registration-ukca" },
-                { "@type": "ListItem", position: 4, name: "Technical File", item: "https://www.nkbregovanta.com/services/uk/uk-mdr-technical-documentation-and-gap-assessment" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uk-mhra-medical-device-registration-ukca"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <FileCheck className="h-3.5 w-3.5" /> UK MDR 2002 &amp; UKCA Dossiers
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-white leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              UK MDR Technical Documentation &amp; Gap Assessment
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              A registration record does not replace the technical evidence supporting the product. The manufacturer must maintain documentation demonstrating that the device meets the applicable regulatory requirements under the route being used to access Great Britain.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Review Your UK Technical File <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* How We Review the File */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl font-extrabold text-navy tracking-tight">
-                  Tracing the Regulatory Story Across the Dossier
-                </h2>
-                <p className="text-[13px] text-navy/75 font-medium leading-relaxed">
-                  We do not review documents in isolation. We trace the complete regulatory narrative across every section of your technical file:
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-2">
-                  {storySteps.map((item) => (
-                    <div key={item.num} className="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                      <span className="text-[10px] font-extrabold text-blue-600 block">{item.num}</span>
-                      <p className="text-[11px] font-extrabold text-navy mt-0.5 leading-tight">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Technical Documentation Scope */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  18 Key Technical File Review Areas
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                  {reviewScope.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-2.5"
-                    >
-                      <CheckCircle2 className="h-4 w-4 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[12.5px] font-medium text-navy/90 leading-snug">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Gap Assessment Output */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h3 className="text-lg font-extrabold text-navy">
-                  Gap Assessment Deliverables &amp; Remediation Roadmap
-                </h3>
-                <div className="grid grid-cols-1 gap-2 pt-1">
-                  {gapOutputs.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md shrink-0">
-                        {idx + 1}
-                      </span>
-                      <span className="text-[12.5px] font-medium text-navy/85">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Senior Perspective */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Senior Regulatory Perspective</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Coherent Evidence Over Presence of Documents
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  If the intended purpose, risk analysis, testing evidence and labeling describe different versions of the product or make unsupported claims, the file is not technically robust even if every document is present. We ensure complete cross-file consistency.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  UKCA Conformity Routes
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p><strong className="text-navy">UK MDR 2002 Part II:</strong> Medical devices (Annex II, IV, V, VI routes)</p>
-                  <p><strong className="text-navy">UK MDR 2002 Part III:</strong> Active implantable medical devices</p>
-                  <p><strong className="text-navy">UK MDR 2002 Part IV:</strong> In vitro diagnostic medical devices</p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Audit Your Technical File</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Have our regulatory engineers review your dossier against UK Approved Body expectations.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Schedule Technical Audit <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Construct an Unassailable Technical File for UK Market Authorization"
-        description="Our regulatory dossier specialists map Essential Requirements, clinical evidence, and risk management into a unified file."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/uk-mhra-medical-device-registration-ukca",
+        backLabel: "Back to UK MHRA Hub",
+        eyebrow: "United Kingdom · UK MDR 2002 Dossiers",
+        h1: "UK MDR Technical Documentation & Gap Assessment",
+        heroSummary:
+          "Whether preparing a UKCA submission for a UK Approved Body or ensuring your UK Responsible Person holds audit-ready records for MHRA inspection, NKB Regovanta compiles, adapts, and gap-assesses UK MDR 2002 Technical Documentation cleanly.",
+        heroImage: ukHeroImg,
+        heroImageAlt: "UK MDR 2002 Technical Documentation and Gap Assessment",
+        ctaLabel: "Audit Your UK Technical File",
+        overviewHeading: "Adapting Global Dossiers Efficiently for Great Britain",
+        overviewParagraphs: [
+          "Every device marketed in Great Britain must be supported by complete, accurate Technical Documentation proving conformity with UK MDR 2002 Essential Requirements, safety/performance standards, risk management, clinical/performance evidence, and labeling rules.",
+          "Most global manufacturers already hold EU MDR/IVDR or US FDA files. Our specialists run focused gap assessments pinpointing exact UK-specific updates - UKCA Declarations of Conformity, UKRP labeling, designated standards, and PMS/vigilance references - so you avoid duplicating work.",
+        ],
+        highlightTitle: "Core Technical File Components",
+        highlightPoints: [
+          "Essential Requirements compliance checklist mapped to evidence",
+          "Device description, drawings, manufacturing & material specs",
+          "ISO 14971 risk file, biocompatibility & V&V test summaries",
+          "Clinical / performance evaluation, UK labeling & PMS documentation",
+        ],
+        pillarsHeading: "Technical Documentation Services",
+        pillarsSubheading:
+          "Targeted gap closure and complete dossier authoring ready for Approved Body or MHRA review.",
+        pillars: [
+          {
+            title: "EU-to-UK Dossier Gap Assessment",
+            desc: "Compare existing EU MDR/IVDR or legacy MDD files directly against UK MDR 2002 requirements and highlight prioritized gaps.",
+          },
+          {
+            title: "Essential Requirements Checklist",
+            desc: "Build traceable compliance matrices linking every applicable requirement to designated standards and exact test report IDs.",
+          },
+          {
+            title: "Risk & Biological Evaluation Sync",
+            desc: "Align ISO 14971 hazard analyses and ISO 10993 biological evaluations cleanly with current device configurations and claims.",
+          },
+          {
+            title: "Clinical & Performance Integration",
+            desc: "Verify CERs or IVD PERs support UK intended purpose claims and connect directly with post-market surveillance outputs.",
+          },
+          {
+            title: "DoC & UK Labeling Verification",
+            desc: "Draft UKCA Declarations of Conformity and confirm UKRP details, conformity marks, and English-language IFUs align completely.",
+          },
+          {
+            title: "UKRP Access & Record Packaging",
+            desc: "Organize indexed, searchable digital dossiers ready for instant retrieval whenever the MHRA requests inspection.",
+          },
+        ],
+        checklistHeading: "UK Technical File Readiness Checklist",
+        checklistItems: [
+          "Complete device description, SKU variants & intended purpose statement",
+          "UK MDR 2002 Essential Requirements checklist with evidence links",
+          "Signed UKCA Declaration of Conformity (where applicable)",
+          "ISO 14971 risk file & accredited V&V / sterilization / shelf-life reports",
+          "Clinical Evaluation (CER) or IVD Performance Evaluation (PER)",
+          "Approved UK labeling, IFU, UKRP details & PMS documentation",
+        ],
+        faqs: [
+          {
+            q: "How long must UK Technical Documentation be retained?",
+            a: "Manufacturers must retain technical documentation and Declarations of Conformity for at least 5 years after the last device is manufactured (and at least 15 years for implantable devices; 10 years is best practice aligning with EU rules).",
+          },
+          {
+            q: "Can our UKRP request copies of our Technical File?",
+            a: "Yes. Under Regulation 40, the UK Responsible Person must verify that Technical Documentation exists and be able to provide it to MHRA immediately upon request.",
+          },
+          {
+            q: "Can an EU MDR Technical File be used directly in Great Britain?",
+            a: "Underlying scientific and test evidence is widely reusable, but regulatory references, Declarations of Conformity, UKRP labeling, and UK vigilance procedures must be updated.",
+          },
+        ],
+        relatedLinks: [
+          { label: "UK Approved Body Readiness", to: "/services/uk/uk-approved-body-and-conformity-assessment-readiness" },
+          { label: "UK Regulatory & Clinical Writing", to: "/services/uk/uk-regulatory-and-clinical-writing-services" },
+          { label: "UKCA Labeling & Artwork", to: "/services/uk/ukca-labeling-and-artwork-compliance" },
+          { label: "UK Responsible Person (UKRP)", to: "/services/uk/uk-responsible-person-ukrp-services" },
+        ],
+      }}
+    />
   );
 }

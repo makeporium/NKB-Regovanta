@@ -1,225 +1,100 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute("/services/australia/tga-artg-inclusion-strategy-and-application-preparation")({
+export const Route = createFileRoute(
+  "/services/australia/tga-artg-inclusion-strategy-and-application-preparation",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "TGA ARTG Inclusion Consultant | NKB Regovanta",
-      },
+      { title: "TGA ARTG Inclusion & Application Preparation | NKB Regovanta" },
       {
         name: "description",
         content:
-          "TGA ARTG inclusion applications for medical devices & IVDs: kind-of-device grouping, GMDN code alignment, TBS submissions, and application audit defense.",
+          "Complete Australia ARTG inclusion strategy and TGA Business Services (TBS) application preparation for Class I-III medical devices, AIMDs, and Class 1-4 IVDs.",
       },
-      { property: "og:title", content: "TGA ARTG Inclusion Consultant | NKB Regovanta" },
-      {
-        property: "og:description",
-        content:
-          "TGA ARTG inclusion applications for medical devices & IVDs: kind-of-device grouping, GMDN code alignment, TBS submissions, and application audit defense.",
-      },
+      { property: "og:title", content: "TGA ARTG Inclusion & Application Preparation | NKB Regovanta" },
+      { property: "og:description", content: "End-to-end TGA ARTG inclusion strategy, TBS filing, and declaration compliance for Australia." },
       { property: "og:url", content: "https://www.nkbregovanta.com/services/australia/tga-artg-inclusion-strategy-and-application-preparation" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "TGA ARTG Inclusion Consultant | NKB Regovanta" },
-      {
-        name: "twitter:description",
-        content:
-          "TGA ARTG inclusion applications for medical devices & IVDs: kind-of-device grouping, GMDN code alignment, TBS submissions, and application audit defense.",
-      },
+      { name: "twitter:title", content: "TGA ARTG Inclusion & Application Preparation | NKB Regovanta" },
+      { name: "twitter:description", content: "End-to-end TGA ARTG inclusion strategy, TBS filing, and declaration compliance." },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/tga-artg-inclusion-strategy-and-application-preparation" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "TGA ARTG Inclusion & Application Preparation",
-          description: "TGA ARTG inclusion applications, kind-of-device grouping, and TBS electronic lodgement for medical devices.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: {
-            "@type": "AdministrativeArea",
-            name: "Australia",
-          },
-        }),
-      },
-    ],
   }),
-  component: AustraliaARTGInclusionPage,
+  component: TgaArtgInclusionPage,
 });
 
-function AustraliaARTGInclusionPage() {
-  const triggers = [
-    "First ARTG inclusion for a manufacturer",
-    "Adding new models, families or variants to an existing product line",
-    "Assessing whether multiple products can sit under one ARTG inclusion",
-    "Correcting an existing ARTG entry that no longer matches the supplied product",
-    "Changing Sponsor or manufacturer information on the register",
-    "Preparing for application audit or preliminary-assessment questions",
-  ];
-
-  const supportItems = [
-    "ARTG inclusion pathway assessment (Class I to III & IVD Class 1 to 4)",
-    "Kind-of-device and grouping strategy to optimize ARTG entries",
-    "GMDN term assessment and precision code selection",
-    "Manufacturer and Sponsor data alignment across all systems",
-    "Manufacturer Evidence linkage review and verification",
-    "Declaration of Conformity review and harmonization",
-    "Intended purpose and classification consistency review",
-    "Supporting documentation package compilation",
-    "TGA Business Services (TBS) application preparation and lodgement",
-    "Application audit / Request for Information (RFI) response support",
-    "ARTG entry quality check and certificate validation after inclusion",
-  ];
-
-  const challenges = [
-    "Grouping products that do not meet the same kind-of-device criteria",
-    "GMDN term that does not accurately represent intended purpose or technology",
-    "Mismatch between ARTG application and Declaration of Conformity",
-    "Manufacturer Evidence identifier that does not cover the proposed class / scope",
-    "Claims or model information in Australian labelling that exceed the ARTG regulatory basis",
-  ];
-
+function TgaArtgInclusionPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/australia-tga-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Australian Register of Therapeutic Goods
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              TGA ARTG Inclusion Strategy &amp; Application Preparation
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              ARTG inclusion is not a simple product-by-product registration. The application is built around the Australian concept of a “kind of medical device”, with classification, GMDN, manufacturer, conformity assessment evidence and grouping logic determining how devices are represented in the ARTG.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Prepare Your ARTG Inclusion <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Support Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                If TGA asks for the Declaration of Conformity, conformity evidence and technical dossier today, will every document support the same device scope represented by the ARTG application?
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Submit Your ARTG Inclusion with Full Regulatory Defensibility"
-        description="Our Australian regulatory consultants prepare TBS submissions, link Manufacturer Evidence, and manage TGA application reviews."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia · ARTG Inclusion & TBS Portal",
+        h1: "TGA ARTG Inclusion Strategy & Application Preparation",
+        heroSummary:
+          "Every medical device and IVD (unless exempted) must be listed on the Australian Register of Therapeutic Goods (ARTG) before legal supply in Australia. NKB Regovanta handles grouping, Manufacturer Evidence linkage, TBS filings, and statutory declarations.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "TGA ARTG Inclusion Strategy and Application Preparation",
+        ctaLabel: "Start Your ARTG Application",
+        overviewHeading: "From Classification to Active ARTG Entry",
+        overviewParagraphs: [
+          "ARTG applications are lodged electronically through TGA Business Services (TBS) by your designated Australian Sponsor. While Class I (non-sterile, non-measuring) devices follow a streamlined inclusion process, higher-risk classes require validated Manufacturer Evidence and may be selected for mandatory or non-mandatory application audits.",
+          "Accurate GMDN terms, exact Manufacturer Evidence linkage, compliant Australian Declarations of Conformity, and up-front Essential Principles verification prevent audit escalations and costly application rejections.",
+        ],
+        highlightTitle: "Core ARTG Application Steps",
+        highlightPoints: [
+          "Confirm risk class, GMDN term & 'kind of medical device' grouping",
+          "Validate Manufacturer Evidence inside TGA Business Services",
+          "Verify Australian Declaration of Conformity & EP 13 labelling",
+          "Prepare audit-ready technical evidence for mandatory/random audits",
+        ],
+        pillarsHeading: "ARTG Inclusion Services",
+        pillarsSubheading:
+          "Accurate electronic filings across single SKUs and broad multi-product Australian portfolios.",
+        pillars: [
+          { title: "Entry Grouping Optimization", desc: "Structure compliant 'kind of medical device' entries minimizing redundant application and annual charges." },
+          { title: "TBS Application Preparation", desc: "Complete device summaries, intended purpose statements, variant lists, and Manufacturer Evidence links." },
+          { title: "Australian DoC Verification", desc: "Draft and audit Australian Declarations of Conformity meeting TG (MD) Regulations 2002 Schedule 3." },
+          { title: "Mandatory Audit Readiness", desc: "Flag applications triggering mandatory audits up front and pre-check Essential Principles, clinical & IFU files." },
+          { title: "Fee & Submission Coordination", desc: "Confirm current statutory TGA application fees, submit cleanly through TBS, and track approval notices." },
+          { title: "Certificate & Public Register Check", desc: "Verify issued ARTG certificates match exact legal manufacturer, Sponsor, GMDN, and variant details." },
+        ],
+        checklistHeading: "ARTG Filing Readiness Checklist",
+        checklistItems: [
+          "Appointed Australian Sponsor with active TBS portal access",
+          "Approved Manufacturer Evidence (EU/MDSAP/FDA/HC/TGA) linked",
+          "Confirmed TGA risk class, GMDN code & grouping logic",
+          "Signed Australian Declaration of Conformity",
+          "Essential Principles checklist & English EP 13 labelling",
+          "Complete technical file accessible in case of TGA audit selection",
+        ],
+        faqs: [
+          {
+            q: "Can an overseas manufacturer hold an ARTG entry directly?",
+            a: "No. An ARTG entry must be held by an Australian Sponsor legally established in Australia.",
+          },
+          {
+            q: "Are annual charges payable on ARTG entries?",
+            a: "Yes. TGA levies annual charges on active ARTG entries unless eligible low-volume or exemption criteria apply.",
+          },
+          {
+            q: "Can we advertise or sell in Australia before ARTG inclusion is granted?",
+            a: "No. Supplying or advertising therapeutic goods in Australia prior to active ARTG inclusion is prohibited (outside narrow exemptions such as clinical trials or Special Access Scheme).",
+          },
+        ],
+        relatedLinks: [
+          { label: "Manufacturer Evidence", to: "/services/australia/tga-manufacturer-evidence-and-conformity-assessment" },
+          { label: "TGA Classification", to: "/services/australia/tga-medical-device-and-ivd-classification" },
+          { label: "Audit Defense & RFI Support", to: "/services/australia/tga-application-audit-defense-and-rfi-support" },
+          { label: "ARTG Variations", to: "/services/australia/tga-artg-variations-and-significant-change-support" },
+        ],
+      }}
+    />
   );
 }

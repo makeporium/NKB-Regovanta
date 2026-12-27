@@ -85,21 +85,6 @@ function ProductionSupplierValidationPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 pt-10 pb-12 border-b border-border/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 text-[11px] text-navy/55 font-semibold mb-5">
-            <Link to="/" className="hover:text-navy transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-navy transition-colors">
-              Services
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services/mdsap-audit-readiness-consulting" className="hover:text-navy transition-colors">
-              MDSAP
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-navy">Production &amp; Suppliers</span>
-          </div>
 
           <Link
             to="/services/mdsap-audit-readiness-consulting"

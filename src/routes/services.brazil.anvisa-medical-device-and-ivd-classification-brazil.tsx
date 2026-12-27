@@ -1,55 +1,13 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { BrazilSubpageLayout } from "@/components/site/BrazilSubpageLayout";
 
-export const Route = createFileRoute("/services/brazil/anvisa-medical-device-and-ivd-classification-brazil")({
+export const Route = createFileRoute(
+  "/services/brazil/anvisa-medical-device-and-ivd-classification-brazil",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "ANVISA Device Classification (Brazil) | NKB Regovanta",
-      },
+      { title: "ANVISA Device Classification (Brazil) | NKB Regovanta" },
       {
         name: "description",
         content:
@@ -73,7 +31,12 @@ export const Route = createFileRoute("/services/brazil/anvisa-medical-device-and
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/brazil/anvisa-medical-device-and-ivd-classification-brazil" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/brazil/anvisa-medical-device-and-ivd-classification-brazil",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -81,12 +44,9 @@ export const Route = createFileRoute("/services/brazil/anvisa-medical-device-and
           "@context": "https://schema.org",
           "@type": "Service",
           name: "ANVISA Brazil Medical Device & IVD Classification (RDC 751/2022)",
-          description: "Risk classification, technical name strategy, and Notificação vs Cadastro/Registro pathway assessment for Brazil medical devices and IVDs.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
+          description:
+            "Risk classification, technical name strategy, and Notificação vs Cadastro/Registro pathway assessment for Brazil medical devices and IVDs.",
+          provider: { "@type": "Organization", name: "NKB Regovanta", url: "https://www.nkbregovanta.com" },
           areaServed: { "@type": "Country", name: "Brazil" },
         }),
       },
@@ -96,124 +56,104 @@ export const Route = createFileRoute("/services/brazil/anvisa-medical-device-and
 });
 
 function BrazilClassificationPage() {
-  const triggers = [
-    "A new medical device or IVD is being introduced in the Brazilian market",
-    "The intended use or clinical claims differ from an existing US/EU global registration",
-    "The manufacturer is uncertain whether the product is a medical device, accessory, SaMD or IVD",
-    "A product family needs to be grouped appropriately for Brazilian regularization",
-    "An existing classification may be affected by a design, software or intended-use change",
-  ];
-
-  const supportItems = [
-    "Product qualification and Brazilian regulatory status assessment",
-    "Intended purpose, clinical indications and marketing claims review",
-    "Class I, II, III, and IV risk classification under RDC 751/2022",
-    "IVD risk classification under RDC 830/2023",
-    "Accessory, system and family grouping considerations",
-    "Brazilian technical-name (nome técnico) and grouping strategy",
-    "Notificação versus Cadastro / Registro pathway assessment",
-    "Initial BGMP / CBPF applicability and timeline assessment",
-    "Regulatory evidence roadmap and technical dossier gap analysis",
-  ];
-
-  const challenges = [
-    "Does the intended use support the proposed risk class?",
-    "Does the Brazilian technical name align with the device actually being marketed?",
-    "Are all models legitimately grouped under the same family or notification/registration?",
-    "Will a planned claim or feature move the device into a higher-risk rule?",
-    "Does the current global evidence actually support the Brazilian configuration?",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/brazil-anvisa-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Brazil Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              RDC 751/2022 &amp; RDC 830/2023
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              ANVISA Medical Device &amp; IVD Classification (Brazil)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Correct classification is the foundation of the Brazilian submission. Under RDC 751/2022, medical devices are classified from Class I to IV according to risk. The classification determines whether the product follows notification or registration, the level of evidence expected, BGMP implications and the way changes will be controlled after market entry.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Define Your ANVISA Regulatory Pathway <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">ANVISA Classification Principle:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We do not treat classification as a checkbox. We trace the classification decision into the entire Brazilian pathway: registration regime, dossier depth, manufacturing certification (CBPF), labeling, post-market controls and change obligations.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish Your ANVISA Risk Classification and Pathway"
-        description="Our Brazilian regulatory specialists classify your devices under RDC 751/2022, map nome técnico codes, and determine Notificação vs Registro."
-      />
-    </>
+    <BrazilSubpageLayout
+      data={{
+        eyebrow: "RDC 751/2022 & RDC 830/2023",
+        h1: "ANVISA Medical Device & IVD Classification (Brazil)",
+        heroSummary:
+          "Correct classification is the foundation of the Brazilian submission. Under RDC 751/2022, medical devices are classified from Class I to IV according to risk. The classification determines whether the product follows notification or registration, the level of evidence expected, BGMP implications and the way changes will be controlled after market entry.",
+        ctaLabel: "Define Your ANVISA Regulatory Pathway",
+        overviewHeading: "How Brazil Applies 22 Modernized Classification Rules",
+        overviewParagraphs: [
+          "RDC 751/2022 replaced Brazil's legacy RDC 185/2001 framework with 22 modernized risk-classification rules closely aligned with EU MDR and IMDRF principles. It explicitly covers invasive, non-invasive, active, implantable, nanomaterial, aesthetic, and software-based medical devices across Class I (low risk), Class II (medium risk), Class III (high risk), and Class IV (maximum risk).",
+          "In Vitro Diagnostics (IVDs) are governed separately under RDC 830/2023 across Classes I to IV based on individual and public-health risk from incorrect results. Alongside risk class, manufacturers must validate the exact Brazilian technical name (nome técnico), which controls ANVISA's grouping rules (family, system, kit, or single product) and petition subject codes in Solicita.",
+          "Getting classification and grouping right upfront avoids costly reclassification exigências, unexpected CBPF/BGMP audit requirements, duplicate filing fees, and mismatched global-to-Brazilian labeling claims.",
+        ],
+        highlightTitle: "Why Classification Drives Everything",
+        highlightPoints: [
+          "22 modernized rules under RDC 751/2022 (aligned with IMDRF / EU MDR)",
+          "Separate IVD risk-based framework under RDC 830/2023",
+          "Determines Notificação (Class I/II) vs Registro (Class III/IV)",
+          "Controls CBPF/BGMP applicability and SIUD UDI phased compliance",
+          "Nome técnico dictates product grouping and family eligibility",
+        ],
+        tableHeading: "ANVISA Classification & Market-Access Overview",
+        tableHeaders: ["Risk Class", "Typical Device / IVD Profile", "Regularization & BGMP Route"],
+        tableRows: [
+          { col1: "Class I (Low Risk)", col2: "Non-invasive, manual instruments, general lab reagents", col3: "Notificação (Solicita) - technical dossier held on file" },
+          { col1: "Class II (Medium Risk)", col2: "Active monitoring, short-term invasive, moderate IVDs", col3: "Notificação (Solicita) - may require INMETRO where applicable" },
+          { col1: "Class III (High Risk)", col2: "Long-term invasive, active therapeutic, high-risk IVDs", col3: "Registro (full review) + mandatory BGMP / CBPF" },
+          { col1: "Class IV (Maximum Risk)", col2: "Life-sustaining, implants, blood-screening IVDs", col3: "Registro (highest scrutiny) + mandatory BGMP / CBPF" },
+        ],
+        pillarsHeading: "Classification & Grouping Pillars",
+        pillarsSubheading:
+          "Rule-by-rule evaluation connecting intended use, engineering design, and nome técnico selection.",
+        pillars: [
+          { title: "Product Qualification", desc: "Distinguish regulated medical devices, IVDs, SaMD, accessories, combination products, and cosmetics/drugs." },
+          { title: "RDC 751/2022 Rule Analysis", desc: "Evaluate all 22 classification rules covering invasiveness, duration, active energy, implants, and nanomaterials." },
+          { title: "RDC 830/2023 IVD Analysis", desc: "Classify analytes, self-tests, near-patient kits, and screening assays by individual and public-health risk." },
+          { title: "Nome Técnico & Grouping", desc: "Select the official ANVISA technical name and test family/system/kit grouping to cut redundant filings." },
+          { title: "Pathway & CBPF Mapping", desc: "Confirm Notificação vs Registro eligibility, INMETRO scope, and BGMP/CBPF or MDSAP requirements." },
+          { title: "Written Rationale Memo", desc: "Deliver defensible classification documentation aligned with intended use and Portuguese IFU claims." },
+        ],
+        triggers: [
+          "A new medical device or IVD is being introduced in the Brazilian market",
+          "The intended use or clinical claims differ from an existing US/EU global registration",
+          "The manufacturer is uncertain whether the product is a medical device, accessory, SaMD or IVD",
+          "A product family needs to be grouped appropriately for Brazilian regularization",
+          "An existing classification may be affected by a design, software or intended-use change",
+        ],
+        challenges: [
+          "Does the intended use support the proposed risk class?",
+          "Does the Brazilian technical name align with the device actually being marketed?",
+          "Are all models legitimately grouped under the same family or notification/registration?",
+          "Will a planned claim or feature move the device into a higher-risk rule?",
+          "Does the current global evidence actually support the Brazilian configuration?",
+        ],
+        supportTitle: "Our Support Includes",
+        supportItems: [
+          "Product qualification and Brazilian regulatory status assessment",
+          "Intended purpose, clinical indications and marketing claims review",
+          "Class I, II, III, and IV risk classification under RDC 751/2022",
+          "IVD risk classification under RDC 830/2023",
+          "Accessory, system and family grouping considerations",
+          "Brazilian technical-name (nome técnico) and grouping strategy",
+          "Notificação versus Cadastro / Registro pathway assessment",
+          "Initial BGMP / CBPF applicability and timeline assessment",
+          "Regulatory evidence roadmap and technical dossier gap analysis",
+        ],
+        principleTitle: "ANVISA Classification Principle:",
+        principleText:
+          "We do not treat classification as a checkbox. We trace the classification decision into the entire Brazilian pathway: registration regime, dossier depth, manufacturing certification (CBPF), labeling, post-market controls and change obligations.",
+        faqs: [
+          {
+            q: "Are ANVISA classes identical to EU MDR classes?",
+            a: "RDC 751/2022 is closely aligned with EU MDR/IMDRF, but Brazil uses Roman numerals I, II, III, and IV (rather than IIa/IIb) and retains Brazil-specific rules, technical names, and grouping criteria.",
+          },
+          {
+            q: "What is the Brazilian nome técnico?",
+            a: "It is ANVISA's official standardized generic technical name assigned to each regularized device type. It determines grouping eligibility, dossier expectations, and Solicita subject codes.",
+          },
+          {
+            q: "Can Class I and II accessories be grouped with a Class III main device?",
+            a: "Grouping depends on ANVISA's specific family/system rules under RDC 751/2022 and whether accessories are dedicated exclusively to the registered device or marketed independently.",
+          },
+          {
+            q: "Does changing software or marketing claims affect classification?",
+            a: "Yes. Adding diagnostic, therapeutic, or autonomous decision claims can trigger a higher-risk rule under RDC 751/2022 or RDC 657/2022 and move a device from Notificação into Registro.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Notification & Registration", to: "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro" },
+          { label: "IVD Registration (RDC 830)", to: "/services/brazil/anvisa-ivd-registration-and-performance-evidence-rdc-830-2023" },
+          { label: "SaMD & AI (RDC 657)", to: "/services/brazil/anvisa-samd-software-ai-and-cybersecurity-regulatory-consulting" },
+          { label: "Notificação Pathway", to: "/services/brazil/anvisa-notificacao-pathway-brazil" },
+        ],
+        bottomCtaTitle: "Establish Your ANVISA Risk Classification and Pathway",
+        bottomCtaDesc:
+          "Our Brazilian regulatory specialists classify your devices under RDC 751/2022, map nome técnico codes, and determine Notificação vs Registro.",
+      }}
+    />
   );
 }

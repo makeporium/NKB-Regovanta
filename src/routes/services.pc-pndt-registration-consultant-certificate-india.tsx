@@ -238,14 +238,6 @@ function PcPndtCertificatePage() {
         <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-white/70 mb-6">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/services" className="hover:text-white transition-colors">Services</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-[#F5C754]">PC-PNDT Registration Consultant</span>
-          </div>
 
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left Col */}

@@ -1,59 +1,18 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute("/services/australia/tga-clinical-evidence-and-benefit-risk-strategy")({
+export const Route = createFileRoute(
+  "/services/australia/tga-clinical-evidence-and-benefit-risk-strategy",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "TGA Clinical Evidence & CER | NKB Regovanta",
-      },
+      { title: "TGA Clinical Evidence & CER | NKB Regovanta" },
       {
         name: "description",
         content:
-          "TGA Clinical Evaluation Reports (CER), equivalence justifications, systematic literature reviews, benefit-risk analysis, and clinical audit readiness.",
+          "TGA Clinical Evaluation Reports (CER), equivalence justifications, systematic literature reviews, benefit-risk analysis, and clinical audit readiness in Australia.",
       },
       { property: "og:title", content: "TGA Clinical Evidence & CER | NKB Regovanta" },
       {
@@ -73,7 +32,12 @@ export const Route = createFileRoute("/services/australia/tga-clinical-evidence-
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/tga-clinical-evidence-and-benefit-risk-strategy" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/australia/tga-clinical-evidence-and-benefit-risk-strategy",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -81,7 +45,8 @@ export const Route = createFileRoute("/services/australia/tga-clinical-evidence-
           "@context": "https://schema.org",
           "@type": "Service",
           name: "TGA Clinical Evidence & CER Consulting",
-          description: "Clinical Evaluation Reports (CER) and clinical evidence strategy under Australian TGA guidelines.",
+          description:
+            "Clinical Evaluation Reports (CER) and clinical evidence strategy under Australian TGA guidelines.",
           provider: {
             "@type": "Organization",
             name: "NKB Regovanta",
@@ -99,80 +64,113 @@ export const Route = createFileRoute("/services/australia/tga-clinical-evidence-
 });
 
 function AustraliaClinicalEvidencePage() {
-  const supportItems = [
-    "Clinical evidence gap assessment against TGA Clinical Evidence Guidelines",
-    "Systematic clinical literature search and appraisal strategy",
-    "Clinical Evaluation Report (CER) drafting, updating, and remediation",
-    "Comparable and equivalent device technical and clinical equivalence justification",
-    "Clinical investigation protocol strategy and regulatory oversight where primary data is needed",
-    "Clinical claim substantiation and marketing claim alignment",
-    "Benefit-risk determination and residual clinical risk quantification (ISO 14971)",
-    "Post-market clinical follow-up (PMCF) and registry evidence integration",
-    "Preparation for TGA application audit questions on clinical data and literature sufficiency",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/australia-tga-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Clinical Evaluation &amp; CER
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              TGA Clinical Evidence &amp; Benefit-Risk Strategy
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Clinical evidence should support intended purpose, safety, performance and benefit-risk. The depth of evidence expected depends on device risk, novelty, claims, technology, available comparable evidence and the Australian application pathway.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Clinical Evidence Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Support Items */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Clinical Evidence Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">NKB Evidence-Sufficiency Test:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                We do not ask only whether a clinical evaluation exists. We ask whether the evidence is sufficient for the exact intended purpose, risk profile and claims of the Australian device - and whether it can be defended if TGA selects the application for audit.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Substantiate Your Device Claims with Robust Clinical Data"
-        description="Our clinical regulatory writers compile CERs, justify clinical equivalence, and prepare clinical audit defense packages."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia - Clinical Evaluation & Benefit-Risk",
+        h1: "TGA Clinical Evidence & Benefit-Risk Strategy",
+        heroSummary:
+          "Clinical evidence must objectively substantiate intended purpose, safety, clinical performance, and overall benefit-risk. The depth required depends on device risk class, novelty, claims, technology maturity, comparable evidence, and whether TGA selects the application for audit.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "TGA Clinical Evidence and Clinical Evaluation Reports",
+        ctaLabel: "Review Your Clinical Evidence",
+        overviewHeading: "Applying the Evidence-Sufficiency Test for TGA Audits",
+        overviewParagraphs: [
+          "We do not simply ask whether a Clinical Evaluation Report exists. We evaluate whether the clinical data is genuinely sufficient for the exact intended purpose, target patient population, risk profile, and marketing claims made in Australia - and whether it can withstand scrutiny during a TGA application audit.",
+          "Our clinical regulatory specialists remediate EU MDR CERs for TGA Clinical Evidence Guidelines, build technical and clinical equivalence justifications, run systematic literature searches, and integrate PMCF and registry data into ongoing benefit-risk conclusions.",
+        ],
+        highlightTitle: "Common Clinical Audit Triggers",
+        highlightPoints: [
+          "Equivalence claimed without full technical, biological, and clinical alignment",
+          "Marketing or IFU claims extending beyond published or investigation data",
+          "Dated literature reviews lacking reproducible search and appraisal criteria",
+          "Residual risks from ISO 14971 disconnected from CER benefit-risk conclusions",
+        ],
+        pillarsHeading: "Clinical Evidence Services",
+        pillarsSubheading:
+          "Structured CER authoring, equivalence defense, and TGA audit preparation.",
+        pillars: [
+          {
+            title: "TGA Clinical Gap Assessment",
+            desc: "Benchmark existing clinical files against the TGA Clinical Evidence Guidelines for your device class and intended use.",
+          },
+          {
+            title: "Systematic Literature Reviews",
+            desc: "Design reproducible search protocols, inclusion/exclusion criteria, and weighted scientific appraisal summaries.",
+          },
+          {
+            title: "CER Drafting & Remediation",
+            desc: "Author, update, or adapt EU MDR / legacy CERs into concise, audit-defensible Australian Clinical Evaluation Reports.",
+          },
+          {
+            title: "Equivalence Justifications",
+            desc: "Document comparable device technical, biological, and clinical equivalence with transparent gap mitigation.",
+          },
+          {
+            title: "Benefit-Risk & ISO 14971 Link",
+            desc: "Quantify residual clinical risk against demonstrated patient benefit across all claimed indications and contraindications.",
+          },
+          {
+            title: "PMCF, Registries & Audit Defense",
+            desc: "Integrate post-market clinical follow-up, registry outputs, and draft targeted responses to TGA clinical RFIs.",
+          },
+        ],
+        tableHeading: "Clinical Evidence Expectations by Device Profile",
+        tableHeaders: ["Device Profile", "Primary Evidence Route", "Audit Scrutiny Focus"],
+        tableRows: [
+          {
+            col1: "Well-established Class IIa / IIb",
+            col2: "Systematic literature + comparable device data",
+            col3: "Relevance of literature to exact claims",
+          },
+          {
+            col1: "Implantable / Class III / AIMD",
+            col2: "Device-specific clinical data & long-term outcomes",
+            col3: "Safety margins, survivorship & mandatory audit",
+          },
+          {
+            col1: "Novel or first-in-class technology",
+            col2: "Primary clinical investigation + benefit-risk file",
+            col3: "Endpoint validity & clinical performance proof",
+          },
+          {
+            col1: "Expanded indication or new claim",
+            col2: "Targeted clinical supplement + updated CER",
+            col3: "Substantiation for every newly added claim",
+          },
+        ],
+        checklistHeading: "Clinical Evaluation Deliverables",
+        checklistItems: [
+          "TGA Clinical Evidence Guidelines gap matrix and remediation plan",
+          "Reproducible systematic literature search protocol and appraisal logs",
+          "Signed Clinical Evaluation Report (CER) aligned with Australian claims",
+          "Comparable/equivalent device justification table (where relied upon)",
+          "ISO 14971 residual risk and clinical benefit-risk reconciliation",
+          "PMCF / registry evidence roadmap and clinical RFI response readiness",
+        ],
+        faqs: [
+          {
+            q: "Can we submit an EU MDR CER directly to TGA?",
+            a: "An EU MDR CER is a strong starting point, but it should be reviewed for Australian terminology, exact ARTG intended purpose, TGA Clinical Evidence Guidelines alignment, and any Australian-specific claims or post-market registry data.",
+          },
+          {
+            q: "When is primary clinical investigation data required?",
+            a: "Novel, high-risk, implantable, or first-in-class devices without adequate comparable clinical data generally require device-specific clinical investigation evidence to substantiate safety and performance.",
+          },
+          {
+            q: "How does clinical evidence link to risk management?",
+            a: "Every clinical hazard, contraindication, and residual risk in ISO 14971 must be evaluated in the CER so the documented clinical benefit clearly outweighs residual risk.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Essential Principles & Tech File", to: "/services/australia/tga-technical-documentation-and-essential-principles" },
+          { label: "Application Audit Defense & RFI", to: "/services/australia/tga-application-audit-defense-and-rfi-support" },
+          { label: "Testing Strategy & Lab Coordination", to: "/services/australia/tga-testing-strategy-and-laboratory-coordination-australia" },
+          { label: "Post-Market Surveillance Plans", to: "/services/australia/tga-post-market-surveillance-pms-plans" },
+        ],
+      }}
+    />
   );
 }

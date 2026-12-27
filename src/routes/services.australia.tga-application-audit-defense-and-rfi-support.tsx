@@ -1,60 +1,18 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  Search,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute("/services/australia/tga-application-audit-defense-and-rfi-support")({
+export const Route = createFileRoute(
+  "/services/australia/tga-application-audit-defense-and-rfi-support",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "TGA Application Audit Defense | NKB Regovanta",
-      },
+      { title: "TGA Application Audit Defense | NKB Regovanta" },
       {
         name: "description",
         content:
-          "TGA Level 1 & 2 application audit defense, Section 41JA request responses, mock audits, and clinical justifications for ARTG inclusion in Australia.",
+          "TGA Level 1 & Level 2 application audit defense, Section 41JA request responses, mock audits, and clinical justifications for ARTG inclusion in Australia.",
       },
       { property: "og:title", content: "TGA Application Audit Defense | NKB Regovanta" },
       {
@@ -74,7 +32,12 @@ export const Route = createFileRoute("/services/australia/tga-application-audit-
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/tga-application-audit-defense-and-rfi-support" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/australia/tga-application-audit-defense-and-rfi-support",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -82,7 +45,8 @@ export const Route = createFileRoute("/services/australia/tga-application-audit-
           "@context": "https://schema.org",
           "@type": "Service",
           name: "TGA Application Audit & Section 41JA Defense",
-          description: "Level 1/2 application audit defense, mock audit assessments, and formal RFI response preparation.",
+          description:
+            "Level 1/2 application audit defense, mock audit assessments, and formal RFI response preparation.",
           provider: {
             "@type": "Organization",
             name: "NKB Regovanta",
@@ -100,128 +64,113 @@ export const Route = createFileRoute("/services/australia/tga-application-audit-
 });
 
 function AustraliaTGAAuditPage() {
-  const triggers = [
-    "Application category is subject to mandatory or discretionary TGA application audit",
-    "High-risk, novel, implantable, or complex medical device / IVD submission",
-    "Using comparable overseas evidence (CE MDR, FDA) and needing to demonstrate equivalence of scope and evidence",
-    "TGA requests additional information (Section 41JA) or clarification during dossier screening",
-    "Existing submission has inconsistent evidence, outdated testing, or unclear clinical rationale",
-    "Manufacturer seeks pre-submission regulatory engagement or formal meetings on a novel technology",
-  ];
-
-  const supportItems = [
-    "Pre-audit application readiness assessment and mock audit review",
-    "Likely audit evidence mapping and question vulnerability analysis",
-    "Technical dossier gap assessment against Essential Principles",
-    "Clinical evidence readiness and Clinical Evaluation Report (CER) defense",
-    "IVD performance evidence readiness and analytical study review",
-    "Essential Principles evidence cross-referencing and verification",
-    "Risk-management traceability and ISO 14971 consistency check",
-    "Labelling, IFU, and promotional claim harmonization",
-    "Technical justification and regulatory rationale development",
-    "Response package drafting and cross-reference control",
-    "Management of formal Requests for Information (RFI / Section 41JA)",
-    "Preparation for regulatory engagement discussions and TGA teleconferences",
-  ];
-
-  const challenges = [
-    "Answering only the literal wording of the question without resolving the underlying regulatory concern",
-    "Providing voluminous additional documents without a clear roadmap or executive justification",
-    "Introducing new inconsistencies across the dossier while revising individual response files",
-    "Defending a classification, GMDN, or kind-of-device choice without rule-based rationale",
-    "Using overseas regulatory approval as a substitute for demonstrating direct Australian applicability",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/australia-tga-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Application Audit &amp; RFI Defense
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              TGA Application Audit Defense &amp; RFI Support
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              TGA may select an ARTG application for audit depending on the device and application pathway. Audit questions can probe far beyond administrative data and may examine the regulatory basis for classification, conformity assessment, clinical / performance evidence, Essential Principles, labelling and risk controls.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Prepare for TGA Review <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Support Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge in Response Filings</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                What regulatory conclusion is TGA unable to reach from the current dossier, and what evidence or rationale will allow that conclusion to be reached?
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Defend Your ARTG Application Against TGA Audit Scrutiny"
-        description="Our senior regulatory strategists deconstruct TGA queries, compile clinical justifications, and formulate rigorous response packages."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia - Application Audit & RFI Defense",
+        h1: "TGA Application Audit Defense & RFI Support",
+        heroSummary:
+          "TGA may select an ARTG application for mandatory or discretionary audit based on risk class, conformity evidence, or device novelty. Audit requests probe beyond administrative fields to scrutinise classification, Manufacturer Evidence scope, clinical or performance data, Essential Principles, labelling, and ISO 14971 risk controls.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "TGA Application Audit Defense and Section 41JA RFI Support",
+        ctaLabel: "Prepare for TGA Review",
+        overviewHeading: "Resolving Underlying TGA Concerns with Defensible Evidence",
+        overviewParagraphs: [
+          "Effective Section 41JA and RFI defense starts by identifying the exact regulatory conclusion TGA is currently unable to reach from the dossier, rather than merely replying to the literal sentence of a question or flooding reviewers with unindexed files.",
+          "Our senior strategists run pre-audit mock assessments before filing, map high-risk vulnerability areas, and author tightly cross-referenced response packages that keep technical files, CERs, labelling, and Manufacturer Evidence completely consistent.",
+        ],
+        highlightTitle: "Response Pitfalls We Prevent",
+        highlightPoints: [
+          "Answering literally without addressing the root safety or clinical concern",
+          "Submitting large unindexed annexes with no executive rationale or roadmap",
+          "Creating new contradictions across files during isolated document edits",
+          "Relying on overseas approval instead of demonstrating Australian applicability",
+        ],
+        pillarsHeading: "Audit Defense & RFI Services",
+        pillarsSubheading:
+          "Structured mock audits, Section 41JA response authoring, and technical justification support.",
+        pillars: [
+          {
+            title: "Pre-Audit Readiness & Mock Audits",
+            desc: "Stress-test ARTG dossiers against likely mandatory and discretionary audit questions prior to formal TGA lodgement.",
+          },
+          {
+            title: "Section 41JA & RFI Management",
+            desc: "Deconstruct official TGA notices, assign technical owners, and compile structured, indexed response packages.",
+          },
+          {
+            title: "Essential Principles Cross-Checking",
+            desc: "Verify line-item traceability linking Schedule 3 checklists to standards, test reports, and signed engineering rationales.",
+          },
+          {
+            title: "Clinical & IVD Evidence Defense",
+            desc: "Strengthen CER equivalence arguments, literature appraisals, and IVD analytical/clinical performance justifications.",
+          },
+          {
+            title: "Risk & Labelling Harmonization",
+            desc: "Reconcile ISO 14971 hazard controls, IFU warnings, intended purpose wording, and promotional claims across updated files.",
+          },
+          {
+            title: "TGA Meetings & Teleconferences",
+            desc: "Prepare briefing books, scientific talking points, and technical subject-matter experts for formal regulator discussions.",
+          },
+        ],
+        tableHeading: "Common Audit & RFI Triggers",
+        tableHeaders: ["Trigger", "Audit Scope", "Defense Focus"],
+        tableRows: [
+          {
+            col1: "Mandatory audit category",
+            col2: "High-risk Class III, AIMD, or Class 4 IVD",
+            col3: "Full clinical, risk, EP & QMS evidence verification",
+          },
+          {
+            col1: "Discretionary audit selection",
+            col2: "Novel claims, COR scope gaps, or borderline class",
+            col3: "Rule-based classification & overseas equivalence proof",
+          },
+          {
+            col1: "Section 41JA information notice",
+            col2: "Specific dossier deficiency or data mismatch",
+            col3: "Indexed root-cause reply with updated controlled files",
+          },
+          {
+            col1: "Pre-submission complex technology",
+            col2: "Proactive alignment on pathway or evidence",
+            col3: "Briefing package & targeted regulatory questions",
+          },
+        ],
+        checklistHeading: "RFI Response Quality Checklist",
+        checklistItems: [
+          "Root regulatory concern behind every TGA question clearly identified",
+          "Executive summary roadmap linking every answer to exact file/page numbers",
+          "Classification, GMDN, and kind-of-device rationale backed by Schedule 2/2A rules",
+          "Consistency verified across revised CER, risk file, EP checklist, and IFU",
+          "Overseas evidence explicitly mapped to exact Australian intended purpose",
+          "Final response reviewed through the Australian Sponsor before lodgement",
+        ],
+        faqs: [
+          {
+            q: "What is the difference between a Level 1 and Level 2 TGA application audit?",
+            a: "Level 1 focuses primarily on conformity assessment, labelling, Manufacturer Evidence, and Declaration of Conformity, whereas Level 2 extends deeply into risk management, Essential Principles, and clinical or performance evidence.",
+          },
+          {
+            q: "Can a mock audit reduce the risk of deficiencies?",
+            a: "Yes. Identifying scope mismatches, missing test references, or weak clinical justifications before filing dramatically lowers the likelihood of prolonged deficiency cycles or rejection.",
+          },
+          {
+            q: "Why do regulators sometimes reject well-meaning RFI replies?",
+            a: "Common reasons include attaching huge unindexed PDFs, addressing symptoms instead of root causes, or introducing conflicting statements between updated documents.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Essential Principles & Tech File", to: "/services/australia/tga-technical-documentation-and-essential-principles" },
+          { label: "Clinical Evidence & CER", to: "/services/australia/tga-clinical-evidence-and-benefit-risk-strategy" },
+          { label: "Manufacturer Evidence", to: "/services/australia/tga-manufacturer-evidence-and-conformity-assessment" },
+          { label: "ARTG Inclusion Preparation", to: "/services/australia/tga-artg-inclusion-strategy-and-application-preparation" },
+        ],
+      }}
+    />
   );
 }

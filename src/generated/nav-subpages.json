@@ -296,7 +296,7 @@
     },
     {
       "to": "/services/uk/mhra-registration",
-      "label": "MHRA Medical Device Registration"
+      "label": "MHRA Medical Device Registration Guide"
     },
     {
       "to": "/services/uk/mhra-liaison",
@@ -308,19 +308,19 @@
     },
     {
       "to": "/services/uk/uk-approved-body-and-conformity-assessment-readiness",
-      "label": "UK Approved Body Audit Readiness"
+      "label": "UK Approved Body & Conformity Assessment Readiness"
+    },
+    {
+      "to": "/services/uk/ce-recognition-and-ukca-market-access-strategy",
+      "label": "UK CE Recognition & UKCA Market Access Strategy"
     },
     {
       "to": "/services/uk/uk-mdr-technical-documentation-and-gap-assessment",
-      "label": "UK MDR Technical Documentation"
-    },
-    {
-      "to": "/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
-      "label": "UK MHRA Vigilance & FSCA Consulting"
+      "label": "UK MDR 2002 Technical Documentation & Gap Assessment"
     },
     {
       "to": "/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur",
-      "label": "UK Post-Market Surveillance PMS"
+      "label": "UK Post-Market Surveillance (PMS, PMSR & PSUR)"
     },
     {
       "to": "/services/uk/uk-regulatory-and-clinical-writing-services",
@@ -331,12 +331,12 @@
       "label": "UK Responsible Person UKRP Services"
     },
     {
-      "to": "/services/uk/ukca-labeling-and-artwork-compliance",
-      "label": "UKCA Labeling & Artwork Compliance"
+      "to": "/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
+      "label": "UK Vigilance & Field Safety Corrective Action (FSCA)"
     },
     {
-      "to": "/services/uk/ce-recognition-and-ukca-market-access-strategy",
-      "label": "UKCA Marking & CE Recognition Strategy"
+      "to": "/services/uk/ukca-labeling-and-artwork-compliance",
+      "label": "UKCA Labeling & Artwork Compliance"
     }
   ],
   "/services/canada/": [
@@ -350,11 +350,7 @@
     },
     {
       "to": "/services/canada/health-canada-medical-device-and-ivd-classification",
-      "label": "Health Canada Device Classification"
-    },
-    {
-      "to": "/services/canada/health-canada-testing-strategy-and-laboratory-coordination",
-      "label": "Health Canada Device Testing Strategy"
+      "label": "Health Canada Device & IVD Classification"
     },
     {
       "to": "/services/canada/health-canada-inspection-readiness-and-defense",
@@ -373,12 +369,12 @@
       "label": "Health Canada MDL & MDEL Annual Renewals"
     },
     {
-      "to": "/services/canada/health-canada-medical-device-licence-mdl-application",
-      "label": "Health Canada MDL Application"
+      "to": "/services/canada/health-canada-mdl-amendments-and-significant-changes",
+      "label": "Health Canada MDL Amendments & Significant Changes"
     },
     {
-      "to": "/services/canada/health-canada-mdl-amendments-and-significant-changes",
-      "label": "Health Canada MDL Licence Amendments"
+      "to": "/services/canada/health-canada-medical-device-licence-mdl-application",
+      "label": "Health Canada MDL Application Consulting"
     },
     {
       "to": "/services/canada/health-canada-post-market-surveillance-and-mpr",
@@ -397,6 +393,10 @@
       "label": "Health Canada Technical Documentation & Evidence"
     },
     {
+      "to": "/services/canada/health-canada-testing-strategy-and-laboratory-coordination",
+      "label": "Health Canada Testing Strategy & Lab Coordination"
+    },
+    {
       "to": "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness",
       "label": "MDSAP & ISO 13485 for Health Canada"
     }
@@ -411,6 +411,10 @@
       "label": "Australia TGA IVD Consultant"
     },
     {
+      "to": "/services/australia/tga-medical-device-and-ivd-classification",
+      "label": "Australia TGA Medical Device & IVD Classification"
+    },
+    {
       "to": "/services/australia/australia-tga-samd-ai-and-cybersecurity-support",
       "label": "Australia TGA SaMD & AI Consultant"
     },
@@ -419,12 +423,16 @@
       "label": "Australia TGA Testing Strategy"
     },
     {
+      "to": "/services/australia/independent-tga-sponsor-representation",
+      "label": "Independent TGA Australian Sponsor Representation"
+    },
+    {
       "to": "/services/australia/tga-application-audit-defense-and-rfi-support",
       "label": "TGA Application Audit Defense"
     },
     {
       "to": "/services/australia/tga-artg-inclusion-strategy-and-application-preparation",
-      "label": "TGA ARTG Inclusion Consultant"
+      "label": "TGA ARTG Inclusion & Application Preparation"
     },
     {
       "to": "/services/australia/tga-artg-variations-and-significant-change-support",
@@ -432,11 +440,15 @@
     },
     {
       "to": "/services/australia/tga-australian-sponsor-services-and-governance",
-      "label": "TGA Australian Sponsor Services"
+      "label": "TGA Australian Sponsor Services & Governance"
     },
     {
       "to": "/services/australia/tga-clinical-evidence-and-benefit-risk-strategy",
       "label": "TGA Clinical Evidence & CER"
+    },
+    {
+      "to": "/services/australia/tga-conformity-assessment-support",
+      "label": "TGA Conformity Assessment Support"
     },
     {
       "to": "/services/australia/tga-technical-documentation-and-essential-principles",
@@ -451,8 +463,8 @@
       "label": "TGA Manufacturer Evidence Strategy"
     },
     {
-      "to": "/services/australia/tga-medical-device-and-ivd-classification",
-      "label": "TGA Medical Device Classification"
+      "to": "/services/australia/tga-post-market-surveillance-pms-plans",
+      "label": "TGA Post-Market Surveillance (PMS) Plans"
     },
     {
       "to": "/services/australia/tga-post-market-vigilance-mdir-and-recall-management",
@@ -489,12 +501,24 @@
       "label": "ANVISA Labeling, UDI & SIUD Compliance"
     },
     {
+      "to": "/services/brazil/anvisa-notificacao-pathway-brazil",
+      "label": "ANVISA Notificação Pathway (Brazil)"
+    },
+    {
+      "to": "/services/brazil/anvisa-registro-pathway-brazil",
+      "label": "ANVISA Registro Pathway (Brazil)"
+    },
+    {
       "to": "/services/brazil/anvisa-samd-software-ai-and-cybersecurity-regulatory-consulting",
       "label": "ANVISA SaMD & Software Regulatory Consulting"
     },
     {
       "to": "/services/brazil/anvisa-technical-dossier-and-safety-performance-evidence",
       "label": "ANVISA Technical Dossier (Brazil)"
+    },
+    {
+      "to": "/services/brazil/anvisa-technovigilance-services-brazil",
+      "label": "ANVISA Technovigilance (Brazil)"
     },
     {
       "to": "/services/brazil/anvisa-tecnovigilancia-and-post-market-surveillance",

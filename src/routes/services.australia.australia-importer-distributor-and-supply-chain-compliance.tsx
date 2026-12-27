@@ -1,59 +1,18 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute("/services/australia/australia-importer-distributor-and-supply-chain-compliance")({
+export const Route = createFileRoute(
+  "/services/australia/australia-importer-distributor-and-supply-chain-compliance",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Australia Medical Device Supply Chain | NKB Regovanta",
-      },
+      { title: "Australia Medical Device Supply Chain | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Australian device supply-chain compliance: Sponsor and importer agreements, distribution records, traceability, and recall readiness under TGA rules.",
+          "Australian device supply-chain compliance: Sponsor and importer agreements, distribution records, lot traceability, 3PL governance, and recall readiness under TGA rules.",
       },
       { property: "og:title", content: "Australia Medical Device Supply Chain | NKB Regovanta" },
       {
@@ -73,7 +32,12 @@ export const Route = createFileRoute("/services/australia/australia-importer-dis
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/australia-importer-distributor-and-supply-chain-compliance" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/australia/australia-importer-distributor-and-supply-chain-compliance",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -81,7 +45,8 @@ export const Route = createFileRoute("/services/australia/australia-importer-dis
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Australian Medical Device Importer & Supply-Chain Compliance",
-          description: "Sponsor-importer agreements, batch tracking, and distribution compliance under the Therapeutic Goods Act 1989.",
+          description:
+            "Sponsor-importer agreements, batch tracking, and distribution compliance under the Therapeutic Goods Act 1989.",
           provider: {
             "@type": "Organization",
             name: "NKB Regovanta",
@@ -99,81 +64,113 @@ export const Route = createFileRoute("/services/australia/australia-importer-dis
 });
 
 function AustraliaSupplyChainPage() {
-  const supportItems = [
-    "Sponsor - manufacturer quality and regulatory interface agreements",
-    "Australian importer and commercial distributor role and responsibility mapping",
-    "Distribution records, lot-level batch tracking, and supply-chain traceability controls",
-    "Complaint escalation workflows from distributors directly to the Australian Sponsor",
-    "Recall and customer communication readiness across Australian healthcare channels",
-    "Control of regulatory and labelling information supplied to commercial distributors",
-    "Change and device discontinuation notification procedures",
-    "Statutory record retention compliance and TGA inspection availability",
-    "UDI data and catalogue governance across third-party logistics providers (3PL)",
-    "Supply-chain support for official TGA inquiries, product sampling, and market actions",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/australia-tga-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              Supply Chain &amp; Importers
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Australia Importer, Distributor &amp; Supply-Chain Compliance
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              The Australian Sponsor remains central to regulatory compliance even when importation, warehousing, distribution or customer support is outsourced. The supply chain must preserve traceability, complaint escalation, regulatory information control and market-action readiness.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Review Your Australian Supply Chain <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Support Items */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our Supply-Chain Compliance Scope</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Regulatory Governance Principle:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                Even when local distributors manage warehousing and customer delivery, the legal responsibility for regulatory compliance, vigilance reporting, and recall execution resides with the Australian Sponsor and legal manufacturer.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish Compliant Australian Distribution Agreements and Workflows"
-        description="Our team drafts Sponsor-distributor agreements, establishes complaint escalation protocols, and implements recall readiness."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia - Importers, Distributors & 3PL Governance",
+        h1: "Australia Importer, Distributor & Supply-Chain Compliance",
+        heroSummary:
+          "The Australian Sponsor stays legally central to TGA compliance even when importation, warehousing, distribution, or local customer support are outsourced. Every commercial agreement and 3PL workflow must safeguard lot traceability, complaint escalation, controlled labelling, and rapid recall execution.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "Australia Medical Device Importer Distributor and Supply Chain Compliance",
+        ctaLabel: "Review Your Supply Chain",
+        overviewHeading: "Keeping Regulatory Control Clear Across Commercial Partners",
+        overviewParagraphs: [
+          "Manufacturers entering Australia often combine an independent Australian Sponsor with separate importers, commercial distributors, or third-party logistics (3PL) providers. Without explicit regulatory interface agreements, critical obligations such as batch tracking, complaint forwarding, and labelling control can fall between parties.",
+          "Our governance principle is clear: commercial outsourcing never transfers statutory liability away from the Australian Sponsor and legal manufacturer. We build structured contracts, records systems, and escalation SOPs so your Australian channel stays inspection-ready.",
+        ],
+        highlightTitle: "Core Supply-Chain Safeguards",
+        highlightPoints: [
+          "Written Sponsor-manufacturer-distributor quality and regulatory agreements",
+          "Lot/serial-level distribution traceability from port to end healthcare customer",
+          "Immediate complaint escalation pathways back to the Australian Sponsor",
+          "Controlled labelling, IFU, UDI, and discontinuation notifications across 3PLs",
+        ],
+        pillarsHeading: "Supply-Chain Compliance Services",
+        pillarsSubheading:
+          "Operational agreements, traceability records, and market-action readiness under the Therapeutic Goods Act 1989.",
+        pillars: [
+          {
+            title: "Quality & Regulatory Agreements",
+            desc: "Draft and review Sponsor-manufacturer, importer, and commercial distributor interface agreements assigning clear responsibilities.",
+          },
+          {
+            title: "Role & Responsibility Mapping",
+            desc: "Separate commercial sales tasks from statutory TGA duties across independent Sponsors, importers, and 3PL warehouses.",
+          },
+          {
+            title: "Lot Traceability & Records",
+            desc: "Establish distribution logs, batch/serial tracking, statutory record retention, and rapid retrieval for TGA inspections.",
+          },
+          {
+            title: "Complaint Escalation Workflows",
+            desc: "Implement structured customer-complaint intake and mandatory escalation procedures from distributors to the Sponsor.",
+          },
+          {
+            title: "Recall & Customer Notice Readiness",
+            desc: "Prepare rapid recall execution, product quarantine, and healthcare-channel communication templates across all partners.",
+          },
+          {
+            title: "Labelling, UDI & 3PL Control",
+            desc: "Govern regulatory information, over-labelling, AusUDID catalogue data, and change/discontinuation alerts across logistics sites.",
+          },
+        ],
+        tableHeading: "Supply-Chain Partner Responsibilities",
+        tableHeaders: ["Party", "Core Operational Role", "Key Compliance Control"],
+        tableRows: [
+          {
+            col1: "Legal Manufacturer",
+            col2: "Design, manufacturing, QMS & technical file",
+            col3: "Timely change alerts, CAPA & evidence access",
+          },
+          {
+            col1: "Australian Sponsor",
+            col2: "ARTG holder & primary TGA contact",
+            col3: "Vigilance, recalls, record access & oversight",
+          },
+          {
+            col1: "Importer / Commercial Distributor",
+            col2: "Import clearance, sales & customer delivery",
+            col3: "Storage, lot logs & immediate complaint relay",
+          },
+          {
+            col1: "3PL Logistics Provider",
+            col2: "Warehousing, pick/pack & dispatch",
+            col3: "Quarantine controls, UDI & batch traceability",
+          },
+        ],
+        checklistHeading: "Distribution Channel Compliance Checklist",
+        checklistItems: [
+          "Signed Sponsor-manufacturer and distributor regulatory interface agreements",
+          "Clear mapping of importer, distributor, 3PL, and Sponsor statutory duties",
+          "Complete lot/serial-level customer distribution records ready for retrieval",
+          "Documented complaint escalation pathway directly to the Australian Sponsor",
+          "Mock-recall communication plan and product-quarantine procedure tested",
+          "Controlled access to current IFUs, labels, UDI data, and change notices",
+        ],
+        faqs: [
+          {
+            q: "Can a commercial distributor also act as our Australian Sponsor?",
+            a: "Yes, though many manufacturers choose an independent Sponsor to retain control over their ARTG entries, switch distributors freely, and keep technical documentation separate from commercial partners.",
+          },
+          {
+            q: "What records must be maintained across Australian distributors?",
+            a: "Traceability records linking lot/serial numbers to receiving customers, storage/handling compliance, complaint logs, and any market-action communications must be preserved and retrievable for TGA inquiries.",
+          },
+          {
+            q: "Does outsourcing warehousing to a 3PL reduce Sponsor responsibility?",
+            a: "No. The Australian Sponsor remains legally accountable to TGA for supply-chain traceability, complaint handling, vigilance reporting, and recall execution.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Independent TGA Sponsor", to: "/services/australia/independent-tga-sponsor-representation" },
+          { label: "Australian Sponsor Services", to: "/services/australia/tga-australian-sponsor-services-and-governance" },
+          { label: "Post-Market Vigilance & MDIR", to: "/services/australia/tga-post-market-vigilance-mdir-and-recall-management" },
+          { label: "Labelling, IFU & AusUDID", to: "/services/australia/australian-labelling-ifu-and-ausudid-compliance" },
+        ],
+      }}
+    />
   );
 }

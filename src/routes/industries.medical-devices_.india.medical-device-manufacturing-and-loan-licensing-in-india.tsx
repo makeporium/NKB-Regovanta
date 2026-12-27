@@ -123,14 +123,6 @@ function MedicalDeviceForManufacturerPage() {
   return (
     <article className="min-h-screen bg-[#f8fafc] text-navy selection:bg-[#0b3a96] selection:text-white pt-24 pb-20 lg:pt-28 lg:pb-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-gray-500 font-semibold mb-8">
-          <Link to="/services/cdsco-medical-device-registration-india" className="hover:text-[#0b3a96] transition-colors">India Services</Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link to="/services/india/medical-device-licensing-and-regulatory-approvals-in-india" className="hover:text-[#0b3a96] transition-colors">Medical Devices</Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-[#0f2340]">For Manufacturers</span>
-        </div>
 
         {/* Hero Header */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-gray-200 shadow-sm mb-12">

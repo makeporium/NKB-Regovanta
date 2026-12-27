@@ -1,94 +1,45 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/health-canada-testing-strategy-and-laboratory-coordination")({
+export const Route = createFileRoute(
+  "/services/canada/health-canada-testing-strategy-and-laboratory-coordination",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Health Canada Device Testing Strategy | NKB Regovanta",
-      },
+      { title: "Health Canada Testing Strategy & Lab Coordination | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Pre-clinical testing protocol design, worst-case rationale, and ISO 17025 lab coordination for Health Canada MDL submissions.",
+          "Health Canada pre-clinical testing strategy and ISO 17025 lab coordination: electrical safety (CSA/IEC 60601), EMC, ISO 10993 biocompatibility, sterilization, packaging, and usability.",
       },
-      { property: "og:title", content: "Health Canada Device Testing Strategy | NKB Regovanta" },
+      { property: "og:title", content: "Health Canada Testing Strategy & Lab Coordination | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Pre-clinical testing protocol design, worst-case rationale, and ISO 17025 lab coordination for Health Canada MDL submissions.",
+          "Risk-based test planning, worst-case sample rationale, and accredited lab coordination aligned with Health Canada standards.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/health-canada-testing-strategy-and-laboratory-coordination" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/health-canada-testing-strategy-and-laboratory-coordination",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Health Canada Device Testing Strategy | NKB Regovanta" },
+      { name: "twitter:title", content: "Health Canada Testing Strategy & Lab Coordination | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Pre-clinical testing protocol design, worst-case rationale, and ISO 17025 lab coordination for Health Canada MDL submissions.",
+          "Risk-based test planning, worst-case rationale, and accredited lab coordination for Health Canada.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/health-canada-testing-strategy-and-laboratory-coordination" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Medical Device Testing Strategy & Laboratory Coordination (Canada)",
-          description: "Pre-clinical testing protocol design, worst-case rationale, and accredited lab coordination for Health Canada MDL submissions.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: { "@type": "Country", name: "Canada" },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/health-canada-testing-strategy-and-laboratory-coordination",
       },
     ],
   }),
@@ -96,114 +47,89 @@ export const Route = createFileRoute("/services/canada/health-canada-testing-str
 });
 
 function CanadaTestingStrategyPage() {
-  const testingAreas = [
-    "Bench and functional performance testing",
-    "Biocompatibility and chemical characterization (ISO 10993)",
-    "Sterilization validation (EO, Gamma, Steam, VHP)",
-    "Packaging and transportation validation (ASTM D4169, ISO 11607)",
-    "Shelf-life and accelerated/real-time ageing studies",
-    "Electrical safety and EMC (IEC 60601-1, IEC 60601-1-2)",
-    "Software verification and validation (IEC 62304)",
-    "Cybersecurity testing and supporting vulnerability documentation",
-    "Human factors and usability engineering (IEC 62366-1)",
-    "Mechanical and durability testing",
-    "IVD analytical performance studies",
-    "IVD clinical performance studies",
-    "Other product-specific verification and validation",
-  ];
-
-  const approachSteps = [
-    "Define what regulatory question the test must answer.",
-    "Confirm applicable recognized or relevant standards.",
-    "Challenge sample selection and device configuration.",
-    "Identify appropriate worst-case rationale where relevant.",
-    "Review comparator/reference method selection.",
-    "Review acceptance criteria before study execution.",
-    "Review protocols for regulatory adequacy.",
-    "Review deviations and their impact on interpretability.",
-    "Review reports before dossier integration.",
-    "Trace the resulting evidence back to the licence application and claimed performance.",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985] mb-5">
-              Lab Coordination &amp; Protocol Review
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-white leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Health Canada Testing Strategy &amp; Laboratory Coordination
-            </h1>
-            <p className="text-base leading-relaxed text-blue-100/90 font-normal mb-8 max-w-2xl">
-              Testing should be designed around the regulatory question the evidence must answer. NKB Regovanta helps manufacturers define the evidence strategy before studies are initiated and can coordinate testing with established laboratories where external testing is required.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#d4b06a] hover:bg-[#e1c07d] text-[#07162e] text-sm font-extrabold px-6 py-3.5 rounded-md transition-all shadow-md"
-              >
-                Build Your Canada Testing Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* Testing Areas */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">Testing Areas We Can Support</h2>
-              <div className="space-y-2">
-                {testingAreas.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b3a96] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* How NKB Approaches Testing */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">How NKB Approaches Testing</h2>
-              <div className="space-y-2">
-                {approachSteps.map((step, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <div className="w-5 h-5 rounded-full bg-navy text-[#f5c754] flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
-                      {idx + 1}
-                    </div>
-                    <span className="text-xs font-medium text-navy/90">{step}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
-            <p className="text-xs font-bold text-navy">Our Difference:</p>
-            <p className="text-sm sm:text-base text-blue-50 font-medium leading-relaxed mt-2">
-              We do not simply refer the client to a laboratory. We sit between the manufacturer, laboratory and Health Canada dossier so the generated evidence is fit for regulatory review and does not have to be recreated later.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Coordinate Your Pre-Clinical Testing with Expert Regulatory Oversight"
-        description="Our engineers define acceptance criteria, justify sample sizes and worst-case test articles, and manage accredited laboratories."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Hub",
+        eyebrow: "Canada · Pre-Clinical Testing & Standards",
+        h1: "Health Canada Testing Strategy & Laboratory Coordination",
+        heroSummary:
+          "Smart test planning avoids expensive re-testing by leveraging existing US FDA and EU reports wherever scientifically justified while closing Canada-specific standard gaps. NKB Regovanta coordinates ISO 17025 testing aligned with Health Canada recognized standards.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Health Canada Testing Strategy and Laboratory Coordination",
+        ctaLabel: "Plan Your Canada Testing Matrix",
+        overviewHeading: "Aligning Verification Evidence With Recognized Standards",
+        overviewParagraphs: [
+          "Health Canada maintains an official List of Recognized Standards covering electrical safety, EMC, biocompatibility, sterilization, software, packaging, and usability. Demonstrating conformity with recognized standards - or justifying an equivalent test method - streamlines Class II-IV MDL evaluations.",
+          "Our engineering and regulatory specialists review existing reports backward from your Canadian intended use, document defensible worst-case device family selections, and manage accredited laboratory execution so every final report integrates seamlessly into your IMDRF ToC dossier.",
+        ],
+        highlightTitle: "Core Standards Families Covered",
+        highlightPoints: [
+          "CSA C22.2 No. 60601-1 / IEC 60601-1-2 Electrical Safety & EMC",
+          "ISO 10993 Biocompatibility & Chemical Characterization",
+          "ISO 11135 / 11137 / 17665 Sterilization Validation",
+          "IEC 62304 Software, IEC 62366-1 Usability & Shelf-Life Studies",
+        ],
+        pillarsHeading: "Testing & Lab Coordination Services",
+        pillarsSubheading:
+          "Practical testing execution preventing duplicated studies across Canada, US, and Europe.",
+        pillars: [
+          {
+            title: "Recognized Standards Gap Audit",
+            desc: "Compare existing US/EU test reports directly against Health Canada's current List of Recognized Standards and Canadian deviations.",
+          },
+          {
+            title: "Worst-Case Sample Rationales",
+            desc: "Group variants logically to minimize redundant lab samples while keeping selections fully defensible during review.",
+          },
+          {
+            title: "Biocompatibility (ISO 10993)",
+            desc: "Structure Biological Evaluation Plans (BEP), chemical characterization, toxicological risk assessments, and BER conclusions.",
+          },
+          {
+            title: "Electrical Safety & EMC (CSA/IEC)",
+            desc: "Coordinate Canadian national-deviation electrical safety, EMC immunity/emissions, and wireless coexistence testing.",
+          },
+          {
+            title: "Sterilization & Shelf-Life Validation",
+            desc: "Align EO/gamma/steam sterilization, reprocessing instructions, accelerated/real-time aging, and package integrity testing.",
+          },
+          {
+            title: "Accredited Lab Report Verification",
+            desc: "Review ISO 17025 lab scopes, protocols, acceptance criteria, and final summary conclusions before dossier submission.",
+          },
+        ],
+        checklistHeading: "Test Readiness Checklist",
+        checklistItems: [
+          "Current Health Canada Recognized Standards list mapped per device",
+          "Written worst-case configuration & device-family grouping rationale",
+          "ISO 17025 accreditation proof for participating external laboratories",
+          "Verification of Canadian electrical deviations (CSA C22.2 where active)",
+          "Production-equivalent sample traceability & deviation assessments",
+          "Cross-reference matrix linking reports directly into IMDRF ToC",
+        ],
+        faqs: [
+          {
+            q: "Can US FDA 510(k) test reports be reused for Health Canada?",
+            a: "Yes, in most cases US FDA or EU test reports can be reused efficiently - just verify Canadian national electrical deviations (e.g., CSA C22.2) and current standard editions.",
+          },
+          {
+            q: "Are Health Canada recognized standards mandatory?",
+            a: "They are voluntary benchmarks, though declaring conformity significantly streamlines review; deviations require an equivalent scientific justification.",
+          },
+          {
+            q: "Should testing begin before locking risk classification?",
+            a: "No. Confirming device class, contact duration, and intended use first ensures you select the right endpoints and worst-case configurations.",
+          },
+        ],
+        relatedLinks: [
+          { label: "MDL Application Support", to: "/services/canada/health-canada-medical-device-licence-mdl-application" },
+          { label: "Technical Documentation Strategy", to: "/services/canada/health-canada-technical-documentation-and-evidence-strategy" },
+          { label: "Device & IVD Classification", to: "/services/canada/health-canada-medical-device-and-ivd-classification" },
+          { label: "SaMD & Cybersecurity", to: "/services/canada/health-canada-samd-and-cybersecurity-compliance" },
+        ],
+      }}
+    />
   );
 }

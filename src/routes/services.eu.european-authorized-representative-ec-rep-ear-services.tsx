@@ -1,4 +1,4 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
 import euHeroImg from "@/assets/eu-hero-map.optimized.webp";
 

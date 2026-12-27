@@ -1,200 +1,134 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  ShieldAlert,
-  ShieldCheck,
-  ArrowRight,
-  Shield,
-  Activity,
-  AlertTriangle,
-  FileCheck2,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import ukHeroImg from "@/assets/uk-hero-visual.optimized.webp";
 
-export const Route = createFileRoute("/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca")({
+export const Route = createFileRoute(
+  "/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "UK MHRA Vigilance & FSCA Consulting | NKB Regovanta" },
+      { title: "UK Vigilance & Field Safety Corrective Action (FSCA) | NKB Regovanta" },
       {
         name: "description",
-        content: "UK MHRA regulatory vigilance consulting: adverse incident triage, MORE portal reporting, Field Safety Notices (FSN), and FSCA root-cause investigations.",
+        content:
+          "MHRA medical device vigilance reporting, MORE portal submissions, Field Safety Corrective Actions (FSCA), Field Safety Notices (FSN), and root-cause CAPA support.",
       },
-      { property: "og:title", content: "UK MHRA Vigilance & FSCA Consulting | NKB Regovanta" },
+      { property: "og:title", content: "UK Vigilance & FSCA Support | NKB Regovanta" },
       {
         property: "og:description",
-        content: "UK MHRA regulatory vigilance consulting: adverse incident triage, MORE portal reporting, Field Safety Notices (FSN), and FSCA root-cause investigations.",
+        content:
+          "Manage MHRA vigilance reporting, MORE submissions, FSCAs, and Field Safety Notices across Great Britain.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
+      },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "UK MHRA Vigilance & FSCA Consulting | NKB Regovanta" },
-      { name: "twitter:description", content: "UK MHRA regulatory vigilance consulting: adverse incident triage, MORE portal reporting, Field Safety Notices (FSN), and FSCA root-cause investigations." },
+      { name: "twitter:title", content: "UK Vigilance & FSCA Support | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Manage MHRA vigilance reporting, MORE submissions, FSCAs, and Field Safety Notices.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
+      },
+    ],
   }),
-  component: UKVigilancePage,
+  component: UkVigilancePage,
 });
 
-function UKVigilancePage() {
-  const vigilanceDeliverables = [
-    "Initial adverse incident triage and device causality investigation",
-    "Statutory reportability assessment against MHRA vigilance guidance",
-    "Serious-incident classification (death, severe deterioration, public health threat)",
-    "Regulatory reporting timeline assessment (2, 10 or 15 calendar days)",
-    "Initial, periodic follow-up and final closure report authoring in MORE portal",
-    "Adverse trend assessment and signal detection across user feedback",
-    "Field Safety Corrective Action (FSCA) decision and risk justification support",
-    "Field Safety Notice (FSN) drafting, customer notification and MHRA pre-review",
-    "ISO 14971 risk management file and hazard probability updates",
-    "Corrective and Preventive Action (CAPA) root-cause investigation linkage",
-    "Seamless UKRP and overseas manufacturer coordination",
-    "Direct regulatory communication and formal response management with MHRA",
-    "Comprehensive incident closure dossier compilation and archive maintenance",
-  ];
-
+function UkVigilancePage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "UK MHRA Vigilance & Field Safety Corrective Action (FSCA) Support",
-              url: "https://www.nkbregovanta.com/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca",
-              description:
-                "Adverse incident triage, MORE portal reporting, Field Safety Notices, and vigilance management with the UK MHRA.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "United Kingdom", item: "https://www.nkbregovanta.com/services/uk-mhra-medical-device-registration-ukca" },
-                { "@type": "ListItem", position: 4, name: "Vigilance & FSCA", item: "https://www.nkbregovanta.com/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uk-mhra-medical-device-registration-ukca"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <ShieldAlert className="h-3.5 w-3.5" /> Rapid Incident Response
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-white leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              UK Vigilance &amp; Field Safety Corrective Action (FSCA)
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              When a safety issue arises, the regulatory response must be grounded in event seriousness, device relationship, recurrence potential, and risk to patients. We provide end-to-end incident triage, MORE reporting, and FSCA execution.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Discuss a UK Vigilance or FSCA Issue <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* 13 Key Vigilance Deliverables */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  13 Core Vigilance &amp; FSCA Capabilities
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {vigilanceDeliverables.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-red-600 mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Our Approach */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Our Approach</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Connecting Vigilance Directly to the Technical File
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  We do not separate vigilance from the technical file. A serious incident can change the benefit-risk profile, trigger CAPA, affect labeling, require additional verification or validation, and alter the post-market evidence plan. We assess the regulatory consequence beyond the individual incident report.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  MORE Reporting Portal
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p>All serious adverse incidents in Great Britain must be reported electronically via the MHRA MORE (Medicines &amp; Medical Devices Online Reporting) system. Our team handles account administration and direct XML/portal lodgements.</p>
-                </div>
-              </div>
-
-              <div className="bg-red-50/60 p-6 rounded-2xl border border-red-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Active Field Action?</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Have an urgent adverse incident or potential field safety corrective action in the UK?
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Contact Vigilance Team <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Protect Patient Safety and Regulatory Good Standing in the UK"
-        description="Our vigilance specialists navigate MHRA reporting, Field Safety Notices, and rapid incident resolution."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/uk-mhra-medical-device-registration-ukca",
+        backLabel: "Back to UK MHRA Hub",
+        eyebrow: "United Kingdom · MHRA MORE Portal & Safety",
+        h1: "UK Vigilance & Field Safety Corrective Action (FSCA)",
+        heroSummary:
+          "When adverse incidents or field safety risks occur in Great Britain, accurate evaluation, clear Field Safety Notices (FSNs), and structured MHRA MORE portal reporting protect patient safety and regulatory standing. NKB Regovanta supports every step.",
+        heroImage: ukHeroImg,
+        heroImageAlt: "UK Vigilance and Field Safety Corrective Action FSCA Support",
+        ctaLabel: "Discuss UK Vigilance Support",
+        overviewHeading: "Structured Safety Escalation Through the MHRA MORE Portal",
+        overviewParagraphs: [
+          "Manufacturers and UK Responsible Persons (UKRPs) must report qualifying serious incidents, adverse events, and Field Safety Corrective Actions (FSCAs) occurring in Great Britain directly to the MHRA via the Manufacturer's Online Reporting Environment (MORE).",
+          "Delayed, unclear, or poorly investigated safety notifications expose brands to enforcement escalation and customer disruption. Our vigilance specialists handle reportability triage, root-cause documentation, FSN drafting, effectiveness tracking, and closure filings cleanly.",
+        ],
+        highlightTitle: "Core Vigilance Responsibilities",
+        highlightPoints: [
+          "Rapid reportability triage for Great Britain complaints & events",
+          "Accurate initial, follow-up & final MORE portal submissions",
+          "Clear customer-facing Field Safety Notice (FSN) authoring",
+          "End-to-end FSCA execution, recall tracking & closure proof",
+        ],
+        pillarsHeading: "Vigilance & FSCA Services",
+        pillarsSubheading:
+          "Operational safety support protecting patients, distributors, and active UK market access.",
+        pillars: [
+          {
+            title: "Reportability & Incident Triage",
+            desc: "Evaluate incoming complaints against UK vigilance criteria to distinguish reportable serious incidents from routine inquiries.",
+          },
+          {
+            title: "MORE Portal Reporting Support",
+            desc: "Prepare and verify initial, follow-up, and final Manufacturer Incident Reports aligned with MHRA MORE data schemas.",
+          },
+          {
+            title: "FSCA Planning & Execution",
+            desc: "Coordinate product recalls, software patches, field modifications, or advisory notices affecting Great Britain users.",
+          },
+          {
+            title: "Field Safety Notice (FSN) Drafting",
+            desc: "Author clear, unambiguous FSN communications guiding hospitals, clinicians, and patients on required protective actions.",
+          },
+          {
+            title: "Root-Cause & CAPA Documentation",
+            desc: "Link technical investigations directly into ISO 13485 CAPA, ISO 14971 risk updates, and preventative design controls.",
+          },
+          {
+            title: "UKRP & Authority Liaison",
+            desc: "Manage follow-up safety questions from MHRA reviewers through verified closure and reconciliation.",
+          },
+        ],
+        checklistHeading: "Vigilance & FSCA File Checklist",
+        checklistItems: [
+          "Documented UK reportability decision & incident triage record",
+          "Complete MORE portal submission drafts & tracking references",
+          "Approved Field Safety Notice (FSN) & distribution reconciliation log",
+          "Root-cause investigation & linked CAPA closure evidence",
+          "Updated ISO 14971 risk file & PMS trend analysis entries",
+        ],
+        faqs: [
+          {
+            q: "What is the MHRA MORE portal?",
+            a: "MORE (Manufacturer's Online Reporting Environment) is the official MHRA platform used by manufacturers and UKRPs to submit vigilance incident reports, FSCAs, and trend reports.",
+          },
+          {
+            q: "Must an FSCA occurring outside the UK still be evaluated for Great Britain?",
+            a: "Yes. If the same device model or affected batch is supplied in Great Britain, manufacturers must assess whether UK users are impacted and notify MHRA accordingly.",
+          },
+          {
+            q: "Can NKB Regovanta help draft customer-facing Field Safety Notices?",
+            a: "Yes. We draft clear, compliant FSNs aligned with MHRA formatting expectations and coordinate reconciliation proof across affected customers.",
+          },
+        ],
+        relatedLinks: [
+          { label: "UK PMS, PMSR & PSUR", to: "/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur" },
+          { label: "UK Responsible Person (UKRP)", to: "/services/uk/uk-responsible-person-ukrp-services" },
+          { label: "MHRA Liaison Support", to: "/services/uk/mhra-liaison" },
+          { label: "UK QMS & MDR Alignment", to: "/services/uk/qms-implementation-and-uk-mdr-alignment" },
+        ],
+      }}
+    />
   );
 }

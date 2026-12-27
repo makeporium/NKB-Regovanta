@@ -1,59 +1,18 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import australiaHeroImg from "@/assets/australia-hero-sydney.optimized.webp";
 
-export const Route = createFileRoute("/services/australia/tga-testing-strategy-and-laboratory-coordination-australia")({
+export const Route = createFileRoute(
+  "/services/australia/tga-testing-strategy-and-laboratory-coordination-australia",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Australia TGA Testing Strategy | NKB Regovanta",
-      },
+      { title: "Australia TGA Testing Strategy | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Strategic pre-clinical testing protocol design, ISO 17025/NATA lab coordination, biocompatibility, electrical safety EMC, and IVD studies for TGA.",
+          "Strategic pre-clinical testing protocol design, ISO 17025 and NATA lab coordination, biocompatibility, electrical safety EMC, and IVD studies for TGA Essential Principles.",
       },
       { property: "og:title", content: "Australia TGA Testing Strategy | NKB Regovanta" },
       {
@@ -73,7 +32,12 @@ export const Route = createFileRoute("/services/australia/tga-testing-strategy-a
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/australia/tga-testing-strategy-and-laboratory-coordination-australia" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/australia/tga-testing-strategy-and-laboratory-coordination-australia",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -81,7 +45,8 @@ export const Route = createFileRoute("/services/australia/tga-testing-strategy-a
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Australia Medical Device Testing Strategy & Laboratory Coordination",
-          description: "Pre-clinical testing design, ISO 17025 and NATA laboratory coordination, and Essential Principles compliance.",
+          description:
+            "Pre-clinical testing design, ISO 17025 and NATA laboratory coordination, and Essential Principles compliance.",
           provider: {
             "@type": "Organization",
             name: "NKB Regovanta",
@@ -99,132 +64,113 @@ export const Route = createFileRoute("/services/australia/tga-testing-strategy-a
 });
 
 function AustraliaTestingStrategyPage() {
-  const triggers = [
-    "New medical device or IVD requiring verification and validation evidence for TGA submission",
-    "Predicate or overseas evidence does not fully cover the Australian marketed configuration or indications",
-    "TGA application audit identifies a specific testing or pre-clinical data gap",
-    "New material, supplier, sterilisation process, software version, packaging system or manufacturing site",
-    "Performance claims require additional analytical, bench, usability or clinical substantiation",
-  ];
-
-  const supportItems = [
-    "Biocompatibility and biological evaluation (ISO 10993 series)",
-    "Chemical characterisation and toxicological risk assessment",
-    "Sterilisation validation (EO, Gamma, E-beam, Steam, VHP)",
-    "Packaging validation and transportation transit testing (ASTM D4169, ISO 11607)",
-    "Shelf-life and accelerated / real-time ageing studies",
-    "Electrical safety and EMC testing (IEC 60601-1, IEC 60601-1-2)",
-    "Bench and functional performance verification",
-    "Mechanical durability, fatigue and tensile testing",
-    "Software verification and validation (IEC 62304)",
-    "Cybersecurity penetration testing and vulnerability analysis",
-    "Human factors and usability engineering validation (IEC 62366-1)",
-    "IVD analytical performance studies (sensitivity, specificity, LoD, precision)",
-    "IVD clinical performance studies and comparator benchmarking",
-    "Device-specific verification and validation protocols",
-    "Protocol and final-report regulatory review before dossier inclusion",
-    "Laboratory coordination with NATA and ISO 17025 accredited facilities",
-  ];
-
-  const challenges = [
-    "Worst-case configuration chosen for convenience rather than clinical/safety risk",
-    "Protocol acceptance criteria that are not technically or clinically justified",
-    "Testing to a standard version that does not fully address the claimed use",
-    "Samples that do not represent the final production-equivalent finished device",
-    "Final laboratory reports that cannot be cleanly mapped into the Essential Principles checklist",
-    "IVD analytical studies disconnected from the claimed specimen type or intended population",
-  ];
-
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/30 to-slate-100 pt-10 pb-12 border-b border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/australia-tga-medical-device-registration-consulting"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy transition-colors mb-6 text-sm font-medium"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Australia Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 text-[#0b7261] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              NATA &amp; ISO 17025 Lab Coordination
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-navy leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              TGA Testing Strategy &amp; Laboratory Coordination (Australia)
-            </h1>
-            <p className="text-[15px] leading-relaxed text-navy/75 font-medium mb-8">
-              Testing should be designed around the regulatory question it needs to answer. NKB Regovanta defines the testing strategy from classification, risks, Essential Principles, device claims and conformity evidence, then coordinates with established laboratories where external testing is required.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0b7261] hover:bg-[#095c4e] text-white text-[13px] font-semibold px-6 py-3 rounded-md transition-all shadow-sm"
-              >
-                Build Your Australia Testing Strategy <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* When This Support Is Needed */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">When This Support Is Needed</h2>
-              <div className="space-y-2.5">
-                {triggers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0b7261] shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* What We Challenge */}
-            <div className="p-7 rounded-3xl bg-slate-50 border border-gray-200/80">
-              <h2 className="text-lg font-extrabold text-navy mb-4">What We Challenge Before Submission</h2>
-              <div className="space-y-2.5">
-                {challenges.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Our Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Testing Areas We Support &amp; Coordinate</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {supportItems.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b7261] shrink-0 mt-0.5" />
-                  <span className="text-xs font-medium text-navy/90 leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 mt-6">
-              <p className="text-xs font-bold text-navy">Senior Regulatory Question:</p>
-              <p className="text-xs text-navy/80 font-medium leading-relaxed mt-1">
-                Will the final test report answer the regulatory question TGA is likely to ask - or merely show that a laboratory test was completed?
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Execute Pre-Clinical Testing with Clear TGA Regulatory Alignment"
-        description="Our team designs study protocols, justifies sample sizes, and oversees testing at accredited laboratories."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/australia-tga-medical-device-registration-consulting",
+        backLabel: "Back to Australia TGA Hub",
+        eyebrow: "Australia - NATA & ISO 17025 Lab Coordination",
+        h1: "TGA Testing Strategy & Laboratory Coordination (Australia)",
+        heroSummary:
+          "Testing should be engineered around the exact regulatory question it must answer. NKB Regovanta defines defensible test plans from your risk class, Essential Principles, claims, and overseas evidence, then coordinates execution with NATA and ISO 17025 accredited laboratories where new data is needed.",
+        heroImage: australiaHeroImg,
+        heroImageAlt: "Australia TGA Testing Strategy and ISO 17025 Lab Coordination",
+        ctaLabel: "Build Your Testing Strategy",
+        overviewHeading: "Designing Test Protocols That Hold Up Under TGA Audit",
+        overviewParagraphs: [
+          "Running laboratory tests without checking worst-case configurations, standard editions, or production-equivalent samples leads to costly repeat testing and TGA audit objections. We design testing strategies specifically to bridge gaps between existing overseas reports and Australian Essential Principles expectations.",
+          "Our core benchmark before releasing any protocol is clear: will the final laboratory report directly answer the safety or performance question a TGA auditor is likely to ask - or merely prove that a generic test was completed?",
+        ],
+        highlightTitle: "Testing Risks We Challenge Pre-Execution",
+        highlightPoints: [
+          "Worst-case test articles chosen for convenience rather than clinical risk",
+          "Protocol acceptance criteria lacking technical or clinical justification",
+          "Outdated standard editions that omit current Australian expectations",
+          "Final reports disconnected from Schedule 3 Essential Principles traceability",
+        ],
+        pillarsHeading: "Testing Domains We Design & Coordinate",
+        pillarsSubheading:
+          "Full-spectrum pre-clinical, safety, software, and diagnostic verification support.",
+        pillars: [
+          {
+            title: "Biocompatibility & Toxicology",
+            desc: "ISO 10993 biological evaluation plans, chemical characterisation, extractables/leachables, and toxicological risk assessments.",
+          },
+          {
+            title: "Sterilisation, Packaging & Shelf-Life",
+            desc: "EO, Gamma, E-beam, Steam, and VHP validation plus ISO 11607 packaging, ASTM D4169 transit, and ageing studies.",
+          },
+          {
+            title: "Electrical Safety, EMC & Bench",
+            desc: "IEC 60601-1 and 60601-1-2 compliance, mechanical durability, fatigue, tensile, and functional performance verification.",
+          },
+          {
+            title: "Software, Cyber & Usability",
+            desc: "IEC 62304 software V&V, cybersecurity vulnerability and penetration testing, and IEC 62366-1 human factors validation.",
+          },
+          {
+            title: "IVD Analytical & Clinical Studies",
+            desc: "Analytical sensitivity, specificity, LoD, precision, and clinical comparator studies matched to claimed specimen types.",
+          },
+          {
+            title: "Lab Selection & Report Review",
+            desc: "Coordinate with NATA and ISO 17025 accredited facilities and perform regulatory pre-review of protocols and final reports.",
+          },
+        ],
+        tableHeading: "Key Triggers for New or Supplemental Testing",
+        tableHeaders: ["Scenario", "Recommended Testing Focus", "Dossier Output"],
+        tableRows: [
+          {
+            col1: "First ARTG submission with data gaps",
+            col2: "Gap-targeted V&V, safety & performance plan",
+            col3: "Traceable Schedule 3 EP report package",
+          },
+          {
+            col1: "TGA application audit RFI",
+            col2: "Protocol remediation or supplemental lab testing",
+            col3: "Evidence-backed audit response dossier",
+          },
+          {
+            col1: "Material, supplier, or site change",
+            col2: "ISO 10993 re-evaluation, sterilisation or bench delta",
+            col3: "Change-impact technical justification",
+          },
+          {
+            col1: "Software or firmware major update",
+            col2: "Regression V&V, cybersecurity & usability delta",
+            col3: "Updated IEC 62304 & threat-modelling file",
+          },
+        ],
+        checklistHeading: "Protocol & Lab Review Checklist",
+        checklistItems: [
+          "Worst-case device configuration justified by engineering and clinical risk",
+          "Test samples confirmed production-equivalent to final marketed devices",
+          "Current applicable editions of ISO/IEC/ASTM standards verified",
+          "Acceptance criteria scientifically and clinically justified before execution",
+          "NATA or ISO 17025 laboratory accreditation scope checked in advance",
+          "Final test report mapped directly into the Schedule 3 Essential Principles checklist",
+        ],
+        faqs: [
+          {
+            q: "Does TGA require all testing to be performed inside Australia?",
+            a: "No. TGA accepts test reports from accredited overseas laboratories (such as ISO 17025 accredited facilities or NATA-recognized partners) provided the methodology, standard edition, and device configuration match the Australian submission.",
+          },
+          {
+            q: "How do we avoid unnecessary repeat testing?",
+            a: "We start by auditing your existing EU, FDA, or Health Canada reports against the exact Australian risk class and Essential Principles, scoping new lab work only where true regulatory gaps exist.",
+          },
+          {
+            q: "Can you review lab protocols before testing begins?",
+            a: "Yes. Pre-execution review of protocols, sample sizes, worst-case selection, and acceptance criteria prevents costly re-runs and audit deficiencies later.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Essential Principles & Tech File", to: "/services/australia/tga-technical-documentation-and-essential-principles" },
+          { label: "Clinical Evidence & CER", to: "/services/australia/tga-clinical-evidence-and-benefit-risk-strategy" },
+          { label: "IVD Strategy & ARTG", to: "/services/australia/tga-ivd-regulatory-strategy-and-artg-inclusion" },
+          { label: "Application Audit Defense & RFI", to: "/services/australia/tga-application-audit-defense-and-rfi-support" },
+        ],
+      }}
+    />
   );
 }

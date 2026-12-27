@@ -1,227 +1,135 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Building2,
-  ArrowRight,
-  FileCheck2,
-  Search,
-  ShieldCheck,
-  Award,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import ukHeroImg from "@/assets/uk-hero-visual.optimized.webp";
 
-export const Route = createFileRoute("/services/uk/uk-approved-body-and-conformity-assessment-readiness")({
+export const Route = createFileRoute(
+  "/services/uk/uk-approved-body-and-conformity-assessment-readiness",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "UK Approved Body Audit Readiness | NKB Regovanta" },
+      { title: "UK Approved Body & Conformity Assessment Readiness | NKB Regovanta" },
       {
         name: "description",
-        content: "UK Approved Body audit preparation, mock interviews, ISO 13485 QMS review, technical file pre-assessment, and nonconformity resolution under UK MDR.",
+        content:
+          "Prepare for UKCA certification with a designated UK Approved Body under UK MDR 2002: scope checks, technical file readiness, mock audits, and deficiency remediation.",
       },
-      { property: "og:title", content: "UK Approved Body Audit Readiness | NKB Regovanta" },
+      { property: "og:title", content: "UK Approved Body & Conformity Assessment Readiness | NKB Regovanta" },
       {
         property: "og:description",
-        content: "UK Approved Body audit preparation, mock interviews, ISO 13485 QMS review, technical file pre-assessment, and nonconformity resolution under UK MDR.",
+        content:
+          "Scope matching, dossier readiness, mock audits, and deficiency defense for UK Approved Body UKCA assessments.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uk/uk-approved-body-and-conformity-assessment-readiness" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uk/uk-approved-body-and-conformity-assessment-readiness",
+      },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "UK Approved Body Audit Readiness | NKB Regovanta" },
-      { name: "twitter:description", content: "UK Approved Body audit preparation, mock interviews, ISO 13485 QMS review, technical file pre-assessment, and nonconformity resolution under UK MDR." },
+      { name: "twitter:title", content: "UK Approved Body & Conformity Assessment Readiness | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Prepare for UKCA certification with a designated UK Approved Body under UK MDR 2002.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uk/uk-approved-body-and-conformity-assessment-readiness" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uk/uk-approved-body-and-conformity-assessment-readiness",
+      },
+    ],
   }),
-  component: UKAuditReadinessPage,
+  component: UkApprovedBodyPage,
 });
 
-function UKAuditReadinessPage() {
-  const readinessSupport = [
-    "UK Approved Body conformity assessment route and annex selection",
-    "Body selection, designated scope matching and application lodgement",
-    "Formal application dossier completeness and readiness verification",
-    "ISO 13485 Quality Management System (QMS) audit readiness review",
-    "Technical file pre-assessment against UK MDR 2002 essential requirements",
-    "ISO 14971 risk management file and hazard traceability scrutiny",
-    "Clinical evaluation report (CER) or IVD performance evidence appraisal",
-    "Design verification, validation, biocompatibility and software review",
-    "Labeling, packaging proofs, IFU and UKCA marking readiness",
-    "Stage 1 and Stage 2 audit preparation and executive coaching",
-    "Mock audit execution and live evidence-trace interview rehearsals",
-    "Audit finding, observation and nonconformity response strategy",
-    "CAPA root-cause investigation and corrective action implementation",
-    "Technical-review deficiency response and submission drafting",
-    "Multi-year certification-maintenance and surveillance audit planning",
-  ];
-
-  const findingMethod = [
-    { num: "01", label: "Audit Finding" },
-    { num: "02", label: "Root Cause" },
-    { num: "03", label: "Evidence Gap" },
-    { num: "04", label: "Corrective Strategy" },
-    { num: "05", label: "Revised Evidence & Implementation" },
-  ];
-
+function UkApprovedBodyPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "UK Approved Body & Conformity Assessment Readiness",
-              url: "https://www.nkbregovanta.com/services/uk/uk-approved-body-and-conformity-assessment-readiness",
-              description:
-                "Audit preparation, QMS readiness, technical file pre-assessment, and deficiency defense for UK Approved Body certification.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "United Kingdom", item: "https://www.nkbregovanta.com/services/uk-mhra-medical-device-registration-ukca" },
-                { "@type": "ListItem", position: 4, name: "Approved Body Readiness", item: "https://www.nkbregovanta.com/services/uk/uk-approved-body-and-conformity-assessment-readiness" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uk-mhra-medical-device-registration-ukca"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Building2 className="h-3.5 w-3.5" /> UK Approved Body Certification
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-white leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              UK Approved Body &amp; Conformity Assessment Readiness
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Where UKCA conformity assessment requires third-party involvement, the manufacturer must be prepared for both quality-system and technical-documentation scrutiny. Approved Body readiness is an evidence and implementation exercise, not a document-submission checklist.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Prepare for UK Approved Body Review <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Finding Resolution Method */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl font-extrabold text-navy tracking-tight">
-                  How We Approach Audit Findings &amp; Deficiencies
-                </h2>
-                <p className="text-[13px] text-navy/75 font-medium leading-relaxed">
-                  A finding can originate from more than the document where it appears. We trace issues to their systemic root cause:
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-2">
-                  {findingMethod.map((item) => (
-                    <div key={item.num} className="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                      <span className="text-[10px] font-extrabold text-blue-600 block">{item.num}</span>
-                      <p className="text-[11px] font-extrabold text-navy mt-0.5 leading-tight">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Readiness Support Deliverables */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  15 Core Approved Body Readiness Services
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {readinessSupport.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Senior Perspective */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Senior Regulatory Perspective</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Root-Cause Resolution, Not Cosmetic Responses
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  We determine whether the root cause of an audit finding is missing evidence, weak rationale, inconsistent documentation, inadequate implementation, insufficient risk linkage or an incorrect regulatory assumption.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  Designated UK Approved Bodies
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p>We work with all leading designated UK Approved Bodies (BSI Assurance UK, SGS United Kingdom, TÜV SÜD BABT, UL International, DEKRA Certification UK) to ensure seamless application lodgement and audit clearance.</p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Mock Audit Simulation</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Prepare your quality and engineering teams with our rigorous mock audit rehearsal.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Book Mock Audit <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Pass Your UK Approved Body Audit on the First Pass"
-        description="Our seasoned lead auditors prepare your team and technical documentation for total audit success."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/uk-mhra-medical-device-registration-ukca",
+        backLabel: "Back to UK MHRA Hub",
+        eyebrow: "United Kingdom · UKCA Conformity Assessment",
+        h1: "UK Approved Body & Conformity Assessment Readiness",
+        heroSummary:
+          "Devices requiring UKCA certification must pass conformity assessment with an MHRA-designated UK Approved Body. NKB Regovanta matches your scope, audits technical files and QMS documentation, runs mock inspections, and guides responses to assessment findings.",
+        heroImage: ukHeroImg,
+        heroImageAlt: "UK Approved Body Conformity Assessment Readiness",
+        ctaLabel: "Prepare for Approved Body Audit",
+        overviewHeading: "Passing UKCA Conformity Assessment on the First Cycle",
+        overviewParagraphs: [
+          "UK Approved Bodies evaluate both Quality Management Systems (ISO 13485 aligned with UK MDR 2002) and Technical Documentation for Class Is, Im, IIa, IIb, and III medical devices as well as higher-risk IVDs seeking the UKCA mark.",
+          "Because designated Approved Body capacity is limited, submitting an incomplete or poorly indexed dossier triggers expensive deferrals. Our readiness audits mirror real reviewer checklists so your team enters assessment confident and organized.",
+        ],
+        highlightTitle: "Core Assessment Focus Areas",
+        highlightPoints: [
+          "Verified UK Approved Body designation scope for your product category",
+          "Organized, bookmarked Technical File aligned with UK MDR 2002",
+          "Integrated ISO 13485 QMS covering UKRP, PMS & vigilance SOPs",
+          "Defensible clinical evaluation, risk & testing traceability",
+        ],
+        pillarsHeading: "Approved Body Readiness Services",
+        pillarsSubheading:
+          "End-to-end support from initial scope selection through UKCA certificate issuance.",
+        pillars: [
+          {
+            title: "Approved Body Scope Matching",
+            desc: "Verify MHRA-designated UK Approved Bodies hold exact scope coverage for your device class, technology, and sterilization type.",
+          },
+          {
+            title: "Technical File Readiness Audit",
+            desc: "Benchmark dossiers against UK MDR 2002 essential requirements, harmonized/designated standards, and evidence consistency.",
+          },
+          {
+            title: "ISO 13485 QMS Pre-Assessment",
+            desc: "Test whether procedures, CAPA records, supplier controls, and UK vigilance workflows withstand auditor scrutiny.",
+          },
+          {
+            title: "Mock Audits & Team Coaching",
+            desc: "Run realistic simulated assessments preparing technical, QA, and leadership owners for live auditor questions.",
+          },
+          {
+            title: "Finding & CAPA Remediation",
+            desc: "Author structured root-cause analyses, corrective evidence packages, and formal responses to close non-conformities.",
+          },
+          {
+            title: "Ongoing Surveillance Readiness",
+            desc: "Support annual surveillance reviews, significant change notifications, and certificate renewal submissions.",
+          },
+        ],
+        checklistHeading: "UKCA Audit Readiness Checklist",
+        checklistItems: [
+          "Confirmed UK Approved Body designation matching device classification",
+          "Complete, indexed Technical Documentation & Essential Requirements checklist",
+          "Updated ISO 14971 risk management & clinical/performance evaluation",
+          "ISO 13485 QMS incorporating UK MDR 2002 & UKRP procedures",
+          "Current test reports referencing applicable designated standards",
+          "Draft UKCA labeling, IFU & Declaration of Conformity",
+        ],
+        faqs: [
+          {
+            q: "Can a European Notified Body issue a UKCA certificate?",
+            a: "No. UKCA certificates may only be issued by MHRA-designated UK Approved Bodies (though some international organizations operate separate designated entities in both regions).",
+          },
+          {
+            q: "Do all Class IIa, IIb, and III devices need an Approved Body for UKCA?",
+            a: "Yes. Every Class IIa, IIb, and III medical device (plus Class Is/Im and higher-risk IVDs) requires UK Approved Body conformity assessment before affixing the UKCA mark.",
+          },
+          {
+            q: "How do UK designated standards relate to EU harmonized standards?",
+            a: "UK designated standards largely align with international ISO/IEC/EN standards referenced in Europe, providing efficient technical-evidence leverage across both markets.",
+          },
+        ],
+        relatedLinks: [
+          { label: "UK MDR Technical Documentation", to: "/services/uk/uk-mdr-technical-documentation-and-gap-assessment" },
+          { label: "UK QMS & MDR Alignment", to: "/services/uk/qms-implementation-and-uk-mdr-alignment" },
+          { label: "CE Recognition & UKCA Strategy", to: "/services/uk/ce-recognition-and-ukca-market-access-strategy" },
+          { label: "UK Regulatory & Clinical Writing", to: "/services/uk/uk-regulatory-and-clinical-writing-services" },
+        ],
+      }}
+    />
   );
 }

@@ -633,6 +633,13 @@
     ]
   },
   {
+    "route": "/services/australia/independent-tga-sponsor-representation",
+    "canonical": "https://www.nkbregovanta.com/services/australia/independent-tga-sponsor-representation",
+    "legacyRoutes": [
+      "/services/australia/sponsor"
+    ]
+  },
+  {
     "route": "/services/australia/tga-application-audit-defense-and-rfi-support",
     "canonical": "https://www.nkbregovanta.com/services/australia/tga-application-audit-defense-and-rfi-support",
     "legacyRoutes": [
@@ -668,6 +675,13 @@
     ]
   },
   {
+    "route": "/services/australia/tga-conformity-assessment-support",
+    "canonical": "https://www.nkbregovanta.com/services/australia/tga-conformity-assessment-support",
+    "legacyRoutes": [
+      "/services/australia/conformity-assessment"
+    ]
+  },
+  {
     "route": "/services/australia/tga-ivd-regulatory-strategy-and-artg-inclusion",
     "canonical": "https://www.nkbregovanta.com/services/australia/tga-ivd-regulatory-strategy-and-artg-inclusion",
     "legacyRoutes": [
@@ -686,6 +700,13 @@
     "canonical": "https://www.nkbregovanta.com/services/australia/tga-medical-device-and-ivd-classification",
     "legacyRoutes": [
       "/services/australia/classification"
+    ]
+  },
+  {
+    "route": "/services/australia/tga-post-market-surveillance-pms-plans",
+    "canonical": "https://www.nkbregovanta.com/services/australia/tga-post-market-surveillance-pms-plans",
+    "legacyRoutes": [
+      "/services/australia/pms"
     ]
   },
   {
@@ -752,6 +773,13 @@
     ]
   },
   {
+    "route": "/services/brazil/anvisa-notificacao-pathway-brazil",
+    "canonical": "https://www.nkbregovanta.com/services/brazil/anvisa-notificacao-pathway-brazil",
+    "legacyRoutes": [
+      "/services/brazil/notificacao"
+    ]
+  },
+  {
     "route": "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
     "canonical": "https://www.nkbregovanta.com/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
     "legacyRoutes": [
@@ -766,6 +794,13 @@
     ]
   },
   {
+    "route": "/services/brazil/anvisa-registro-pathway-brazil",
+    "canonical": "https://www.nkbregovanta.com/services/brazil/anvisa-registro-pathway-brazil",
+    "legacyRoutes": [
+      "/services/brazil/registro"
+    ]
+  },
+  {
     "route": "/services/brazil/anvisa-samd-software-ai-and-cybersecurity-regulatory-consulting",
     "canonical": "https://www.nkbregovanta.com/services/brazil/anvisa-samd-software-ai-and-cybersecurity-regulatory-consulting",
     "legacyRoutes": [
@@ -777,6 +812,13 @@
     "canonical": "https://www.nkbregovanta.com/services/brazil/anvisa-technical-dossier-and-safety-performance-evidence",
     "legacyRoutes": [
       "/services/brazil/technical-documentation"
+    ]
+  },
+  {
+    "route": "/services/brazil/anvisa-technovigilance-services-brazil",
+    "canonical": "https://www.nkbregovanta.com/services/brazil/anvisa-technovigilance-services-brazil",
+    "legacyRoutes": [
+      "/services/brazil/technovigilance"
     ]
   },
   {

@@ -1,204 +1,135 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Shield,
-  FileText,
-  Building2,
-  Activity,
-  Layers,
-  FlaskConical,
-  Award,
-  RefreshCw,
-  TrendingUp,
-  Cpu,
-  Check,
-  Stethoscope,
-  Microscope,
-  Clock,
-  HelpCircle,
-  FileCheck2,
-  AlertTriangle,
-  Scale,
-  Globe2,
-  UserCheck,
-  Package,
-  Truck,
-  FileCode,
-  Syringe,
-  Pill,
-  BarChart3,
-  Landmark,
-  Network,
-  Factory,
-  Monitor,
-  Target,
-  Users,
-  Settings,
-  ShieldAlert,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import canadaHeroImg from "@/assets/canada-hero-clean.optimized.webp";
 
-export const Route = createFileRoute("/services/canada/health-canada-medical-device-licence-mdl-application")({
+export const Route = createFileRoute(
+  "/services/canada/health-canada-medical-device-licence-mdl-application",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      {
-        title: "Health Canada MDL Application | NKB Regovanta",
-      },
+      { title: "Health Canada MDL Application Consulting | NKB Regovanta" },
       {
         name: "description",
         content:
-          "Health Canada Medical Device Licence (MDL) for Class II, III & IV devices: IMDRF ToC dossier, REP filing, and screening deficiency response.",
+          "Complete Health Canada Medical Device Licence (MDL) applications for Class II, III, and IV devices under SOR/98-282: IMDRF ToC dossiers, MDSAP checks, bilingual labelling, and review defense.",
       },
-      { property: "og:title", content: "Health Canada MDL Application | NKB Regovanta" },
+      { property: "og:title", content: "Health Canada MDL Application Consulting | NKB Regovanta" },
       {
         property: "og:description",
         content:
-          "Health Canada Medical Device Licence (MDL) for Class II, III & IV devices: IMDRF ToC dossier, REP filing, and screening deficiency response.",
+          "End-to-end Class II, III, and IV MDL application preparation, submission, and Health Canada review support.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-licence-mdl-application" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-licence-mdl-application",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Health Canada MDL Application | NKB Regovanta" },
+      { name: "twitter:title", content: "Health Canada MDL Application Consulting | NKB Regovanta" },
       {
         name: "twitter:description",
         content:
-          "Health Canada Medical Device Licence (MDL) for Class II, III & IV devices: IMDRF ToC dossier, REP filing, and screening deficiency response.",
+          "End-to-end Class II, III, and IV MDL application preparation and review support.",
       },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-licence-mdl-application" }],
-    scripts: [
+    links: [
       {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Health Canada Medical Device Licence (MDL) - Class II, III & IV",
-          description: "Pre-market MDL preparation, IMDRF Table of Contents dossier, and Health Canada review management.",
-          provider: {
-            "@type": "Organization",
-            name: "NKB Regovanta",
-            url: "https://www.nkbregovanta.com",
-          },
-          areaServed: { "@type": "Country", name: "Canada" },
-        }),
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/canada/health-canada-medical-device-licence-mdl-application",
       },
     ],
   }),
-  component: CanadaMDLPage,
+  component: CanadaMdlPage,
 });
 
-function CanadaMDLPage() {
-  const mdlSupport = [
-    "Licence pathway and application-type assessment",
-    "Device grouping strategy: single device, family, group or group family where applicable",
-    "Manufacturer and device information review",
-    "MDSAP certificate and scope alignment",
-    "Health Canada Regulatory Enrolment Process (REP) data preparation where applicable",
-    "Class-specific application forms and supporting documentation",
-    "IMDRF Table of Contents dossier planning for Class III and IV submissions",
-    "Health Canada-specific evidence requirements and regional content",
-    "Application quality review before submission",
-    "Response strategy for screening deficiencies or requests for additional information",
-    "Licence issuance review and post-approval maintenance planning",
-  ];
-
+function CanadaMdlPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/health-canada-medical-device-licensing-consulting"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Canada Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-block border-b-2 border-[#d4b06a] pb-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#e7c985] mb-5">
-              Class II, III &amp; IV Devices
-            </div>
-            <h1 data-lock-h1 className="font-display font-extrabold text-white leading-[1.08] mb-4 text-3xl sm:text-4xl lg:text-[40px]">
-              Health Canada Medical Device Licence (MDL) Application
-            </h1>
-            <p className="text-base leading-relaxed text-blue-100/90 font-normal mb-8 max-w-2xl">
-              A Medical Device Licence is required for Class II, III and IV medical devices before they may be imported or sold in Canada. The licence is issued to the manufacturer and is tied to the licensed device or device family/grouping.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-[#d4b06a] hover:bg-[#e1c07d] text-[#07162e] text-sm font-extrabold px-6 py-3.5 rounded-md transition-all shadow-md"
-              >
-                Prepare Your Health Canada MDL Submission <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* How Submission Changes by Class */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-slate-50 border border-gray-200 shadow-2xs">
-              <span className="text-xs font-extrabold text-[#0b3a96] uppercase tracking-wider block mb-1">Class II</span>
-              <h3 className="text-base font-extrabold text-navy mb-2">Streamlined Application</h3>
-              <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                Generally a more streamlined licence application, but classification, device identifiers, labelling and MDSAP quality-system evidence must still align.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 border border-gray-200 shadow-2xs">
-              <span className="text-xs font-extrabold text-[#0b3a96] uppercase tracking-wider block mb-1">Class III</span>
-              <h3 className="text-base font-extrabold text-navy mb-2">Substantive Review</h3>
-              <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                Requires a substantive pre-market review and a structured IMDRF ToC technical evidence package supporting safety and effectiveness.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 border border-gray-200 shadow-2xs">
-              <span className="text-xs font-extrabold text-[#e03131] uppercase tracking-wider block mb-1">Class IV</span>
-              <h3 className="text-base font-extrabold text-navy mb-2">Comprehensive Dossier</h3>
-              <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                Highest-risk devices require the most comprehensive evidence package, including detailed safety and effectiveness data and, where applicable, clinical evidence.
-              </p>
-            </div>
-          </div>
-
-          {/* Our MDL Support Includes */}
-          <div className="p-8 rounded-3xl bg-slate-50 border border-gray-200/80">
-            <h2 className="text-xl font-extrabold text-navy mb-6">Our MDL Support Includes</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {mdlSupport.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-2xs flex items-start gap-3">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] shrink-0 mt-0.5" />
-                  <span className="text-sm font-semibold text-[#16263d] leading-relaxed">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#07162e] to-[#13386f] border border-[#c29b57]/50 text-white shadow-md mt-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e7c985]">Expert Focus:</p>
-              <p className="text-sm sm:text-base text-blue-50 font-medium leading-relaxed mt-2">
-                A technically strong dossier is not created by filling every available folder. The evidence must be proportionate to the device class, linked to the safety and effectiveness requirements and presented in a way that allows Health Canada to trace the claim to the supporting data.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="File Your Health Canada MDL Application with Confidence"
-        description="Our regulatory consultants ensure your submission aligns with MDSAP scopes, IMDRF requirements, and Health Canada evidence expectations."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/health-canada-medical-device-licensing-consulting",
+        backLabel: "Back to Health Canada Hub",
+        eyebrow: "Canada · Class II, III & IV Device Licensing",
+        h1: "Health Canada Medical Device Licence (MDL) Applications",
+        heroSummary:
+          "Every Class II, III, and IV medical device or IVD must obtain a Medical Device Licence (MDL) from Health Canada before it can be sold, advertised, or imported. NKB Regovanta manages classification, MDSAP alignment, IMDRF ToC dossiers, bilingual labelling, and reviewer defense.",
+        heroImage: canadaHeroImg,
+        heroImageAlt: "Health Canada Medical Device Licence MDL Application",
+        ctaLabel: "Start Your MDL Application",
+        overviewHeading: "Structured MDL Submissions Built for First-Pass Screening",
+        overviewParagraphs: [
+          "Under Canada's Medical Devices Regulations (SOR/98-282), an MDL is issued to the specific device brand/family for the legal manufacturer. Class II applications rely on formal attestations and safety/effectiveness summaries, while Class III and IV applications undergo full scientific, risk, testing, and clinical evidence review formatted in IMDRF Table of Contents (ToC) structure.",
+          "Every Class II-IV application also requires a valid MDSAP certificate matching the exact legal manufacturer name and manufacturing sites. Our team eliminates screening rejections by aligning every form, certificate, label, and evidence attachment before submission.",
+        ],
+        highlightTitle: "Core MDL Requirements by Class",
+        highlightPoints: [
+          "Class II: Application form, bilingual label, MDSAP & safety attestations",
+          "Class III: Full IMDRF ToC summary, risk, V&V, sterilisation & clinical data",
+          "Class IV: Highest-depth pre-clinical, clinical, manufacturing & QMS review",
+          "Valid MDSAP certificate mandatory across all Class II, III & IV filings",
+        ],
+        pillarsHeading: "MDL Application Services",
+        pillarsSubheading:
+          "Complete preparation, formatting, filing, and review management for Class II-IV portfolios.",
+        pillars: [
+          {
+            title: "Pre-Submission Readiness Audit",
+            desc: "Check risk classification, licence grouping strategy (single, family, system, kit), and MDSAP certificate alignment.",
+          },
+          {
+            title: "Application Forms & Cover Letters",
+            desc: "Complete official Health Canada MDL forms, fee mitigation checks, device identifier lists, and regulatory cover letters.",
+          },
+          {
+            title: "IMDRF ToC Technical Dossier",
+            desc: "Assemble Class III and IV dossiers organizing Essential Principles, ISO 14971 risk, V&V, biocompatibility, and clinical evidence.",
+          },
+          {
+            title: "Bilingual EN/FR Labelling Package",
+            desc: "Verify English and French labels, symbols, IFUs, and packaging match application claims and intended use.",
+          },
+          {
+            title: "Screening & AI Request Defense",
+            desc: "Respond promptly to administrative screening notices and technical Additional Information (AI) letters from reviewers.",
+          },
+          {
+            title: "MHPD Listing & Lifecycle Care",
+            desc: "Confirm publication on the Medical Devices Active Licence Listing (MDALL) and manage ongoing renewals and amendments.",
+          },
+        ],
+        checklistHeading: "MDL Submission Readiness Checklist",
+        checklistItems: [
+          "Confirmed Class II, III, or IV classification & licence grouping type",
+          "Valid MDSAP certificate matching exact legal manufacturer & site names",
+          "Completed official Health Canada MDL application form & fee calculation",
+          "Device identifiers (catalogue numbers/SKUs) reconciled with labelling",
+          "IMDRF ToC dossier with safety/effectiveness evidence (Class III & IV)",
+          "Bilingual English & French labels and Instructions for Use",
+        ],
+        faqs: [
+          {
+            q: "Can a distributor hold the MDL on behalf of a foreign manufacturer?",
+            a: "No. An MDL is always issued directly to the legal manufacturer named on the device label and MDSAP certificate (though importers/distributors hold their own MDEL).",
+          },
+          {
+            q: "Do Class II applications require submitting the full test reports?",
+            a: "Generally no - Class II uses formal attestations confirming objective evidence exists on file, though Health Canada may request supporting data if needed.",
+          },
+          {
+            q: "How does Health Canada structure electronic Class III & IV dossiers?",
+            a: "Health Canada expects Class III and IV MDL dossiers organized in the harmonized IMDRF Table of Contents (ToC) electronic structure.",
+          },
+        ],
+        relatedLinks: [
+          { label: "Device & IVD Classification", to: "/services/canada/health-canada-medical-device-and-ivd-classification" },
+          { label: "MDSAP Canada Readiness", to: "/services/canada/mdsap-canada-and-iso-13485-quality-system-readiness" },
+          { label: "MDL Amendments", to: "/services/canada/health-canada-mdl-amendments-and-significant-changes" },
+          { label: "Annual Licence Renewals", to: "/services/canada/health-canada-mdl-and-mdel-annual-renewals" },
+        ],
+      }}
+    />
   );
 }

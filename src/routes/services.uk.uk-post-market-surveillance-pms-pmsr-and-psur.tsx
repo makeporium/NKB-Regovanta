@@ -1,265 +1,134 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  RefreshCw,
-  ShieldCheck,
-  ArrowRight,
-  Shield,
-  Activity,
-  AlertTriangle,
-  FileSpreadsheet,
-} from "lucide-react";
-import { CTABand } from "@/components/site/Bits";
+import { createFileRoute } from "@tanstack/react-router";
+import { CountrySubpageLayout } from "@/components/site/CountrySubpageLayout";
+import ukHeroImg from "@/assets/uk-hero-visual.optimized.webp";
 
-export const Route = createFileRoute("/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur")({
+export const Route = createFileRoute(
+  "/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur",
+)({
   head: () => ({
     meta: [
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "UK Post-Market Surveillance PMS | NKB Regovanta" },
+      { title: "UK Post-Market Surveillance (PMS, PMSR & PSUR) | NKB Regovanta" },
       {
         name: "description",
-        content: "UK post-market surveillance consulting: GB 2025 PMS requirements, PMSR, PSUR reports, MHRA vigilance reporting, and UKRP incident coordination.",
+        content:
+          "Great Britain Post-Market Surveillance (PMS) consulting aligned with UK MDR amendments: PMS Plans, PMSRs, PSURs, trend reporting, and MHRA audit readiness.",
       },
-      { property: "og:title", content: "UK Post-Market Surveillance PMS | NKB Regovanta" },
+      { property: "og:title", content: "UK Post-Market Surveillance (PMS, PMSR & PSUR) | NKB Regovanta" },
       {
         property: "og:description",
-        content: "UK post-market surveillance consulting: GB 2025 PMS requirements, PMSR, PSUR reports, MHRA vigilance reporting, and UKRP incident coordination.",
+        content:
+          "Structure UK MDR-aligned PMS Plans, PMSRs, PSURs, trend analyses, and safety monitoring for Great Britain.",
       },
-      { property: "og:url", content: "https://www.nkbregovanta.com/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur" },
+      {
+        property: "og:url",
+        content:
+          "https://www.nkbregovanta.com/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur",
+      },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.nkbregovanta.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "UK Post-Market Surveillance PMS | NKB Regovanta" },
-      { name: "twitter:description", content: "UK post-market surveillance consulting: GB 2025 PMS requirements, PMSR, PSUR reports, MHRA vigilance reporting, and UKRP incident coordination." },
+      { name: "twitter:title", content: "UK Post-Market Surveillance (PMS, PMSR & PSUR) | NKB Regovanta" },
+      {
+        name: "twitter:description",
+        content:
+          "Structure UK MDR-aligned PMS Plans, PMSRs, PSURs, and trend reporting for Great Britain.",
+      },
       { name: "twitter:image", content: "https://www.nkbregovanta.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://www.nkbregovanta.com/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.nkbregovanta.com/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur",
+      },
+    ],
   }),
-  component: UKPMSPage,
+  component: UkPmsPage,
 });
 
-function UKPMSPage() {
-  const pmsSupport = [
-    "PMS system gap assessment against new GB post-market regulations",
-    "Proactive PMS Plan development, review and lifecycle remediation",
-    "Post-Market Surveillance Report (PMSR) authoring for Class I devices",
-    "Periodic Safety Update Report (PSUR) strategy and scheduling for Class IIa, IIb, III & IVDs",
-    "Complaint data evaluation, statistical trending and threshold monitoring",
-    "Safety and performance signal evaluation and emerging risk detection",
-    "Benefit-risk reassessment based on commercial clinical experience",
-    "Corrective and Preventive Action (CAPA) linkage and investigation support",
-    "ISO 14971 risk management file and hazard traceability updates",
-    "Technical documentation feedback loops and CER / PER data refreshes",
-    "Structured information flow governance between foreign manufacturer and UKRP",
-    "Periodic executive reviews and continuous post-market lifecycle maintenance",
-  ];
-
-  const vigilanceSupport = [
-    "Incident triage and adverse event causality determination",
-    "Serious-incident reportability assessment against MHRA guidance criteria",
-    "MHRA submission support via the MORE (Medicines & Medical Devices Online Reporting) portal",
-    "Statistically significant trend reporting and adverse signal alerts",
-    "Field Safety Corrective Action (FSCA) root-cause and containment strategy",
-    "Field Safety Notice (FSN) drafting, customer notification and MHRA review",
-    "Initial, follow-up and final closure reporting within mandatory statutory timelines",
-    "CAPA integration preventing recurrence of field device failures",
-    "UKRP representation and direct liaison with MHRA vigilance enforcement officers",
-    "Coordinated global vigilance alignment preventing conflicting international notices",
-  ];
-
-  const feedbackLoop = [
-    { num: "01", label: "Complaint / Incident" },
-    { num: "02", label: "Signal Detection" },
-    { num: "03", label: "Risk Reassessment" },
-    { num: "04", label: "CAPA Action" },
-    { num: "05", label: "PMS / PSUR Update" },
-    { num: "06", label: "Technical File Refinement" },
-    { num: "07", label: "Regulatory Action" },
-  ];
-
+function UkPmsPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: "Great Britain Post-Market Surveillance, PMSR / PSUR & Vigilance",
-              url: "https://www.nkbregovanta.com/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur",
-              description:
-                "Post-Market Surveillance (PMS) plans, Periodic Safety Update Reports (PSUR), and MHRA vigilance reporting for medical devices and IVDs in Great Britain.",
-              provider: {
-                "@type": "ProfessionalService",
-                name: "NKB Regovanta Solutions Pvt. Ltd.",
-                url: "https://www.nkbregovanta.com",
-              },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nkbregovanta.com" },
-                { "@type": "ListItem", position: 2, name: "Services", item: "https://www.nkbregovanta.com/services" },
-                { "@type": "ListItem", position: 3, name: "United Kingdom", item: "https://www.nkbregovanta.com/services/uk-mhra-medical-device-registration-ukca" },
-                { "@type": "ListItem", position: 4, name: "Post-Market Surveillance", item: "https://www.nkbregovanta.com/services/uk/uk-post-market-surveillance-pms-pmsr-and-psur" },
-              ],
-            },
-          ]),
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#07162e] via-[#0f2954] to-[#1a3e73] text-white pt-12 pb-16 border-b border-[#c29b57]/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <Link
-            to="/services/uk-mhra-medical-device-registration-ukca"
-            className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 text-sm font-semibold"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to UK Market Overview
-          </Link>
-
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <RefreshCw className="h-3.5 w-3.5" /> Strengthened GB 2025 PMS Rules
-            </div>
-            <h1 data-lock-h1
-              className="font-display font-extrabold text-white leading-[1.08] mb-4"
-              style={{ fontSize: "clamp(26px, 3.5vw, 42px)" }}
-            >
-              UK Post-Market Surveillance (PMS), PMSR &amp; PSUR
-            </h1>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-navy/75 font-medium mb-8">
-              Great Britain strengthened its medical-device post-market surveillance requirements from 16 June 2025. Manufacturers must treat PMS as a structured regulatory system that continuously evaluates safety, performance and emerging risk throughout the product lifecycle.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-navy text-white text-[13px] font-semibold px-6 py-3 rounded-sm hover:bg-navy/90 transition-all shadow-sm"
-              >
-                Strengthen Your GB Post-Market System <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-14 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Feedback Loop */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl font-extrabold text-navy tracking-tight">
-                  The Closed-Loop Post-Market Evidence System
-                </h2>
-                <p className="text-[13px] text-navy/75 font-medium leading-relaxed">
-                  We connect real-world post-market data directly back into the technical file and risk management system:
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-2">
-                  {feedbackLoop.map((item) => (
-                    <div key={item.num} className="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-2xs">
-                      <span className="text-[10px] font-extrabold text-blue-600 block">{item.num}</span>
-                      <p className="text-[11px] font-extrabold text-navy mt-0.5 leading-tight">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* PMS Deliverables */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
-                  12 Key PMS &amp; PSUR Deliverables
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 pt-2">
-                  {pmsSupport.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0b3a96] mt-0.5 shrink-0" strokeWidth={2.5} />
-                      <span className="text-[13px] font-medium text-navy/90">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Vigilance & FSCA Support */}
-              <div className="p-7 rounded-2xl bg-surface/40 border border-gray-200/80 space-y-4">
-                <div className="flex items-center gap-2.5">
-                  <Shield className="h-5 w-5 text-red-600" />
-                  <h3 className="text-lg font-extrabold text-navy">
-                    Vigilance, Incident Reporting &amp; FSCA Support
-                  </h3>
-                </div>
-                <div className="grid grid-cols-1 gap-2.5 pt-1">
-                  {vigilanceSupport.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-gray-200 shadow-2xs flex items-start gap-3"
-                    >
-                      <span className="text-xs font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded-md shrink-0">
-                        {idx + 1}
-                      </span>
-                      <span className="text-[13px] font-medium text-navy/85">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Senior Perspective */}
-              <div className="p-7 rounded-2xl bg-gradient-to-br from-navy to-[#0b2b6b] text-white shadow-md">
-                <div className="flex items-center gap-2.5 mb-3 text-blue-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-extrabold uppercase tracking-widest">Our Approach</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  Post-Market Intelligence That Protects Market Authorization
-                </h3>
-                <p className="text-[13.5px] text-white/85 leading-relaxed font-normal">
-                  The objective is not only to file periodic reports on time, but to determine whether post-market data changes the known risk profile, performance conclusions, labeling, corrective actions or commercial strategy.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Col */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-slate-50 p-6 rounded-2xl border border-gray-200/80 shadow-xs">
-                <h4 className="text-sm font-extrabold text-navy uppercase tracking-wider mb-4 pb-3 border-b border-gray-200">
-                  Mandatory Reporting Timelines
-                </h4>
-                <div className="space-y-3 text-xs font-medium text-navy/75">
-                  <p><strong className="text-navy">Serious Public Health Threat:</strong> Report to MHRA within 2 days</p>
-                  <p><strong className="text-navy">Death or Unanticipated Deterioration:</strong> Report to MHRA within 10 days</p>
-                  <p><strong className="text-navy">Other Serious Incidents:</strong> Report to MHRA within 15 days</p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/60 p-6 rounded-2xl border border-blue-200 text-center">
-                <h4 className="text-base font-extrabold text-navy mb-2">Audit Your PMS System</h4>
-                <p className="text-xs text-navy/70 mb-5 leading-relaxed">
-                  Ensure your post-market surveillance aligns with the June 2025 GB statutory rules.
-                </p>
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white text-xs font-bold py-3 rounded-md transition-colors"
-                >
-                  Request PMS Assessment <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Establish an Audit-Proof Post-Market Surveillance &amp; Vigilance Engine"
-        description="Our post-market specialists handle PMSR, PSUR, and MORE incident reporting with precision."
-      />
-    </>
+    <CountrySubpageLayout
+      data={{
+        backTo: "/services/uk-mhra-medical-device-registration-ukca",
+        backLabel: "Back to UK MHRA Hub",
+        eyebrow: "United Kingdom · UK PMS, PMSR & PSUR",
+        h1: "UK Post-Market Surveillance (PMS, PMSR & PSUR)",
+        heroSummary:
+          "Strengthened Great Britain Post-Market Surveillance rules under UK MDR 2002 require proactive safety monitoring, formal PMS Plans, periodic PMSR/PSUR outputs, and traceable links to risk management and CAPA. NKB Regovanta builds audit-ready UK PMS systems.",
+        heroImage: ukHeroImg,
+        heroImageAlt: "UK Post-Market Surveillance PMS PMSR and PSUR Support",
+        ctaLabel: "Upgrade Your UK PMS System",
+        overviewHeading: "Proactive Lifecycle Safety Monitoring for Great Britain",
+        overviewParagraphs: [
+          "The MHRA expects manufacturers placing medical devices and IVDs on the Great Britain market to maintain a proactive, proportionate Post-Market Surveillance (PMS) system throughout the lifetime of every device - covering complaint trends, similar-device alerts, literature reviews, and Field Safety Corrective Actions.",
+          "Our specialists align your existing EU/global PMS procedures seamlessly with UK-specific PMS Plan, Post-Market Surveillance Report (PMSR), and Periodic Safety Update Report (PSUR) mandates so you stay compliant without redundant workflows.",
+        ],
+        highlightTitle: "Key UK PMS Deliverables",
+        highlightPoints: [
+          "Proactive UK-aligned Post-Market Surveillance Plan (PMSP)",
+          "PMSR compilation for lower-risk device portfolios",
+          "PSUR authoring integrating sales, trend & safety summaries",
+          "Direct escalation linkage to UKRP, vigilance & CAPA",
+        ],
+        pillarsHeading: "UK PMS Consulting Services",
+        pillarsSubheading:
+          "Complete safety surveillance architecture designed for ongoing MHRA and Approved Body inspections.",
+        pillars: [
+          {
+            title: "UK PMS System Gap Assessment",
+            desc: "Benchmark current complaint, vigilance, and PMS procedures against strengthened Great Britain UK MDR PMS requirements.",
+          },
+          {
+            title: "PMS Plan Authoring",
+            desc: "Define active data sources, signal thresholds, trend methodologies, similar-device reviews, and benefit-risk reassessment triggers.",
+          },
+          {
+            title: "PMSR & PSUR Preparation",
+            desc: "Draft concise, evidence-backed PMSRs and PSURs incorporating incident analyses, FSCA summaries, and sales exposure data.",
+          },
+          {
+            title: "Trend & Signal Analysis",
+            desc: "Establish statistical thresholds distinguishing isolated events from reportable increases in severity or frequency.",
+          },
+          {
+            title: "Risk, Clinical & Label Feedback",
+            desc: "Document traceable updates feeding verified field findings back into ISO 14971 risk files, CERs/PERs, and IFU warnings.",
+          },
+          {
+            title: "UKRP & MHRA Reporting Sync",
+            desc: "Align internal escalation duties with your UK Responsible Person so MHRA requests receive accurate, timely records.",
+          },
+        ],
+        checklistHeading: "UK PMS Readiness Checklist",
+        checklistItems: [
+          "Approved UK-aligned Post-Market Surveillance Plan per device family",
+          "Complaint & adverse-incident trending SOP with defined thresholds",
+          "Scheduled PMSR or PSUR authoring workflow and sign-off roles",
+          "Direct coordination matrix with your UK Responsible Person (UKRP)",
+          "Traceable feedback loop updating risk, clinical & labeling records",
+        ],
+        faqs: [
+          {
+            q: "Can we leverage an EU MDR PSUR for Great Britain?",
+            a: "Yes, an EU MDR PSUR often serves as a strong foundation, provided UK-specific sales data, Great Britain incident summaries, and UK MDR references are clearly incorporated.",
+          },
+          {
+            q: "Does PMS apply to devices using transitional CE recognition?",
+            a: "Yes. Every device placed on the Great Britain market - whether UKCA-marked or CE-marked - must comply with applicable Great Britain PMS requirements.",
+          },
+          {
+            q: "Who holds responsibility for maintaining UK PMS records?",
+            a: "The legal manufacturer holds primary responsibility, working in close coordination with the designated UK Responsible Person (UKRP) for MHRA liaison.",
+          },
+        ],
+        relatedLinks: [
+          { label: "UK Vigilance & FSCA", to: "/services/uk/uk-vigilance-and-field-safety-corrective-action-fsca" },
+          { label: "UK Responsible Person (UKRP)", to: "/services/uk/uk-responsible-person-ukrp-services" },
+          { label: "UK QMS & MDR Alignment", to: "/services/uk/qms-implementation-and-uk-mdr-alignment" },
+          { label: "UK Regulatory & Clinical Writing", to: "/services/uk/uk-regulatory-and-clinical-writing-services" },
+        ],
+      }}
+    />
   );
 }

@@ -532,17 +532,13 @@
   {
     "file": "services.australia.tga-conformity-assessment-support.tsx",
     "route": "/services/australia/tga-conformity-assessment-support",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic regulatory template without conformity-assessment-specific evidence or process; manufacturer-evidence page is substantive.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/australia/tga-manufacturer-evidence-and-conformity-assessment",
-    "contentEvidence": [
-      "Navigate the complexities of the Australia regulatory landscape with our comprehensive Conformity Assessment Support support.",
-      "The regulatory authority in Australia maintains strict requirements for Conformity Assessment Support. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Australia market.",
-      "Comprehensive regulatory strategy and pathway determination."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -596,17 +592,13 @@
   {
     "file": "services.australia.tga-post-market-surveillance-pms-plans.tsx",
     "route": "/services/australia/tga-post-market-surveillance-pms-plans",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic PMS template; detailed post-market page covers the same service.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/australia/tga-post-market-vigilance-mdir-and-recall-management",
-    "contentEvidence": [
-      "TGA Post-Market Surveillance (PMS) Plans",
-      "Navigate the complexities of the Australia regulatory landscape with our comprehensive Post-Market Surveillance (PMS) support.",
-      "The regulatory authority in Australia maintains strict requirements for Post-Market Surveillance (PMS). Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Australia market."
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
@@ -648,17 +640,13 @@
   {
     "file": "services.australia.independent-tga-sponsor-representation.tsx",
     "route": "/services/australia/independent-tga-sponsor-representation",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-27",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic sponsor template; detailed Australian Sponsor page covers governance and obligations.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Expanded with full structured overview, service scope pillars, compliance checklist, related links, and FAQs via CountrySubpageLayout.",
     "relatedPage": "/services/australia/tga-australian-sponsor-services-and-governance",
-    "contentEvidence": [
-      "Independent TGA Sponsor Representation",
-      "Navigate the complexities of the Australia regulatory landscape with our comprehensive Australian Sponsor Services support.",
-      "The regulatory authority in Australia maintains strict requirements for Australian Sponsor Services. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Australia market."
-    ],
+    "contentEvidence": [],
     "searchConsole": {
       "clicks": 0,
       "impressions": 1,
@@ -848,17 +836,13 @@
   {
     "file": "services.brazil.anvisa-notificacao-pathway-brazil.tsx",
     "route": "/services/brazil/anvisa-notificacao-pathway-brazil",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-28",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic notification template; combined registration page explains actual pathways.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Redesigned with BrazilSubpageLayout and expanded with RDC 751/2022 Notificação triggers, compliance challenges, support scope, and related links.",
     "relatedPage": "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
-    "contentEvidence": [
-      "Navigate the complexities of the Brazil regulatory landscape with our comprehensive NotificaÃ§Ã£o Pathway support.",
-      "The regulatory authority in Brazil maintains strict requirements for NotificaÃ§Ã£o Pathway. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Brazil market.",
-      "Comprehensive regulatory strategy and pathway determination."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -880,17 +864,13 @@
   {
     "file": "services.brazil.anvisa-registro-pathway-brazil.tsx",
     "route": "/services/brazil/anvisa-registro-pathway-brazil",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-28",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic registration template; combined registration page explains actual pathways.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Redesigned with BrazilSubpageLayout and expanded with Class III & IV Registro triggers, BGMP/CBPF challenges, support scope, and related links.",
     "relatedPage": "/services/brazil/anvisa-notification-and-registration-cadastro-and-registro",
-    "contentEvidence": [
-      "Navigate the complexities of the Brazil regulatory landscape with our comprehensive Registro Pathway support.",
-      "The regulatory authority in Brazil maintains strict requirements for Registro Pathway. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Brazil market.",
-      "Comprehensive regulatory strategy and pathway determination."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {
@@ -928,17 +908,13 @@
   {
     "file": "services.brazil.anvisa-technovigilance-services-brazil.tsx",
     "route": "/services/brazil/anvisa-technovigilance-services-brazil",
-    "reviewDate": "2026-09-07",
+    "reviewDate": "2026-12-28",
     "previouslyNoindex": true,
-    "indexable": false,
-    "category": "placeholder",
-    "reason": "Generic alternate-spelling page; tecnovigilance page has the substantive incident workflow.",
+    "indexable": true,
+    "category": "complete",
+    "reason": "Redesigned with BrazilSubpageLayout and expanded with NOTIVISA/Queixa Técnica triggers, FSCA challenges, support scope, and related links.",
     "relatedPage": "/services/brazil/anvisa-tecnovigilancia-and-post-market-surveillance",
-    "contentEvidence": [
-      "ANVISA Technovigilance Services (Brazil)",
-      "Navigate the complexities of the Brazil regulatory landscape with our comprehensive Technovigilance Services support.",
-      "The regulatory authority in Brazil maintains strict requirements for Technovigilance Services. Our team of regulatory experts ensures that your strategy aligns perfectly with the latest guidelines, minimizing delays and mitigating compliance risks in the Brazil market."
-    ],
+    "contentEvidence": [],
     "searchConsole": null
   },
   {

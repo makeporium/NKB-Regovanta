@@ -364,7 +364,7 @@ const serviceCategories: { category: string; items: NavNode[] }[] = [
       },
       {
         to: "/services/medical-device-technical-documentation-consulting",
-        label: "Technical Documentation & DHF",
+        label: "Design History File (DHF) & Design Documentation Services for Medical Devices",
         desc: "DMF, PMF, STED, eSTAR, GSPR, CER, PER & BEP",
         previewImage: imgDocs,
         previewSummary:
