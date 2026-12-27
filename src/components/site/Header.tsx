@@ -50,6 +50,7 @@ type NavNode = {
   note?: string;
   flag?: string;
   menuOnly?: boolean;
+  isOverview?: boolean;
   children?: NavNode[];
   desc?: string;
   previewImage?: string;
@@ -207,8 +208,29 @@ function buildIndiaCategoryNodes(): NavNode[] {
   ];
 }
 
+const COUNTRY_OVERVIEW_NOTE: Record<string, string> = {
+  in: "Main CDSCO India Hub",
+  us: "Main US FDA Hub",
+  eu: "Main EU MDR/IVDR Hub",
+  gb: "Main UK MHRA Hub",
+  ca: "Main Health Canada Hub",
+  au: "Main TGA ARTG Hub",
+  br: "Main ANVISA Brazil Hub",
+  sa: "Main SFDA Saudi Hub",
+  ae: "Main MOHAP / EDE Hub",
+  nz: "Main Medsafe NZ Hub",
+};
+
 const countryNodes: NavNode[] = supportedCountriesNav.map((c) => {
-  const children = c.code === "in" ? buildIndiaCategoryNodes() : subpages(COUNTRY_SECTION[c.code] ?? "");
+  const baseChildren = c.code === "in" ? buildIndiaCategoryNodes() : subpages(COUNTRY_SECTION[c.code] ?? "");
+  const overviewItem: NavNode = {
+    to: c.to,
+    label: "Overview & Core Services",
+    note: COUNTRY_OVERVIEW_NOTE[c.code] ?? `Main ${c.name} Hub`,
+    flag: c.code,
+    isOverview: true,
+  };
+  const children = baseChildren && baseChildren.length > 0 ? [overviewItem, ...baseChildren] : undefined;
   return { to: c.to, label: c.name, note: c.auth, flag: c.code, ...(children ? { children } : {}) };
 });
 
@@ -551,9 +573,11 @@ function FlyoutPanel({
       >
         {items.map((item) => {
           const active = path[depth] === item.to && Boolean(item.children);
-          const rowClass = `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors hover:bg-blue-50/80 hover:text-navy ${
-            active ? "bg-blue-50 text-navy" : "text-navy/85"
-          }`;
+          const rowClass = item.isOverview
+            ? "flex w-full items-center gap-2.5 rounded-lg border border-blue-100 bg-[#f0f5fc] px-2.5 py-2 text-left text-[12.5px] font-bold text-[#0b3a96] transition-colors hover:border-[#0b3a96]/30 hover:bg-[#e4edf9]"
+            : `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors hover:bg-blue-50/80 hover:text-navy ${
+                active ? "bg-blue-50 text-navy" : "text-navy/85"
+              }`;
           const rowContent = (
             <>
               {item.flag ? (
@@ -573,9 +597,21 @@ function FlyoutPanel({
               )}
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="leading-snug">{item.label}</span>
-                {item.note && <span className="truncate text-[10px] leading-tight text-navy/55">{item.note}</span>}
+                {item.note && (
+                  <span
+                    className={`truncate text-[10px] leading-tight ${
+                      item.isOverview ? "font-semibold text-[#0b3a96]/75" : "text-navy/55"
+                    }`}
+                  >
+                    {item.note}
+                  </span>
+                )}
               </span>
-              {item.children && <ChevronRight className={`h-3.5 w-3.5 shrink-0 ${active ? "text-[#0b3a96]" : "text-gray-400"}`} />}
+              {item.isOverview ? (
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#0b3a96]" />
+              ) : (
+                item.children && <ChevronRight className={`h-3.5 w-3.5 shrink-0 ${active ? "text-[#0b3a96]" : "text-gray-400"}`} />
+              )}
             </>
           );
           if (item.menuOnly) {
@@ -594,15 +630,16 @@ function FlyoutPanel({
             );
           }
           return (
-            <Link
-              key={item.to}
-              to={item.to}
-              onMouseEnter={() => onHover(depth, item.to)}
-              onFocus={() => onHover(depth, item.to)}
-              className={rowClass}
-            >
-              {rowContent}
-            </Link>
+            <div key={item.to} className={item.isOverview ? "mb-1.5 border-b border-gray-100 pb-1.5" : undefined}>
+              <Link
+                to={item.to}
+                onMouseEnter={() => onHover(depth, item.to)}
+                onFocus={() => onHover(depth, item.to)}
+                className={rowClass}
+              >
+                {rowContent}
+              </Link>
+            </div>
           );
         })}
       </div>
@@ -663,11 +700,16 @@ function MobileNavTree({
                 <Link
                   to={item.to}
                   onClick={onNavigate}
-                  className={`flex items-center gap-2 font-medium text-foreground/75 hover:text-navy ${level === 0 ? "text-sm" : "text-[13px]"}`}
+                  className={`flex items-center gap-2 hover:text-navy ${
+                    item.isOverview
+                      ? "rounded-md bg-[#f0f5fc] px-2 py-1 text-[13px] font-bold text-[#0b3a96]"
+                      : `font-medium text-foreground/75 ${level === 0 ? "text-sm" : "text-[13px]"}`
+                  }`}
                   activeProps={{ className: "text-navy font-bold" }}
                 >
                   {leadingMedia}
                   <span>{item.label}</span>
+                  {item.isOverview && <ArrowRight className="h-3 w-3 shrink-0 text-[#0b3a96]" />}
                 </Link>
               )}
               {item.children && (
