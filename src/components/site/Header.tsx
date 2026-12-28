@@ -227,7 +227,6 @@ const countryNodes: NavNode[] = supportedCountriesNav.map((c) => {
     to: c.to,
     label: "Overview & Core",
     note: COUNTRY_OVERVIEW_NOTE[c.code] ?? `Main ${c.name} Hub`,
-    flag: c.code,
     isOverview: true,
   };
   const children = baseChildren && baseChildren.length > 0 ? [overviewItem, ...baseChildren] : undefined;
@@ -573,11 +572,9 @@ function FlyoutPanel({
       >
         {items.map((item) => {
           const active = path[depth] === item.to && Boolean(item.children);
-          const rowClass = item.isOverview
-            ? "flex w-full items-center gap-2.5 rounded-lg border border-blue-100 bg-[#f0f5fc] px-2.5 py-2 text-left text-[12.5px] font-bold text-[#0b3a96] transition-colors hover:border-[#0b3a96]/30 hover:bg-[#e4edf9]"
-            : `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors hover:bg-blue-50/80 hover:text-navy ${
-                active ? "bg-blue-50 text-navy" : "text-navy/85"
-              }`;
+          const rowClass = `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors hover:bg-blue-50/80 hover:text-navy ${
+            active ? "bg-blue-50 text-navy" : "text-navy/85"
+          }`;
           const rowContent = (
             <>
               {item.flag ? (
@@ -598,11 +595,7 @@ function FlyoutPanel({
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className={item.isOverview ? "whitespace-nowrap leading-snug" : "leading-snug"}>{item.label}</span>
                 {item.note && (
-                  <span
-                    className={`truncate text-[10px] leading-tight ${
-                      item.isOverview ? "font-semibold text-[#0b3a96]/75" : "text-navy/55"
-                    }`}
-                  >
+                  <span className="truncate text-[10px] leading-tight text-navy/55">
                     {item.note}
                   </span>
                 )}
@@ -628,16 +621,15 @@ function FlyoutPanel({
             );
           }
           return (
-            <div key={item.to} className={item.isOverview ? "mb-1.5 border-b border-gray-100 pb-1.5" : undefined}>
-              <Link
-                to={item.to}
-                onMouseEnter={() => onHover(depth, item.to)}
-                onFocus={() => onHover(depth, item.to)}
-                className={rowClass}
-              >
-                {rowContent}
-              </Link>
-            </div>
+            <Link
+              key={item.to}
+              to={item.to}
+              onMouseEnter={() => onHover(depth, item.to)}
+              onFocus={() => onHover(depth, item.to)}
+              className={rowClass}
+            >
+              {rowContent}
+            </Link>
           );
         })}
       </div>
@@ -698,11 +690,9 @@ function MobileNavTree({
                 <Link
                   to={item.to}
                   onClick={onNavigate}
-                  className={`flex items-center gap-2 hover:text-navy ${
-                    item.isOverview
-                      ? "whitespace-nowrap rounded-md bg-[#f0f5fc] px-2 py-1 text-[13px] font-bold text-[#0b3a96]"
-                      : `font-medium text-foreground/75 ${level === 0 ? "text-sm" : "text-[13px]"}`
-                  }`}
+                  className={`flex items-center gap-2 font-medium text-foreground/75 hover:text-navy ${
+                    item.isOverview ? "whitespace-nowrap " : ""
+                  }${level === 0 ? "text-sm" : "text-[13px]"}`}
                   activeProps={{ className: "text-navy font-bold" }}
                 >
                   {leadingMedia}
